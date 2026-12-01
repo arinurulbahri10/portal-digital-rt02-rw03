@@ -73,7 +73,9 @@ function App() {
   async function loadData() {
     if (!supabase) return;
     setLoading(true);
-    const queries = await Promise.all([
+    const {data:roleData,error:roleError}=await supabase.rpc("get_my_role");
+    if (!roleError) setRole(roleData as Role|null);
+    const baseQueries = await Promise.all([
       supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
       supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,status_periode").order("tanggal_mulai",{ascending:false}),
       supabase.from("tagihan_iuran").select("id,periode_iuran_id,id_kk,nominal_tagihan,tanggal_jatuh_tempo,status_tagihan").order("id",{ascending:false}),
@@ -83,40 +85,47 @@ function App() {
       supabase.from("jenis_iuran").select("id,nama_iuran,aktif").eq("aktif",true),
       supabase.from("pengaturan_rt").select("*").eq("id",1).maybeSingle(),
       supabase.from("susunan_pengurus_rt").select("id,jabatan,nama_petugas,no_hp,aktif").eq("aktif",true).order("id"),
-      supabase.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false}),
       supabase.from("periode_iuran_penerima").select("periode_iuran_id,id_kk")
     ]);
-    const [f,p,b,c,k,py,t,s,o,ex,pr] = queries;
-    const firstError = queries.find(x => x.error)?.error;
-    if (firstError) setNotice({type:"error", text:firstError.message});
-    if (f.data) setFamilies(f.data as Family[]);
-    if (p.data) setPeriods(p.data as Period[]);
-    if (b.data) setBills(b.data as Bill[]);
-    if (c.data) setCash(c.data as Cash[]);
-    if (k.data) setCategories(k.data as Category[]);
-    if (py.data) setPayments(py.data as Payment[]);
-    if (t.data) setTypes(t.data as any[]);
-    if (s.data) setSettings(s.data);
-    if (o.data) setOfficers(o.data);
-    if (ex.data) setExceptions(ex.data as Exception[]);
-    if (pr.data) {
+    const [f,p,b,c,k,py,t,s,o,pr] = baseQueries;
+    const errors = baseQueries.filter(x=>x.error).map(x=>x.error);
+    if (roleData==="super_admin") {
+      const ex=await supabase.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false});
+      if(ex.data) setExceptions(ex.data as Exception[]);
+      if(ex.error) errors.push(ex.error);
+    } else {
+      setExceptions([]);
+    }
+    if(errors.length) setNotice({type:"error",text:errors[0].message});
+    if(f.data) setFamilies(f.data as Family[]);
+    if(p.data) setPeriods(p.data as Period[]);
+    if(b.data) setBills(b.data as Bill[]);
+    if(c.data) setCash(c.data as Cash[]);
+    if(k.data) setCategories(k.data as Category[]);
+    if(py.data) setPayments(py.data as Payment[]);
+    if(t.data) setTypes(t.data as any[]);
+    if(s.data) {
+      setSettings(s.data);
+      setSettingsForm({
+        nomor_rt:s.data.nomor_rt||"02",nomor_rw:s.data.nomor_rw||"03",
+        nama_kelurahan:s.data.nama_kelurahan||"Pabuaran",nama_kecamatan:s.data.nama_kecamatan||"Cibinong",
+        nama_kabupaten_kota:s.data.nama_kabupaten_kota||"Bogor",nama_provinsi:s.data.nama_provinsi||"Jawa Barat",
+        alamat_sekretariat:s.data.alamat_sekretariat||""
+      });
+    }
+    if(o.data) {
+      setOfficers(o.data);
+      setOfficerForm({
+        ketua:o.data.find((x:any)=>x.jabatan==="Ketua RT")?.nama_petugas||"",
+        bendahara:o.data.find((x:any)=>x.jabatan==="Bendahara")?.nama_petugas||"",
+        sekretaris:o.data.find((x:any)=>x.jabatan==="Sekretaris")?.nama_petugas||""
+      });
+    }
+    if(pr.data) {
       const grouped:Record<number,number[]> = {};
       (pr.data as {periode_iuran_id:number;id_kk:number}[]).forEach(x => { (grouped[x.periode_iuran_id] ||= []).push(x.id_kk); });
       setPeriodRecipients(grouped);
     }
-    if (s.data) setSettingsForm({
-      nomor_rt:s.data.nomor_rt||"02",nomor_rw:s.data.nomor_rw||"03",
-      nama_kelurahan:s.data.nama_kelurahan||"Pabuaran",nama_kecamatan:s.data.nama_kecamatan||"Cibinong",
-      nama_kabupaten_kota:s.data.nama_kabupaten_kota||"Bogor",nama_provinsi:s.data.nama_provinsi||"Jawa Barat",
-      alamat_sekretariat:s.data.alamat_sekretariat||""
-    });
-    if (o.data) setOfficerForm({
-      ketua:o.data.find((x:any)=>x.jabatan==="Ketua RT")?.nama_petugas||"",
-      bendahara:o.data.find((x:any)=>x.jabatan==="Bendahara")?.nama_petugas||"",
-      sekretaris:o.data.find((x:any)=>x.jabatan==="Sekretaris")?.nama_petugas||""
-    });
-    const { data: roleData, error: roleError } = await supabase.rpc("get_my_role");
-    if (!roleError) setRole(roleData as Role | null);
     setLoading(false);
   }
 
@@ -182,14 +191,18 @@ function App() {
   }
   async function saveException(e:FormEvent) {
     e.preventDefault(); if(!supabase) return;
-    const payload:any={id_kk:Number(exceptionForm.id_kk),jenis_perlakuan:exceptionForm.jenis_perlakuan,nominal_khusus:exceptionForm.jenis_perlakuan==="nominal_khusus"?Number(exceptionForm.nominal_khusus):null,alasan:exceptionForm.alasan||null,berlaku_mulai:exceptionForm.berlaku_mulai,berlaku_sampai:exceptionForm.berlaku_sampai||null,aktif:true};
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}
+    const payload:any={id_kk:Number(exceptionForm.id_kk),jenis_perlakuan:exceptionForm.jenis_perlakuan,nominal_khusus:exceptionForm.jenis_perlakuan==="nominal_khusus"?Number(exceptionForm.nominal_khusus):null,alasan:exceptionForm.alasan||null,berlaku_mulai:exceptionForm.berlaku_mulai,berlaku_sampai:exceptionForm.berlaku_sampai||null,aktif:true,created_by:user.id};
     const {error}=await supabase.from("pengecualian_iuran_kk").insert(payload);
     if(error)setNotice({type:"error",text:error.message});
     else{setNotice({type:"success",text:"Pengecualian iuran berhasil disimpan."});setExceptionForm({...exceptionForm,id_kk:"",nominal_khusus:"",alasan:""});loadData();}
   }
   async function toggleException(id:number,aktif:boolean) {
     if(!supabase)return;
-    const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif}).eq("id",id);
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}
+    const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);
     if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}
   }
   async function saveSettings(e:FormEvent) {
