@@ -63,6 +63,7 @@ function App() {
   const [importing, setImporting] = useState(false);
   const [paymentForm, setPaymentForm] = useState({ billId:"", amount:"", method:"tunai" });
   const [cashForm, setCashForm] = useState({ categoryId:"", amount:"", date:new Date().toLocaleDateString("en-CA"), method:"tunai", note:"" });
+  const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
   useEffect(() => {
     if (!supabase) { setSessionReady(true); return; }
@@ -290,6 +291,19 @@ function App() {
     const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);
     if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}
   }
+  async function addCategory(e:FormEvent) {
+    e.preventDefault();if(!supabase||role!=="super_admin")return;
+    const payload={kode_kategori:categoryForm.kode_kategori.trim().toUpperCase(),nama_kategori:categoryForm.nama_kategori.trim(),jenis_transaksi:categoryForm.jenis_transaksi,aktif:true};
+    const {error}=await supabase.from("kategori_kas").insert(payload);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Kategori kas berhasil ditambahkan."});setCategoryForm({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});loadData();}
+  }
+  async function toggleCategory(id:number,aktif:boolean) {
+    if(!supabase||role!=="super_admin")return;
+    const {error}=await supabase.from("kategori_kas").update({aktif:!aktif}).eq("id",id);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}
+  }
   async function saveSettings(e:FormEvent) {
     e.preventDefault(); if(!supabase||role!=="super_admin")return;
     const p_pengurus=[
@@ -394,7 +408,7 @@ function App() {
           <section className="panel"><div className="panel-heading"><div><h3>Riwayat Pembayaran</h3><p>{payments.length} catatan pembayaran</p></div></div>{renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status"],payments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <tr key={p.id}><td>{dateID(p.tanggal_bayar)}</td><td>{bill?familyName(bill.id_kk):"—"}</td><td>{bill?periodName(bill.periode_iuran_id):"—"}</td><td>{money(p.nominal_bayar)}</td><td>{p.metode_pembayaran}</td><td><span className="status-pill">{p.status_pembayaran}</span></td></tr>}))}</section></>}
 
         {active==="Buku Kas"&&<><section className="stats-grid"><article className="stat-card"><span className="stat-top">Saldo Awal</span><strong>{money(opening)}</strong></article><article className="stat-card"><span className="stat-top">Pemasukan</span><strong>{money(totalIncome)}</strong></article><article className="stat-card"><span className="stat-top">Pengeluaran</span><strong>{money(totalExpense)}</strong></article><article className="stat-card"><span className="stat-top">Saldo Akhir</span><strong>{money(balance)}</strong></article></section>
-          <section className="panel"><div className="panel-heading"><div><h3>Catat Transaksi Kas</h3><p>Gunakan kategori yang sudah ditetapkan Super Admin.</p></div></div><form className="data-form" onSubmit={recordCash}><label>Kategori<select required value={cashForm.categoryId} onChange={e=>setCashForm({...cashForm,categoryId:e.target.value})}><option value="">Pilih kategori</option>{categories.filter(c=>c.aktif&&c.jenis_transaksi!=="saldo_awal").map(c=><option key={c.id} value={c.id}>{c.nama_kategori}</option>)}</select></label><label>Nominal<input required type="number" min="1" value={cashForm.amount} onChange={e=>setCashForm({...cashForm,amount:e.target.value})}/></label><label>Tanggal<input required type="date" value={cashForm.date} onChange={e=>setCashForm({...cashForm,date:e.target.value})}/></label><label>Metode<select value={cashForm.method} onChange={e=>setCashForm({...cashForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><label className="wide">Keterangan<input value={cashForm.note} onChange={e=>setCashForm({...cashForm,note:e.target.value})}/></label><div className="form-actions"><button className="primary-small">Simpan Transaksi</button></div></form></section>
+          <section className="panel"><div className="panel-heading"><div><h3>Catat Transaksi Kas</h3><p>Gunakan kategori yang sudah ditetapkan Super Admin.</p></div></div><form className="data-form" onSubmit={recordCash}><label>Kategori<select required value={cashForm.categoryId} onChange={e=>setCashForm({...cashForm,categoryId:e.target.value})}><option value="">Pilih kategori</option>{categories.filter(c=>c.aktif&&(c.jenis_transaksi!=="saldo_awal"||role==="super_admin")).map(c=><option key={c.id} value={c.id}>{c.nama_kategori}</option>)}</select></label><label>Nominal<input required type="number" min="1" value={cashForm.amount} onChange={e=>setCashForm({...cashForm,amount:e.target.value})}/></label><label>Tanggal<input required type="date" value={cashForm.date} onChange={e=>setCashForm({...cashForm,date:e.target.value})}/></label><label>Metode<select value={cashForm.method} onChange={e=>setCashForm({...cashForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><label className="wide">Keterangan<input value={cashForm.note} onChange={e=>setCashForm({...cashForm,note:e.target.value})}/></label><div className="form-actions"><button className="primary-small">Simpan Transaksi</button></div></form></section>
           <section className="panel"><div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Seluruh pemasukan dan pengeluaran RT.</p></div><button className="secondary-button" onClick={exportCashCSV}>Ekspor CSV</button></div>{renderTable(["Tanggal","Kategori","Jenis","Keterangan","Nominal","Status"],cash.map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td>{x.jenis_transaksi}</td><td>{x.keterangan||"—"}</td><td className={x.jenis_transaksi==="pengeluaran"?"negative":""}>{money(x.nominal)}</td><td><span className="status-pill">{x.status_transaksi}</span></td></tr>))}</section></>}
 
         {active==="Pengecualian Iuran"&&<><section className="panel"><div className="panel-heading"><div><h3>Pengecualian Iuran per KK</h3><p>Atur nominal khusus atau bebas iuran. Perubahan hanya berlaku pada periode yang belum diterbitkan.</p></div></div>
@@ -413,6 +427,15 @@ function App() {
 
         {active==="Pengaturan"&&<><section className="panel"><div className="panel-heading"><div><h3>Identitas RT</h3><p>Informasi wilayah yang tersimpan di Supabase.</p></div></div><div className="report-grid">{[["RT",settings?.nomor_rt],["RW",settings?.nomor_rw],["Kelurahan",settings?.nama_kelurahan],["Kecamatan",settings?.nama_kecamatan],["Kabupaten/Kota",settings?.nama_kabupaten_kota],["Provinsi",settings?.nama_provinsi],["Alamat Sekretariat",settings?.alamat_sekretariat]].map(([k,v])=><div key={k}><span>{k}</span><b>{v||"Belum diatur"}</b></div>)}</div></section>
           <section className="panel"><div className="panel-heading"><div><h3>Susunan Pengurus</h3><p>Data pengurus aktif.</p></div></div>{renderTable(["Jabatan","Nama","No. HP"],officers.map(o=><tr key={o.id}><td>{o.jabatan}</td><td>{o.nama_petugas}</td><td>{o.no_hp||"—"}</td></tr>))}</section>
+          {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Kategori Buku Kas</h3><p>Hanya Super Admin yang dapat menambah atau menonaktifkan kategori.</p></div></div>
+            <form className="data-form" onSubmit={addCategory}>
+              <label>Kode Kategori<input required value={categoryForm.kode_kategori} onChange={e=>setCategoryForm({...categoryForm,kode_kategori:e.target.value.toUpperCase().replace(/\\s+/g,"-")})} placeholder="PEMASUKAN-DONASI"/></label>
+              <label>Nama Kategori<input required value={categoryForm.nama_kategori} onChange={e=>setCategoryForm({...categoryForm,nama_kategori:e.target.value})} placeholder="Donasi Warga"/></label>
+              <label>Jenis Transaksi<select value={categoryForm.jenis_transaksi} onChange={e=>setCategoryForm({...categoryForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select></label>
+              <div className="form-actions"><button className="primary-small">Tambah Kategori</button></div>
+            </form>
+            {renderTable(["Kode","Nama Kategori","Jenis","Status","Aksi"],categories.map(c=><tr key={c.id}><td>{c.kode_kategori}</td><td>{c.nama_kategori}</td><td>{c.jenis_transaksi}</td><td><span className="status-pill">{c.aktif?"Aktif":"Nonaktif"}</span></td><td><button className="text-button" onClick={()=>toggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></td></tr>))}
+          </section>}
           {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Edit Identitas RT & Pengurus</h3><p>Perubahan disimpan melalui fungsi otorisasi Super Admin di Supabase.</p></div></div>
             <form className="data-form" onSubmit={saveSettings}>
               <label>Nomor RT<input required value={settingsForm.nomor_rt} onChange={e=>setSettingsForm({...settingsForm,nomor_rt:e.target.value})}/></label>
