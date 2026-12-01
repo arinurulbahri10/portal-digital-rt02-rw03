@@ -84,7 +84,8 @@ function App() {
     if (!supabase) return;
     setLoading(true);
     const {data:roleData,error:roleError}=await supabase.rpc("get_my_role");
-    if (!roleError && roleData) setRole(roleData as Role);\n    else { setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut(); setLoading(false); return; }
+    if (!roleError && roleData) setRole(roleData as Role);
+    else { setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut(); setLoading(false); return; }
     const baseQueries = await Promise.all([
       supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
       supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,status_periode").order("tanggal_mulai",{ascending:false}),
