@@ -155,7 +155,7 @@ function App() {
 
   async function manageAdminUsers(action:string,payload:Record<string,unknown>={}) {
     if(!supabase||role!=="super_admin")return null;
-    const {data,error}=await supabase.functions.invoke("admin-users",{body:{action,...payload}});
+    const {data,error}=await supabase.functions.invoke("manage-rt-staff",{body:{action,...payload}});
     if(error){setNotice({type:"error",text:data?.error||error.message||"Permintaan pengelolaan akun gagal."});return null;}
     if(data?.error){setNotice({type:"error",text:data.error});return null;}
     return data;
@@ -167,21 +167,21 @@ function App() {
   async function createAdmin(e:FormEvent) {
     e.preventDefault();if(adminBusy)return;
     setAdminBusy(true);
-    const data=await manageAdminUsers("create",{...adminForm});
-    if(data?.ok){setNotice({type:"success",text:data.message});setAdminForm({nama_lengkap:"",email:"",password:""});await loadAdminUsers();}
+    const data=await manageAdminUsers("create",{nama:adminForm.nama_lengkap,email:adminForm.email,password:adminForm.password});
+    if(data?.success){setNotice({type:"success",text:"Akun Admin berhasil dibuat."});setAdminForm({nama_lengkap:"",email:"",password:""});await loadAdminUsers();}
     setAdminBusy(false);
   }
   async function resetAdminPassword(userId:string) {
     const password=window.prompt("Masukkan kata sandi baru (minimal 8 karakter):");
     if(password===null)return;
     if(password.length<8){setNotice({type:"error",text:"Kata sandi minimal 8 karakter."});return;}
-    const data=await manageAdminUsers("reset_password",{user_id:userId,password});
-    if(data?.ok)setNotice({type:"success",text:data.message});
+    const data=await manageAdminUsers("update_password",{id:userId,password});
+    if(data?.success)setNotice({type:"success",text:"Kata sandi Admin berhasil diperbarui."});
   }
   async function toggleAdminUser(userId:string,active:boolean) {
     if(!confirm(active?"Aktifkan kembali akun ini?":"Nonaktifkan akses akun ini?"))return;
-    const data=await manageAdminUsers("set_active",{user_id:userId,active});
-    if(data?.ok){setNotice({type:"success",text:data.message});await loadAdminUsers();}
+    const data=await manageAdminUsers(active?"enable":"disable",{id:userId});
+    if(data?.success){setNotice({type:"success",text:active?"Akun Admin diaktifkan.":"Akun Admin dinonaktifkan."});await loadAdminUsers();}
   }
 
   async function signIn(e: FormEvent) {
@@ -538,7 +538,7 @@ function App() {
               <label>Kata Sandi Awal<input required type="password" minLength={8} value={adminForm.password} onChange={e=>setAdminForm({...adminForm,password:e.target.value})} placeholder="Minimal 8 karakter"/></label>
               <div className="form-actions"><button className="primary-small" disabled={adminBusy}>{adminBusy?"Menyimpan…":"Buat Akun Admin"}</button></div>
             </form>
-            {renderTable(["Nama","Email","Peran","Aktivitas Terakhir","Status","Aksi"],adminUsers.map(u=><tr key={u.id}><td>{u.nama_lengkap||"—"}</td><td>{u.email||"—"}</td><td>{u.role||"Belum diberi akses"}</td><td>{u.last_sign_in_at?dateID(u.last_sign_in_at):"Belum pernah masuk"}</td><td><span className="status-pill">{u.role?"Aktif":"Nonaktif"}</span></td><td>{u.role==="admin"?<><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Reset sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></>:u.role==null?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan Admin</button>:<span className="muted small">Dilindungi</span>}</td></tr>))}</section>}
+            {renderTable(["Nama","Email","Peran","Aktivitas Terakhir","Status","Aksi"],adminUsers.map(u=><tr key={u.id}><td>{u.nama||"—"}</td><td>{u.email||"—"}</td><td>{u.role==="tanpa_role"?"Belum diberi akses":u.role}</td><td>{u.created_at?dateID(u.created_at):"—"}</td><td><span className="status-pill">{u.aktif?"Aktif":"Nonaktif"}</span></td><td>{u.role==="admin"&&u.aktif?<><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Ubah sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></>:u.role==="admin"&&!u.aktif?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan</button>:u.role==="tanpa_role"?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Jadikan Admin</button>:<span className="muted small">Dilindungi</span>}</td></tr>))}</section>}
           {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Edit Identitas RT & Pengurus</h3><p>Perubahan disimpan melalui fungsi otorisasi Super Admin di Supabase.</p></div></div>
             <form className="data-form" onSubmit={saveSettings}>
               <label>Nomor RT<input required value={settingsForm.nomor_rt} onChange={e=>setSettingsForm({...settingsForm,nomor_rt:e.target.value})}/></label>
