@@ -4,7 +4,7 @@ import {
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings,
   ShieldCheck, Wallet, Users, X
 } from "lucide-react";
-import { isSupabaseConfigured, supabase } from "./lib/supabase";
+import { supabase } from "./lib/supabase";
 
 const navigation = [
   { label: "Dashboard", icon: LayoutDashboard },
