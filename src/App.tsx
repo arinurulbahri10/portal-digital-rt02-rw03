@@ -92,12 +92,14 @@ function App() {
       supabase.from("transaksi_kas").select("id,kategori_id,jenis_transaksi,tanggal_transaksi,nominal,metode_pembayaran,keterangan,status_transaksi").order("tanggal_transaksi",{ascending:false}),
       supabase.from("kategori_kas").select("id,kode_kategori,nama_kategori,jenis_transaksi,aktif").order("id"),
       supabase.from("pembayaran_iuran").select("id,tagihan_iuran_id,tanggal_bayar,nominal_bayar,metode_pembayaran,status_pembayaran,nomor_bukti,catatan").order("tanggal_bayar",{ascending:false}),
+      supabase.from("pembayaran_iuran_batch_detail").select("id,pembayaran_batch_id,tagihan_iuran_id,nominal_bayar"),
+      supabase.from("pembayaran_iuran_batch").select("id,tanggal_bayar,metode_pembayaran,status_pembayaran,nomor_kwitansi"),
       supabase.from("jenis_iuran").select("id,nama_iuran,aktif").eq("aktif",true),
       supabase.from("pengaturan_rt").select("*").eq("id",1).maybeSingle(),
       supabase.from("susunan_pengurus_rt").select("id,jabatan,nama_petugas,no_hp,aktif").eq("aktif",true).order("id"),
       supabase.from("periode_iuran_penerima").select("periode_iuran_id,id_kk")
     ]);
-    const [f,p,b,c,k,py,t,s,o,pr] = baseQueries;
+    const [f,p,b,c,k,py,bd,pb,t,s,o,pr] = baseQueries;
     const firstError = baseQueries.find(x=>x.error)?.error;
     if (roleData==="super_admin") {
       const ex=await supabase.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false});
@@ -112,7 +114,11 @@ function App() {
     if(b.data) setBills(b.data as Bill[]);
     if(c.data) setCash(c.data as Cash[]);
     if(k.data) setCategories(k.data as Category[]);
-    if(py.data) setPayments(py.data as Payment[]);
+    if(py.data) {
+      const direct=(py.data as Payment[]);
+      const batchRows=(bd.data||[]).map((d:any)=>{const batch=(pb.data||[]).find((x:any)=>x.id===d.pembayaran_batch_id);return batch?{id:-Number(d.id),tagihan_iuran_id:d.tagihan_iuran_id,tanggal_bayar:batch.tanggal_bayar,nominal_bayar:d.nominal_bayar,metode_pembayaran:batch.metode_pembayaran,status_pembayaran:batch.status_pembayaran,nomor_bukti:batch.nomor_kwitansi,catatan:null}:null;}).filter(Boolean) as Payment[];
+      setPayments([...direct,...batchRows]);
+    }
     if(t.data) setTypes(t.data as any[]);
     if(s.data) {
       setSettings(s.data);
