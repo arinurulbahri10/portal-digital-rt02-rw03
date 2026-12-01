@@ -56,6 +56,9 @@ function App() {
   const [officerForm, setOfficerForm] = useState({ketua:"",bendahara:"",sekretaris:""});
   const [settings, setSettings] = useState<any>(null);
   const [officers, setOfficers] = useState<any[]>([]);
+  const [adminUsers,setAdminUsers]=useState<any[]>([]);
+  const [adminForm,setAdminForm]=useState({nama_lengkap:"",email:"",password:""});
+  const [adminBusy,setAdminBusy]=useState(false);
   const [familyForm, setFamilyForm] = useState({ nama_kepala_keluarga:"", blok:"", no_rumah:"", no_hp:"", jenis_hunian:"tetap", jumlah_anggota:"1", catatan:"" });
   const [showFamilyForm, setShowFamilyForm] = useState(false);
   const [importRows, setImportRows] = useState<ImportRow[]>([]);
@@ -147,6 +150,38 @@ function App() {
   }
 
   useEffect(() => { if (signedIn) loadData(); }, [signedIn]);
+
+
+  async function manageAdminUsers(action:string,payload:Record<string,unknown>={}) {
+    if(!supabase||role!=="super_admin")return null;
+    const {data,error}=await supabase.functions.invoke("admin-users",{body:{action,...payload}});
+    if(error){setNotice({type:"error",text:data?.error||error.message||"Permintaan pengelolaan akun gagal."});return null;}
+    if(data?.error){setNotice({type:"error",text:data.error});return null;}
+    return data;
+  }
+  async function loadAdminUsers() {
+    const data=await manageAdminUsers("list");
+    if(data?.users)setAdminUsers(data.users);
+  }
+  async function createAdmin(e:FormEvent) {
+    e.preventDefault();if(adminBusy)return;
+    setAdminBusy(true);
+    const data=await manageAdminUsers("create",{...adminForm});
+    if(data?.ok){setNotice({type:"success",text:data.message});setAdminForm({nama_lengkap:"",email:"",password:""});await loadAdminUsers();}
+    setAdminBusy(false);
+  }
+  async function resetAdminPassword(userId:string) {
+    const password=window.prompt("Masukkan kata sandi baru (minimal 8 karakter):");
+    if(password===null)return;
+    if(password.length<8){setNotice({type:"error",text:"Kata sandi minimal 8 karakter."});return;}
+    const data=await manageAdminUsers("reset_password",{user_id:userId,password});
+    if(data?.ok)setNotice({type:"success",text:data.message});
+  }
+  async function toggleAdminUser(userId:string,active:boolean) {
+    if(!confirm(active?"Aktifkan kembali akun ini?":"Nonaktifkan akses akun ini?"))return;
+    const data=await manageAdminUsers("set_active",{user_id:userId,active});
+    if(data?.ok){setNotice({type:"success",text:data.message});await loadAdminUsers();}
+  }
 
   async function signIn(e: FormEvent) {
     e.preventDefault(); setNotice(null);
@@ -495,7 +530,15 @@ function App() {
             </form>
             {renderTable(["Kode","Nama Kategori","Jenis","Status","Aksi"],categories.map(c=><tr key={c.id}><td>{c.kode_kategori}</td><td>{c.nama_kategori}</td><td>{c.jenis_transaksi}</td><td><span className="status-pill">{c.aktif?"Aktif":"Nonaktif"}</span></td><td><button className="text-button" onClick={()=>toggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></td></tr>))}
           </section>}
-          {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Edit Identitas RT & Pengurus</h3><p>Perubahan disimpan melalui fungsi otorisasi Super Admin di Supabase.</p></div></div>
+          {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Akun Pengurus</h3><p>Buat akun Admin/Petugas dan atur akses masuk. Akun Super Admin tidak dapat diubah dari bagian ini.</p></div><button type="button" className="secondary-button" onClick={loadAdminUsers}>Muat Akun</button></div>
+            <form className="data-form" onSubmit={createAdmin}>
+              <label>Nama Lengkap<input required value={adminForm.nama_lengkap} onChange={e=>setAdminForm({...adminForm,nama_lengkap:e.target.value})} placeholder="Nama petugas"/></label>
+              <label>Email Login<input required type="email" value={adminForm.email} onChange={e=>setAdminForm({...adminForm,email:e.target.value})} placeholder="petugas@email.com"/></label>
+              <label>Kata Sandi Awal<input required type="password" minLength={8} value={adminForm.password} onChange={e=>setAdminForm({...adminForm,password:e.target.value})} placeholder="Minimal 8 karakter"/></label>
+              <div className="form-actions"><button className="primary-small" disabled={adminBusy}>{adminBusy?"Menyimpan…":"Buat Akun Admin"}</button></div>
+            </form>
+            {renderTable(["Nama","Email","Peran","Aktivitas Terakhir","Status","Aksi"],adminUsers.map(u=><tr key={u.id}><td>{u.nama_lengkap||"—"}</td><td>{u.email||"—"}</td><td>{u.role||"Belum diberi akses"}</td><td>{u.last_sign_in_at?dateID(u.last_sign_in_at):"Belum pernah masuk"}</td><td><span className="status-pill">{u.role?"Aktif":"Nonaktif"}</span></td><td>{u.role==="admin"?<><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Reset sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></>:u.role==null?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan Admin</button>:<span className="muted small">Dilindungi</span>}</td></tr>))}</section>
+          <section className="panel"><div className="panel-heading"><div><h3>Edit Identitas RT & Pengurus</h3><p>Perubahan disimpan melalui fungsi otorisasi Super Admin di Supabase.</p></div></div>
             <form className="data-form" onSubmit={saveSettings}>
               <label>Nomor RT<input required value={settingsForm.nomor_rt} onChange={e=>setSettingsForm({...settingsForm,nomor_rt:e.target.value})}/></label>
               <label>Nomor RW<input required value={settingsForm.nomor_rw} onChange={e=>setSettingsForm({...settingsForm,nomor_rw:e.target.value})}/></label>
