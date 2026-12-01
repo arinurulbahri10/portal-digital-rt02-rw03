@@ -167,15 +167,15 @@ function App() {
     if (error) setNotice({type:"error",text:error.message});
     else { setNotice({type:"success",text:"Data keluarga berhasil ditambahkan."}); setShowFamilyForm(false); setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""}); loadData(); }
   }
-  const familyExcelHeaders = ["kode_kk","nama_kepala_keluarga","blok","no_rumah","no_hp","jenis_hunian","jumlah_anggota","status_hunian","catatan"];
+  const familyExcelHeaders = ["nama_kepala_keluarga","blok","no_rumah","no_hp","jenis_hunian","jumlah_anggota","status_hunian","catatan"];
   async function downloadFamilyTemplate() {
     const wb=new ExcelJS.Workbook();
     const ws=wb.addWorksheet("Data Keluarga");
     ws.addRow(familyExcelHeaders);
-    ws.addRow(["","Contoh Nama Kepala Keluarga","A","01","","tetap",4,"aktif",""]);
+    ws.addRow(["Contoh Nama Kepala Keluarga","A","01","","tetap",4,"aktif",""]);
     ws.getRow(1).font={bold:true,color:{argb:"FFFFFFFF"}};
     ws.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF315A78"}};
-    ws.columns=familyExcelHeaders.map((h,i)=>({header:h,key:h,width:[26,30,12,14,18,18,18,18,30][i]}));
+    ws.columns=familyExcelHeaders.map((h,i)=>({header:h,key:h,width:[30,12,14,18,18,18,18,30][i]}));
     ws.views=[{state:"frozen",ySplit:1}];
     const guide=wb.addWorksheet("Petunjuk");
     guide.addRows([
@@ -184,7 +184,7 @@ function App() {
       ["Kolom wajib: nama_kepala_keluarga."],
       ["jenis_hunian: tetap atau kontrak. status_hunian: aktif atau tidak_aktif."],
       ["jumlah_anggota: angka minimal 1."],
-      ["kode_kk boleh dikosongkan. Jika diisi, harus unik."],
+      ["Kode KK dibuat otomatis oleh sistem setelah data disimpan."],
       ["Tidak perlu mengisi NIK atau Nomor KK."],
       ["Simpan sebagai .xlsx lalu unggah melalui menu Data Keluarga."]
     ]);
@@ -238,7 +238,7 @@ function App() {
     const duplicates=importRows.filter(x=>x.kode_kk&&existingCodes.has(x.kode_kk));
     if(duplicates.length){setNotice({type:"error",text:duplicates.length+" kode KK sudah ada di database. Perbaiki file agar tidak terjadi data ganda."});setImporting(false);return;}
     for(let i=0;i<importRows.length;i+=100){
-      const {error}=await supabase.from("keluarga").insert(importRows.slice(i,i+100));
+      const {error}=await supabase.from("keluarga").insert(importRows.slice(i,i+100).map(({kode_kk,...row})=>row));
       if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Periksa kemungkinan sebagian kelompok sebelumnya sudah tersimpan."});setImporting(false);return;}
     }
     setNotice({type:"success",text:importRows.length+" data keluarga berhasil diimpor."});
