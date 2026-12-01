@@ -17,6 +17,7 @@ type Category = { id: number; kode_kategori: string; nama_kategori: string; jeni
 type Payment = { id: number; tagihan_iuran_id: number; tanggal_bayar: string; nominal_bayar: number; metode_pembayaran: string; status_pembayaran: string; nomor_bukti: string | null; catatan: string | null };
 type ImportRow = { kode_kk:string|null; nama_kepala_keluarga:string; blok:string|null; no_rumah:string|null; no_hp:string|null; jenis_hunian:"tetap"|"kontrak"; jumlah_anggota:number; status_hunian:"aktif"|"tidak_aktif"; catatan:string|null };
 type Exception = { id:number; id_kk:number; jenis_perlakuan:"nominal_khusus"|"bebas_iuran"; nominal_khusus:number|null; alasan:string|null; aktif:boolean; berlaku_mulai:string; berlaku_sampai:string|null };
+type Receipt = { batchId:number; number:string; date:string; family:string; code:string; period:string; amount:number; method:string };
 type Notice = { type: "success" | "error"; text: string };
 
 const nav = [
@@ -62,6 +63,7 @@ function App() {
   const [importFileName, setImportFileName] = useState("");
   const [importing, setImporting] = useState(false);
   const [paymentForm, setPaymentForm] = useState({ billId:"", amount:"", method:"tunai" });
+  const [receipt,setReceipt]=useState<Receipt|null>(null);
   const [cashForm, setCashForm] = useState({ categoryId:"", amount:"", date:new Date().toLocaleDateString("en-CA"), method:"tunai", note:"" });
   const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
@@ -240,10 +242,54 @@ function App() {
   async function recordPayment(e: FormEvent) {
     e.preventDefault(); if (!supabase) return;
     const bill = bills.find(x=>x.id===Number(paymentForm.billId));
-    if (!bill || Number(paymentForm.amount)<=0) return;
-    const { error } = await supabase.rpc("catat_pembayaran_iuran", { p_tagihan_iuran_id:bill.id, p_nominal_bayar:Number(paymentForm.amount), p_metode_pembayaran:paymentForm.method, p_nomor_bukti:null, p_catatan:null });
-    if (error) setNotice({type:"error",text:error.message});
-    else { setNotice({type:"success",text:"Pembayaran berhasil dicatat dan disinkronkan ke Buku Kas."}); setPaymentForm({billId:"",amount:"",method:"tunai"}); loadData(); }
+    const amount=Number(paymentForm.amount);
+    if (!bill || amount<=0) return;
+    const remaining=Number(bill.nominal_tagihan)-(paidByBill[bill.id]||0);
+    if(amount>remaining){setNotice({type:"error",text:"Nominal melebihi sisa tagihan "+money(remaining)});return;}
+    const {data:batchId,error}=await supabase.rpc("catat_pembayaran_iuran_batch",{
+      p_items:[{tagihan_iuran_id:bill.id,nominal_bayar:amount}],
+      p_metode_pembayaran:paymentForm.method,
+      p_catatan:null,
+      p_tanggal_bayar:new Date().toLocaleDateString("en-CA")
+    });
+    if(error){setNotice({type:"error",text:error.message});return;}
+    const {data:batch,error:batchError}=await supabase.from("pembayaran_iuran_batch").select("nomor_kwitansi,tanggal_bayar,total_nominal").eq("id",batchId).single();
+    setNotice({type:"success",text:"Pembayaran berhasil dicatat dan disinkronkan ke Buku Kas."});
+    setReceipt({batchId:Number(batchId),number:batch?.nomor_kwitansi||("KWT-"+batchId),date:batch?.tanggal_bayar||new Date().toISOString(),family:familyName(bill.id_kk),code:families.find(x=>x.id_kk===bill.id_kk)?.kode_kk||String(bill.id_kk),period:periodName(bill.periode_iuran_id),amount:Number(batch?.total_nominal||amount),method:paymentForm.method});
+    if(batchError)setNotice({type:"error",text:"Pembayaran tercatat, tetapi nomor kwitansi belum dapat dimuat: "+batchError.message});
+    setPaymentForm({billId:"",amount:"",method:"tunai"});loadData();
+  }
+  async function downloadReceiptPNG() {
+    if(!receipt)return;
+    const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1200;
+    const ctx=canvas.getContext("2d");if(!ctx)return;
+    ctx.fillStyle="#f3f6f9";ctx.fillRect(0,0,900,1200);
+    ctx.fillStyle="#ffffff";ctx.fillRect(55,45,790,1110);
+    ctx.fillStyle="#254b68";ctx.fillRect(55,45,790,210);
+    ctx.fillStyle="#dce8f0";ctx.beginPath();ctx.arc(760,80,130,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#ffffff";ctx.font="bold 30px Arial";ctx.fillText("PORTAL DIGITAL RT 02 RW 03",95,110);
+    ctx.font="20px Arial";ctx.fillText("BUKTI PEMBAYARAN IURAN",95,155);
+    ctx.font="16px Arial";ctx.fillText("Kelurahan Pabuaran · Kecamatan Cibinong · Kabupaten Bogor",95,195);
+    ctx.fillStyle="#254b68";ctx.font="bold 24px Arial";ctx.fillText("KWITANSI PEMBAYARAN",95,315);
+    ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("Nomor: "+receipt.number,95,355);
+    ctx.fillStyle="#eaf5ee";ctx.fillRect(630,285,150,54);
+    ctx.fillStyle="#287447";ctx.font="bold 25px Arial";ctx.fillText("LUNAS",660,320);
+    ctx.strokeStyle="#e4eaf0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(95,395);ctx.lineTo(805,395);ctx.stroke();
+    const rows=[["Tanggal",dateID(receipt.date)],["Nama Kepala Keluarga",receipt.family],["Kode KK",receipt.code],["Periode Iuran",receipt.period],["Metode Pembayaran",receipt.method.toUpperCase()]];
+    let y=455;
+    for(const [label,value] of rows){ctx.fillStyle="#8290a0";ctx.font="17px Arial";ctx.fillText(label,100,y);ctx.fillStyle="#34465a";ctx.font="bold 20px Arial";ctx.fillText(value,390,y);y+=75;}
+    ctx.fillStyle="#f4f7fa";ctx.fillRect(90,850,720,125);
+    ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("TOTAL DIBAYARKAN",120,900);
+    ctx.fillStyle="#254b68";ctx.font="bold 38px Arial";ctx.fillText(money(receipt.amount),120,950);
+    ctx.fillStyle="#8996a4";ctx.font="16px Arial";ctx.fillText("Terima kasih atas partisipasi dan kontribusi Anda.",95,1050);
+    ctx.fillText("Simpan bukti pembayaran ini sebagai arsip.",95,1085);
+    ctx.fillStyle="#254b68";ctx.fillRect(55,1120,790,35);
+    canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=receipt.number+".png";a.click();URL.revokeObjectURL(url);},"image/png");
+  }
+  function shareReceiptWhatsApp() {
+    if(!receipt)return;
+    const msg=["BUKTI PEMBAYARAN IURAN RT 02 RW 03","Nomor: "+receipt.number,"Tanggal: "+dateID(receipt.date),"Kepala Keluarga: "+receipt.family,"Kode KK: "+receipt.code,"Periode: "+receipt.period,"Metode: "+receipt.method.toUpperCase(),"Total: "+money(receipt.amount),"Status: LUNAS","Terima kasih."].join("\\n");
+    window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
   }
   async function recordCash(e: FormEvent) {
     e.preventDefault(); if (!supabase) return;
@@ -405,7 +451,7 @@ function App() {
           <section className="panel"><div className="panel-heading"><div><h3>Daftar Tagihan</h3><p>{bills.length} tagihan terbit</p></div></div>{renderTable(["Periode","Kode KK","Nama Keluarga","Nominal","Terbayar","Sisa","Status"],bills.map(b=>{const paid=paidByBill[b.id]||0;return <tr key={b.id}><td>{periodName(b.periode_iuran_id)}</td><td>{families.find(f=>f.id_kk===b.id_kk)?.kode_kk||b.id_kk}</td><td>{familyName(b.id_kk)}</td><td>{money(b.nominal_tagihan)}</td><td>{money(paid)}</td><td>{money(Math.max(0,Number(b.nominal_tagihan)-paid))}</td><td><span className="status-pill">{paid>=Number(b.nominal_tagihan)?"Lunas":paid>0?"Sebagian":"Belum bayar"}</span></td></tr>}))}</section></>}
 
         {active==="Pembayaran"&&<><section className="panel"><div className="panel-heading"><div><h3>Catat Pembayaran Iuran</h3><p>Pembayaran akan otomatis masuk ke Buku Kas melalui fungsi database.</p></div></div><form className="data-form" onSubmit={recordPayment}><label>Tagihan<select required value={paymentForm.billId} onChange={e=>setPaymentForm({...paymentForm,billId:e.target.value})}><option value="">Pilih tagihan</option>{bills.filter(b=>Number(b.nominal_tagihan)>(paidByBill[b.id]||0)).map(b=><option key={b.id} value={b.id}>{familyName(b.id_kk)} · {periodName(b.periode_iuran_id)} · Sisa {money(Number(b.nominal_tagihan)-(paidByBill[b.id]||0))}</option>)}</select></label><label>Nominal Bayar<input required type="number" min="1" value={paymentForm.amount} onChange={e=>setPaymentForm({...paymentForm,amount:e.target.value})}/></label><label>Metode Pembayaran<select value={paymentForm.method} onChange={e=>setPaymentForm({...paymentForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><div className="form-actions"><button className="primary-small"><CheckCircle2 size={15}/> Simpan Pembayaran</button></div></form></section>
-          <section className="panel"><div className="panel-heading"><div><h3>Riwayat Pembayaran</h3><p>{payments.length} catatan pembayaran</p></div></div>{renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status"],payments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <tr key={p.id}><td>{dateID(p.tanggal_bayar)}</td><td>{bill?familyName(bill.id_kk):"—"}</td><td>{bill?periodName(bill.periode_iuran_id):"—"}</td><td>{money(p.nominal_bayar)}</td><td>{p.metode_pembayaran}</td><td><span className="status-pill">{p.status_pembayaran}</span></td></tr>}))}</section></>}
+          {receipt&&<section className="panel receipt-panel"><div className="panel-heading"><div><h3>Kwitansi Digital</h3><p>Pembayaran berhasil tersimpan. Simpan atau bagikan bukti ini.</p></div><span className="receipt-paid">LUNAS</span></div><div className="receipt-paper"><div className="receipt-head"><b>PORTAL DIGITAL RT 02 RW 03</b><span>BUKTI PEMBAYARAN IURAN</span><small>Kelurahan Pabuaran · Kecamatan Cibinong · Kabupaten Bogor</small></div><div className="receipt-meta"><span>Nomor Kwitansi</span><b>{receipt.number}</b><span>Tanggal</span><b>{dateID(receipt.date)}</b><span>Kepala Keluarga</span><b>{receipt.family}</b><span>Kode KK</span><b>{receipt.code}</b><span>Periode</span><b>{receipt.period}</b><span>Metode</span><b>{receipt.method.toUpperCase()}</b></div><div className="receipt-total"><span>TOTAL DIBAYARKAN</span><b>{money(receipt.amount)}</b></div><p>Terima kasih atas partisipasi dan kontribusi Anda.</p></div><div className="form-actions"><button className="primary-small" onClick={downloadReceiptPNG}>Unduh Kwitansi PNG</button><button className="secondary-button" onClick={shareReceiptWhatsApp}>Bagikan via WhatsApp</button></div></section>}<section className="panel"><div className="panel-heading"><div><h3>Riwayat Pembayaran</h3><p>{payments.length} catatan pembayaran</p></div></div>{renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status"],payments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <tr key={p.id}><td>{dateID(p.tanggal_bayar)}</td><td>{bill?familyName(bill.id_kk):"—"}</td><td>{bill?periodName(bill.periode_iuran_id):"—"}</td><td>{money(p.nominal_bayar)}</td><td>{p.metode_pembayaran}</td><td><span className="status-pill">{p.status_pembayaran}</span></td></tr>}))}</section></>}
 
         {active==="Buku Kas"&&<><section className="stats-grid"><article className="stat-card"><span className="stat-top">Saldo Awal</span><strong>{money(opening)}</strong></article><article className="stat-card"><span className="stat-top">Pemasukan</span><strong>{money(totalIncome)}</strong></article><article className="stat-card"><span className="stat-top">Pengeluaran</span><strong>{money(totalExpense)}</strong></article><article className="stat-card"><span className="stat-top">Saldo Akhir</span><strong>{money(balance)}</strong></article></section>
           <section className="panel"><div className="panel-heading"><div><h3>Catat Transaksi Kas</h3><p>Gunakan kategori yang sudah ditetapkan Super Admin.</p></div></div><form className="data-form" onSubmit={recordCash}><label>Kategori<select required value={cashForm.categoryId} onChange={e=>setCashForm({...cashForm,categoryId:e.target.value})}><option value="">Pilih kategori</option>{categories.filter(c=>c.aktif&&(c.jenis_transaksi!=="saldo_awal"||role==="super_admin")).map(c=><option key={c.id} value={c.id}>{c.nama_kategori}</option>)}</select></label><label>Nominal<input required type="number" min="1" value={cashForm.amount} onChange={e=>setCashForm({...cashForm,amount:e.target.value})}/></label><label>Tanggal<input required type="date" value={cashForm.date} onChange={e=>setCashForm({...cashForm,date:e.target.value})}/></label><label>Metode<select value={cashForm.method} onChange={e=>setCashForm({...cashForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><label className="wide">Keterangan<input value={cashForm.note} onChange={e=>setCashForm({...cashForm,note:e.target.value})}/></label><div className="form-actions"><button className="primary-small">Simpan Transaksi</button></div></form></section>
