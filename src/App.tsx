@@ -1,445 +1,568 @@
-
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
+import ExcelJS from "exceljs";
 import {
-  Activity, ArrowDownLeft, ArrowUpRight, Bell, BookOpen, ChevronDown,
+  Activity, ArrowDownLeft, ArrowUpRight, BookOpen, ChevronDown,
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings,
-  ShieldCheck, Wallet, Users, X, RefreshCw
+  ShieldCheck, Wallet, Users, X, RefreshCw, Plus, Search, CheckCircle2
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 
-const navigation = [
-  { label: "Dashboard", icon: LayoutDashboard },
-  { label: "Data Keluarga", icon: Users },
-  { label: "Iuran & Tagihan", icon: FileText },
-  { label: "Pembayaran", icon: Wallet },
-  { label: "Buku Kas", icon: BookOpen },
-  { label: "Laporan", icon: Activity },
-  { label: "Pengaturan", icon: Settings },
-];
+type Role = "super_admin" | "admin";
+type Family = { id: string; id_kk: number; kode_kk: string; nama_kepala_keluarga: string; blok: string | null; no_rumah: string | null; no_hp: string | null; status_hunian: string; jenis_hunian: string; jumlah_anggota: number; catatan: string | null };
+type Period = { id: number; jenis_iuran_id: number; kode_periode: string; nama_periode: string; nominal: number; tanggal_mulai: string; tanggal_akhir: string; tanggal_jatuh_tempo: string | null; target_penerima:string; status_periode: string };
+type Bill = { id: number; periode_iuran_id: number; id_kk: number; nominal_tagihan: number; tanggal_jatuh_tempo: string | null; status_tagihan: string };
+type Cash = { id: number; kategori_id: number; jenis_transaksi: string; tanggal_transaksi: string; nominal: number; metode_pembayaran: string | null; keterangan: string | null; status_transaksi: string };
+type Category = { id: number; kode_kategori: string; nama_kategori: string; jenis_transaksi: string; aktif: boolean };
+type Payment = { id: number; tagihan_iuran_id: number; tanggal_bayar: string; nominal_bayar: number; metode_pembayaran: string; status_pembayaran: string; nomor_bukti: string | null; catatan: string | null };
+type ImportRow = { kode_kk:string|null; nama_kepala_keluarga:string; blok:string|null; no_rumah:string|null; no_hp:string|null; jenis_hunian:"tetap"|"kontrak"; jumlah_anggota:number; status_hunian:"aktif"|"tidak_aktif"; catatan:string|null };
+type Exception = { id:number; id_kk:number; jenis_perlakuan:"nominal_khusus"|"bebas_iuran"; nominal_khusus:number|null; alasan:string|null; aktif:boolean; berlaku_mulai:string; berlaku_sampai:string|null };
+type Receipt = { batchId:number; number:string; date:string; family:string; code:string; period:string; amount:number; method:string; status:string };
+type Notice = { type: "success" | "error"; text: string };
 
-type Transaction = {
-  id: number;
-  jenis_transaksi: string;
-  tanggal_transaksi: string;
-  nominal: number | string;
-  keterangan: string | null;
-  status_transaksi: string;
-};
-
-const rupiah = (value: number) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(value);
+const nav = [
+  ["Dashboard", LayoutDashboard], ["Data Keluarga", Users],
+  ["Iuran & Tagihan", FileText], ["Pembayaran", Wallet],
+  ["Buku Kas", BookOpen], ["Laporan", Activity], ["Pengecualian Iuran", ShieldCheck], ["Pengaturan", Settings]
+] as const;
+const money = (v: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(v) || 0);
+const dateID = (v?: string | null) => v ? new Date(v + (v.length === 10 ? "T00:00:00" : "")).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "—";
 
 function App() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [sessionReady, setSessionReady] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [role, setRole] = useState<Role | null>(null);
   const [active, setActive] = useState("Dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [message, setMessage] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [notice, setNotice] = useState<Notice | null>(null);
   const [loading, setLoading] = useState(false);
-  const [familyCount, setFamilyCount] = useState<number | null>(null);
-  const [openingBalance, setOpeningBalance] = useState(0);
-  const [income, setIncome] = useState(0);
-  const [expense, setExpense] = useState(0);
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [dataError, setDataError] = useState("");
-
-  const balance = openingBalance + income - expense;
-
-  async function loadDashboard() {
-    if (!supabase) {
-      setDataError("Konfigurasi Supabase belum tersedia.");
-      return;
-    }
-
-    setLoading(true);
-    setDataError("");
-
-    try {
-      const [familyResult, transactionResult] = await Promise.all([
-        supabase
-          .from("keluarga")
-          .select("id_kk", { count: "exact", head: true }),
-
-        supabase
-          .from("transaksi_kas")
-          .select(
-            "id, jenis_transaksi, tanggal_transaksi, nominal, keterangan, status_transaksi"
-          )
-          .order("tanggal_transaksi", { ascending: false }),
-      ]);
-
-      if (familyResult.error) throw new Error(
-        "Data keluarga: " + familyResult.error.message
-      );
-
-      if (transactionResult.error) throw new Error(
-        "Data transaksi kas: " + transactionResult.error.message
-      );
-
-      setFamilyCount(familyResult.count ?? 0);
-
-      const rows = (transactionResult.data ?? []) as Transaction[];
-
-      let opening = 0;
-      let totalIncome = 0;
-      let totalExpense = 0;
-
-      rows.forEach((item) => {
-        if (item.status_transaksi !== "tercatat") return;
-
-        const amount = Number(item.nominal) || 0;
-
-        if (item.jenis_transaksi === "saldo_awal") {
-          opening += amount;
-        } else if (item.jenis_transaksi === "pemasukan") {
-          totalIncome += amount;
-        } else if (item.jenis_transaksi === "pengeluaran") {
-          totalExpense += amount;
-        }
-      });
-
-      setOpeningBalance(opening);
-      setIncome(totalIncome);
-      setExpense(totalExpense);
-
-      setTransactions(
-        rows.filter((item) => item.status_transaksi === "tercatat").slice(0, 8)
-      );
-    } catch (error) {
-      setDataError(
-        error instanceof Error ? error.message : "Gagal membaca database."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [search, setSearch] = useState("");
+  const [families, setFamilies] = useState<Family[]>([]);
+  const [periods, setPeriods] = useState<Period[]>([]);
+  const [bills, setBills] = useState<Bill[]>([]);
+  const [cash, setCash] = useState<Cash[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [types, setTypes] = useState<{id:number; nama_iuran:string; aktif:boolean}[]>([]);
+  const [exceptions, setExceptions] = useState<Exception[]>([]);
+  const [periodRecipients, setPeriodRecipients] = useState<Record<number,number[]>>({});
+  const [periodForm, setPeriodForm] = useState({jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:"",tanggal_mulai:"2027-01-01",tanggal_akhir:"2027-01-31",tanggal_jatuh_tempo:"2027-01-10",target_penerima:"semua_kk"});
+  const [selectedRecipients, setSelectedRecipients] = useState<number[]>([]);
+  const [showPeriodForm, setShowPeriodForm] = useState(false);
+  const [exceptionForm, setExceptionForm] = useState({id_kk:"",jenis_perlakuan:"nominal_khusus",nominal_khusus:"",alasan:"",berlaku_mulai:"2027-01-01",berlaku_sampai:""});
+  const [settingsForm, setSettingsForm] = useState({nomor_rt:"02",nomor_rw:"03",nama_kelurahan:"Pabuaran",nama_kecamatan:"Cibinong",nama_kabupaten_kota:"Bogor",nama_provinsi:"Jawa Barat",alamat_sekretariat:""});
+  const [officerForm, setOfficerForm] = useState({ketua:"",bendahara:"",sekretaris:""});
+  const [settings, setSettings] = useState<any>(null);
+  const [officers, setOfficers] = useState<any[]>([]);
+  const [adminUsers,setAdminUsers]=useState<any[]>([]);
+  const [adminForm,setAdminForm]=useState({nama_lengkap:"",email:"",password:""});
+  const [adminBusy,setAdminBusy]=useState(false);
+  const [familyForm, setFamilyForm] = useState({ nama_kepala_keluarga:"", blok:"", no_rumah:"", no_hp:"", jenis_hunian:"tetap", jumlah_anggota:"1", catatan:"" });
+  const [showFamilyForm, setShowFamilyForm] = useState(false);
+  const [editingFamilyId,setEditingFamilyId]=useState<string|null>(null);
+  const [importRows, setImportRows] = useState<ImportRow[]>([]);
+  const [importErrors, setImportErrors] = useState<string[]>([]);
+  const [importFileName, setImportFileName] = useState("");
+  const [importing, setImporting] = useState(false);
+  const [paymentForm, setPaymentForm] = useState({ billId:"", amount:"", method:"tunai", date:"2027-01-01" });
+  const [receipt,setReceipt]=useState<Receipt|null>(null);
+  const [cashForm, setCashForm] = useState({ categoryId:"", amount:"", date:"2027-01-01", method:"tunai", note:"" });
+  const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
   useEffect(() => {
-    if (signedIn) {
-      loadDashboard();
+    if (!supabase) { setSessionReady(true); return; }
+    supabase.auth.getSession().then(({ data }) => {
+      setSignedIn(Boolean(data.session));
+      setSessionReady(true);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSignedIn(Boolean(session));
+      if (!session) setRole(null);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  async function loadData() {
+    if (!supabase) return;
+    setLoading(true);
+    const {data:roleData,error:roleError}=await supabase.rpc("get_my_role");
+    if (!roleError && roleData) setRole(roleData as Role);
+    else { setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut(); setLoading(false); return; }
+    const baseQueries = await Promise.all([
+      supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
+      supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,target_penerima,status_periode").order("tanggal_mulai",{ascending:false}),
+      supabase.from("tagihan_iuran").select("id,periode_iuran_id,id_kk,nominal_tagihan,tanggal_jatuh_tempo,status_tagihan").order("id",{ascending:false}),
+      supabase.from("transaksi_kas").select("id,kategori_id,jenis_transaksi,tanggal_transaksi,nominal,metode_pembayaran,keterangan,status_transaksi").order("tanggal_transaksi",{ascending:false}),
+      supabase.from("kategori_kas").select("id,kode_kategori,nama_kategori,jenis_transaksi,aktif").order("id"),
+      supabase.from("pembayaran_iuran").select("id,tagihan_iuran_id,tanggal_bayar,nominal_bayar,metode_pembayaran,status_pembayaran,nomor_bukti,catatan").order("tanggal_bayar",{ascending:false}),
+      supabase.from("pembayaran_iuran_batch_detail").select("id,pembayaran_batch_id,tagihan_iuran_id,nominal_bayar"),
+      supabase.from("pembayaran_iuran_batch").select("id,tanggal_bayar,metode_pembayaran,status_pembayaran,nomor_kwitansi"),
+      supabase.from("jenis_iuran").select("id,nama_iuran,aktif").eq("aktif",true),
+      supabase.from("pengaturan_rt").select("*").eq("id",1).maybeSingle(),
+      supabase.from("susunan_pengurus_rt").select("id,jabatan,nama_petugas,no_hp,aktif").eq("aktif",true).order("id"),
+      supabase.from("periode_iuran_penerima").select("periode_iuran_id,id_kk")
+    ]);
+    const [f,p,b,c,k,py,bd,pb,t,s,o,pr] = baseQueries;
+    const firstError = baseQueries.find(x=>x.error)?.error;
+    if (roleData==="super_admin") {
+      const ex=await supabase.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false});
+      if(ex.data) setExceptions(ex.data as Exception[]);
+      if(ex.error && !firstError) setNotice({type:"error",text:ex.error.message});
+    } else {
+      setExceptions([]);
     }
-  }, [signedIn]);
+    if(firstError) setNotice({type:"error",text:firstError.message});
+    if(f.data) setFamilies(f.data as Family[]);
+    if(p.data) setPeriods(p.data as Period[]);
+    if(b.data) setBills(b.data as Bill[]);
+    if(c.data) setCash(c.data as Cash[]);
+    if(k.data) setCategories(k.data as Category[]);
+    if(py.data) {
+      const direct=(py.data as Payment[]);
+      const batchRows=(bd.data||[]).map((d:any)=>{const batch=(pb.data||[]).find((x:any)=>x.id===d.pembayaran_batch_id);return batch?{id:-Number(d.id),tagihan_iuran_id:d.tagihan_iuran_id,tanggal_bayar:batch.tanggal_bayar,nominal_bayar:d.nominal_bayar,metode_pembayaran:batch.metode_pembayaran,status_pembayaran:batch.status_pembayaran,nomor_bukti:batch.nomor_kwitansi,catatan:null}:null;}).filter(Boolean) as Payment[];
+      setPayments([...direct,...batchRows]);
+    }
+    if(t.data) setTypes(t.data as any[]);
+    if(s.data) {
+      setSettings(s.data);
+      setSettingsForm({
+        nomor_rt:s.data.nomor_rt||"02",nomor_rw:s.data.nomor_rw||"03",
+        nama_kelurahan:s.data.nama_kelurahan||"Pabuaran",nama_kecamatan:s.data.nama_kecamatan||"Cibinong",
+        nama_kabupaten_kota:s.data.nama_kabupaten_kota||"Bogor",nama_provinsi:s.data.nama_provinsi||"Jawa Barat",
+        alamat_sekretariat:s.data.alamat_sekretariat||""
+      });
+    }
+    if(o.data) {
+      setOfficers(o.data);
+      setOfficerForm({
+        ketua:o.data.find((x:any)=>x.jabatan==="Ketua RT")?.nama_petugas||"",
+        bendahara:o.data.find((x:any)=>x.jabatan==="Bendahara")?.nama_petugas||"",
+        sekretaris:o.data.find((x:any)=>x.jabatan==="Sekretaris")?.nama_petugas||""
+      });
+    }
+    if(pr.data) {
+      const grouped:Record<number,number[]> = {};
+      (pr.data as {periode_iuran_id:number;id_kk:number}[]).forEach(x => { (grouped[x.periode_iuran_id] ||= []).push(x.id_kk); });
+      setPeriodRecipients(grouped);
+    }
+    setLoading(false);
+  }
+
+  useEffect(() => { if (signedIn) loadData(); }, [signedIn]);
+  useEffect(() => { if (signedIn && role==="super_admin" && active==="Pengaturan") loadAdminUsers(); }, [signedIn,role,active]);
+
+
+  async function manageAdminUsers(action:string,payload:Record<string,unknown>={}) {
+    if(!supabase||role!=="super_admin")return null;
+    const {data,error}=await supabase.functions.invoke("manage-rt-staff",{body:{action,...payload}});
+    if(error){setNotice({type:"error",text:data?.error||error.message||"Permintaan pengelolaan akun gagal."});return null;}
+    if(data?.error){setNotice({type:"error",text:data.error});return null;}
+    return data;
+  }
+  async function loadAdminUsers() {
+    const data=await manageAdminUsers("list");
+    if(data?.users)setAdminUsers(data.users);
+  }
+  async function createAdmin(e:FormEvent) {
+    e.preventDefault();if(adminBusy)return;
+    setAdminBusy(true);
+    const data=await manageAdminUsers("create",{nama:adminForm.nama_lengkap,email:adminForm.email,password:adminForm.password});
+    if(data?.success){setNotice({type:"success",text:"Akun Admin berhasil dibuat."});setAdminForm({nama_lengkap:"",email:"",password:""});await loadAdminUsers();}
+    setAdminBusy(false);
+  }
+  async function resetAdminPassword(userId:string) {
+    const password=window.prompt("Masukkan kata sandi baru (minimal 8 karakter):");
+    if(password===null)return;
+    if(password.length<8){setNotice({type:"error",text:"Kata sandi minimal 8 karakter."});return;}
+    const data=await manageAdminUsers("update_password",{id:userId,password});
+    if(data?.success)setNotice({type:"success",text:"Kata sandi Admin berhasil diperbarui."});
+  }
+  async function toggleAdminUser(userId:string,active:boolean) {
+    if(!confirm(active?"Aktifkan kembali akun ini?":"Nonaktifkan akses akun ini?"))return;
+    const data=await manageAdminUsers(active?"enable":"disable",{id:userId});
+    if(data?.success){setNotice({type:"success",text:active?"Akun Admin diaktifkan.":"Akun Admin dinonaktifkan."});await loadAdminUsers();}
+  }
 
   async function signIn(e: FormEvent) {
-    e.preventDefault();
-    setMessage("");
+    e.preventDefault(); setNotice(null);
+    if (!supabase) { setNotice({type:"error",text:"Konfigurasi Supabase belum tersedia."}); return; }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) setNotice({type:"error",text:error.message});
+  }
+  async function signOut() { await supabase?.auth.signOut(); setPassword(""); setActive("Dashboard"); }
+  const paidByBill = useMemo(() => payments.filter(x=>x.status_pembayaran==="tercatat").reduce((a,x)=>({...a,[x.tagihan_iuran_id]:(a[x.tagihan_iuran_id]||0)+Number(x.nominal_bayar)}),{} as Record<number,number>),[payments]);
+  const totalIncome = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
+  const totalExpense = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
+  const opening = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="saldo_awal").reduce((a,x)=>a+Number(x.nominal),0);
+  const balance = opening + totalIncome - totalExpense;
+  const filteredFamilies = families.filter(x => [x.nama_kepala_keluarga,x.kode_kk,x.blok,x.no_rumah].join(" ").toLowerCase().includes(search.toLowerCase()));
 
-    if (!supabase) {
-      setMessage("Koneksi Supabase belum dikonfigurasi.");
-      return;
+  function startEditFamily(family:Family) {
+    setEditingFamilyId(family.id);
+    setFamilyForm({nama_kepala_keluarga:family.nama_kepala_keluarga,blok:family.blok||"",no_rumah:family.no_rumah||"",no_hp:family.no_hp||"",jenis_hunian:family.jenis_hunian,jumlah_anggota:String(family.jumlah_anggota),catatan:family.catatan||""});
+    setShowFamilyForm(true);
+  }
+  async function deleteFamily(id:string,name:string) {
+    if(!supabase||role!=="super_admin")return;
+    if(!confirm("Hapus data keluarga "+name+"? Penghapusan akan ditolak database bila data sudah terkait tagihan atau transaksi."))return;
+    const {error}=await supabase.rpc("hapus_keluarga",{p_id:id});
+    if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}
+    setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();
+  }
+  async function addFamily(e: FormEvent) {
+    e.preventDefault(); if (!supabase) return;
+    const payload={nama_kepala_keluarga:familyForm.nama_kepala_keluarga.trim(),blok:familyForm.blok||null,no_rumah:familyForm.no_rumah||null,no_hp:familyForm.no_hp||null,jenis_hunian:familyForm.jenis_hunian,jumlah_anggota:Number(familyForm.jumlah_anggota),catatan:familyForm.catatan||null};
+    const result=editingFamilyId?await supabase.from("keluarga").update(payload).eq("id",editingFamilyId):await supabase.from("keluarga").insert(payload);
+    if (result.error) setNotice({type:"error",text:result.error.message});
+    else { setNotice({type:"success",text:editingFamilyId?"Data keluarga berhasil diperbarui.":"Data keluarga berhasil ditambahkan."}); setShowFamilyForm(false);setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});loadData(); }
+  }
+  const familyExcelHeaders = ["nama_kepala_keluarga","blok","no_rumah","no_hp","jenis_hunian","jumlah_anggota","status_hunian","catatan"];
+  async function downloadFamilyTemplate() {
+    const wb=new ExcelJS.Workbook();
+    const ws=wb.addWorksheet("Data Keluarga");
+    ws.addRow(familyExcelHeaders);
+    ws.addRow(["Contoh Nama Kepala Keluarga","A","01","","tetap",4,"aktif",""]);
+    ws.getRow(1).font={bold:true,color:{argb:"FFFFFFFF"}};
+    ws.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF315A78"}};
+    ws.columns=familyExcelHeaders.map((h,i)=>({header:h,key:h,width:[30,12,14,18,18,18,18,30][i]}));
+    ws.views=[{state:"frozen",ySplit:1}];
+    const guide=wb.addWorksheet("Petunjuk");
+    guide.addRows([
+      ["PETUNJUK IMPOR DATA KELUARGA"],
+      ["Isi data pada sheet Data Keluarga. Hapus baris contoh sebelum impor."],
+      ["Kolom wajib: nama_kepala_keluarga."],
+      ["jenis_hunian: tetap atau kontrak. status_hunian: aktif atau tidak_aktif."],
+      ["jumlah_anggota: angka minimal 1."],
+      ["Kode KK dibuat otomatis oleh sistem setelah data disimpan."],
+      ["Tidak perlu mengisi NIK atau Nomor KK."],
+      ["Simpan sebagai .xlsx lalu unggah melalui menu Data Keluarga."]
+    ]);
+    guide.getColumn(1).width=100;
+    guide.getColumn(1).font={size:11};
+    guide.getRow(1).font={bold:true,size:14,color:{argb:"FF315A78"}};
+    const buffer=await wb.xlsx.writeBuffer();
+    const blob=new Blob([buffer as BlobPart],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="template-data-keluarga-rt-02-rw-03.xlsx";a.click();URL.revokeObjectURL(url);
+  }
+  async function previewFamilyExcel(file:File) {
+    setImportFileName(file.name);setImportRows([]);setImportErrors([]);
+    if(!file.name.toLowerCase().endsWith(".xlsx")){setImportErrors(["Gunakan file Excel .xlsx."]);return;}
+    if(file.size>5*1024*1024){setImportErrors(["Ukuran file maksimal 5 MB."]);return;}
+    try {
+      const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
+      const ws=wb.getWorksheet("Data Keluarga")||wb.worksheets[0];
+      if(!ws){setImportErrors(["Sheet Data Keluarga tidak ditemukan."]);return;}
+      const headers=new Map<string,number>();
+      ws.getRow(1).eachCell((cell,col)=>headers.set(String(cell.value||"").trim().toLowerCase(),col));
+      if(!headers.has("nama_kepala_keluarga")){setImportErrors(["Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu."]);return;}
+      const errors:string[]=[];const rows:ImportRow[]=[];
+      for(let n=2;n<=ws.rowCount;n++){
+        const row=ws.getRow(n);
+        const val=(key:string)=>{const col=headers.get(key);return col?row.getCell(col).value:null;};
+        const str=(v:any)=>v==null?"":String(typeof v==="object"&&"text" in v?v.text:v).trim();
+        const name=str(val("nama_kepala_keluarga"));
+        if(!name){let hasData=false;row.eachCell({includeEmpty:false},cell=>{if(cell.value!=null&&String(cell.value).trim()!=="")hasData=true;});if(hasData)errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
+        const tenure=(str(val("jenis_hunian"))||"tetap").toLowerCase();
+        const status=(str(val("status_hunian"))||"aktif").toLowerCase();
+        const rawCount=val("jumlah_anggota");const count=rawCount==null||rawCount===""?1:Number(rawCount);
+        if(!["tetap","kontrak"].includes(tenure))errors.push("Baris "+n+": jenis_hunian harus tetap atau kontrak.");
+        if(!["aktif","tidak_aktif"].includes(status))errors.push("Baris "+n+": status_hunian harus aktif atau tidak_aktif.");
+        if(!Number.isInteger(count)||count<1)errors.push("Baris "+n+": jumlah_anggota harus angka minimal 1.");
+        rows.push({kode_kk:null,nama_kepala_keluarga:name,blok:str(val("blok"))||null,no_rumah:str(val("no_rumah"))||null,no_hp:str(val("no_hp"))||null,jenis_hunian:tenure==="kontrak"?"kontrak":"tetap",jumlah_anggota:Number.isInteger(count)&&count>0?count:1,status_hunian:status==="tidak_aktif"?"tidak_aktif":"aktif",catatan:str(val("catatan"))||null});
+      }
+      if(rows.length>500)errors.push("Maksimal 500 keluarga per proses impor.");
+      setImportRows(rows);setImportErrors(errors);
+      if(!rows.length&&!errors.length)setImportErrors(["Tidak ada baris data untuk diimpor."]);
+    } catch(e:any){setImportErrors(["File Excel tidak dapat dibaca: "+(e?.message||"format tidak valid")]);}
+  }
+  async function importFamilyRows() {
+    if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length)return;
+    setImporting(true);
+    for(let i=0;i<importRows.length;i+=100){
+      const rows=importRows.slice(i,i+100).map(({kode_kk,...row})=>row);
+      const {error}=await supabase.from("keluarga").insert(rows);
+      if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Periksa kemungkinan sebagian kelompok sebelumnya sudah tersimpan."});setImporting(false);return;}
     }
+    setNotice({type:"success",text:importRows.length+" data keluarga berhasil diimpor. Kode KK dibuat otomatis oleh sistem."});
+    setImportRows([]);setImportErrors([]);setImportFileName("");setImporting(false);loadData();
+  }
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
+  async function recordPayment(e: FormEvent) {
+    e.preventDefault(); if (!supabase) return;
+    const bill = bills.find(x=>x.id===Number(paymentForm.billId));
+    const amount=Number(paymentForm.amount);
+    if (!bill || amount<=0) return;
+    const remaining=Number(bill.nominal_tagihan)-(paidByBill[bill.id]||0);
+    if(amount>remaining){setNotice({type:"error",text:"Nominal melebihi sisa tagihan "+money(remaining)});return;}
+    const {data:batchId,error}=await supabase.rpc("catat_pembayaran_iuran_batch",{
+      p_items:[{tagihan_iuran_id:bill.id,nominal_bayar:amount}],
+      p_metode_pembayaran:paymentForm.method,
+      p_catatan:null,
+      p_tanggal_bayar:paymentForm.date
     });
-
-    if (error) {
-      setMessage(error.message);
-    } else {
-      setSignedIn(true);
+    if(error){setNotice({type:"error",text:error.message});return;}
+    const {data:batch,error:batchError}=await supabase.from("pembayaran_iuran_batch").select("nomor_kwitansi,tanggal_bayar,total_nominal").eq("id",batchId).single();
+    setNotice({type:"success",text:"Pembayaran berhasil dicatat dan disinkronkan ke Buku Kas."});
+    setReceipt({batchId:Number(batchId),number:batch?.nomor_kwitansi||("KWT-"+batchId),date:batch?.tanggal_bayar||new Date().toISOString(),family:familyName(bill.id_kk),code:families.find(x=>x.id_kk===bill.id_kk)?.kode_kk||String(bill.id_kk),period:periodName(bill.periode_iuran_id),amount:Number(batch?.total_nominal||amount),method:paymentForm.method,status:(amount+(paidByBill[bill.id]||0)>=Number(bill.nominal_tagihan))?"LUNAS":"SEBAGIAN"});
+    if(batchError)setNotice({type:"error",text:"Pembayaran tercatat, tetapi nomor kwitansi belum dapat dimuat: "+batchError.message});
+    setPaymentForm({billId:"",amount:"",method:"tunai",date:"2027-01-01"});loadData();
+  }
+  async function downloadReceiptPNG() {
+    if(!receipt)return;
+    const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1200;
+    const ctx=canvas.getContext("2d");if(!ctx)return;
+    ctx.fillStyle="#f3f6f9";ctx.fillRect(0,0,900,1200);
+    ctx.fillStyle="#ffffff";ctx.fillRect(55,45,790,1110);
+    ctx.fillStyle="#254b68";ctx.fillRect(55,45,790,210);
+    ctx.fillStyle="#dce8f0";ctx.beginPath();ctx.arc(760,80,130,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle="#ffffff";ctx.font="bold 30px Arial";ctx.fillText("PORTAL DIGITAL RT 02 RW 03",95,110);
+    ctx.font="20px Arial";ctx.fillText("BUKTI PEMBAYARAN IURAN",95,155);
+    ctx.font="16px Arial";ctx.fillText("Kelurahan Pabuaran · Kecamatan Cibinong · Kabupaten Bogor",95,195);
+    ctx.fillStyle="#254b68";ctx.font="bold 24px Arial";ctx.fillText("KWITANSI PEMBAYARAN",95,315);
+    ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("Nomor: "+receipt.number,95,355);
+    ctx.fillStyle="#eaf5ee";ctx.fillRect(630,285,150,54);
+    ctx.fillStyle="#287447";ctx.font="bold 21px Arial";ctx.fillText(receipt.status,646,320);
+    ctx.strokeStyle="#e4eaf0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(95,395);ctx.lineTo(805,395);ctx.stroke();
+    const rows=[["Tanggal",dateID(receipt.date)],["Nama Kepala Keluarga",receipt.family],["Kode KK",receipt.code],["Periode Iuran",receipt.period],["Metode Pembayaran",receipt.method.toUpperCase()]];
+    let y=455;
+    for(const [label,value] of rows){ctx.fillStyle="#8290a0";ctx.font="17px Arial";ctx.fillText(label,100,y);ctx.fillStyle="#34465a";ctx.font="bold 20px Arial";ctx.fillText(value,390,y);y+=75;}
+    ctx.fillStyle="#f4f7fa";ctx.fillRect(90,850,720,125);
+    ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("TOTAL DIBAYARKAN",120,900);
+    ctx.fillStyle="#254b68";ctx.font="bold 38px Arial";ctx.fillText(money(receipt.amount),120,950);
+    ctx.fillStyle="#8996a4";ctx.font="16px Arial";ctx.fillText("Terima kasih atas partisipasi dan kontribusi Anda.",95,1050);
+    ctx.fillText("Simpan bukti pembayaran ini sebagai arsip.",95,1085);
+    ctx.fillStyle="#254b68";ctx.fillRect(55,1120,790,35);
+    canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=receipt.number+".png";a.click();URL.revokeObjectURL(url);},"image/png");
+  }
+  function shareReceiptWhatsApp() {
+    if(!receipt)return;
+    const msg=["BUKTI PEMBAYARAN IURAN RT 02 RW 03","Nomor: "+receipt.number,"Tanggal: "+dateID(receipt.date),"Kepala Keluarga: "+receipt.family,"Kode KK: "+receipt.code,"Periode: "+receipt.period,"Metode: "+receipt.method.toUpperCase(),"Total: "+money(receipt.amount),"Status: "+receipt.status,"Terima kasih."].join("\\n");
+    window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+  }
+  async function recordCash(e: FormEvent) {
+    e.preventDefault(); if (!supabase) return;
+    const cat = categories.find(x=>x.id===Number(cashForm.categoryId));
+    if (!cat || Number(cashForm.amount)<=0) return;
+    const { error } = await supabase.rpc("catat_transaksi_kas", { p_kategori_id:cat.id, p_jenis_transaksi:cat.jenis_transaksi, p_nominal:Number(cashForm.amount), p_tanggal:cashForm.date, p_metode_pembayaran:cashForm.method, p_keterangan:cashForm.note||null });
+    if (error) setNotice({type:"error",text:error.message});
+    else { setNotice({type:"success",text:"Transaksi kas berhasil dicatat."}); setCashForm({...cashForm,amount:"",note:""}); loadData(); }
+  }
+  async function createPeriod(e:FormEvent) {
+    e.preventDefault(); if (!supabase) return;
+    if (periodForm.target_penerima==="kk_tertentu" && selectedRecipients.length===0) {
+      setNotice({type:"error",text:"Pilih minimal satu KK penerima untuk periode ini."}); return;
     }
+    const payload = {
+      jenis_iuran_id:Number(periodForm.jenis_iuran_id), kode_periode:periodForm.kode_periode.trim(),
+      nama_periode:periodForm.nama_periode.trim(), nominal:Number(periodForm.nominal),
+      tanggal_mulai:periodForm.tanggal_mulai,tanggal_akhir:periodForm.tanggal_akhir,
+      tanggal_jatuh_tempo:periodForm.tanggal_jatuh_tempo||null,target_penerima:periodForm.target_penerima
+    };
+    const {data,error}=await supabase.from("periode_iuran").insert(payload).select("id").single();
+    if(error){setNotice({type:"error",text:error.message});return;}
+    if(periodForm.target_penerima==="kk_tertentu"){
+      const {error:recipientError}=await supabase.from("periode_iuran_penerima").insert(selectedRecipients.map(id_kk=>({periode_iuran_id:data.id,id_kk})));
+      if(recipientError){setNotice({type:"error",text:"Draft periode tersimpan, tetapi daftar penerima gagal disimpan: "+recipientError.message});loadData();return;}
+    }
+    setNotice({type:"success",text:"Draft periode berhasil dibuat. Periksa daftar penerima sebelum menerbitkan tagihan."});
+    setShowPeriodForm(false);setSelectedRecipients([]);
+    setPeriodForm({...periodForm,kode_periode:"",nama_periode:"",nominal:""});
+    loadData();
+  }
+  async function saveException(e:FormEvent) {
+    e.preventDefault(); if(!supabase) return;
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}
+    const payload:any={id_kk:Number(exceptionForm.id_kk),jenis_perlakuan:exceptionForm.jenis_perlakuan,nominal_khusus:exceptionForm.jenis_perlakuan==="nominal_khusus"?Number(exceptionForm.nominal_khusus):null,alasan:exceptionForm.alasan||null,berlaku_mulai:exceptionForm.berlaku_mulai,berlaku_sampai:exceptionForm.berlaku_sampai||null,aktif:true,created_by:user.id};
+    const {error}=await supabase.from("pengecualian_iuran_kk").insert(payload);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Pengecualian iuran berhasil disimpan."});setExceptionForm({...exceptionForm,id_kk:"",nominal_khusus:"",alasan:""});loadData();}
+  }
+  async function toggleException(id:number,aktif:boolean) {
+    if(!supabase)return;
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}
+    const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);
+    if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}
+  }
+  async function addCategory(e:FormEvent) {
+    e.preventDefault();if(!supabase||role!=="super_admin")return;
+    const payload={kode_kategori:categoryForm.kode_kategori.trim().toUpperCase(),nama_kategori:categoryForm.nama_kategori.trim(),jenis_transaksi:categoryForm.jenis_transaksi,aktif:true};
+    const {error}=await supabase.from("kategori_kas").insert(payload);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Kategori kas berhasil ditambahkan."});setCategoryForm({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});loadData();}
+  }
+  async function toggleCategory(id:number,aktif:boolean) {
+    if(!supabase||role!=="super_admin")return;
+    const {error}=await supabase.from("kategori_kas").update({aktif:!aktif}).eq("id",id);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}
+  }
+  async function saveSettings(e:FormEvent) {
+    e.preventDefault(); if(!supabase||role!=="super_admin")return;
+    const p_pengurus=[
+      {jabatan:"Ketua RT",nama:officerForm.ketua},
+      {jabatan:"Bendahara",nama:officerForm.bendahara},
+      {jabatan:"Sekretaris",nama:officerForm.sekretaris}
+    ];
+    const {error}=await supabase.rpc("simpan_pengaturan_rt_dan_pengurus",{p_pengaturan:settingsForm,p_pengurus});
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}
   }
 
-  async function signOut() {
-    await supabase?.auth.signOut();
-    setSignedIn(false);
-    setPassword("");
-    setFamilyCount(null);
-    setTransactions([]);
+  function downloadCSV(filename:string, rows:string[][]) {
+    const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+    const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+  }
+  function exportCashCSV() {
+    downloadCSV("buku-kas-rt-02-rw-03.csv",[
+      ["Tanggal","Kategori","Jenis","Keterangan","Nominal","Metode","Status"],
+      ...cash.map(x=>[x.tanggal_transaksi,categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"",x.jenis_transaksi,x.keterangan||"",String(x.nominal),x.metode_pembayaran||"",x.status_transaksi])
+    ]);
+  }
+  function exportFamilyCSV() {
+    downloadCSV("data-keluarga-rt-02-rw-03.csv",[
+      ["Kode KK","Kepala Keluarga","Blok","Nomor Rumah","Nomor HP","Jenis Hunian","Jumlah Anggota","Status Hunian"],
+      ...filteredFamilies.map(x=>[x.kode_kk||"",x.nama_kepala_keluarga,x.blok||"",x.no_rumah||"",x.no_hp||"",x.jenis_hunian,String(x.jumlah_anggota),x.status_hunian])
+    ]);
+  }
+  async function closePeriod(id:number) {
+    if (!supabase || !confirm("Tutup periode ini? Periode yang ditutup tidak dapat diproses kembali.")) return;
+    const {error}=await supabase.rpc("tutup_periode_iuran",{p_periode_iuran_id:id});
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}
+  }
+  async function issuePeriod(id:number) {
+    if (!supabase || !confirm("Terbitkan tagihan untuk periode ini? Pastikan penerima dan nominal sudah benar.")) return;
+    const { error } = await supabase.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});
+    if (error) setNotice({type:"error",text:error.message});
+    else { setNotice({type:"success",text:"Tagihan berhasil diterbitkan."}); loadData(); }
   }
 
-  if (!signedIn) {
-    return (
-      <main className="login-shell">
-        <section className="login-card">
-          <div className="brand-mark"><ShieldCheck size={27} /></div>
-          <p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
-          <h1>Portal Digital<br /><span>RT 02 RW 03</span></h1>
-          <p className="muted">
-            Kelurahan Pabuaran · Kecamatan Cibinong<br />
-            Kabupaten Bogor
-          </p>
-          <div className="login-divider" />
-          <h2>Masuk Pengurus</h2>
-          <p className="muted small">
-            Gunakan akun pengurus yang telah didaftarkan Super Admin.
-          </p>
-          <form onSubmit={signIn} className="login-form">
-            <label>Email pengurus</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="nama@email.com"
-              required
-            />
-            <label>Kata sandi</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Masukkan kata sandi"
-              required
-            />
-            {message && <p className="error-text">{message}</p>}
-            <button className="primary-button" type="submit">
-              Masuk ke Portal
-            </button>
-          </form>
-          <p className="login-foot">
-            Akses terbatas untuk pengurus RT yang berwenang.
-          </p>
-        </section>
-      </main>
-    );
-  }
+  if (!sessionReady) return <main className="login-shell"><div className="login-card">Memeriksa sesi masuk…</div></main>;
+  if (!signedIn) return <main className="login-shell"><section className="login-card">
+    <div className="brand-mark"><ShieldCheck size={27}/></div><p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
+    <h1>Portal Digital<br/><span>RT 02 RW 03</span></h1><p className="muted">Kelurahan Pabuaran · Kecamatan Cibinong<br/>Kabupaten Bogor</p>
+    <div className="login-divider"/><h2>Masuk Pengurus</h2><p className="muted small">Gunakan akun yang telah dibuat oleh Super Admin.</p>
+    <form onSubmit={signIn} className="login-form"><label>Email pengurus</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" required/>
+      <label>Kata sandi</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" required/>
+      {notice&&<p className="error-text">{notice.text}</p>}<button className="primary-button">Masuk ke Portal</button></form>
+    <p className="login-foot">Akses terbatas untuk pengurus RT yang berwenang.</p></section></main>;
 
-  return (
-    <div className="app-shell">
-      {sidebarOpen && (
-        <button
-          className="scrim"
-          aria-label="Tutup menu"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
+  const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
+  const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
+  const renderTable = (headers:string[], rows:React.ReactNode) => <div className="table-wrap"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>;
 
-      <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
-        <div className="side-brand">
-          <div className="brand-mark small-mark"><ShieldCheck size={21} /></div>
-          <div>
-            <strong>Portal RT 02</strong>
-            <span>RW 03 · Pabuaran</span>
-          </div>
-          <button
-            className="icon-button mobile-close"
-            onClick={() => setSidebarOpen(false)}
-          >
-            <X size={19} />
-          </button>
-        </div>
+  return <div className="app-shell">
+    {sidebarOpen&&<button className="scrim" aria-label="Tutup menu" onClick={()=>setSidebarOpen(false)}/>}
+    <aside className={`sidebar ${sidebarOpen?"sidebar-open":""}`}>
+      <div className="side-brand"><div className="brand-mark small-mark"><ShieldCheck size={21}/></div><div><strong>Portal RT 02</strong><span>RW 03 · Pabuaran</span></div><button className="icon-button mobile-close" onClick={()=>setSidebarOpen(false)}><X size={19}/></button></div>
+      <p className="nav-caption">MENU UTAMA</p><nav>{nav.filter(([label])=>label!=="Pengecualian Iuran"||role==="super_admin").map(([label,Icon])=><button key={label} className={`nav-item ${active===label?"active":""}`} onClick={()=>{setActive(label);setSearch("");setSidebarOpen(false);}}><Icon size={18}/><span>{label}</span></button>)}</nav>
+      <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><div><b>Portal Pengurus</b><span>Administrasi dan keuangan RT.</span></div></div><button className="nav-item logout" onClick={signOut}><LogOut size={18}/> Keluar</button></div>
+    </aside>
+    <main className="main-area">
+      <header className="topbar"><div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div><p className="crumb">Portal / {active}</p><h1>{active}</h1></div></div>
+        <div className="topbar-right"><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div></div></header>
+      <div className="content">
+        {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
+        <div className="welcome-row"><div><h2>{active==="Dashboard"?"Selamat datang kembali 👋":active}</h2><p>Portal Digital RT 02 RW 03 · Kelurahan Pabuaran, Cibinong.</p></div><div className="period-pill">{loading?"Memuat data…":"Database tersinkron"}</div></div>
 
-        <p className="nav-caption">MENU UTAMA</p>
-        <nav>
-          {navigation.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.label}
-                className={`nav-item ${active === item.label ? "active" : ""}`}
-                onClick={() => {
-                  setActive(item.label);
-                  setSidebarOpen(false);
-                }}
-              >
-                <Icon size={18} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
+        {active==="Dashboard"&&<><section className="stats-grid">
+          <article className="stat-card"><div className="stat-top"><span>Total Saldo Kas</span><span className="stat-icon"><Wallet size={18}/></span></div><strong>{money(balance)}</strong><small>Saldo awal + pemasukan − pengeluaran</small></article>
+          <article className="stat-card"><div className="stat-top"><span>Total Pemasukan</span><span className="stat-icon income"><ArrowDownLeft size={18}/></span></div><strong>{money(totalIncome)}</strong><small>Transaksi tercatat</small></article>
+          <article className="stat-card"><div className="stat-top"><span>Total Pengeluaran</span><span className="stat-icon expense"><ArrowUpRight size={18}/></span></div><strong>{money(totalExpense)}</strong><small>Transaksi tercatat</small></article>
+          <article className="stat-card"><div className="stat-top"><span>Data Keluarga</span><span className="stat-icon"><Users size={18}/></span></div><strong>{families.length}</strong><small>KK terdaftar</small></article></section>
+          <section className="lower-grid"><article className="panel"><div className="panel-heading"><div><h3>Aktivitas Keuangan</h3><p>Transaksi terakhir</p></div><button className="text-button" onClick={()=>setActive("Buku Kas")}>Buka Buku Kas</button></div>
+            {cash.slice(0,6).length===0?<div className="empty-state"><Activity size={25}/><b>Belum ada transaksi</b><span>Transaksi kas akan tampil di sini.</span></div>:<div className="quick-links">{cash.slice(0,6).map(x=><div key={x.id}><b>{x.keterangan||x.jenis_transaksi}</b><span>{dateID(x.tanggal_transaksi)} · {money(x.nominal)}</span></div>)}</div>}</article>
+            <article className="panel"><div className="panel-heading"><div><h3>Akses Cepat</h3><p>Operasional pengurus</p></div></div><div className="quick-links">{[["Data Keluarga","Data Keluarga"],["Catat Pembayaran","Pembayaran"],["Buat Tagihan","Iuran & Tagihan"],["Lihat Laporan","Laporan"]].map(([label,target])=><button key={label} onClick={()=>setActive(target)}><span>{label}</span><span>↗</span></button>)}</div></article></section></>}
 
-        <div className="sidebar-bottom">
-          <div className="help-card">
-            <CircleHelp size={18} />
-            <div>
-              <b>Butuh bantuan?</b>
-              <span>Hubungi administrator portal.</span>
-            </div>
-          </div>
-          <button className="nav-item logout" onClick={signOut}>
-            <LogOut size={18} /> Keluar
-          </button>
-        </div>
-      </aside>
+        {active==="Data Keluarga"&&<section className="panel"><div className="panel-heading"><div><h3>Daftar Keluarga</h3><p>{families.length} KK terdaftar dalam database</p></div><div className="toolbar"><div className="search-box"><Search size={15}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari nama / kode KK"/></div>{role==="super_admin"&&<><button className="secondary-button" onClick={downloadFamilyTemplate}>Template Excel</button><label className="secondary-button upload-button">Impor Excel<input type="file" accept=".xlsx" hidden onChange={e=>{const file=e.target.files?.[0];if(file)previewFamilyExcel(file);e.currentTarget.value="";}}/></label><button className="secondary-button" onClick={exportFamilyCSV}>Ekspor CSV</button><button className="primary-small" onClick={()=>{setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});setShowFamilyForm(!showFamilyForm);}}><Plus size={15}/> Tambah KK</button></>}</div></div>
+          {role==="super_admin"&&importFileName&&<section className="import-preview"><div className="panel-heading"><div><h3>Pratinjau Impor Excel</h3><p>{importFileName} · {importRows.length} baris terbaca</p></div><button type="button" className="text-button" onClick={()=>{setImportRows([]);setImportErrors([]);setImportFileName("");}}>Tutup</button></div>{importErrors.length>0&&<ul className="import-errors">{importErrors.map((x,i)=><li key={i}>{x}</li>)}</ul>}{importRows.length>0&&<><div className="import-summary">{importRows.length} keluarga siap diimpor. Data lama tidak akan ditimpa.</div>{renderTable(["Kode KK","Kepala Keluarga","Blok","Rumah","Anggota","Status"],importRows.slice(0,8).map((x,i)=><tr key={i}><td>{x.kode_kk||"—"}</td><td>{x.nama_kepala_keluarga}</td><td>{x.blok||"—"}</td><td>{x.no_rumah||"—"}</td><td>{x.jumlah_anggota}</td><td>{x.status_hunian}</td></tr>))}{importRows.length>8&&<p className="muted small">Menampilkan 8 baris pertama dari {importRows.length} data.</p>}<button type="button" className="primary-small" disabled={importing||importErrors.length>0} onClick={importFamilyRows}>{importing?"Mengimpor…":"Impor "+importRows.length+" Keluarga"}</button></>}</section>}
+          {showFamilyForm&&<form className="data-form" onSubmit={addFamily}><h3 className="wide">{editingFamilyId?"Edit Data Keluarga":"Tambah Data Keluarga"}</h3><label>Nama Kepala Keluarga<input required value={familyForm.nama_kepala_keluarga} onChange={e=>setFamilyForm({...familyForm,nama_kepala_keluarga:e.target.value})}/></label><label>Blok<input value={familyForm.blok} onChange={e=>setFamilyForm({...familyForm,blok:e.target.value})}/></label><label>No. Rumah<input value={familyForm.no_rumah} onChange={e=>setFamilyForm({...familyForm,no_rumah:e.target.value})}/></label><label>No. HP<input value={familyForm.no_hp} onChange={e=>setFamilyForm({...familyForm,no_hp:e.target.value})}/></label><label>Jenis Hunian<select value={familyForm.jenis_hunian} onChange={e=>setFamilyForm({...familyForm,jenis_hunian:e.target.value})}><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label><label>Jumlah Anggota<input type="number" min="1" value={familyForm.jumlah_anggota} onChange={e=>setFamilyForm({...familyForm,jumlah_anggota:e.target.value})}/></label><label className="wide">Catatan<input value={familyForm.catatan} onChange={e=>setFamilyForm({...familyForm,catatan:e.target.value})}/></label><div className="form-actions"><button className="primary-small">{editingFamilyId?"Simpan Perubahan":"Simpan Keluarga"}</button><button type="button" className="secondary-button" onClick={()=>{setShowFamilyForm(false);setEditingFamilyId(null);}}>Batal</button></div></form>}
+          {renderTable(role==="super_admin"?["Kode KK","Kepala Keluarga","Blok / Rumah","Anggota","Hunian","Status","Aksi"]:["Kode KK","Kepala Keluarga","Blok / Rumah","Anggota","Hunian","Status"],filteredFamilies.map(x=><tr key={x.id}><td><b>{x.kode_kk}</b></td><td>{x.nama_kepala_keluarga}</td><td>{[x.blok,x.no_rumah].filter(Boolean).join(" / ")||"—"}</td><td>{x.jumlah_anggota}</td><td>{x.jenis_hunian==="kontrak"?"Kontrak":"Tetap"}</td><td><span className="status-pill">{x.status_hunian}</span></td>{role==="super_admin"&&<td><button className="text-button" onClick={()=>startEditFamily(x)}>Edit</button><button className="text-button danger-text" onClick={()=>deleteFamily(x.id,x.nama_kepala_keluarga)}>Hapus</button></td>}</tr>))}</section>}
 
-      <main className="main-area">
-        <header className="topbar">
-          <div className="topbar-left">
-            <button
-              className="icon-button menu-toggle"
-              onClick={() => setSidebarOpen(true)}
-            >
-              <Menu size={21} />
-            </button>
-            <div>
-              <p className="crumb">Portal / {active}</p>
-              <h1>{active}</h1>
-            </div>
-          </div>
-          <div className="topbar-right">
-            <button className="icon-button notification">
-              <Bell size={19} /><i />
-            </button>
-            <div className="user-chip">
-              <div className="avatar">SA</div>
-              <div><b>Super Admin</b><span>Administrator</span></div>
-              <ChevronDown size={15} />
-            </div>
-          </div>
-        </header>
+        {active==="Iuran & Tagihan"&&<><section className="panel"><div className="panel-heading"><div><h3>Periode Iuran</h3><p>Draft, diterbitkan, dan periode ditutup</p></div>{role&&<button className="primary-small" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={15}/> Buat Periode</button>}</div>
+          {showPeriodForm&&<form className="data-form" onSubmit={createPeriod}>
+            <label>Jenis Iuran<select required value={periodForm.jenis_iuran_id} onChange={e=>setPeriodForm({...periodForm,jenis_iuran_id:e.target.value})}><option value="">Pilih jenis iuran</option>{types.map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
+            <label>Kode Periode<input required value={periodForm.kode_periode} onChange={e=>setPeriodForm({...periodForm,kode_periode:e.target.value})} placeholder="KAS-2027-01"/></label>
+            <label>Nama Periode<input required value={periodForm.nama_periode} onChange={e=>setPeriodForm({...periodForm,nama_periode:e.target.value})} placeholder="Januari 2027"/></label>
+            <label>Nominal per KK<input required type="number" min="1" value={periodForm.nominal} onChange={e=>setPeriodForm({...periodForm,nominal:e.target.value})}/></label>
+            <label>Tanggal Mulai<input required type="date" min="2027-01-01" value={periodForm.tanggal_mulai} onChange={e=>setPeriodForm({...periodForm,tanggal_mulai:e.target.value})}/></label>
+            <label>Tanggal Akhir<input required type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_akhir} onChange={e=>setPeriodForm({...periodForm,tanggal_akhir:e.target.value})}/></label>
+            <label>Jatuh Tempo<input type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_jatuh_tempo} onChange={e=>setPeriodForm({...periodForm,tanggal_jatuh_tempo:e.target.value})}/></label>
+            <label>Target Penerima<select value={periodForm.target_penerima} onChange={e=>setPeriodForm({...periodForm,target_penerima:e.target.value})}><option value="semua_kk">Semua KK aktif (kecuali bebas iuran)</option><option value="kk_tertentu">Pilih KK tertentu</option></select></label>
+            {periodForm.target_penerima==="kk_tertentu"&&<div className="wide recipient-picker"><b>Pilih KK penerima ({selectedRecipients.length} dipilih)</b><div className="recipient-grid">{families.filter(x=>x.status_hunian==="aktif").map(x=><label key={x.id_kk} className="recipient-option"><input type="checkbox" checked={selectedRecipients.includes(x.id_kk)} onChange={e=>setSelectedRecipients(e.target.checked?[...selectedRecipients,x.id_kk]:selectedRecipients.filter(v=>v!==x.id_kk))}/><span>{x.nama_kepala_keluarga}<small>{x.kode_kk||"KK "+x.id_kk}</small></span></label>)}</div></div>}
+            <div className="form-actions"><button className="primary-small">Simpan Draft Periode</button><button type="button" className="secondary-button" onClick={()=>setShowPeriodForm(false)}>Batal</button></div>
+          </form>}{renderTable(["Periode","Jenis","Nominal / KK","Mulai","Jatuh Tempo","Status","Aksi"],periods.map(p=><tr key={p.id}><td><b>{p.nama_periode}</b><small className="cell-sub">{p.kode_periode} · {p.target_penerima==="semua_kk"?"Semua KK aktif":(periodRecipients[p.id]||[]).length+" KK dipilih"}</small></td><td>{types.find(t=>t.id===p.jenis_iuran_id)?.nama_iuran||"Iuran"}</td><td>{money(p.nominal)}</td><td>{dateID(p.tanggal_mulai)}</td><td>{dateID(p.tanggal_jatuh_tempo)}</td><td><span className="status-pill">{p.status_periode}</span></td><td>{p.status_periode==="draft"&&<button className="text-button" onClick={()=>issuePeriod(p.id)}>Terbitkan tagihan</button>}{p.status_periode==="diterbitkan"&&<button className="text-button" onClick={()=>closePeriod(p.id)}>Tutup periode</button>}</td></tr>))}</section>
+          <section className="panel"><div className="panel-heading"><div><h3>Daftar Tagihan</h3><p>{bills.length} tagihan terbit</p></div></div>{renderTable(["Periode","Kode KK","Nama Keluarga","Nominal","Terbayar","Sisa","Status"],bills.map(b=>{const paid=paidByBill[b.id]||0;return <tr key={b.id}><td>{periodName(b.periode_iuran_id)}</td><td>{families.find(f=>f.id_kk===b.id_kk)?.kode_kk||b.id_kk}</td><td>{familyName(b.id_kk)}</td><td>{money(b.nominal_tagihan)}</td><td>{money(paid)}</td><td>{money(Math.max(0,Number(b.nominal_tagihan)-paid))}</td><td><span className="status-pill">{paid>=Number(b.nominal_tagihan)?"Lunas":paid>0?"Sebagian":"Belum bayar"}</span></td></tr>}))}</section></>}
 
-        <div className="content">
-          <div className="welcome-row">
-            <div>
-              <h2>Selamat datang kembali 👋</h2>
-              <p>Ringkasan administrasi dan keuangan RT 02 RW 03.</p>
-            </div>
-            <div className="period-pill">Data keseluruhan</div>
-          </div>
+        {active==="Pembayaran"&&<><section className="panel"><div className="panel-heading"><div><h3>Catat Pembayaran Iuran</h3><p>Pembayaran akan otomatis masuk ke Buku Kas melalui fungsi database.</p></div></div><form className="data-form" onSubmit={recordPayment}><label>Tagihan<select required value={paymentForm.billId} onChange={e=>setPaymentForm({...paymentForm,billId:e.target.value})}><option value="">Pilih tagihan</option>{bills.filter(b=>Number(b.nominal_tagihan)>(paidByBill[b.id]||0)).map(b=><option key={b.id} value={b.id}>{familyName(b.id_kk)} · {periodName(b.periode_iuran_id)} · Sisa {money(Number(b.nominal_tagihan)-(paidByBill[b.id]||0))}</option>)}</select></label><label>Nominal Bayar<input required type="number" min="1" value={paymentForm.amount} onChange={e=>setPaymentForm({...paymentForm,amount:e.target.value})}/></label><label>Tanggal Pembayaran<input required type="date" min="2027-01-01" value={paymentForm.date} onChange={e=>setPaymentForm({...paymentForm,date:e.target.value})}/></label><label>Metode Pembayaran<select value={paymentForm.method} onChange={e=>setPaymentForm({...paymentForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><div className="form-actions"><button className="primary-small"><CheckCircle2 size={15}/> Simpan Pembayaran</button></div></form></section>
+          {receipt&&<section className="panel receipt-panel"><div className="panel-heading"><div><h3>Kwitansi Digital</h3><p>Pembayaran berhasil tersimpan. Simpan atau bagikan bukti ini.</p></div><span className="receipt-paid">{receipt.status==="LUNAS"?"LUNAS":"PEMBAYARAN SEBAGIAN"}</span></div><div className="receipt-paper"><div className="receipt-head"><b>PORTAL DIGITAL RT 02 RW 03</b><span>BUKTI PEMBAYARAN IURAN</span><small>Kelurahan Pabuaran · Kecamatan Cibinong · Kabupaten Bogor</small></div><div className="receipt-meta"><span>Nomor Kwitansi</span><b>{receipt.number}</b><span>Tanggal</span><b>{dateID(receipt.date)}</b><span>Kepala Keluarga</span><b>{receipt.family}</b><span>Kode KK</span><b>{receipt.code}</b><span>Periode</span><b>{receipt.period}</b><span>Metode</span><b>{receipt.method.toUpperCase()}</b></div><div className="receipt-total"><span>TOTAL DIBAYARKAN</span><b>{money(receipt.amount)}</b></div><p>Status: <b>{receipt.status==="LUNAS"?"LUNAS":"PEMBAYARAN SEBAGIAN"}</b>. Terima kasih atas partisipasi dan kontribusi Anda.</p></div><div className="form-actions"><button className="primary-small" onClick={downloadReceiptPNG}>Unduh Kwitansi PNG</button><button className="secondary-button" onClick={shareReceiptWhatsApp}>Bagikan via WhatsApp</button></div></section>}<section className="panel"><div className="panel-heading"><div><h3>Riwayat Pembayaran</h3><p>{payments.length} catatan pembayaran</p></div></div>{renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status"],payments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <tr key={p.id}><td>{dateID(p.tanggal_bayar)}</td><td>{bill?familyName(bill.id_kk):"—"}</td><td>{bill?periodName(bill.periode_iuran_id):"—"}</td><td>{money(p.nominal_bayar)}</td><td>{p.metode_pembayaran}</td><td><span className="status-pill">{p.status_pembayaran}</span></td></tr>}))}</section></>}
 
-          {dataError && (
-            <div className="notice error-text">
-              <span>{dataError}</span>
-            </div>
-          )}
+        {active==="Buku Kas"&&<><section className="stats-grid"><article className="stat-card"><span className="stat-top">Saldo Awal</span><strong>{money(opening)}</strong></article><article className="stat-card"><span className="stat-top">Pemasukan</span><strong>{money(totalIncome)}</strong></article><article className="stat-card"><span className="stat-top">Pengeluaran</span><strong>{money(totalExpense)}</strong></article><article className="stat-card"><span className="stat-top">Saldo Akhir</span><strong>{money(balance)}</strong></article></section>
+          <section className="panel"><div className="panel-heading"><div><h3>Catat Transaksi Kas</h3><p>Gunakan kategori yang sudah ditetapkan Super Admin.</p></div></div><form className="data-form" onSubmit={recordCash}><label>Kategori<select required value={cashForm.categoryId} onChange={e=>setCashForm({...cashForm,categoryId:e.target.value})}><option value="">Pilih kategori</option>{categories.filter(c=>c.aktif&&(c.jenis_transaksi!=="saldo_awal"||role==="super_admin")).map(c=><option key={c.id} value={c.id}>{c.nama_kategori}</option>)}</select></label><label>Nominal<input required type="number" min="1" value={cashForm.amount} onChange={e=>setCashForm({...cashForm,amount:e.target.value})}/></label><label>Tanggal<input required type="date" value={cashForm.date} onChange={e=>setCashForm({...cashForm,date:e.target.value})}/></label><label>Metode<select value={cashForm.method} onChange={e=>setCashForm({...cashForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><label className="wide">Keterangan<input required value={cashForm.note} onChange={e=>setCashForm({...cashForm,note:e.target.value})}/></label><div className="form-actions"><button className="primary-small">Simpan Transaksi</button></div></form></section>
+          <section className="panel"><div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Seluruh pemasukan dan pengeluaran RT.</p></div><button className="secondary-button" onClick={exportCashCSV}>Ekspor CSV</button></div>{renderTable(["Tanggal","Kategori","Jenis","Keterangan","Nominal","Status"],cash.map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td>{x.jenis_transaksi}</td><td>{x.keterangan||"—"}</td><td className={x.jenis_transaksi==="pengeluaran"?"negative":""}>{money(x.nominal)}</td><td><span className="status-pill">{x.status_transaksi}</span></td></tr>))}</section></>}
 
-          <div className="notice">
-            <span className="notice-dot" />
-            <span>
-              {loading
-                ? "Sedang mengambil data dari Supabase..."
-                : "Dashboard terhubung dengan database Supabase."}
-            </span>
-            <button
-              className="text-button"
-              onClick={loadDashboard}
-              disabled={loading}
-            >
-              <RefreshCw size={15} /> Muat ulang
-            </button>
-          </div>
+        {active==="Pengecualian Iuran"&&<><section className="panel"><div className="panel-heading"><div><h3>Pengecualian Iuran per KK</h3><p>Atur nominal khusus atau bebas iuran. Perubahan hanya berlaku pada periode yang belum diterbitkan.</p></div></div>
+          {role==="super_admin"&&<form className="data-form" onSubmit={saveException}>
+            <label>Kepala Keluarga<select required value={exceptionForm.id_kk} onChange={e=>setExceptionForm({...exceptionForm,id_kk:e.target.value})}><option value="">Pilih KK</option>{families.map(x=><option key={x.id_kk} value={x.id_kk}>{x.nama_kepala_keluarga} · {x.kode_kk||x.id_kk}</option>)}</select></label>
+            <label>Jenis Perlakuan<select value={exceptionForm.jenis_perlakuan} onChange={e=>setExceptionForm({...exceptionForm,jenis_perlakuan:e.target.value})}><option value="nominal_khusus">Nominal khusus</option><option value="bebas_iuran">Bebas iuran</option></select></label>
+            {exceptionForm.jenis_perlakuan==="nominal_khusus"&&<label>Nominal Khusus<input required type="number" min="0" value={exceptionForm.nominal_khusus} onChange={e=>setExceptionForm({...exceptionForm,nominal_khusus:e.target.value})}/></label>}
+            <label>Berlaku Mulai<input required type="date" min="2027-01-01" value={exceptionForm.berlaku_mulai} onChange={e=>setExceptionForm({...exceptionForm,berlaku_mulai:e.target.value})}/></label>
+            <label>Berlaku Sampai (opsional)<input type="date" min={exceptionForm.berlaku_mulai} value={exceptionForm.berlaku_sampai} onChange={e=>setExceptionForm({...exceptionForm,berlaku_sampai:e.target.value})}/></label>
+            <label className="wide">Alasan / Catatan<input value={exceptionForm.alasan} onChange={e=>setExceptionForm({...exceptionForm,alasan:e.target.value})} placeholder="Keterangan internal pengurus"/></label>
+            <div className="form-actions"><button className="primary-small">Simpan Pengecualian</button></div>
+          </form>}
+          {renderTable(["Kepala Keluarga","Perlakuan","Nominal","Masa Berlaku","Alasan","Status","Aksi"],exceptions.map(x=><tr key={x.id}><td>{familyName(x.id_kk)}</td><td>{x.jenis_perlakuan==="bebas_iuran"?"Bebas iuran":"Nominal khusus"}</td><td>{x.nominal_khusus==null?"—":money(x.nominal_khusus)}</td><td>{dateID(x.berlaku_mulai)} – {dateID(x.berlaku_sampai)}</td><td>{x.alasan||"—"}</td><td><span className="status-pill">{x.aktif?"Aktif":"Nonaktif"}</span></td><td>{role==="super_admin"&&<button className="text-button" onClick={()=>toggleException(x.id,x.aktif)}>{x.aktif?"Nonaktifkan":"Aktifkan"}</button>}</td></tr>))}</section></>}
 
-          <section className="stats-grid">
-            <article className="stat-card">
-              <div className="stat-top">
-                <span>Total Saldo Kas</span>
-                <span className="stat-icon"><Wallet size={18} /></span>
-              </div>
-              <strong>{loading ? "..." : rupiah(balance)}</strong>
-              <small>Saldo awal + pemasukan - pengeluaran</small>
-            </article>
+        {active==="Laporan"&&<section className="panel report-document"><div className="panel-heading no-print"><div><h3>Laporan Keuangan RT</h3><p>Ringkasan keuangan dan mutasi kas yang tercatat.</p></div><button className="secondary-button" onClick={()=>window.print()}>Cetak / Simpan PDF</button></div>
+          <header className="official-letterhead"><div className="letterhead-mark">RT</div><div><h2>RUKUN TETANGGA 02 · RUKUN WARGA 03</h2><h3>KELURAHAN PABUARAN · KECAMATAN CIBINONG</h3><p>KABUPATEN BOGOR · PROVINSI JAWA BARAT</p><small>{settings?.alamat_sekretariat||"Sekretariat RT 02 RW 03"}</small></div></header>
+          <div className="report-title"><h2>LAPORAN KEUANGAN</h2><p>Periode pencatatan mulai Januari 2027 · Dicetak {new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}</p></div>
+          <div className="report-grid"><div><span>Saldo Awal</span><b>{money(opening)}</b></div><div><span>Total Pemasukan</span><b>{money(totalIncome)}</b></div><div><span>Total Pengeluaran</span><b>{money(totalExpense)}</b></div><div><span>Saldo Akhir</span><b>{money(balance)}</b></div><div><span>Jumlah Keluarga</span><b>{families.length} KK</b></div><div><span>Tagihan Terbit</span><b>{bills.length}</b></div></div>
+          <h3 className="report-section-title">Rincian Mutasi Kas</h3>{renderTable(["Tanggal","Kategori","Keterangan","Pemasukan","Pengeluaran"],cash.filter(x=>x.status_transaksi==="tercatat").map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td>{x.keterangan||"—"}</td><td>{x.jenis_transaksi==="pemasukan"||x.jenis_transaksi==="saldo_awal"?money(x.nominal):"—"}</td><td>{x.jenis_transaksi==="pengeluaran"?money(x.nominal):"—"}</td></tr>))}
+          <div className="report-signatures"><div><span>Mengetahui,</span><b>Ketua RT 02</b><i>{officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________"}</i></div><div><span>Bendahara,</span><b>RT 02 RW 03</b><i>{officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________"}</i></div></div>
+          <p className="muted small no-print">Gunakan Cetak / Simpan PDF, lalu pilih format PDF pada perangkat Anda. Data laporan diambil langsung dari Supabase.</p></section>}
 
-            <article className="stat-card">
-              <div className="stat-top">
-                <span>Total Pemasukan</span>
-                <span className="stat-icon income">
-                  <ArrowDownLeft size={18} />
-                </span>
-              </div>
-              <strong>{loading ? "..." : rupiah(income)}</strong>
-              <small>Seluruh transaksi tercatat</small>
-            </article>
-
-            <article className="stat-card">
-              <div className="stat-top">
-                <span>Total Pengeluaran</span>
-                <span className="stat-icon expense">
-                  <ArrowUpRight size={18} />
-                </span>
-              </div>
-              <strong>{loading ? "..." : rupiah(expense)}</strong>
-              <small>Seluruh transaksi tercatat</small>
-            </article>
-
-            <article className="stat-card">
-              <div className="stat-top">
-                <span>Data Keluarga</span>
-                <span className="stat-icon"><Users size={18} /></span>
-              </div>
-              <strong>
-                {loading ? "..." : familyCount === null ? "—" : familyCount}
-              </strong>
-              <small>Jumlah KK terdaftar</small>
-            </article>
-          </section>
-
-          <section className="lower-grid">
-            <article className="panel">
-              <div className="panel-heading">
-                <div>
-                  <h3>Aktivitas Keuangan</h3>
-                  <p>Transaksi terbaru yang tercatat</p>
-                </div>
-                <button
-                  className="text-button"
-                  onClick={() => setActive("Buku Kas")}
-                >
-                  Lihat buku kas
-                </button>
-              </div>
-
-              {transactions.length === 0 ? (
-                <div className="empty-state">
-                  <div className="empty-icon"><Activity size={23} /></div>
-                  <b>Belum ada transaksi tercatat</b>
-                  <span>
-                    Aktivitas keuangan akan muncul setelah transaksi tersedia.
-                  </span>
-                </div>
-              ) : (
-                <div className="quick-links">
-                  {transactions.map((item) => (
-                    <div key={item.id}>
-                      <b>{item.keterangan || item.jenis_transaksi}</b>
-                      <span>
-                        {new Date(item.tanggal_transaksi).toLocaleDateString("id-ID")}
-                        {" · "}
-                        {item.jenis_transaksi}
-                        {" · "}
-                        {rupiah(Number(item.nominal) || 0)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </article>
-
-            <article className="panel">
-              <div className="panel-heading">
-                <div>
-                  <h3>Akses Cepat</h3>
-                  <p>Menu operasional pengurus</p>
-                </div>
-              </div>
-              <div className="quick-links">
-                {[
-                  "Catat Pembayaran",
-                  "Buat Periode Iuran",
-                  "Tambah Keluarga",
-                  "Lihat Laporan",
-                ].map((item, index) => (
-                  <button
-                    key={item}
-                    onClick={() =>
-                      setActive([
-                        "Pembayaran",
-                        "Iuran & Tagihan",
-                        "Data Keluarga",
-                        "Laporan",
-                      ][index])
-                    }
-                  >
-                    <span>{item}</span><span>↗</span>
-                  </button>
-                ))}
-              </div>
-            </article>
-          </section>
-
-          <footer>
-            Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT
-          </footer>
-        </div>
-      </main>
-    </div>
-  );
+        {active==="Pengaturan"&&<><section className="panel"><div className="panel-heading"><div><h3>Identitas RT</h3><p>Informasi wilayah yang tersimpan di Supabase.</p></div></div><div className="report-grid">{[["RT",settings?.nomor_rt],["RW",settings?.nomor_rw],["Kelurahan",settings?.nama_kelurahan],["Kecamatan",settings?.nama_kecamatan],["Kabupaten/Kota",settings?.nama_kabupaten_kota],["Provinsi",settings?.nama_provinsi],["Alamat Sekretariat",settings?.alamat_sekretariat]].map(([k,v])=><div key={k}><span>{k}</span><b>{v||"Belum diatur"}</b></div>)}</div></section>
+          <section className="panel"><div className="panel-heading"><div><h3>Susunan Pengurus</h3><p>Data pengurus aktif.</p></div></div>{renderTable(["Jabatan","Nama","No. HP"],officers.map(o=><tr key={o.id}><td>{o.jabatan}</td><td>{o.nama_petugas}</td><td>{o.no_hp||"—"}</td></tr>))}</section>
+          {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Kategori Buku Kas</h3><p>Hanya Super Admin yang dapat menambah atau menonaktifkan kategori.</p></div></div>
+            <form className="data-form" onSubmit={addCategory}>
+              <label>Kode Kategori<input required value={categoryForm.kode_kategori} onChange={e=>setCategoryForm({...categoryForm,kode_kategori:e.target.value.toUpperCase().replace(/\\s+/g,"-")})} placeholder="PEMASUKAN-DONASI"/></label>
+              <label>Nama Kategori<input required value={categoryForm.nama_kategori} onChange={e=>setCategoryForm({...categoryForm,nama_kategori:e.target.value})} placeholder="Donasi Warga"/></label>
+              <label>Jenis Transaksi<select value={categoryForm.jenis_transaksi} onChange={e=>setCategoryForm({...categoryForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select></label>
+              <div className="form-actions"><button className="primary-small">Tambah Kategori</button></div>
+            </form>
+            {renderTable(["Kode","Nama Kategori","Jenis","Status","Aksi"],categories.map(c=><tr key={c.id}><td>{c.kode_kategori}</td><td>{c.nama_kategori}</td><td>{c.jenis_transaksi}</td><td><span className="status-pill">{c.aktif?"Aktif":"Nonaktif"}</span></td><td><button className="text-button" onClick={()=>toggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></td></tr>))}
+          </section>}
+          {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Akun Pengurus</h3><p>Buat akun Admin/Petugas dan atur akses masuk. Akun Super Admin tidak dapat diubah dari bagian ini.</p></div><button type="button" className="secondary-button" onClick={loadAdminUsers}>Muat Akun</button></div>
+            <form className="data-form" onSubmit={createAdmin}>
+              <label>Nama Lengkap<input required value={adminForm.nama_lengkap} onChange={e=>setAdminForm({...adminForm,nama_lengkap:e.target.value})} placeholder="Nama petugas"/></label>
+              <label>Email Login<input required type="email" value={adminForm.email} onChange={e=>setAdminForm({...adminForm,email:e.target.value})} placeholder="petugas@email.com"/></label>
+              <label>Kata Sandi Awal<input required type="password" minLength={8} value={adminForm.password} onChange={e=>setAdminForm({...adminForm,password:e.target.value})} placeholder="Minimal 8 karakter"/></label>
+              <div className="form-actions"><button className="primary-small" disabled={adminBusy}>{adminBusy?"Menyimpan…":"Buat Akun Admin"}</button></div>
+            </form>
+            {renderTable(["Nama","Email","Peran","Tanggal Dibuat","Status","Aksi"],adminUsers.map(u=><tr key={u.id}><td>{u.nama||"—"}</td><td>{u.email||"—"}</td><td>{u.role==="tanpa_role"?"Belum diberi akses":u.role}</td><td>{u.created_at?dateID(u.created_at):"—"}</td><td><span className="status-pill">{u.aktif?"Aktif":"Nonaktif"}</span></td><td>{u.role==="admin"&&u.aktif?<><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Ubah sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></>:u.role==="admin"&&!u.aktif?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan</button>:<span className="muted small">{u.role==="tanpa_role"?"Tidak memiliki akses":"Dilindungi"}</span>}</td></tr>))}</section>}
+          {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Edit Identitas RT & Pengurus</h3><p>Perubahan disimpan melalui fungsi otorisasi Super Admin di Supabase.</p></div></div>
+            <form className="data-form" onSubmit={saveSettings}>
+              <label>Nomor RT<input required value={settingsForm.nomor_rt} onChange={e=>setSettingsForm({...settingsForm,nomor_rt:e.target.value})}/></label>
+              <label>Nomor RW<input required value={settingsForm.nomor_rw} onChange={e=>setSettingsForm({...settingsForm,nomor_rw:e.target.value})}/></label>
+              <label>Kelurahan<input required value={settingsForm.nama_kelurahan} onChange={e=>setSettingsForm({...settingsForm,nama_kelurahan:e.target.value})}/></label>
+              <label>Kecamatan<input required value={settingsForm.nama_kecamatan} onChange={e=>setSettingsForm({...settingsForm,nama_kecamatan:e.target.value})}/></label>
+              <label>Kabupaten/Kota<input required value={settingsForm.nama_kabupaten_kota} onChange={e=>setSettingsForm({...settingsForm,nama_kabupaten_kota:e.target.value})}/></label>
+              <label>Provinsi<input required value={settingsForm.nama_provinsi} onChange={e=>setSettingsForm({...settingsForm,nama_provinsi:e.target.value})}/></label>
+              <label className="wide">Alamat Sekretariat<input value={settingsForm.alamat_sekretariat} onChange={e=>setSettingsForm({...settingsForm,alamat_sekretariat:e.target.value})}/></label>
+              <label>Ketua RT<input value={officerForm.ketua} onChange={e=>setOfficerForm({...officerForm,ketua:e.target.value})}/></label>
+              <label>Bendahara<input value={officerForm.bendahara} onChange={e=>setOfficerForm({...officerForm,bendahara:e.target.value})}/></label>
+              <label>Sekretaris<input value={officerForm.sekretaris} onChange={e=>setOfficerForm({...officerForm,sekretaris:e.target.value})}/></label>
+              <div className="form-actions"><button className="primary-small">Simpan Pengaturan</button></div>
+            </form></section>}</>}
+        <footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
+      </div>
+    </main>
+  </div>;
 }
-
 export default App;
