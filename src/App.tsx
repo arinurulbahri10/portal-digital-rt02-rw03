@@ -295,7 +295,7 @@ function App() {
   }
   function shareReceiptWhatsApp() {
     if(!receipt)return;
-    const msg=["BUKTI PEMBAYARAN IURAN RT 02 RW 03","Nomor: "+receipt.number,"Tanggal: "+dateID(receipt.date),"Kepala Keluarga: "+receipt.family,"Kode KK: "+receipt.code,"Periode: "+receipt.period,"Metode: "+receipt.method.toUpperCase(),"Total: "+money(receipt.amount),"Status: LUNAS","Terima kasih."].join("\\n");
+    const msg=["BUKTI PEMBAYARAN IURAN RT 02 RW 03","Nomor: "+receipt.number,"Tanggal: "+dateID(receipt.date),"Kepala Keluarga: "+receipt.family,"Kode KK: "+receipt.code,"Periode: "+receipt.period,"Metode: "+receipt.method.toUpperCase(),"Total: "+money(receipt.amount),"Status: "+receipt.status,"Terima kasih."].join("\\n");
     window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
   }
   async function recordCash(e: FormEvent) {
