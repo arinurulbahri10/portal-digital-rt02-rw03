@@ -204,7 +204,7 @@ function App() {
         const val=(key:string)=>{const col=headers.get(key);return col?row.getCell(col).value:null;};
         const str=(v:any)=>v==null?"":String(typeof v==="object"&&"text" in v?v.text:v).trim();
         const name=str(val("nama_kepala_keluarga"));
-        if(!name) {if(row.values.slice(1).some((v:any)=>v!=null&&String(v).trim()!==""))errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
+        if(!name) {let hasData=false;row.eachCell({includeEmpty:false},cell=>{if(cell.value!=null&&String(cell.value).trim()!=="")hasData=true;});if(hasData)errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
         const tenure=(str(val("jenis_hunian"))||"tetap").toLowerCase();
         const status=(str(val("status_hunian"))||"aktif").toLowerCase();
         const countRaw=val("jumlah_anggota");const count=countRaw==null||countRaw===""?1:Number(countRaw);
