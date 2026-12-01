@@ -13,12 +13,13 @@ type Bill = { id: number; periode_iuran_id: number; id_kk: number; nominal_tagih
 type Cash = { id: number; kategori_id: number; jenis_transaksi: string; tanggal_transaksi: string; nominal: number; metode_pembayaran: string | null; keterangan: string | null; status_transaksi: string };
 type Category = { id: number; kode_kategori: string; nama_kategori: string; jenis_transaksi: string; aktif: boolean };
 type Payment = { id: number; tagihan_iuran_id: number; tanggal_bayar: string; nominal_bayar: number; metode_pembayaran: string; status_pembayaran: string; nomor_bukti: string | null; catatan: string | null };
+type Exception = { id:number; id_kk:number; jenis_perlakuan:"nominal_khusus"|"bebas_iuran"; nominal_khusus:number|null; alasan:string|null; aktif:boolean; berlaku_mulai:string; berlaku_sampai:string|null };
 type Notice = { type: "success" | "error"; text: string };
 
 const nav = [
   ["Dashboard", LayoutDashboard], ["Data Keluarga", Users],
   ["Iuran & Tagihan", FileText], ["Pembayaran", Wallet],
-  ["Buku Kas", BookOpen], ["Laporan", Activity], ["Pengaturan", Settings]
+  ["Buku Kas", BookOpen], ["Laporan", Activity], ["Pengecualian Iuran", ShieldCheck], ["Pengaturan", Settings]
 ] as const;
 const money = (v: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(v) || 0);
 const dateID = (v?: string | null) => v ? new Date(v + (v.length === 10 ? "T00:00:00" : "")).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "—";
@@ -41,6 +42,14 @@ function App() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [types, setTypes] = useState<{id:number; nama_iuran:string; aktif:boolean}[]>([]);
+  const [exceptions, setExceptions] = useState<Exception[]>([]);
+  const [periodRecipients, setPeriodRecipients] = useState<Record<number,number[]>>({});
+  const [periodForm, setPeriodForm] = useState({jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:"",tanggal_mulai:"2027-01-01",tanggal_akhir:"2027-01-31",tanggal_jatuh_tempo:"2027-01-10",target_penerima:"semua_kk"});
+  const [selectedRecipients, setSelectedRecipients] = useState<number[]>([]);
+  const [showPeriodForm, setShowPeriodForm] = useState(false);
+  const [exceptionForm, setExceptionForm] = useState({id_kk:"",jenis_perlakuan:"nominal_khusus",nominal_khusus:"",alasan:"",berlaku_mulai:"2027-01-01",berlaku_sampai:""});
+  const [settingsForm, setSettingsForm] = useState({nomor_rt:"02",nomor_rw:"03",nama_kelurahan:"Pabuaran",nama_kecamatan:"Cibinong",nama_kabupaten_kota:"Bogor",nama_provinsi:"Jawa Barat",alamat_sekretariat:""});
+  const [officerForm, setOfficerForm] = useState({ketua:"",bendahara:"",sekretaris:""});
   const [settings, setSettings] = useState<any>(null);
   const [officers, setOfficers] = useState<any[]>([]);
   const [familyForm, setFamilyForm] = useState({ nama_kepala_keluarga:"", blok:"", no_rumah:"", no_hp:"", jenis_hunian:"tetap", jumlah_anggota:"1", catatan:"" });
@@ -73,9 +82,11 @@ function App() {
       supabase.from("pembayaran_iuran").select("id,tagihan_iuran_id,tanggal_bayar,nominal_bayar,metode_pembayaran,status_pembayaran,nomor_bukti,catatan").order("tanggal_bayar",{ascending:false}),
       supabase.from("jenis_iuran").select("id,nama_iuran,aktif").eq("aktif",true),
       supabase.from("pengaturan_rt").select("*").eq("id",1).maybeSingle(),
-      supabase.from("susunan_pengurus_rt").select("id,jabatan,nama_petugas,no_hp,aktif").eq("aktif",true).order("id")
+      supabase.from("susunan_pengurus_rt").select("id,jabatan,nama_petugas,no_hp,aktif").eq("aktif",true).order("id"),
+      supabase.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false}),
+      supabase.from("periode_iuran_penerima").select("periode_iuran_id,id_kk")
     ]);
-    const [f,p,b,c,k,py,t,s,o] = queries;
+    const [f,p,b,c,k,py,t,s,o,ex,pr] = queries;
     const firstError = queries.find(x => x.error)?.error;
     if (firstError) setNotice({type:"error", text:firstError.message});
     if (f.data) setFamilies(f.data as Family[]);
@@ -87,6 +98,23 @@ function App() {
     if (t.data) setTypes(t.data as any[]);
     if (s.data) setSettings(s.data);
     if (o.data) setOfficers(o.data);
+    if (ex.data) setExceptions(ex.data as Exception[]);
+    if (pr.data) {
+      const grouped:Record<number,number[]> = {};
+      (pr.data as {periode_iuran_id:number;id_kk:number}[]).forEach(x => { (grouped[x.periode_iuran_id] ||= []).push(x.id_kk); });
+      setPeriodRecipients(grouped);
+    }
+    if (s.data) setSettingsForm({
+      nomor_rt:s.data.nomor_rt||"02",nomor_rw:s.data.nomor_rw||"03",
+      nama_kelurahan:s.data.nama_kelurahan||"Pabuaran",nama_kecamatan:s.data.nama_kecamatan||"Cibinong",
+      nama_kabupaten_kota:s.data.nama_kabupaten_kota||"Bogor",nama_provinsi:s.data.nama_provinsi||"Jawa Barat",
+      alamat_sekretariat:s.data.alamat_sekretariat||""
+    });
+    if (o.data) setOfficerForm({
+      ketua:o.data.find((x:any)=>x.jabatan==="Ketua RT")?.nama_petugas||"",
+      bendahara:o.data.find((x:any)=>x.jabatan==="Bendahara")?.nama_petugas||"",
+      sekretaris:o.data.find((x:any)=>x.jabatan==="Sekretaris")?.nama_petugas||""
+    });
     const { data: roleData, error: roleError } = await supabase.rpc("get_my_role");
     if (!roleError) setRole(roleData as Role | null);
     setLoading(false);
@@ -130,6 +158,52 @@ function App() {
     if (error) setNotice({type:"error",text:error.message});
     else { setNotice({type:"success",text:"Transaksi kas berhasil dicatat."}); setCashForm({...cashForm,amount:"",note:""}); loadData(); }
   }
+  async function createPeriod(e:FormEvent) {
+    e.preventDefault(); if (!supabase) return;
+    if (periodForm.target_penerima==="kk_tertentu" && selectedRecipients.length===0) {
+      setNotice({type:"error",text:"Pilih minimal satu KK penerima untuk periode ini."}); return;
+    }
+    const payload = {
+      jenis_iuran_id:Number(periodForm.jenis_iuran_id), kode_periode:periodForm.kode_periode.trim(),
+      nama_periode:periodForm.nama_periode.trim(), nominal:Number(periodForm.nominal),
+      tanggal_mulai:periodForm.tanggal_mulai,tanggal_akhir:periodForm.tanggal_akhir,
+      tanggal_jatuh_tempo:periodForm.tanggal_jatuh_tempo||null,target_penerima:periodForm.target_penerima
+    };
+    const {data,error}=await supabase.from("periode_iuran").insert(payload).select("id").single();
+    if(error){setNotice({type:"error",text:error.message});return;}
+    if(periodForm.target_penerima==="kk_tertentu"){
+      const {error:recipientError}=await supabase.from("periode_iuran_penerima").insert(selectedRecipients.map(id_kk=>({periode_iuran_id:data.id,id_kk})));
+      if(recipientError){setNotice({type:"error",text:"Draft periode tersimpan, tetapi daftar penerima gagal disimpan: "+recipientError.message});loadData();return;}
+    }
+    setNotice({type:"success",text:"Draft periode berhasil dibuat. Periksa daftar penerima sebelum menerbitkan tagihan."});
+    setShowPeriodForm(false);setSelectedRecipients([]);
+    setPeriodForm({...periodForm,kode_periode:"",nama_periode:"",nominal:""});
+    loadData();
+  }
+  async function saveException(e:FormEvent) {
+    e.preventDefault(); if(!supabase) return;
+    const payload:any={id_kk:Number(exceptionForm.id_kk),jenis_perlakuan:exceptionForm.jenis_perlakuan,nominal_khusus:exceptionForm.jenis_perlakuan==="nominal_khusus"?Number(exceptionForm.nominal_khusus):null,alasan:exceptionForm.alasan||null,berlaku_mulai:exceptionForm.berlaku_mulai,berlaku_sampai:exceptionForm.berlaku_sampai||null,aktif:true};
+    const {error}=await supabase.from("pengecualian_iuran_kk").insert(payload);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Pengecualian iuran berhasil disimpan."});setExceptionForm({...exceptionForm,id_kk:"",nominal_khusus:"",alasan:""});loadData();}
+  }
+  async function toggleException(id:number,aktif:boolean) {
+    if(!supabase)return;
+    const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif}).eq("id",id);
+    if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}
+  }
+  async function saveSettings(e:FormEvent) {
+    e.preventDefault(); if(!supabase||role!=="super_admin")return;
+    const p_pengurus=[
+      {jabatan:"Ketua RT",nama:officerForm.ketua},
+      {jabatan:"Bendahara",nama:officerForm.bendahara},
+      {jabatan:"Sekretaris",nama:officerForm.sekretaris}
+    ];
+    const {error}=await supabase.rpc("simpan_pengaturan_rt_dan_pengurus",{p_pengaturan:settingsForm,p_pengurus});
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}
+  }
+
   async function issuePeriod(id:number) {
     if (!supabase || !confirm("Terbitkan tagihan untuk periode ini? Pastikan penerima dan nominal sudah benar.")) return;
     const { error } = await supabase.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});
@@ -178,7 +252,19 @@ function App() {
           {showFamilyForm&&<form className="data-form" onSubmit={addFamily}><label>Nama Kepala Keluarga<input required value={familyForm.nama_kepala_keluarga} onChange={e=>setFamilyForm({...familyForm,nama_kepala_keluarga:e.target.value})}/></label><label>Blok<input value={familyForm.blok} onChange={e=>setFamilyForm({...familyForm,blok:e.target.value})}/></label><label>No. Rumah<input value={familyForm.no_rumah} onChange={e=>setFamilyForm({...familyForm,no_rumah:e.target.value})}/></label><label>No. HP<input value={familyForm.no_hp} onChange={e=>setFamilyForm({...familyForm,no_hp:e.target.value})}/></label><label>Jenis Hunian<select value={familyForm.jenis_hunian} onChange={e=>setFamilyForm({...familyForm,jenis_hunian:e.target.value})}><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label><label>Jumlah Anggota<input type="number" min="1" value={familyForm.jumlah_anggota} onChange={e=>setFamilyForm({...familyForm,jumlah_anggota:e.target.value})}/></label><label className="wide">Catatan<input value={familyForm.catatan} onChange={e=>setFamilyForm({...familyForm,catatan:e.target.value})}/></label><div className="form-actions"><button className="primary-small">Simpan Keluarga</button><button type="button" className="secondary-button" onClick={()=>setShowFamilyForm(false)}>Batal</button></div></form>}
           {renderTable(["Kode KK","Kepala Keluarga","Blok / Rumah","Anggota","Hunian","Status"],filteredFamilies.map(x=><tr key={x.id}><td><b>{x.kode_kk}</b></td><td>{x.nama_kepala_keluarga}</td><td>{[x.blok,x.no_rumah].filter(Boolean).join(" / ")||"—"}</td><td>{x.jumlah_anggota}</td><td>{x.jenis_hunian==="kontrak"?"Kontrak":"Tetap"}</td><td><span className="status-pill">{x.status_hunian}</span></td></tr>))}</section>}
 
-        {active==="Iuran & Tagihan"&&<><section className="panel"><div className="panel-heading"><div><h3>Periode Iuran</h3><p>Draft, diterbitkan, dan periode ditutup</p></div></div>{renderTable(["Periode","Jenis","Nominal / KK","Mulai","Jatuh Tempo","Status","Aksi"],periods.map(p=><tr key={p.id}><td><b>{p.nama_periode}</b><small className="cell-sub">{p.kode_periode}</small></td><td>{types.find(t=>t.id===p.jenis_iuran_id)?.nama_iuran||"Iuran"}</td><td>{money(p.nominal)}</td><td>{dateID(p.tanggal_mulai)}</td><td>{dateID(p.tanggal_jatuh_tempo)}</td><td><span className="status-pill">{p.status_periode}</span></td><td>{p.status_periode==="draft"&&<button className="text-button" onClick={()=>issuePeriod(p.id)}>Terbitkan tagihan</button>}</td></tr>))}</section>
+        {active==="Iuran & Tagihan"&&<><section className="panel"><div className="panel-heading"><div><h3>Periode Iuran</h3><p>Draft, diterbitkan, dan periode ditutup</p></div>{role==="super_admin"&&<button className="primary-small" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={15}/> Buat Periode</button>}</div>
+          {showPeriodForm&&<form className="data-form" onSubmit={createPeriod}>
+            <label>Jenis Iuran<select required value={periodForm.jenis_iuran_id} onChange={e=>setPeriodForm({...periodForm,jenis_iuran_id:e.target.value})}><option value="">Pilih jenis iuran</option>{types.map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
+            <label>Kode Periode<input required value={periodForm.kode_periode} onChange={e=>setPeriodForm({...periodForm,kode_periode:e.target.value})} placeholder="KAS-2027-01"/></label>
+            <label>Nama Periode<input required value={periodForm.nama_periode} onChange={e=>setPeriodForm({...periodForm,nama_periode:e.target.value})} placeholder="Januari 2027"/></label>
+            <label>Nominal per KK<input required type="number" min="1" value={periodForm.nominal} onChange={e=>setPeriodForm({...periodForm,nominal:e.target.value})}/></label>
+            <label>Tanggal Mulai<input required type="date" min="2027-01-01" value={periodForm.tanggal_mulai} onChange={e=>setPeriodForm({...periodForm,tanggal_mulai:e.target.value})}/></label>
+            <label>Tanggal Akhir<input required type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_akhir} onChange={e=>setPeriodForm({...periodForm,tanggal_akhir:e.target.value})}/></label>
+            <label>Jatuh Tempo<input type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_jatuh_tempo} onChange={e=>setPeriodForm({...periodForm,tanggal_jatuh_tempo:e.target.value})}/></label>
+            <label>Target Penerima<select value={periodForm.target_penerima} onChange={e=>setPeriodForm({...periodForm,target_penerima:e.target.value})}><option value="semua_kk">Semua KK aktif (kecuali bebas iuran)</option><option value="kk_tertentu">Pilih KK tertentu</option></select></label>
+            {periodForm.target_penerima==="kk_tertentu"&&<div className="wide recipient-picker"><b>Pilih KK penerima ({selectedRecipients.length} dipilih)</b><div className="recipient-grid">{families.filter(x=>x.status_hunian==="aktif").map(x=><label key={x.id_kk} className="recipient-option"><input type="checkbox" checked={selectedRecipients.includes(x.id_kk)} onChange={e=>setSelectedRecipients(e.target.checked?[...selectedRecipients,x.id_kk]:selectedRecipients.filter(v=>v!==x.id_kk))}/><span>{x.nama_kepala_keluarga}<small>{x.kode_kk||"KK "+x.id_kk}</small></span></label>)}</div></div>}
+            <div className="form-actions"><button className="primary-small">Simpan Draft Periode</button><button type="button" className="secondary-button" onClick={()=>setShowPeriodForm(false)}>Batal</button></div>
+          </form>}{renderTable(["Periode","Jenis","Nominal / KK","Mulai","Jatuh Tempo","Status","Aksi"],periods.map(p=><tr key={p.id}><td><b>{p.nama_periode}</b><small className="cell-sub">{p.kode_periode}</small></td><td>{types.find(t=>t.id===p.jenis_iuran_id)?.nama_iuran||"Iuran"}</td><td>{money(p.nominal)}</td><td>{dateID(p.tanggal_mulai)}</td><td>{dateID(p.tanggal_jatuh_tempo)}</td><td><span className="status-pill">{p.status_periode}</span></td><td>{p.status_periode==="draft"&&<button className="text-button" onClick={()=>issuePeriod(p.id)}>Terbitkan tagihan</button>}</td></tr>))}</section>
           <section className="panel"><div className="panel-heading"><div><h3>Daftar Tagihan</h3><p>{bills.length} tagihan terbit</p></div></div>{renderTable(["Periode","Kode KK","Nama Keluarga","Nominal","Terbayar","Sisa","Status"],bills.map(b=>{const paid=paidByBill[b.id]||0;return <tr key={b.id}><td>{periodName(b.periode_iuran_id)}</td><td>{families.find(f=>f.id_kk===b.id_kk)?.kode_kk||b.id_kk}</td><td>{familyName(b.id_kk)}</td><td>{money(b.nominal_tagihan)}</td><td>{money(paid)}</td><td>{money(Math.max(0,Number(b.nominal_tagihan)-paid))}</td><td><span className="status-pill">{paid>=Number(b.nominal_tagihan)?"Lunas":paid>0?"Sebagian":"Belum bayar"}</span></td></tr>}))}</section></>}
 
         {active==="Pembayaran"&&<><section className="panel"><div className="panel-heading"><div><h3>Catat Pembayaran Iuran</h3><p>Pembayaran akan otomatis masuk ke Buku Kas melalui fungsi database.</p></div></div><form className="data-form" onSubmit={recordPayment}><label>Tagihan<select required value={paymentForm.billId} onChange={e=>setPaymentForm({...paymentForm,billId:e.target.value})}><option value="">Pilih tagihan</option>{bills.filter(b=>Number(b.nominal_tagihan)>(paidByBill[b.id]||0)).map(b=><option key={b.id} value={b.id}>{familyName(b.id_kk)} · {periodName(b.periode_iuran_id)} · Sisa {money(Number(b.nominal_tagihan)-(paidByBill[b.id]||0))}</option>)}</select></label><label>Nominal Bayar<input required type="number" min="1" value={paymentForm.amount} onChange={e=>setPaymentForm({...paymentForm,amount:e.target.value})}/></label><label>Metode Pembayaran<select value={paymentForm.method} onChange={e=>setPaymentForm({...paymentForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><div className="form-actions"><button className="primary-small"><CheckCircle2 size={15}/> Simpan Pembayaran</button></div></form></section>
@@ -188,11 +274,36 @@ function App() {
           <section className="panel"><div className="panel-heading"><div><h3>Catat Transaksi Kas</h3><p>Gunakan kategori yang sudah ditetapkan Super Admin.</p></div></div><form className="data-form" onSubmit={recordCash}><label>Kategori<select required value={cashForm.categoryId} onChange={e=>setCashForm({...cashForm,categoryId:e.target.value})}><option value="">Pilih kategori</option>{categories.filter(c=>c.aktif&&c.jenis_transaksi!=="saldo_awal").map(c=><option key={c.id} value={c.id}>{c.nama_kategori}</option>)}</select></label><label>Nominal<input required type="number" min="1" value={cashForm.amount} onChange={e=>setCashForm({...cashForm,amount:e.target.value})}/></label><label>Tanggal<input required type="date" value={cashForm.date} onChange={e=>setCashForm({...cashForm,date:e.target.value})}/></label><label>Metode<select value={cashForm.method} onChange={e=>setCashForm({...cashForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><label className="wide">Keterangan<input value={cashForm.note} onChange={e=>setCashForm({...cashForm,note:e.target.value})}/></label><div className="form-actions"><button className="primary-small">Simpan Transaksi</button></div></form></section>
           <section className="panel"><div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Seluruh pemasukan dan pengeluaran RT.</p></div></div>{renderTable(["Tanggal","Kategori","Jenis","Keterangan","Nominal","Status"],cash.map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td>{x.jenis_transaksi}</td><td>{x.keterangan||"—"}</td><td className={x.jenis_transaksi==="pengeluaran"?"negative":""}>{money(x.nominal)}</td><td><span className="status-pill">{x.status_transaksi}</span></td></tr>))}</section></>}
 
+        {active==="Pengecualian Iuran"&&<><section className="panel"><div className="panel-heading"><div><h3>Pengecualian Iuran per KK</h3><p>Atur nominal khusus atau bebas iuran. Perubahan hanya berlaku pada periode yang belum diterbitkan.</p></div></div>
+          {role==="super_admin"&&<form className="data-form" onSubmit={saveException}>
+            <label>Kepala Keluarga<select required value={exceptionForm.id_kk} onChange={e=>setExceptionForm({...exceptionForm,id_kk:e.target.value})}><option value="">Pilih KK</option>{families.map(x=><option key={x.id_kk} value={x.id_kk}>{x.nama_kepala_keluarga} · {x.kode_kk||x.id_kk}</option>)}</select></label>
+            <label>Jenis Perlakuan<select value={exceptionForm.jenis_perlakuan} onChange={e=>setExceptionForm({...exceptionForm,jenis_perlakuan:e.target.value})}><option value="nominal_khusus">Nominal khusus</option><option value="bebas_iuran">Bebas iuran</option></select></label>
+            {exceptionForm.jenis_perlakuan==="nominal_khusus"&&<label>Nominal Khusus<input required type="number" min="0" value={exceptionForm.nominal_khusus} onChange={e=>setExceptionForm({...exceptionForm,nominal_khusus:e.target.value})}/></label>}
+            <label>Berlaku Mulai<input required type="date" min="2027-01-01" value={exceptionForm.berlaku_mulai} onChange={e=>setExceptionForm({...exceptionForm,berlaku_mulai:e.target.value})}/></label>
+            <label>Berlaku Sampai (opsional)<input type="date" min={exceptionForm.berlaku_mulai} value={exceptionForm.berlaku_sampai} onChange={e=>setExceptionForm({...exceptionForm,berlaku_sampai:e.target.value})}/></label>
+            <label className="wide">Alasan / Catatan<input value={exceptionForm.alasan} onChange={e=>setExceptionForm({...exceptionForm,alasan:e.target.value})} placeholder="Keterangan internal pengurus"/></label>
+            <div className="form-actions"><button className="primary-small">Simpan Pengecualian</button></div>
+          </form>}
+          {renderTable(["Kepala Keluarga","Perlakuan","Nominal","Masa Berlaku","Alasan","Status","Aksi"],exceptions.map(x=><tr key={x.id}><td>{familyName(x.id_kk)}</td><td>{x.jenis_perlakuan==="bebas_iuran"?"Bebas iuran":"Nominal khusus"}</td><td>{x.nominal_khusus==null?"—":money(x.nominal_khusus)}</td><td>{dateID(x.berlaku_mulai)} – {dateID(x.berlaku_sampai)}</td><td>{x.alasan||"—"}</td><td><span className="status-pill">{x.aktif?"Aktif":"Nonaktif"}</span></td><td>{role==="super_admin"&&<button className="text-button" onClick={()=>toggleException(x.id,x.aktif)}>{x.aktif?"Nonaktifkan":"Aktifkan"}</button>}</td></tr>))}</section></>}
+
         {active==="Laporan"&&<section className="panel"><div className="panel-heading"><div><h3>Ringkasan Keuangan</h3><p>Rekapitulasi seluruh transaksi berstatus tercatat.</p></div></div><div className="report-grid"><div><span>Saldo Awal</span><b>{money(opening)}</b></div><div><span>Total Pemasukan</span><b>{money(totalIncome)}</b></div><div><span>Total Pengeluaran</span><b>{money(totalExpense)}</b></div><div><span>Saldo Akhir</span><b>{money(balance)}</b></div><div><span>Jumlah Keluarga</span><b>{families.length} KK</b></div><div><span>Tagihan Terbit</span><b>{bills.length}</b></div></div><p className="muted small">Rekap ini membaca data langsung dari Buku Kas dan modul tagihan. Ekspor PDF/Excel akan ditambahkan setelah format laporan resmi dikunci.</p></section>}
 
         {active==="Pengaturan"&&<><section className="panel"><div className="panel-heading"><div><h3>Identitas RT</h3><p>Informasi wilayah yang tersimpan di Supabase.</p></div></div><div className="report-grid">{[["RT",settings?.nomor_rt],["RW",settings?.nomor_rw],["Kelurahan",settings?.nama_kelurahan],["Kecamatan",settings?.nama_kecamatan],["Kabupaten/Kota",settings?.nama_kabupaten_kota],["Provinsi",settings?.nama_provinsi],["Alamat Sekretariat",settings?.alamat_sekretariat]].map(([k,v])=><div key={k}><span>{k}</span><b>{v||"Belum diatur"}</b></div>)}</div></section>
           <section className="panel"><div className="panel-heading"><div><h3>Susunan Pengurus</h3><p>Data pengurus aktif.</p></div></div>{renderTable(["Jabatan","Nama","No. HP"],officers.map(o=><tr key={o.id}><td>{o.jabatan}</td><td>{o.nama_petugas}</td><td>{o.no_hp||"—"}</td></tr>))}</section>
-          {role==="super_admin"&&<section className="panel"><p className="muted small">Pengeditan identitas RT dan nama Ketua RT, Bendahara, serta Sekretaris akan menggunakan fungsi simpan_pengaturan_rt_dan_pengurus yang sudah tersedia di database. Form pengaturan lengkap akan diselesaikan pada tahap berikutnya.</p></section>}</>}
+          {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Edit Identitas RT & Pengurus</h3><p>Perubahan disimpan melalui fungsi otorisasi Super Admin di Supabase.</p></div></div>
+            <form className="data-form" onSubmit={saveSettings}>
+              <label>Nomor RT<input required value={settingsForm.nomor_rt} onChange={e=>setSettingsForm({...settingsForm,nomor_rt:e.target.value})}/></label>
+              <label>Nomor RW<input required value={settingsForm.nomor_rw} onChange={e=>setSettingsForm({...settingsForm,nomor_rw:e.target.value})}/></label>
+              <label>Kelurahan<input required value={settingsForm.nama_kelurahan} onChange={e=>setSettingsForm({...settingsForm,nama_kelurahan:e.target.value})}/></label>
+              <label>Kecamatan<input required value={settingsForm.nama_kecamatan} onChange={e=>setSettingsForm({...settingsForm,nama_kecamatan:e.target.value})}/></label>
+              <label>Kabupaten/Kota<input required value={settingsForm.nama_kabupaten_kota} onChange={e=>setSettingsForm({...settingsForm,nama_kabupaten_kota:e.target.value})}/></label>
+              <label>Provinsi<input required value={settingsForm.nama_provinsi} onChange={e=>setSettingsForm({...settingsForm,nama_provinsi:e.target.value})}/></label>
+              <label className="wide">Alamat Sekretariat<input value={settingsForm.alamat_sekretariat} onChange={e=>setSettingsForm({...settingsForm,alamat_sekretariat:e.target.value})}/></label>
+              <label>Ketua RT<input value={officerForm.ketua} onChange={e=>setOfficerForm({...officerForm,ketua:e.target.value})}/></label>
+              <label>Bendahara<input value={officerForm.bendahara} onChange={e=>setOfficerForm({...officerForm,bendahara:e.target.value})}/></label>
+              <label>Sekretaris<input value={officerForm.sekretaris} onChange={e=>setOfficerForm({...officerForm,sekretaris:e.target.value})}/></label>
+              <div className="form-actions"><button className="primary-small">Simpan Pengaturan</button></div>
+            </form></section>}</>}
         <footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
     </main>
