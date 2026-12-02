@@ -48,6 +48,8 @@ function App() {
   const [cashTypeFilter,setCashTypeFilter]=useState("semua");
   const [cashCategoryFilter,setCashCategoryFilter]=useState("semua");
   const [reportMonth,setReportMonth]=useState("semua");
+  const [exceptionSearch,setExceptionSearch]=useState("");
+  const [exceptionStatusFilter,setExceptionStatusFilter]=useState("semua");
   const [families, setFamilies] = useState<Family[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);
   const [bills, setBills] = useState<Bill[]>([]);
@@ -230,6 +232,13 @@ function App() {
     overdueAmount: overdueBills.reduce((n,b)=>n+remainingForBill(b),0),
     overdueCount: overdueBills.length
   };
+  const filteredExceptions=exceptions.filter(x=>{
+    const family=families.find(f=>f.id_kk===x.id_kk);
+    const query=exceptionSearch.trim().toLowerCase();
+    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,x.alasan,x.jenis_perlakuan].join(" ").toLowerCase().includes(query);
+    const matchesStatus=exceptionStatusFilter==="semua"||(exceptionStatusFilter==="aktif"?x.aktif:!x.aktif);
+    return matchesSearch&&matchesStatus;
+  });
   const reportMonths=[...new Set(cash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi.slice(0,7)))].sort().reverse();
   const reportCash=cash.filter(x=>x.status_transaksi==="tercatat"&&(reportMonth==="semua"||x.tanggal_transaksi.slice(0,7)===reportMonth));
   const reportIncome=reportCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0);
@@ -602,7 +611,9 @@ function App() {
             <label className="wide">Alasan / Catatan<input value={exceptionForm.alasan} onChange={e=>setExceptionForm({...exceptionForm,alasan:e.target.value})} placeholder="Keterangan internal pengurus"/></label>
             <div className="form-actions"><button className="primary-small">Simpan Pengecualian</button></div>
           </form>}
-          {renderTable(["Kepala Keluarga","Perlakuan","Nominal","Masa Berlaku","Alasan","Status","Aksi"],exceptions.map(x=><tr key={x.id}><td>{familyName(x.id_kk)}</td><td>{x.jenis_perlakuan==="bebas_iuran"?"Bebas iuran":"Nominal khusus"}</td><td>{x.nominal_khusus==null?"—":money(x.nominal_khusus)}</td><td>{dateID(x.berlaku_mulai)} – {dateID(x.berlaku_sampai)}</td><td>{x.alasan||"—"}</td><td><span className="status-pill">{x.aktif?"Aktif":"Nonaktif"}</span></td><td>{role==="super_admin"&&<button className="text-button" onClick={()=>toggleException(x.id,x.aktif)}>{x.aktif?"Nonaktifkan":"Aktifkan"}</button>}</td></tr>))}</section></>}
+          <div className="cash-filter-toolbar"><div className="search-box"><Search size={15}/><input value={exceptionSearch} onChange={e=>setExceptionSearch(e.target.value)} placeholder="Cari nama / kode KK / alasan"/></div><select aria-label="Filter status pengecualian" value={exceptionStatusFilter} onChange={e=>setExceptionStatusFilter(e.target.value)}><option value="semua">Semua status</option><option value="aktif">Aktif</option><option value="nonaktif">Nonaktif</option></select></div>
+          <div className="desktop-record-table">{renderTable(["Kepala Keluarga","Perlakuan","Nominal","Masa Berlaku","Alasan","Status","Aksi"],filteredExceptions.map(x=><tr key={x.id}><td>{familyName(x.id_kk)}</td><td>{x.jenis_perlakuan==="bebas_iuran"?"Bebas iuran":"Nominal khusus"}</td><td>{x.nominal_khusus==null?"—":money(x.nominal_khusus)}</td><td>{dateID(x.berlaku_mulai)} – {dateID(x.berlaku_sampai)}</td><td>{x.alasan||"—"}</td><td><span className="status-pill">{x.aktif?"Aktif":"Nonaktif"}</span></td><td>{role==="super_admin"&&<button className="text-button" onClick={()=>toggleException(x.id,x.aktif)}>{x.aktif?"Nonaktifkan":"Aktifkan"}</button>}</td></tr>))}</div>
+          <div className="mobile-record-list">{filteredExceptions.length===0?<p className="muted small">Tidak ada pengecualian yang cocok.</p>:filteredExceptions.map(x=><article className="mobile-record-card" key={x.id}><div className="mobile-record-head"><b>{familyName(x.id_kk)}</b><span className="status-pill">{x.aktif?"Aktif":"Nonaktif"}</span></div><small>{x.jenis_perlakuan==="bebas_iuran"?"Bebas iuran":"Nominal khusus"} · {x.nominal_khusus==null?"Tanpa nominal":money(x.nominal_khusus)}</small><div className="mobile-record-meta"><span>Berlaku mulai</span><b>{dateID(x.berlaku_mulai)}</b><span>Berlaku sampai</span><b>{dateID(x.berlaku_sampai)}</b></div><p className="mobile-record-description">{x.alasan||"Tidak ada catatan"}</p>{role==="super_admin"&&<button className="text-button" onClick={()=>toggleException(x.id,x.aktif)}>{x.aktif?"Nonaktifkan":"Aktifkan"}</button>}</article>)}</div></section></>}
 
         {active==="Laporan"&&<section className="panel report-document"><div className="panel-heading no-print"><div><h3>Laporan Keuangan RT</h3><p>Ringkasan keuangan dan mutasi kas yang tercatat.</p></div><div className="report-actions"><select aria-label="Pilih periode laporan" value={reportMonth} onChange={e=>setReportMonth(e.target.value)}><option value="semua">Semua Periode</option>{reportMonths.map(m=><option key={m} value={m}>{new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</option>)}</select><button className="secondary-button" onClick={()=>window.print()}>Cetak / Simpan PDF</button></div></div>
           <header className="official-letterhead"><div className="letterhead-mark">RT</div><div><h2>RUKUN TETANGGA 02 · RUKUN WARGA 03</h2><h3>KELURAHAN PABUARAN · KECAMATAN CIBINONG</h3><p>KABUPATEN BOGOR · PROVINSI JAWA BARAT</p><small>{settings?.alamat_sekretariat||"Sekretariat RT 02 RW 03"}</small></div></header>
