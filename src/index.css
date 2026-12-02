@@ -125,3 +125,9 @@
 .cash-filter-toolbar .search-box{flex:1;min-width:170px}
 .cash-filter-toolbar select{height:36px;min-width:130px;border:1px solid #e3eaf1;border-radius:8px;padding:0 9px;background:#fff;color:#526579;font:500 11px 'DM Sans',sans-serif}
 @media(max-width:600px){.cash-filter-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:7px}.cash-filter-toolbar .search-box{grid-column:1/-1;min-width:0}.cash-filter-toolbar select{width:100%;min-width:0}}
+
+
+.report-actions{display:flex;align-items:center;gap:8px}
+.report-actions select{height:36px;min-width:150px;border:1px solid #e3eaf1;border-radius:8px;padding:0 10px;background:#fff;color:#526579;font:500 11px 'DM Sans',sans-serif}
+@media(max-width:600px){.report-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.report-actions select{width:100%;min-width:0}.report-actions button{width:100%;white-space:nowrap}}
+@media print{.report-actions{display:none!important}}
