@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import ExcelJS from "exceljs";
+import { jsPDF } from "jspdf";
 import {
   Activity, ArrowDownLeft, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, ListFilter, LockKeyhole, Send,
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings,
@@ -297,6 +298,74 @@ function App() {
   const reportExpense=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
   const reportCumulativeCash=reportMonth==="semua"?cash.filter(x=>x.status_transaksi==="tercatat"):cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<=reportMonth);
   const reportClosing=opening+reportCumulativeCash.filter(x=>x.jenis_transaksi==="pemasukan"||x.jenis_transaksi==="saldo_awal").reduce((n,x)=>n+Number(x.nominal),0)-reportCumulativeCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
+  const exportReportPdf = async () => {
+    const doc = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+    const pageWidth=210, margin=15, contentWidth=180;
+    const navy=[23,43,77], blue=[37,99,235], muted=[91,105,125], green=[22,125,68], red=[185,54,54];
+    const periodLabel=reportMonth==="semua"?"Seluruh Periode":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+    const printed=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
+    const fmt=(n:number)=>money(n).replace(/\\u00a0/g," ");
+    let y=18;
+    const section=(label:string)=>{if(y>265){doc.addPage();y=18;}doc.setFillColor(...navy);doc.roundedRect(margin,y,contentWidth,8,1.5,1.5,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text(label,margin+4,y+5.5);y+=12;};
+    const row=(cells:string[],widths:number[],height=8,fill?:number[])=>{
+      if(y+height>278){doc.addPage();y=18;}
+      let x=margin;
+      if(fill){doc.setFillColor(...fill);doc.rect(margin,y,contentWidth,height,"F");}
+      doc.setDrawColor(220,228,238);doc.setLineWidth(.2);doc.line(margin,y+height,margin+contentWidth,y+height);
+      cells.forEach((value,i)=>{doc.setTextColor(45,59,78);doc.setFont("helvetica",i===0?"normal":"normal");doc.setFontSize(8);const lines=doc.splitTextToSize(String(value||"-"),widths[i]-3);doc.text(lines.slice(0,2),x+1.5,y+3.3);x+=widths[i];});
+      y+=height;
+    };
+    doc.setTextColor(...navy);doc.setFont("helvetica","bold");doc.setFontSize(13);doc.text("RUKUN TETANGGA "+(settings?.nomor_rt||"02")+" / RUKUN WARGA "+(settings?.nomor_rw||"03"),margin,y);y+=6;
+    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...muted);
+    doc.text("Kelurahan "+(settings?.nama_kelurahan||"Pabuaran")+", Kecamatan "+(settings?.nama_kecamatan||"Cibinong"),margin,y);y+=5;
+    doc.text("Kabupaten "+(settings?.nama_kabupaten_kota||"Bogor")+", Provinsi "+(settings?.nama_provinsi||"Jawa Barat"),margin,y);y+=5;
+    doc.text(settings?.alamat_sekretariat||"Sekretariat RT 02 / RW 03",margin,y);y+=4;
+    doc.setDrawColor(...blue);doc.setLineWidth(.8);doc.line(margin,y,margin+contentWidth,y);y+=9;
+    doc.setTextColor(...navy);doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("LAPORAN KEUANGAN",pageWidth/2,y,{align:"center"});y+=6;
+    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...muted);doc.text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03")+"  |  "+periodLabel,pageWidth/2,y,{align:"center"});y+=6;
+    doc.text("Tanggal cetak: "+printed,pageWidth/2,y,{align:"center"});y+=10;
+    const summary=[["Saldo Awal",fmt(opening)],["Total Pemasukan",fmt(reportIncome)],["Total Pengeluaran",fmt(reportExpense)],["Saldo Akhir",fmt(reportClosing)]];
+    const cardW=43.5;
+    summary.forEach((item,i)=>{const x=margin+i*(cardW+2);const color=i===1?green:i===2?red:navy;doc.setFillColor(247,249,252);doc.setDrawColor(220,228,238);doc.roundedRect(x,y,cardW,19,1.5,1.5,"FD");doc.setTextColor(...muted);doc.setFontSize(7);doc.text(item[0],x+3,y+6);doc.setTextColor(...color);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(item[1],x+3,y+13);});
+    y+=26;
+    const incomeRows=reportCash.filter(x=>x.jenis_transaksi==="pemasukan");
+    const expenseRows=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran");
+    const widths=[23,73,48,36];
+    const table=(label:string,rows:Cash[],total:number,color:number[])=>{
+      section(label);
+      const header=["Tanggal","Keterangan","Kategori","Jumlah"];
+      doc.setFillColor(238,243,250);doc.rect(margin,y,contentWidth,8,"F");let x=margin;
+      header.forEach((h,i)=>{doc.setTextColor(...navy);doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text(h,x+1.5,y+5.3);x+=widths[i];});y+=8;
+      rows.forEach((item,index)=>row([dateID(item.tanggal_transaksi),item.keterangan||"-",categories.find(c=>c.id===item.kategori_id)?.nama_kategori||"-",fmt(Number(item.nominal))],widths,8,index%2===1?[250,251,253]:undefined));
+      if(!rows.length)row(["-","Tidak ada transaksi pada periode ini","-", "-"],widths,8);
+      if(y+10>278){doc.addPage();y=18;}
+      doc.setFillColor(color[0],color[1],color[2]);doc.rect(margin,y,contentWidth,8,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("TOTAL "+label.toUpperCase(),margin+3,y+5.3);doc.text(fmt(total),margin+contentWidth-3,y+5.3,{align:"right"});y+=14;
+    };
+    table("Rincian Pemasukan",incomeRows,reportIncome,green);
+    table("Rincian Pengeluaran",expenseRows,reportExpense,red);
+    section("REKAPITULASI KEUANGAN");
+    [["Saldo Awal",fmt(opening)],["Total Pemasukan",fmt(reportIncome)],["Total Pengeluaran",fmt(reportExpense)],["Saldo Akhir",fmt(reportClosing)]].forEach((item,i)=>{row([item[0],item[1]],[125,55],8,i===3?[235,242,252]:undefined);});
+    y+=5;
+    doc.setTextColor(...muted);doc.setFont("helvetica","normal");doc.setFontSize(8);
+    const note="Saldo akhir merupakan saldo awal ditambah total pemasukan dan dikurangi total pengeluaran. Data bersumber dari transaksi Buku Kas yang berstatus tercatat.";
+    doc.text(doc.splitTextToSize(note,contentWidth),margin,y);y+=14;
+    if(y>245){doc.addPage();y=20;}
+    doc.text("Pabuaran, "+printed, pageWidth/2,y,{align:"center"});y+=9;
+    const ketua=officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________";
+    const bendahara=officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________";
+    doc.setTextColor(...navy);doc.setFont("helvetica","bold");doc.text("Mengetahui,",55,y,{align:"center"});doc.text("Bendahara,",155,y,{align:"center"});y+=5;
+    doc.text("Ketua RT "+(settings?.nomor_rt||"02"),55,y,{align:"center"});doc.text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03"),155,y,{align:"center"});y+=20;
+    doc.setDrawColor(120,135,155);doc.line(30,y,80,y);doc.line(130,y,180,y);y+=5;
+    doc.setFont("helvetica","normal");doc.text(ketua,55,y,{align:"center"});doc.text(bendahara,155,y,{align:"center"});
+    const filename="Laporan-Keuangan-RT"+(settings?.nomor_rt||"02")+"-RW"+(settings?.nomor_rw||"03")+"-"+(reportMonth==="semua"?"Semua-Periode":reportMonth)+".pdf";
+    const blob=doc.output("blob");
+    const file=new File([blob],filename,{type:"application/pdf"});
+    try{
+      if(typeof navigator!=="undefined"&&navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:"Laporan Keuangan RT"});return;}
+    }catch(error){if(error instanceof Error&&error.name==="AbortError")return;}
+    const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+  };
+
   const filteredCash=cash.filter(x=>{
     const category=categories.find(cat=>cat.id===x.kategori_id)?.nama_kategori||"";
     const query=cashSearch.trim().toLowerCase();
@@ -761,13 +830,17 @@ function App() {
           <div className="desktop-record-table">{renderTable(["Kepala Keluarga","Perlakuan","Nominal","Masa Berlaku","Alasan","Status","Aksi"],filteredExceptions.map(x=><tr key={x.id}><td>{familyName(x.id_kk)}</td><td>{x.jenis_perlakuan==="bebas_iuran"?"Bebas iuran":"Nominal khusus"}</td><td>{x.nominal_khusus==null?"—":money(x.nominal_khusus)}</td><td>{dateID(x.berlaku_mulai)} – {dateID(x.berlaku_sampai)}</td><td>{x.alasan||"—"}</td><td><span className="status-pill">{x.aktif?"Aktif":"Nonaktif"}</span></td><td>{role==="super_admin"&&<button className="text-button" onClick={()=>toggleException(x.id,x.aktif)}>{x.aktif?"Nonaktifkan":"Aktifkan"}</button>}</td></tr>))}</div>
           <div className="mobile-record-list">{filteredExceptions.length===0?<p className="muted small">Tidak ada pengecualian yang cocok.</p>:filteredExceptions.map(x=><article className="mobile-record-card" key={x.id}><div className="mobile-record-head"><b>{familyName(x.id_kk)}</b><span className="status-pill">{x.aktif?"Aktif":"Nonaktif"}</span></div><small>{x.jenis_perlakuan==="bebas_iuran"?"Bebas iuran":"Nominal khusus"} · {x.nominal_khusus==null?"Tanpa nominal":money(x.nominal_khusus)}</small><div className="mobile-record-meta"><span>Berlaku mulai</span><b>{dateID(x.berlaku_mulai)}</b><span>Berlaku sampai</span><b>{dateID(x.berlaku_sampai)}</b></div><p className="mobile-record-description">{x.alasan||"Tidak ada catatan"}</p>{role==="super_admin"&&<button className="text-button" onClick={()=>toggleException(x.id,x.aktif)}>{x.aktif?"Nonaktifkan":"Aktifkan"}</button>}</article>)}</div></section></>}
 
-        {active==="Laporan"&&<section className="panel report-document"><div className="panel-heading no-print"><div><h3>Laporan Keuangan RT</h3><p>Ringkasan keuangan dan mutasi kas yang tercatat.</p></div><div className="report-actions"><select aria-label="Pilih periode laporan" value={reportMonth} onChange={e=>setReportMonth(e.target.value)}><option value="semua">Semua Periode</option>{reportMonths.map(m=><option key={m} value={m}>{new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</option>)}</select><button className="secondary-button" onClick={()=>window.print()}>Cetak / Simpan PDF</button></div></div>
-          <header className="official-letterhead"><div className="letterhead-mark">RT</div><div><h2>RUKUN TETANGGA 02 · RUKUN WARGA 03</h2><h3>KELURAHAN PABUARAN · KECAMATAN CIBINONG</h3><p>KABUPATEN BOGOR · PROVINSI JAWA BARAT</p><small>{settings?.alamat_sekretariat||"Sekretariat RT 02 RW 03"}</small></div></header>
-          <div className="report-title"><h2>LAPORAN KEUANGAN</h2><p>{reportMonth==="semua"?"Seluruh periode pencatatan":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})} · Dicetak {new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}</p></div>
-          <div className="report-grid"><div><span>Saldo Awal</span><b>{money(opening)}</b></div><div><span>Total Pemasukan</span><b>{money(reportIncome)}</b></div><div><span>Total Pengeluaran</span><b>{money(reportExpense)}</b></div><div><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div><div><span>Jumlah Keluarga</span><b>{families.length} KK</b></div><div><span>Tagihan Terbit</span><b>{bills.length}</b></div></div>
-          <h3 className="report-section-title">Rincian Mutasi Kas</h3><div className="desktop-record-table">{renderTable(["Tanggal","Kategori","Keterangan","Pemasukan","Pengeluaran"],reportCash.map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td>{x.keterangan||"—"}</td><td>{x.jenis_transaksi==="pemasukan"||x.jenis_transaksi==="saldo_awal"?money(x.nominal):"—"}</td><td>{x.jenis_transaksi==="pengeluaran"?money(x.nominal):"—"}</td></tr>))}</div><div className="mobile-record-list">{reportCash.length===0?<p className="muted small">Belum ada mutasi kas pada periode ini.</p>:reportCash.map(x=><article className="mobile-record-card" key={x.id}><div className="mobile-record-head"><b>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"Transaksi kas"}</b><span className={x.jenis_transaksi==="pengeluaran"?"negative":"income-text"}>{x.jenis_transaksi==="pengeluaran"?"Pengeluaran":"Pemasukan"}</span></div><small>{dateID(x.tanggal_transaksi)}</small><p className="mobile-record-description">{x.keterangan||"Tanpa keterangan"}</p><div className="mobile-record-meta"><span>Nominal</span><b>{money(x.nominal)}</b></div></article>)}</div>
-          <div className="report-signatures"><div><span>Mengetahui,</span><b>Ketua RT 02</b><i>{officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________"}</i></div><div><span>Bendahara,</span><b>RT 02 RW 03</b><i>{officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________"}</i></div></div>
-          <p className="muted small no-print">Gunakan Cetak / Simpan PDF, lalu pilih format PDF pada perangkat Anda. Data laporan diambil langsung dari Supabase.</p></section>}
+        {active==="Laporan"&&<section className="panel report-document">
+          <div className="panel-heading no-print"><div><h3>Laporan Keuangan RT</h3><p>Ringkasan dan rincian mutasi kas yang tercatat.</p></div><div className="report-actions"><select aria-label="Pilih periode laporan" value={reportMonth} onChange={e=>setReportMonth(e.target.value)}><option value="semua">Semua Periode</option>{reportMonths.map(m=><option key={m} value={m}>{new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</option>)}</select><button className="secondary-button report-pdf-button" onClick={exportReportPdf}><Download size={15}/> Unduh / Bagikan PDF</button></div></div>
+          <header className="official-letterhead"><div className="letterhead-mark">RT</div><div><h2>RUKUN TETANGGA {settings?.nomor_rt||"02"} · RUKUN WARGA {settings?.nomor_rw||"03"}</h2><h3>KELURAHAN {String(settings?.nama_kelurahan||"PABUARAN").toUpperCase()} · KECAMATAN {String(settings?.nama_kecamatan||"CIBINONG").toUpperCase()}</h3><p>KABUPATEN {String(settings?.nama_kabupaten_kota||"BOGOR").toUpperCase()} · PROVINSI {String(settings?.nama_provinsi||"JAWA BARAT").toUpperCase()}</p><small>{settings?.alamat_sekretariat||"Sekretariat RT 02 / RW 03"}</small></div></header>
+          <div className="report-title"><h2>LAPORAN KEUANGAN</h2><p>RT {settings?.nomor_rt||"02"} / RW {settings?.nomor_rw||"03"} · {reportMonth==="semua"?"Seluruh Periode Pencatatan":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</p><small>Tanggal cetak: {new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}</small></div>
+          <div className="report-grid report-summary-grid"><div><span>Saldo Awal</span><b>{money(opening)}</b></div><div className="report-income-card"><span>Total Pemasukan</span><b>{money(reportIncome)}</b></div><div className="report-expense-card"><span>Total Pengeluaran</span><b>{money(reportExpense)}</b></div><div className="report-balance-card"><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div></div>
+          <h3 className="report-section-title">Rincian Pemasukan</h3><div className="desktop-record-table">{renderTable(["Tanggal","Keterangan","Kategori","Jumlah"],reportCash.filter(x=>x.jenis_transaksi==="pemasukan").map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{x.keterangan||"—"}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td className="income-text">{money(x.nominal)}</td></tr>))}</div><div className="report-mobile-list">{reportCash.filter(x=>x.jenis_transaksi==="pemasukan").length===0?<p className="muted small">Tidak ada pemasukan pada periode ini.</p>:reportCash.filter(x=>x.jenis_transaksi==="pemasukan").map(x=><article className="report-mobile-row" key={x.id}><div><b>{x.keterangan||"Pemasukan"}</b><small>{dateID(x.tanggal_transaksi)} · {categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</small></div><strong className="income-text">{money(x.nominal)}</strong></article>)}</div>
+          <h3 className="report-section-title">Rincian Pengeluaran</h3><div className="desktop-record-table">{renderTable(["Tanggal","Keterangan","Kategori","Jumlah"],reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{x.keterangan||"—"}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td className="negative">{money(x.nominal)}</td></tr>))}</div><div className="report-mobile-list">{reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").length===0?<p className="muted small">Tidak ada pengeluaran pada periode ini.</p>:reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").map(x=><article className="report-mobile-row" key={x.id}><div><b>{x.keterangan||"Pengeluaran"}</b><small>{dateID(x.tanggal_transaksi)} · {categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</small></div><strong className="negative">{money(x.nominal)}</strong></article>)}</div>
+          <div className="report-recap"><h3>Rekapitulasi Keuangan</h3><div><span>Saldo Awal</span><b>{money(opening)}</b></div><div><span>Total Pemasukan</span><b className="income-text">{money(reportIncome)}</b></div><div><span>Total Pengeluaran</span><b className="negative">{money(reportExpense)}</b></div><div className="report-final-balance"><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div></div>
+          <p className="report-note">Saldo akhir merupakan saldo awal ditambah total pemasukan dan dikurangi total pengeluaran. Seluruh rincian diambil dari Buku Kas dengan status transaksi tercatat.</p>
+          <div className="report-signatures"><div><span>Mengetahui,</span><b>Ketua RT {settings?.nomor_rt||"02"}</b><i>{officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________"}</i></div><div><span>Bendahara,</span><b>RT {settings?.nomor_rt||"02"} / RW {settings?.nomor_rw||"03"}</b><i>{officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________"}</i></div></div>
+          <p className="muted small no-print report-source-note">Data laporan ditarik langsung dari Supabase. Nilai saldo akhir mengikuti akumulasi transaksi tercatat hingga periode yang dipilih.</p></section>}
 
         {active==="Pengaturan"&&<><details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><UserRound size={18}/></span><div><h3>Profil Anda</h3><p>Atur nama yang ditampilkan saat kamu masuk ke portal.</p></div><span className="settings-accordion-chevron">⌄</span></summary><form className="data-form" onSubmit={saveMyProfile}><label>Nama Lengkap<input required maxLength={100} value={profileNameDraft} onChange={e=>setProfileNameDraft(e.target.value)} placeholder="Masukkan nama lengkap"/></label><label>Email Login<input value={email} readOnly disabled/></label><div className="form-actions"><button className="primary-small" disabled={profileSaving}>{profileSaving?"Menyimpan…":"Simpan Profil"}</button></div></form></details><details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><Landmark size={18}/></span><div><h3>Identitas RT</h3><p>Informasi wilayah yang tersimpan di Supabase.</p></div><span className="settings-accordion-chevron">⌄</span></summary><div className="report-grid">{[["RT",settings?.nomor_rt],["RW",settings?.nomor_rw],["Kelurahan",settings?.nama_kelurahan],["Kecamatan",settings?.nama_kecamatan],["Kabupaten/Kota",settings?.nama_kabupaten_kota],["Provinsi",settings?.nama_provinsi],["Alamat Sekretariat",settings?.alamat_sekretariat]].map(([k,v])=><div key={k}><span>{k}</span><b>{v||"Belum diatur"}</b></div>)}</div></details>
           <details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><Users size={18}/></span><div><h3>Susunan Pengurus</h3><p>Data pengurus aktif.</p></div><span className="settings-accordion-chevron">⌄</span></summary>{renderTable(["Jabatan","Nama","No. HP"],officers.map(o=><tr key={o.id}><td>{o.jabatan}</td><td>{o.nama_petugas}</td><td>{o.no_hp||"—"}</td></tr>))}</details>
