@@ -1360,3 +1360,27 @@ td small.cell-sub{font-size:11px}
  .payment-receipt-actions{margin-top:8px;padding-top:7px}
  .payment-receipt-actions .text-button{min-height:32px;width:auto}
 }
+
+
+/* Receipt detail icon system and clear receipt-vs-bill status */
+.receipt-meta span{display:flex;align-items:center;gap:7px;min-width:0;color:#7186a3}
+.receipt-meta span svg{width:14px;height:14px;flex:0 0 14px;color:#2874d0;stroke-width:2.2}
+.receipt-meta b{overflow-wrap:anywhere}
+.receipt-recorded{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 11px;border-radius:999px;background:#eaf2ff;color:#205fbd;font-size:11px;font-weight:800;white-space:nowrap}
+.receipt-recorded svg{color:#16834c}
+.receipt-modal-status .receipt-recorded{font-size:11px;padding:8px 10px}
+.receipt-modal-sheet .receipt-meta{row-gap:12px}
+.receipt-modal-sheet .receipt-meta span{font-size:11px}
+.receipt-modal-sheet .receipt-meta span svg{width:14px;height:14px}
+.receipt-modal-sheet .receipt-meta b{font-size:12px;color:#29476d}
+.receipt-modal-sheet .receipt-total{background:#edf4ff;border:1px solid #dfebfc}
+.receipt-modal-sheet .receipt-total span{color:#57708f;font-weight:700}
+.receipt-modal-sheet .receipt-total b{color:#174fae}
+.receipt-modal-sheet .receipt-paper>p{padding:11px 14px;margin:14px 14px 0;border-radius:10px;background:#f5f8fc;color:#61758f;line-height:1.55}
+.receipt-modal-sheet .receipt-paper>p b{color:#25476f}
+@media(max-width:640px){
+ .receipt-modal-sheet .receipt-meta span{font-size:10px}
+ .receipt-modal-sheet .receipt-meta span svg{width:13px;height:13px;flex-basis:13px}
+ .receipt-modal-sheet .receipt-meta b{font-size:10px}
+ .receipt-modal-status .receipt-recorded{font-size:10px;padding:7px 8px}
+}
