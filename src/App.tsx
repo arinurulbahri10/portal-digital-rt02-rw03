@@ -32,6 +32,8 @@ function App() {
   const [sessionReady, setSessionReady] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [accountName,setAccountName]=useState("Pengurus");
+  const [profileNameDraft,setProfileNameDraft]=useState("");
+  const [profileSaving,setProfileSaving]=useState(false);
   const [role, setRole] = useState<Role | null>(null);
   const [active, setActive] = useState("Dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -92,6 +94,7 @@ function App() {
       const emailName=user?.email?.split("@")[0]?.replace(/[._-]+/g," ");
       const fallback=emailName?emailName.replace(/\b\w/g,(x:string)=>x.toUpperCase()):"Pengurus";
       setAccountName(String(name||fallback));
+      setProfileNameDraft(String(name||fallback));
     };
     supabase.auth.getSession().then(({ data }) => {
       setSignedIn(Boolean(data.session));
@@ -212,6 +215,18 @@ function App() {
     if (!supabase) { setNotice({type:"error",text:"Konfigurasi Supabase belum tersedia."}); return; }
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) setNotice({type:"error",text:error.message});
+  }
+  async function saveMyProfile(e:FormEvent) {
+    e.preventDefault();
+    if(!supabase) return;
+    const cleanName=profileNameDraft.trim();
+    if(!cleanName){setNotice({type:"error",text:"Nama lengkap tidak boleh kosong."});return;}
+    setProfileSaving(true);
+    const {data,error}=await supabase.auth.updateUser({data:{full_name:cleanName,name:cleanName,nama_lengkap:cleanName}});
+    setProfileSaving(false);
+    if(error){setNotice({type:"error",text:"Gagal menyimpan profil: "+error.message});return;}
+    setAccountName(cleanName);
+    setNotice({type:"success",text:"Nama profil berhasil diperbarui."});
   }
   async function signOut() { await supabase?.auth.signOut(); setPassword(""); setAccountName("Pengurus"); setActive("Dashboard"); }
   const paidByBill = useMemo(() => payments.filter(x=>x.status_pembayaran==="tercatat").reduce((a,x)=>({...a,[x.tagihan_iuran_id]:(a[x.tagihan_iuran_id]||0)+Number(x.nominal_bayar)}),{} as Record<number,number>),[payments]);
@@ -635,7 +650,7 @@ function App() {
           <div className="report-signatures"><div><span>Mengetahui,</span><b>Ketua RT 02</b><i>{officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________"}</i></div><div><span>Bendahara,</span><b>RT 02 RW 03</b><i>{officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________"}</i></div></div>
           <p className="muted small no-print">Gunakan Cetak / Simpan PDF, lalu pilih format PDF pada perangkat Anda. Data laporan diambil langsung dari Supabase.</p></section>}
 
-        {active==="Pengaturan"&&<><section className="panel"><div className="panel-heading"><div><h3>Identitas RT</h3><p>Informasi wilayah yang tersimpan di Supabase.</p></div></div><div className="report-grid">{[["RT",settings?.nomor_rt],["RW",settings?.nomor_rw],["Kelurahan",settings?.nama_kelurahan],["Kecamatan",settings?.nama_kecamatan],["Kabupaten/Kota",settings?.nama_kabupaten_kota],["Provinsi",settings?.nama_provinsi],["Alamat Sekretariat",settings?.alamat_sekretariat]].map(([k,v])=><div key={k}><span>{k}</span><b>{v||"Belum diatur"}</b></div>)}</div></section>
+        {active==="Pengaturan"&&<><section className="panel"><div className="panel-heading"><div><h3>Profil Saya</h3><p>Atur nama yang ditampilkan saat kamu masuk ke portal.</p></div></div><form className="data-form" onSubmit={saveMyProfile}><label>Nama Lengkap<input required maxLength={100} value={profileNameDraft} onChange={e=>setProfileNameDraft(e.target.value)} placeholder="Masukkan nama lengkap"/></label><label>Email Login<input value={email} readOnly disabled/></label><div className="form-actions"><button className="primary-small" disabled={profileSaving}>{profileSaving?"Menyimpan…":"Simpan Profil"}</button></div></form></section><section className="panel"><div className="panel-heading"><div><h3>Identitas RT</h3><p>Informasi wilayah yang tersimpan di Supabase.</p></div></div><div className="report-grid">{[["RT",settings?.nomor_rt],["RW",settings?.nomor_rw],["Kelurahan",settings?.nama_kelurahan],["Kecamatan",settings?.nama_kecamatan],["Kabupaten/Kota",settings?.nama_kabupaten_kota],["Provinsi",settings?.nama_provinsi],["Alamat Sekretariat",settings?.alamat_sekretariat]].map(([k,v])=><div key={k}><span>{k}</span><b>{v||"Belum diatur"}</b></div>)}</div></section>
           <section className="panel"><div className="panel-heading"><div><h3>Susunan Pengurus</h3><p>Data pengurus aktif.</p></div></div>{renderTable(["Jabatan","Nama","No. HP"],officers.map(o=><tr key={o.id}><td>{o.jabatan}</td><td>{o.nama_petugas}</td><td>{o.no_hp||"—"}</td></tr>))}</section>
           {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Kategori Buku Kas</h3><p>Hanya Super Admin yang dapat menambah atau menonaktifkan kategori.</p></div></div>
             <form className="data-form" onSubmit={addCategory}>
