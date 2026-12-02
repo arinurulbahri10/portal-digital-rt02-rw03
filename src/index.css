@@ -586,3 +586,9 @@ td{color:#405774;border-bottom-color:#e3eaf4}
  .settings-accordion>.desktop-record-table,.settings-accordion>.mobile-record-list,
  .settings-accordion>.cash-filter-toolbar,.settings-accordion>.settings-accordion-content{margin:13px 14px 15px}
 }
+
+.settings-accordion-head{justify-content:flex-start}
+.settings-accordion-head>div{flex:1}
+.settings-accordion-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#eaf1ff;color:#1f5fbd}
+.settings-accordion-chevron{margin-left:auto}
+@media(max-width:600px){.settings-accordion-icon{width:36px;height:36px;border-radius:11px}}
