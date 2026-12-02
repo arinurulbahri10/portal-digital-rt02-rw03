@@ -228,7 +228,7 @@ function App() {
     const status=paid>=Number(b.nominal_tagihan)?"lunas":paid>0?"sebagian":"belum";
     const family=families.find(f=>f.id_kk===b.id_kk);
     const query=billSearch.trim().toLowerCase();
-    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,periodNameForFilter(b.periode_iuran_id)].join(" ").toLowerCase().includes(query);
+    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,(periods.find(p=>p.id===b.periode_iuran_id)?.nama_periode||"Periode")].join(" ").toLowerCase().includes(query);
     const matchesStatus=billStatusFilter==="semua"||status===billStatusFilter;
     return matchesSearch&&matchesStatus;
   });
@@ -490,7 +490,6 @@ function App() {
 
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
-  const periodNameForFilter = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
   const renderTable = (headers:string[], rows:React.ReactNode) => <div className="table-wrap"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>;
 
   return <div className="app-shell">
