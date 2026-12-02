@@ -100,3 +100,8 @@
 .billing-summary-card strong{display:block;font:800 25px Manrope,sans-serif;color:#263c56;margin:9px 0 4px}
 .billing-summary-card small{font-size:10px;line-height:1.45;color:#9aa7b5}
 @media(max-width:600px){.billing-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.billing-summary-card{padding:13px;border-radius:12px}.billing-summary-card strong{font-size:23px;margin:7px 0 3px}.billing-summary-card span{font-size:10px}.billing-summary-card small{font-size:9px}}
+
+
+.billing-summary-overdue{border-color:#f1d9d5;background:#fffafa}
+.billing-summary-overdue span,.billing-summary-overdue small{color:#a65b50}
+.billing-summary-overdue strong{color:#b45345}
