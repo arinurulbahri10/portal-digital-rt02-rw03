@@ -1386,47 +1386,17 @@ td small.cell-sub{font-size:11px}
 }
 
 
-/* Final receipt concept C: compact thermal-style slip, no decorative icons */
-.receipt-paper.receipt-thermal{
-  width:min(100%,360px);max-width:360px;margin:12px auto;padding:22px 20px 18px;
-  border:1px solid #e2e8f0;border-radius:2px;background:#fff;color:#182b46;
-  box-shadow:0 5px 18px rgba(24,52,93,.07);font-family:inherit;
-}
-.receipt-thermal .receipt-head{
-  display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 15px;
-  background:#fff;color:#18345d;text-align:center;
-}
-.receipt-thermal .receipt-head b{font-size:17px;font-weight:800;letter-spacing:.3px}
-.receipt-thermal .receipt-head strong{font-size:19px;font-weight:900;letter-spacing:.4px}
-.receipt-thermal .receipt-head span{font-size:10px;font-weight:700;letter-spacing:1.2px;color:#526780}
-.receipt-thermal .receipt-head small{font-size:9px;line-height:1.5;color:#718096}
-.receipt-thermal-divider{height:1px;width:100%;margin:3px 0 13px;border-top:1px dashed #aab7c7}
-.receipt-thermal-divider.dotted{margin:14px 0}
-.receipt-number-row{display:flex;flex-direction:column;gap:4px}
-.receipt-number-row span,.receipt-section-label{font-size:9px;font-weight:700;letter-spacing:1px;color:#8491a2}
-.receipt-number-row b{font-size:11px;color:#263d5b;overflow-wrap:anywhere}
-.receipt-stamp-wrap{display:flex;justify-content:flex-end;min-height:64px;align-items:center;padding:2px 5px}
-.receipt-stamp{display:inline-flex;align-items:center;justify-content:center;padding:7px 13px;border:3px solid currentColor;border-radius:5px;font-size:18px;font-weight:900;letter-spacing:1.1px;transform:rotate(-8deg);line-height:1.1;white-space:nowrap}
-.receipt-stamp.is-paid{color:#16834c}
-.receipt-stamp.is-partial{color:#c77712;font-size:10px;letter-spacing:.45px}
-.receipt-stamp.is-unpaid{color:#c83d3d;font-size:13px}
-.receipt-thermal-section{display:flex;flex-direction:column;gap:4px;padding:0 0 2px}
-.receipt-family-name{font-size:16px;font-weight:800;color:#18345d;overflow-wrap:anywhere}
-.receipt-thermal-section>span:last-child{font-size:11px;color:#718096}
-.receipt-thermal-rows{display:grid;gap:10px}
-.receipt-thermal-rows>div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.receipt-thermal-rows>div span{font-size:10px;color:#718096;flex:1}
-.receipt-thermal-rows>div b{font-size:10px;color:#263d5b;text-align:right;max-width:58%;overflow-wrap:anywhere}
-.receipt-thermal .receipt-total{margin:15px 0 0;padding:14px 10px;background:#edf4ff;border:1px solid #dce9fb;border-radius:2px;text-align:center;gap:6px}
-.receipt-thermal .receipt-total span{font-size:9px;font-weight:800;letter-spacing:1.1px;color:#64748b}
-.receipt-thermal .receipt-total b{font-size:25px;font-weight:900;color:#18345d}
-.receipt-thermal>p{margin:16px 0 0;padding:0;text-align:center;font-size:9px;line-height:1.65;color:#718096}
-.receipt-thermal-footer{margin-top:15px;padding-top:10px;border-top:1px dashed #aab7c7;text-align:center;color:#718096;font-size:8px;font-weight:700;letter-spacing:1px}
-.receipt-modal-sheet .receipt-paper.receipt-thermal{max-width:360px;width:100%;box-shadow:0 5px 18px rgba(24,52,93,.07)}
+/* Kwitansi: penyempurnaan ringan pada desain lama */
+.receipt-modal-sheet .receipt-head{background:#214f78}
+.receipt-modal-sheet .receipt-meta{align-items:center}
+.receipt-bill-status{display:inline-flex;justify-self:end;align-items:center;border-radius:999px;padding:5px 9px;font-size:11px!important;font-weight:800!important;white-space:nowrap}
+.receipt-bill-status.is-paid{background:#e8f6ee;color:#16834c!important}
+.receipt-bill-status.is-partial{background:#fff3df;color:#a9650b!important}
+.receipt-bill-status.is-unpaid{background:#fff0ef;color:#bd3838!important}
+.receipt-modal-sheet .receipt-total{border:1px solid #dce8f8;background:#edf4ff}
+.receipt-modal-sheet .receipt-total b{font-size:26px;font-weight:800}
+.receipt-modal-sheet .receipt-paper>p{line-height:1.65}
 @media(max-width:640px){
- .receipt-paper.receipt-thermal{width:min(100%,340px);padding:19px 17px 16px}
- .receipt-thermal .receipt-head b{font-size:16px}
- .receipt-thermal .receipt-head strong{font-size:18px}
- .receipt-stamp{font-size:16px}
- .receipt-thermal .receipt-total b{font-size:23px}
+ .receipt-bill-status{font-size:10px!important;padding:5px 7px}
+ .receipt-modal-sheet .receipt-total b{font-size:22px}
 }
