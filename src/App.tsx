@@ -296,8 +296,9 @@ function App() {
   const reportCash=cash.filter(x=>x.status_transaksi==="tercatat"&&(reportMonth==="semua"||x.tanggal_transaksi.slice(0,7)===reportMonth));
   const reportIncome=reportCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0);
   const reportExpense=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportCumulativeCash=reportMonth==="semua"?cash.filter(x=>x.status_transaksi==="tercatat"):cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<=reportMonth);
-  const reportClosing=opening+reportCumulativeCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportCumulativeCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
+  const reportPriorCash=reportMonth==="semua"?[]:cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<reportMonth);
+  const reportOpening=opening+reportPriorCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportPriorCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
+  const reportClosing=reportOpening+reportIncome-reportExpense;
   const exportReportPdf = async () => {
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const pageWidth = 210, pageHeight = 297, margin = 14, contentWidth = 182;
@@ -361,7 +362,7 @@ function App() {
     setText("Tanggal cetak: " + printed, pageWidth / 2, y, 7.5, false, "center"); y += 9;
 
     section("I. Ringkasan Posisi Kas");
-    summaryRow("Saldo awal", fmt(opening));
+    summaryRow("Saldo awal", fmt(reportOpening));
     summaryRow("Total penerimaan kas", fmt(reportIncome));
     summaryRow("Total pengeluaran kas", fmt(reportExpense));
     summaryRow("Saldo akhir", fmt(reportClosing), true);
@@ -445,7 +446,7 @@ function App() {
     drawLedger("III. Laporan Pengeluaran Kas", reportCash.filter(x => x.jenis_transaksi === "pengeluaran"), reportExpense);
 
     section("IV. Rekapitulasi Keuangan");
-    summaryRow("Saldo awal", fmt(opening));
+    summaryRow("Saldo awal", fmt(reportOpening));
     summaryRow("(+) Penerimaan kas", fmt(reportIncome));
     summaryRow("(-) Pengeluaran kas", fmt(reportExpense));
     summaryRow("Saldo akhir", fmt(reportClosing), true);
@@ -976,10 +977,10 @@ function App() {
           <div className="panel-heading no-print"><div><h3>Laporan Keuangan RT</h3><p>Ringkasan dan rincian mutasi kas yang tercatat.</p></div><div className="report-actions"><select aria-label="Pilih periode laporan" value={reportMonth} onChange={e=>setReportMonth(e.target.value)}><option value="semua">Semua Periode</option>{reportMonths.map(m=><option key={m} value={m}>{new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</option>)}</select><button className="secondary-button report-pdf-button" onClick={exportReportPdf}><Download size={15}/> Unduh / Bagikan PDF</button></div></div>
           <header className="official-letterhead"><div className="letterhead-mark">RT</div><div><h2>RUKUN TETANGGA {settings?.nomor_rt||"02"} · RUKUN WARGA {settings?.nomor_rw||"03"}</h2><h3>KELURAHAN {String(settings?.nama_kelurahan||"PABUARAN").toUpperCase()} · KECAMATAN {String(settings?.nama_kecamatan||"CIBINONG").toUpperCase()}</h3><p>KABUPATEN {String(settings?.nama_kabupaten_kota||"BOGOR").toUpperCase()} · PROVINSI {String(settings?.nama_provinsi||"JAWA BARAT").toUpperCase()}</p><small>{settings?.alamat_sekretariat||"Sekretariat RT 02 / RW 03"}</small></div></header>
           <div className="report-title"><h2>LAPORAN KEUANGAN</h2><p>RT {settings?.nomor_rt||"02"} / RW {settings?.nomor_rw||"03"} · {reportMonth==="semua"?"Seluruh Periode Pencatatan":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</p><small>Tanggal cetak: {new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}</small></div>
-          <div className="report-grid report-summary-grid"><div><span>Saldo Awal</span><b>{money(opening)}</b></div><div className="report-income-card"><span>Total Pemasukan</span><b>{money(reportIncome)}</b></div><div className="report-expense-card"><span>Total Pengeluaran</span><b>{money(reportExpense)}</b></div><div className="report-balance-card"><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div></div>
+          <div className="report-grid report-summary-grid"><div><span>Saldo Awal</span><b>{money(reportOpening)}</b></div><div className="report-income-card"><span>Total Pemasukan</span><b>{money(reportIncome)}</b></div><div className="report-expense-card"><span>Total Pengeluaran</span><b>{money(reportExpense)}</b></div><div className="report-balance-card"><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div></div>
           <h3 className="report-section-title">Rincian Pemasukan</h3><div className="desktop-record-table">{renderTable(["Tanggal","Keterangan","Kategori","Jumlah"],reportCash.filter(x=>x.jenis_transaksi==="pemasukan").map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{x.keterangan||"—"}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td className="income-text">{money(x.nominal)}</td></tr>))}</div><div className="report-mobile-list">{reportCash.filter(x=>x.jenis_transaksi==="pemasukan").length===0?<p className="muted small">Tidak ada pemasukan pada periode ini.</p>:reportCash.filter(x=>x.jenis_transaksi==="pemasukan").map(x=><article className="report-mobile-row" key={x.id}><div><b>{x.keterangan||"Pemasukan"}</b><small>{dateID(x.tanggal_transaksi)} · {categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</small></div><strong className="income-text">{money(x.nominal)}</strong></article>)}</div>
           <h3 className="report-section-title">Rincian Pengeluaran</h3><div className="desktop-record-table">{renderTable(["Tanggal","Keterangan","Kategori","Jumlah"],reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{x.keterangan||"—"}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td className="negative">{money(x.nominal)}</td></tr>))}</div><div className="report-mobile-list">{reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").length===0?<p className="muted small">Tidak ada pengeluaran pada periode ini.</p>:reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").map(x=><article className="report-mobile-row" key={x.id}><div><b>{x.keterangan||"Pengeluaran"}</b><small>{dateID(x.tanggal_transaksi)} · {categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</small></div><strong className="negative">{money(x.nominal)}</strong></article>)}</div>
-          <div className="report-recap"><h3>Rekapitulasi Keuangan</h3><div><span>Saldo Awal</span><b>{money(opening)}</b></div><div><span>Total Pemasukan</span><b className="income-text">{money(reportIncome)}</b></div><div><span>Total Pengeluaran</span><b className="negative">{money(reportExpense)}</b></div><div className="report-final-balance"><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div></div>
+          <div className="report-recap"><h3>Rekapitulasi Keuangan</h3><div><span>Saldo Awal</span><b>{money(reportOpening)}</b></div><div><span>Total Pemasukan</span><b className="income-text">{money(reportIncome)}</b></div><div><span>Total Pengeluaran</span><b className="negative">{money(reportExpense)}</b></div><div className="report-final-balance"><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div></div>
           <p className="report-note">Saldo akhir merupakan saldo awal ditambah total pemasukan dan dikurangi total pengeluaran. Seluruh rincian diambil dari Buku Kas dengan status transaksi tercatat.</p>
           <div className="report-signatures"><div><span>Mengetahui,</span><b>Ketua RT {settings?.nomor_rt||"02"}</b><i>{officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________"}</i></div><div><span>Bendahara,</span><b>RT {settings?.nomor_rt||"02"} / RW {settings?.nomor_rw||"03"}</b><i>{officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________"}</i></div></div>
           <p className="muted small no-print report-source-note">Data laporan ditarik langsung dari Supabase. Nilai saldo akhir mengikuti akumulasi transaksi tercatat hingga periode yang dipilih.</p></section>}
