@@ -1400,3 +1400,88 @@ td small.cell-sub{font-size:11px}
  .receipt-bill-status{font-size:10px!important;padding:5px 7px}
  .receipt-modal-sheet .receipt-total b{font-size:22px}
 }
+
+
+/* Login responsive redesign — blue gradient on every viewport */
+.login-shell{
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px;padding:34px 24px;
+  background:linear-gradient(132deg,#0c3476 0%,#1256b8 43%,#2385ed 76%,#8fc4ff 100%);
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.login-shell:before,.login-shell:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+  filter:blur(1px);transform:rotate(-24deg);
+}
+.login-shell:before{width:75vw;height:42vw;min-height:300px;left:-25vw;top:-23vw;background:linear-gradient(110deg,#ffffff22,#ffffff00 72%)}
+.login-shell:after{width:80vw;height:44vw;min-height:320px;right:-34vw;bottom:-27vw;background:linear-gradient(110deg,#5bb4ff33,#ffffff00 70%)}
+.login-layout{
+  width:min(100%,1080px);display:grid;grid-template-columns:.88fr 1.12fr;
+  align-items:stretch;background:#fff;border:1px solid #ffffff80;border-radius:26px;
+  overflow:hidden;box-shadow:0 26px 80px rgba(4,24,65,.24);
+}
+.login-info-panel{
+  display:flex;flex-direction:column;justify-content:center;min-width:0;
+  padding:clamp(30px,4vw,54px);color:#fff;
+  background:linear-gradient(155deg,#082b68 0%,#104da8 62%,#0878d8 100%);
+  position:relative;overflow:hidden;
+}
+.login-info-panel:after{content:"";position:absolute;width:380px;height:220px;right:-180px;bottom:-120px;border-radius:50%;background:#35a4ff35;transform:rotate(-25deg)}
+.login-info-brand,.login-info-features,.login-info-location{position:relative;z-index:1}
+.login-info-mark{background:linear-gradient(145deg,#168aff,#1556c9);color:#fff;box-shadow:0 10px 25px #001b4d40}
+.login-info-panel .eyebrow{color:#b8d5ff;margin:26px 0 14px}
+.login-info-panel h1{font:800 clamp(30px,3.2vw,42px)/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.4px;color:#fff;margin:0}
+.login-info-panel h1 span{color:#7ec4ff}
+.login-info-description{font-size:16px;line-height:1.55;color:#e2efff;margin:17px 0 26px;max-width:290px}
+.login-info-features{display:grid;gap:17px;padding:22px 0;border-top:1px solid #ffffff40;border-bottom:1px solid #ffffff40}
+.login-info-features>div{display:flex;align-items:center;gap:12px;color:#f2f7ff;font-size:14px;font-weight:600}
+.login-info-features svg{color:#a8d5ff;flex:none}
+.login-info-location{font-size:12px;line-height:1.65;color:#d4e7ff;margin:22px 0 0}
+.login-card{
+  width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;
+  padding:clamp(34px,5vw,64px);display:flex;flex-direction:column;justify-content:center;
+}
+.login-mobile-brand{display:none}
+.login-card .login-divider{margin:0 0 27px}
+.login-card h2{font:800 28px/1.25 'Plus Jakarta Sans',sans-serif;color:#19365f;margin:0 0 8px}
+.login-card>.muted{font-size:14px;color:#6f8096}
+.login-form{gap:10px;margin-top:28px}
+.login-form label{font-size:13px;color:#344b68;margin-top:8px}
+.login-form input{height:54px;border:1px solid #d7e3f3;border-radius:12px;padding:0 15px;font-size:15px;color:#203b60}
+.login-form input::placeholder{color:#9aa8ba}
+.login-form input:focus{border-color:#2878e5;box-shadow:0 0 0 4px #2878e51a}
+.login-form .primary-button{height:54px;border-radius:12px;background:linear-gradient(110deg,#1768d5,#124fb4);font-size:15px;font-weight:800;box-shadow:0 8px 18px #1459bd26}
+.login-form .primary-button:hover{background:linear-gradient(110deg,#1059c1,#0e429b)}
+.login-foot{font-size:12px;color:#8292a8;margin:25px 0 0;text-align:center;line-height:1.5}
+.login-copyright{width:100%;text-align:center;color:#fff;font-size:12px;font-weight:600;letter-spacing:.1px;text-shadow:0 1px 4px #082b6850;margin:0}
+@media(max-width:760px){
+  .login-shell{justify-content:flex-start;gap:18px;padding:30px 16px 24px}
+  .login-layout{width:min(100%,520px);display:block;border-radius:24px}
+  .login-info-panel{display:none}
+  .login-card{padding:28px 24px 25px;border-radius:24px}
+  .login-mobile-brand{display:block}
+  .login-mobile-brand .brand-mark{width:54px;height:54px;margin-bottom:20px;border-radius:15px;background:linear-gradient(145deg,#287cf0,#1455c4);color:#fff;box-shadow:0 10px 22px #1d61c52a}
+  .login-mobile-brand .eyebrow{font-size:11px;letter-spacing:1.35px;color:#7c8da4;margin:0 0 13px}
+  .login-mobile-brand h1{font:800 clamp(28px,8vw,34px)/1.16 'Plus Jakarta Sans',sans-serif;letter-spacing:-1.1px;color:#19365f;margin:0 0 15px}
+  .login-mobile-brand h1 span{color:#2874df}
+  .login-mobile-brand .muted{font-size:13px;line-height:1.55;color:#718198}
+  .login-card .login-divider{margin:23px 0 22px}
+  .login-card h2{font-size:24px}
+  .login-card>.muted{font-size:13px}
+  .login-form{margin-top:23px;gap:9px}
+  .login-form input{height:51px;font-size:15px}
+  .login-form .primary-button{height:53px;font-size:15px;margin-top:10px}
+  .login-foot{font-size:11px;margin-top:22px}
+  .login-copyright{font-size:11px;line-height:1.5;padding:0 8px}
+}
+@media(max-width:380px){
+  .login-shell{padding:20px 12px 18px;gap:14px}
+  .login-card{padding:24px 19px 22px}
+  .login-mobile-brand h1{font-size:28px}
+  .login-card h2{font-size:22px}
+  .login-copyright{font-size:10px}
+}
+@media(min-width:761px) and (max-height:760px){
+  .login-shell{padding-top:20px;padding-bottom:20px}
+  .login-info-panel,.login-card{padding-top:30px;padding-bottom:30px}
+}
