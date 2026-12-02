@@ -587,6 +587,15 @@ function App() {
         <footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
     </main>
+    <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
+      {[
+        ["Dashboard",LayoutDashboard,"Home"],
+        ["Data Keluarga",Users,"Keluarga"],
+        ["Iuran & Tagihan",FileText,"Iuran"],
+        ["Pembayaran",Wallet,"Bayar"]
+      ].map(([target,Icon,label]:any)=><button key={target} className={active===target?"active":""} onClick={()=>{setActive(target);setSearch("");setSidebarOpen(false);}}><Icon size={19}/><span>{label}</span></button>)}
+      <button className={sidebarOpen||!["Dashboard","Data Keluarga","Iuran & Tagihan","Pembayaran"].includes(active)?"active":""} onClick={()=>setSidebarOpen(true)}><Menu size={19}/><span>Lainnya</span></button>
+    </nav>
   </div>;
 }
 export default App;
