@@ -592,3 +592,8 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 .settings-accordion-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#eaf1ff;color:#1f5fbd}
 .settings-accordion-chevron{margin-left:auto}
 @media(max-width:600px){.settings-accordion-icon{width:36px;height:36px;border-radius:11px}}
+
+
+/* Period status: published is clearly green; draft is amber */
+.status-pill.status-published{background:#e7f7ed!important;color:#167343!important;border:1px solid #b9e7c9;font-weight:800}
+.status-pill.status-draft{background:#fff6df!important;color:#946200!important;border:1px solid #f2dda0;font-weight:800}
