@@ -209,11 +209,17 @@ function App() {
   const incomeByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pemasukan"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
   const expenseByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pengeluaran"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
   const donutStyle=(items:{name:string;value:number}[])=>{const colors=["#2563eb","#4f8df7","#7cb4ff","#9bc8ff","#b9dcff","#d4e8ff"];let cursor=0;const parts=items.map((x,i)=>{const start=cursor;cursor+=x.value;return colors[i%colors.length]+" "+(start/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"% "+(cursor/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"%";});return {background:parts.length?"conic-gradient("+parts.join(",")+")":"#eaf0f7"};};
+  const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const remainingForBill = (b:Bill) => Math.max(0,Number(b.nominal_tagihan)-(paidByBill[b.id]||0));
+  const overdueBills = bills.filter(b=>remainingForBill(b)>0&&Boolean(b.tanggal_jatuh_tempo)&&b.tanggal_jatuh_tempo!<jakartaToday);
   const billSummary = {
     total: bills.length,
-    paid: bills.filter(b=>(paidByBill[b.id]||0)>=Number(b.nominal_tagihan)).length,
-    partial: bills.filter(b=>(paidByBill[b.id]||0)>0&&(paidByBill[b.id]||0)<Number(b.nominal_tagihan)).length,
-    unpaid: bills.filter(b=>(paidByBill[b.id]||0)<=0).length
+    paid: bills.filter(b=>remainingForBill(b)===0).length,
+    partial: bills.filter(b=>(paidByBill[b.id]||0)>0&&remainingForBill(b)>0).length,
+    unpaid: bills.filter(b=>(paidByBill[b.id]||0)<=0).length,
+    remaining: bills.reduce((n,b)=>n+remainingForBill(b),0),
+    overdueAmount: overdueBills.reduce((n,b)=>n+remainingForBill(b),0),
+    overdueCount: overdueBills.length
   };
 
 
@@ -520,6 +526,8 @@ function App() {
           <article className="billing-summary-card"><span>Lunas</span><strong>{billSummary.paid}</strong><small>Sudah dibayar penuh</small></article>
           <article className="billing-summary-card"><span>Bayar Sebagian</span><strong>{billSummary.partial}</strong><small>Masih memiliki sisa tagihan</small></article>
           <article className="billing-summary-card"><span>Belum Bayar</span><strong>{billSummary.unpaid}</strong><small>Belum ada pembayaran tercatat</small></article>
+          <article className="billing-summary-card"><span>Total Sisa Tagihan</span><strong>{money(billSummary.remaining)}</strong><small>Sisa kewajiban seluruh tagihan</small></article>
+          <article className="billing-summary-card billing-summary-overdue"><span>Tunggakan Jatuh Tempo</span><strong>{money(billSummary.overdueAmount)}</strong><small>{billSummary.overdueCount} tagihan melewati tanggal jatuh tempo</small></article>
         </section><section className="panel"><div className="panel-heading"><div><h3>Periode Iuran</h3><p>Draft, diterbitkan, dan periode ditutup</p></div>{role&&<button className="primary-small" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={15}/> Buat Periode</button>}</div>
           {showPeriodForm&&<form className="data-form" onSubmit={createPeriod}>
             <label>Jenis Iuran<select required value={periodForm.jenis_iuran_id} onChange={e=>setPeriodForm({...periodForm,jenis_iuran_id:e.target.value})}><option value="">Pilih jenis iuran</option>{types.map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
