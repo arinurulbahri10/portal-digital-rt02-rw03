@@ -558,3 +558,31 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 .mobile-bottom-nav button{color:#657b99}
 .mobile-bottom-nav button.active{color:#155fc9;background:#e5efff}
 .period-pill{border-color:#cbdcf3;color:#245fae;background:#f7faff}
+
+
+/* Settings page: compact, tappable accordion sections */
+.settings-accordion{padding:0;overflow:hidden}
+.settings-accordion-head{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;padding:17px 19px;cursor:pointer;list-style:none}
+.settings-accordion-head::-webkit-details-marker{display:none}
+.settings-accordion-head::marker{content:""}
+.settings-accordion-head>div{min-width:0}
+.settings-accordion-head h3{font:750 14px 'Plus Jakarta Sans',sans-serif;color:#233957;margin:0 0 5px}
+.settings-accordion-head p{font-size:11px;color:#71839d;line-height:1.45;margin:0}
+.settings-accordion-chevron{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:#eaf1ff;color:#1f5fbd;font-size:19px;font-weight:700;transition:transform .18s ease,background .18s ease}
+.settings-accordion[open] .settings-accordion-chevron{transform:rotate(180deg);background:#dce9ff}
+.settings-accordion[open]>.settings-accordion-head{border-bottom:1px solid #e3ebf6;background:#fbfdff}
+.settings-accordion>.data-form,.settings-accordion>.report-grid,.settings-accordion>.table-wrap,
+.settings-accordion>.desktop-record-table,.settings-accordion>.mobile-record-list,
+.settings-accordion>.cash-filter-toolbar,.settings-accordion>.settings-accordion-content{margin:16px 19px 19px}
+.settings-accordion-content>.data-form{margin:0}
+.settings-inline-action{display:flex;justify-content:flex-end;margin-bottom:12px}
+.settings-accordion .report-grid{margin-top:16px}
+.settings-accordion summary:focus-visible{outline:3px solid #8bb8ff;outline-offset:-3px}
+@media(max-width:600px){
+ .settings-accordion-head{min-height:72px;padding:15px}
+ .settings-accordion-head h3{font-size:13px}
+ .settings-accordion-head p{font-size:10px}
+ .settings-accordion>.data-form,.settings-accordion>.report-grid,.settings-accordion>.table-wrap,
+ .settings-accordion>.desktop-record-table,.settings-accordion>.mobile-record-list,
+ .settings-accordion>.cash-filter-toolbar,.settings-accordion>.settings-accordion-content{margin:13px 14px 15px}
+}
