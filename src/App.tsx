@@ -475,9 +475,9 @@ function App() {
       ctx.fillStyle="#eaf5ee";ctx.fillRect(630,285,150,54);
       ctx.fillStyle="#287447";ctx.font="bold 18px Arial";ctx.fillText("TERCATAT",646,320);
       ctx.strokeStyle="#e4eaf0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(95,395);ctx.lineTo(805,395);ctx.stroke();
-      const rows=[["Tanggal",dateID(receipt.date)],["Nama Kepala Keluarga",receipt.family],["Kode KK",receipt.code],["Periode Iuran",receipt.period],["Metode Pembayaran",receipt.method.toUpperCase()],["Status Tagihan",receipt.billStatus],["Sisa Tagihan",money(receipt.remaining)]];
+      const rows=[["▣","Tanggal",dateID(receipt.date)],["●","Nama Kepala Keluarga",receipt.family],["#","Kode KK",receipt.code],["▦","Periode Iuran",receipt.period],["▤","Metode Pembayaran",receipt.method.toUpperCase()],["✓","Status Tagihan",receipt.billStatus],["−","Sisa Tagihan",money(receipt.remaining)]];
       let y=430;
-      for(const [label,value] of rows){ctx.fillStyle="#8290a0";ctx.font="16px Arial";ctx.fillText(label,100,y);ctx.fillStyle="#34465a";ctx.font="bold 18px Arial";ctx.fillText(value,390,y);y+=58;}
+      for(const [symbol,label,value] of rows){ctx.fillStyle="#eaf2ff";ctx.beginPath();ctx.arc(112,y-6,17,0,Math.PI*2);ctx.fill();ctx.fillStyle="#2166ce";ctx.font="bold 18px Arial";ctx.fillText(symbol,103,y);ctx.fillStyle="#8290a0";ctx.font="16px Arial";ctx.fillText(label,145,y);ctx.fillStyle="#34465a";ctx.font="bold 18px Arial";ctx.fillText(value,440,y);y+=58;}
       ctx.fillStyle="#f4f7fa";ctx.fillRect(90,850,720,125);
       ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("TOTAL DIBAYARKAN",120,900);
       ctx.fillStyle="#254b68";ctx.font="bold 38px Arial";ctx.fillText(money(receipt.amount),120,950);
