@@ -201,7 +201,7 @@
 
 
 /* Unified fintech redesign — responsive visual system */
-:root{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172b4d;background:#f4f7fc;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#172b4d;background:#f4f7fc;font-synthesis:none;text-rendering:optimizeLegibility}
 body{background:#f4f7fc;color:#172b4d}
 button,input,select,textarea{font:inherit}
 .app-shell{background:#f4f7fc;min-height:100vh}
