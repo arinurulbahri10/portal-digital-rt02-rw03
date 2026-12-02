@@ -434,3 +434,48 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .billing-summary-card strong{font-size:21px}
   .billing-filter-toolbar{margin-top:4px}
 }
+
+
+/* Mobile refinement — payment workflow and cash ledger */
+@media(max-width:600px){
+  .data-form{background:#fff;border:1px solid #e7edf5;border-radius:16px;padding:15px;gap:14px;box-shadow:0 3px 12px rgba(30,64,115,.035)}
+  .data-form label{gap:7px;color:#536985;font-size:11px}
+  .data-form input,.data-form select{height:46px;border:1px solid #e2eaf4;border-radius:10px;padding:0 12px;background:#fbfdff;color:#263d5b;font-size:14px}
+  .data-form input:focus,.data-form select:focus{border-color:#78a8ed;box-shadow:0 0 0 3px rgba(59,130,246,.11)}
+  .data-form .form-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:3px}
+  .data-form .form-actions>*{width:100%;min-height:44px;border-radius:10px;font-size:12px}
+  .cash-filter-toolbar{grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+  .cash-filter-toolbar .search-box{grid-column:1/-1;height:43px;border-radius:10px;padding:0 12px}
+  .cash-filter-toolbar select{height:42px;border-radius:10px;padding:0 10px;font-size:11px;background:#fff}
+  .billing-filter-toolbar,.payment-history-filters{gap:8px}
+  .billing-filter-toolbar .search-box,.payment-history-filters .search-box{height:42px;border-radius:10px;padding:0 10px}
+  .billing-filter-toolbar select,.payment-history-filters select{height:42px;border-radius:10px;font-size:10px;padding:0 7px}
+  .mobile-record-list{gap:11px;margin-top:13px}
+  .mobile-record-card{padding:15px;border:1px solid #e5edf7;border-radius:15px;box-shadow:0 3px 12px rgba(30,64,115,.035)}
+  .mobile-record-head{align-items:center}
+  .mobile-record-head>b{font-size:12px;color:#263d5b}
+  .mobile-record-card>small{font-size:10px;color:#8a9bb1;line-height:1.5}
+  .mobile-record-description{font-size:11px;color:#536985;line-height:1.55}
+  .mobile-record-meta{border-color:#edf2f8;margin-top:12px;padding-top:12px}
+  .mobile-record-meta span{font-size:10px;color:#899bb2}
+  .mobile-record-meta b{font-size:12px;color:#344d6c}
+  .mobile-record-meta b.income-text{color:#32835e}
+  .mobile-record-meta b.negative{color:#c05c56}
+  .receipt-panel{border-radius:17px}
+  .receipt-panel .panel-heading{flex-direction:row;align-items:center}
+  .receipt-paid{padding:8px 11px;font-size:10px;white-space:nowrap}
+  .receipt-paper{border-radius:14px;border-color:#e4ecf7;box-shadow:0 5px 18px rgba(30,64,115,.06)}
+  .receipt-head{background:linear-gradient(135deg,#2e7cf0 0%,#174fb9 100%);padding:21px 17px}
+  .receipt-head b{font-size:14px;letter-spacing:.1px}
+  .receipt-head span{font-size:10px;letter-spacing:1px}
+  .receipt-head small{font-size:9px;line-height:1.5}
+  .receipt-meta{padding:19px 16px;gap:12px 9px}
+  .receipt-meta span{font-size:10px}
+  .receipt-meta b{font-size:10px;color:#344d6c}
+  .receipt-total{background:#f0f5fd;border:1px solid #e4edf9}
+  .receipt-total span{font-size:9px}
+  .receipt-total b{font-size:22px;color:#245db5}
+  .receipt-paper>p{line-height:1.65;color:#74859b}
+  .receipt-panel>.form-actions{gap:8px}
+  .receipt-panel>.form-actions>*{min-height:44px;border-radius:10px}
+}
