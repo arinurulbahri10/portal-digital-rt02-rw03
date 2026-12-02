@@ -502,3 +502,9 @@ body{font-feature-settings:"kern" 1,"liga" 1}
   letter-spacing:-.035em;
 }
 .stat-card strong,.finance-mini-stats b{letter-spacing:-.045em}
+
+/* Semantic finance colors: green for income/paid, red for expense/unpaid */
+.finance-income,.payment-paid{color:#238653!important;font-weight:700}
+.finance-expense,.payment-unpaid{color:#d04444!important;font-weight:700}
+.status-pill.payment-paid{background:#eaf7ef;color:#238653!important}
+.status-pill.payment-unpaid{background:#fff0f0;color:#c93636!important}
