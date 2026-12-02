@@ -1018,3 +1018,82 @@ td{color:#405774;border-bottom-color:#e3eaf4}
   .billing-filter-toolbar .search-box input{font-size:12px!important}
   .billing-filter-toolbar select{width:100%!important;min-height:43px!important;font-size:12px!important}
 }
+
+
+/* Compact invoice detail: structured content with persistent action footer */
+.billing-detail-compact{
+  display:flex;flex-direction:column;overflow:hidden;max-height:min(88vh,780px);
+  padding:14px 18px 0;gap:0;
+}
+.billing-detail-topbar{flex:none;padding-bottom:10px}
+.billing-detail-topbar h3{font-size:18px!important}
+.billing-detail-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 0 12px}
+.billing-detail-person-compact{margin:4px 0 10px;padding:9px 11px;gap:9px}
+.billing-detail-person-compact .billing-family-avatar{width:34px;height:34px;font-size:10px}
+.billing-detail-person-compact>div{flex:1}
+.billing-detail-person-compact .status-pill{flex:none;font-size:10px;white-space:nowrap}
+.billing-detail-total-blue{
+  display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;
+  margin:0 0 10px;padding:12px 14px;border:0;border-radius:13px;
+  background:linear-gradient(115deg,#1768d5 0%,#124fb5 100%);color:#fff;text-align:left;
+}
+.billing-detail-total-blue .billing-detail-icon{
+  display:grid;place-items:center;flex:none;width:42px;height:42px;
+  background:rgba(255,255,255,.16);color:#fff;border-radius:12px;
+}
+.billing-detail-total-blue>div{display:grid;gap:2px}
+.billing-detail-total-blue>div>small{font-size:10px;color:#e3efff}
+.billing-detail-total-blue strong{font-size:25px;line-height:1.15;font-weight:850;color:#fff}
+.billing-detail-rows-compact{margin:0;padding:0 10px;border:1px solid #e3ebf6;border-radius:12px;background:#fff}
+.billing-detail-rows-compact>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf2f8}
+.billing-detail-rows-compact>div:last-child{border-bottom:0}
+.billing-detail-rows-compact>div>span{display:flex;align-items:center;gap:7px;color:#7186a4;font-size:11px}
+.billing-detail-rows-compact>div>span svg{flex:none;color:#6485b5}
+.billing-detail-rows-compact>div>b{font-size:11px;color:#29476c;text-align:right}
+.billing-detail-history-compact{margin-top:10px;padding:10px 12px}
+.billing-detail-history-compact h4{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:11px}
+.billing-detail-history-compact h4 svg{color:#6485b5}
+.billing-detail-history-compact .billing-detail-payment{padding:7px 0}
+.billing-detail-footer{
+  position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:none;
+  padding:10px 0 max(12px,env(safe-area-inset-bottom));border-top:1px solid #e8eef7;
+  background:#fff;
+}
+.billing-detail-footer button{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;
+  padding:10px 12px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:750;
+}
+.billing-detail-footer .billing-share-whatsapp{
+  border:1px solid #b8e6cc;background:#effaf3;color:#16834f;
+}
+.billing-detail-footer .cash-detail-done{
+  width:100%;border:1px solid #1d62c8;background:#2168ce;color:#fff;
+}
+@media(max-width:600px){
+  .billing-detail-backdrop{align-items:flex-end!important;padding:0!important}
+  .billing-detail-sheet.billing-detail-compact{
+    width:100%;max-height:min(90dvh,780px);height:auto;
+    padding:10px 16px 0;border-radius:22px 22px 0 0;
+  }
+  .billing-detail-topbar{padding-bottom:8px}
+  .billing-detail-topbar h3{font-size:16px!important;margin-top:2px!important}
+  .billing-detail-topbar span{font-size:10px}
+  .billing-detail-topbar .cash-detail-close{width:37px;height:37px}
+  .billing-detail-person-compact{margin:3px 0 8px;padding:8px 9px}
+  .billing-detail-person-compact b{font-size:11px}
+  .billing-detail-person-compact small{font-size:9px}
+  .billing-detail-person-compact .status-pill{font-size:9px;padding:5px 7px}
+  .billing-detail-total-blue{padding:10px 12px;margin-bottom:8px}
+  .billing-detail-total-blue .billing-detail-icon{width:36px;height:36px}
+  .billing-detail-total-blue strong{font-size:22px}
+  .billing-detail-rows-compact{padding:0 9px}
+  .billing-detail-rows-compact>div{padding:7px 0}
+  .billing-detail-rows-compact>div>span,.billing-detail-rows-compact>div>b{font-size:10px}
+  .billing-detail-history-compact{margin-top:8px;padding:9px 10px}
+  .billing-detail-history-compact h4{font-size:10px}
+  .billing-detail-payment b{font-size:10px}
+  .billing-detail-payment small{font-size:9px}
+  .billing-detail-payment strong{font-size:10px}
+  .billing-detail-footer{gap:8px;padding:9px 0 max(12px,env(safe-area-inset-bottom))}
+  .billing-detail-footer button{min-height:42px;padding:9px 8px;font-size:11px}
+}
