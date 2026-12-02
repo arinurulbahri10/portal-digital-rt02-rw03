@@ -1313,3 +1313,50 @@ td small.cell-sub{font-size:11px}
   .payment-confirm-header h3{font-size:18px}
   .payment-confirm-group{padding:10px 11px}
 }
+
+
+/* Payment receipt: dedicated modal, separated from the payment page flow */
+.receipt-modal-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(15,30,52,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.receipt-modal-sheet{width:min(100%,620px);max-height:min(88dvh,900px);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #dce7f6;border-radius:22px;padding:22px;box-shadow:0 24px 70px rgba(12,35,70,.24)}
+.receipt-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.receipt-modal-heading>div>span{display:block;color:#7186a3;font-size:12px;font-weight:600;margin-bottom:4px}
+.receipt-modal-heading h3{margin:0;color:#18345d;font-size:22px;font-weight:800;letter-spacing:-.45px}
+.receipt-modal-close{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #d9e5f5;border-radius:13px;background:#f8fbff;color:#58708f}
+.receipt-modal-status{display:flex;align-items:center;gap:11px;padding:12px 13px;margin-bottom:14px;background:#f5f9ff;border:1px solid #e0eaf8;border-radius:14px;min-width:0}
+.receipt-modal-status-icon{width:40px;height:40px;display:grid;place-items:center;flex:0 0 40px;border-radius:12px;background:#e5efff;color:#2166ce}
+.receipt-modal-status>div{display:grid;gap:3px;min-width:0;flex:1}
+.receipt-modal-status>div b{font-size:13px;color:#203c65;overflow-wrap:anywhere}
+.receipt-modal-status>div small{font-size:10px;color:#8294ad;overflow-wrap:anywhere}
+.receipt-modal-status .receipt-paid{font-size:10px;padding:7px 9px;letter-spacing:.2px;white-space:nowrap}
+.receipt-modal-sheet .receipt-paper{margin:0 auto;max-width:100%;box-shadow:none;border-color:#e5edf8}
+.receipt-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.receipt-modal-actions button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border:0;border-radius:12px;font-size:13px;font-weight:750}
+.receipt-download-action{background:#eaf2ff;color:#1d61c5}
+.receipt-whatsapp-action{background:#e8f7ee;color:#16834c}
+.mobile-record-compact-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.mobile-record-compact-meta span{font-size:11px;color:#71839a}
+.mobile-record-compact-meta b{font-size:13px;color:#1d3b66;font-weight:800;white-space:nowrap}
+.payment-receipt-actions{display:flex;justify-content:flex-end;margin-top:9px;padding-top:8px;border-top:1px solid #edf2f8}
+.payment-receipt-actions .text-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 10px;border-radius:9px;background:#eff5ff;color:#2166ce;font-size:11px;font-weight:750}
+@media(max-width:640px){
+ .receipt-modal-backdrop{align-items:flex-end;padding:0;background:rgba(15,30,52,.56)}
+ .receipt-modal-sheet{width:100%;max-height:91dvh;border-radius:23px 23px 0 0;padding:17px 16px calc(18px + env(safe-area-inset-bottom));border-bottom:0}
+ .receipt-modal-heading h3{font-size:20px}
+ .receipt-modal-status{gap:8px;padding:10px}
+ .receipt-modal-status-icon{width:36px;height:36px;flex-basis:36px}
+ .receipt-modal-status>div b{font-size:12px}
+ .receipt-modal-status>div small{font-size:9px}
+ .receipt-modal-status .receipt-paid{font-size:9px;padding:6px 7px}
+ .receipt-modal-sheet .receipt-paper{margin:0 auto}
+ .receipt-modal-sheet .receipt-head{padding:17px 15px}
+ .receipt-modal-sheet .receipt-meta{padding:15px;gap:9px 8px}
+ .receipt-modal-sheet .receipt-meta span,.receipt-modal-sheet .receipt-meta b{font-size:10px}
+ .receipt-modal-sheet .receipt-total{margin:0 14px;padding:12px}
+ .receipt-modal-sheet .receipt-total b{font-size:20px}
+ .receipt-modal-sheet .receipt-paper>p{padding:0 14px;margin-top:13px;font-size:10px}
+ .receipt-modal-actions{gap:8px}
+ .receipt-modal-actions button{min-height:44px;padding:9px 8px;font-size:12px}
+ .mobile-record-card{padding:12px 13px}
+ .payment-receipt-actions{margin-top:8px;padding-top:7px}
+ .payment-receipt-actions .text-button{min-height:32px;width:auto}
+}
