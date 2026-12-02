@@ -310,7 +310,7 @@ function App() {
     const row=(cells:string[],widths:number[],height=8,fill?:number[])=>{
       if(y+height>278){doc.addPage();y=18;}
       let x=margin;
-      if(fill){doc.setFillColor(...fill);doc.rect(margin,y,contentWidth,height,"F");}
+      if(fill){doc.setFillColor(fill[0],fill[1],fill[2]);doc.rect(margin,y,contentWidth,height,"F");}
       doc.setDrawColor(220,228,238);doc.setLineWidth(.2);doc.line(margin,y+height,margin+contentWidth,y+height);
       cells.forEach((value,i)=>{doc.setTextColor(45,59,78);doc.setFont("helvetica",i===0?"normal":"normal");doc.setFontSize(8);const lines=doc.splitTextToSize(String(value||"-"),widths[i]-3);doc.text(lines.slice(0,2),x+1.5,y+3.3);x+=widths[i];});
       y+=height;
@@ -326,7 +326,7 @@ function App() {
     doc.text("Tanggal cetak: "+printed,pageWidth/2,y,{align:"center"});y+=10;
     const summary=[["Saldo Awal",fmt(opening)],["Total Pemasukan",fmt(reportIncome)],["Total Pengeluaran",fmt(reportExpense)],["Saldo Akhir",fmt(reportClosing)]];
     const cardW=43.5;
-    summary.forEach((item,i)=>{const x=margin+i*(cardW+2);const color=i===1?green:i===2?red:navy;doc.setFillColor(247,249,252);doc.setDrawColor(220,228,238);doc.roundedRect(x,y,cardW,19,1.5,1.5,"FD");doc.setTextColor(muted[0],muted[1],muted[2]);doc.setFontSize(7);doc.text(item[0],x+3,y+6);doc.setTextColor(...color);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(item[1],x+3,y+13);});
+    summary.forEach((item,i)=>{const x=margin+i*(cardW+2);const color=i===1?green:i===2?red:navy;doc.setFillColor(247,249,252);doc.setDrawColor(220,228,238);doc.roundedRect(x,y,cardW,19,1.5,1.5,"FD");doc.setTextColor(muted[0],muted[1],muted[2]);doc.setFontSize(7);doc.text(item[0],x+3,y+6);doc.setTextColor(color[0],color[1],color[2]);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(item[1],x+3,y+13);});
     y+=26;
     const incomeRows=reportCash.filter(x=>x.jenis_transaksi==="pemasukan");
     const expenseRows=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran");
