@@ -597,3 +597,20 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 /* Period status: published is clearly green; draft is amber */
 .status-pill.status-published{background:#e7f7ed!important;color:#167343!important;border:1px solid #b9e7c9;font-weight:800}
 .status-pill.status-draft{background:#fff6df!important;color:#946200!important;border:1px solid #f2dda0;font-weight:800}
+
+
+/* Compact family directory cards — mobile */
+@media(max-width:600px){
+  .family-cards-mobile{gap:9px;margin-top:11px}
+  .family-card{padding:11px 12px;border-radius:14px;box-shadow:0 2px 9px rgba(30,64,115,.035)}
+  .family-card-top{gap:8px;align-items:center}
+  .family-card .family-code{padding:3px 7px;font-size:9px;line-height:1.35}
+  .family-card h4{font-size:13px;line-height:1.3;margin:3px 0 0}
+  .family-card .status-pill{padding:4px 8px;font-size:9px}
+  .family-card-details{gap:8px 10px;margin-top:9px;padding-top:9px}
+  .family-card-details>div{gap:3px}
+  .family-card-details small{font-size:9px;line-height:1.3}
+  .family-card-details b{font-size:10px;line-height:1.35}
+  .family-card-actions{gap:7px;margin-top:9px;padding-top:8px}
+  .family-card-actions .text-button{min-height:30px;padding:5px 8px;font-size:9px;border-radius:7px}
+}
