@@ -479,3 +479,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .receipt-panel>.form-actions{gap:8px}
   .receipt-panel>.form-actions>*{min-height:44px;border-radius:10px}
 }
+
+
+/* Receipt actions in each payment history record */
+.payment-receipt-actions{display:flex;justify-content:flex-end;border-top:1px solid #edf2f8;margin-top:11px;padding-top:9px}
+.payment-receipt-actions .text-button{min-height:34px;padding:7px 11px;border-radius:9px;background:#eff5ff;color:#2868c5;font-size:10px;font-weight:700}
+@media(max-width:600px){
+ .payment-receipt-actions{justify-content:stretch}
+ .payment-receipt-actions .text-button{width:100%;min-height:38px}
+}
