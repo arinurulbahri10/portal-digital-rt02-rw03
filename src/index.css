@@ -410,3 +410,27 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .finance-donut-panel,.finance-chart-panel,.finance-activity{padding:14px}
   .finance-chart-foot b{font-size:11px}
 }
+
+
+/* Mobile refinement — family directory and dues management */
+@media(max-width:600px){
+  .family-cards-mobile,.billing-cards-mobile{gap:12px;margin-top:14px}
+  .family-card,.billing-card{border:1px solid #e5edf7;border-radius:16px;padding:15px;background:#fff;box-shadow:0 3px 12px rgba(30,64,115,.035)}
+  .family-card-top,.billing-card-head{align-items:center}
+  .family-card h4{font-size:14px;line-height:1.4;color:#263d5b}
+  .family-card .family-code{display:inline-flex;color:#3975bd;background:#eff5ff;border-radius:6px;padding:4px 7px;font-size:9px}
+  .family-card-details,.billing-card-grid{gap:13px 12px;margin-top:13px;padding-top:13px;border-color:#edf2f8}
+  .family-card-details small,.billing-card-grid small{font-size:10px;color:#8b9bb0}
+  .family-card-details b,.billing-card-grid b{font-size:11px;line-height:1.45;color:#3f5572}
+  .family-card-actions{justify-content:flex-start;gap:8px;flex-wrap:wrap;border-color:#edf2f8;margin-top:13px;padding-top:11px}
+  .family-card-actions .text-button{min-height:34px;padding:7px 9px;border:1px solid #e7eef8;border-radius:8px;color:#316dc2;font-size:10px}
+  .family-card-actions .danger-text{color:#b45345;border-color:#f3e4e1}
+  .billing-card-head>div>b{font-size:13px;line-height:1.4;color:#263d5b}
+  .billing-card-head small{font-size:9px;color:#8b9bb0}
+  .billing-card-actions{justify-content:flex-start;border-color:#edf2f8;margin-top:12px;padding-top:10px}
+  .billing-card-actions .text-button{min-height:36px;padding:8px 11px;border-radius:9px;background:#eff5ff;color:#2868c5;font-size:10px;font-weight:700}
+  .billing-summary-grid{gap:9px;margin-bottom:12px}
+  .billing-summary-card{border-radius:14px;padding:13px}
+  .billing-summary-card strong{font-size:21px}
+  .billing-filter-toolbar{margin-top:4px}
+}
