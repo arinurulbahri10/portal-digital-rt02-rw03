@@ -1642,3 +1642,24 @@ td small.cell-sub{font-size:11px}
   .login-mobile-brand .muted{font-size:10px}
   .login-card{padding:16px 16px 15px}
 }
+
+
+/* Global sticky top header and simplified page title */
+.main-area{min-width:0}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-sizing:border-box;
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid #dfe7f2;
+  box-shadow:0 3px 12px rgba(25,55,95,.045);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.topbar-title{display:flex;align-items:center;min-width:0}
+.topbar-title h1{margin:0}
+@media(max-width:760px){
+  .topbar{z-index:30;height:68px}
+  .topbar-title h1{font-size:20px}
+}
