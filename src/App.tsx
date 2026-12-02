@@ -297,7 +297,7 @@ function App() {
   const reportIncome=reportCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0);
   const reportExpense=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
   const reportCumulativeCash=reportMonth==="semua"?cash.filter(x=>x.status_transaksi==="tercatat"):cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<=reportMonth);
-  const reportClosing=opening+reportCumulativeCash.filter(x=>x.jenis_transaksi==="pemasukan"||x.jenis_transaksi==="saldo_awal").reduce((n,x)=>n+Number(x.nominal),0)-reportCumulativeCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
+  const reportClosing=opening+reportCumulativeCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportCumulativeCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
   const exportReportPdf = async () => {
     const doc = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
     const pageWidth=210, margin=15, contentWidth=180;
