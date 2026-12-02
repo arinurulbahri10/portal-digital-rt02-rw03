@@ -136,3 +136,6 @@
 .exception-list-card{border-left:3px solid #d9e8ff}
 .exception-list-card .text-button{margin-top:8px}
 @media(max-width:600px){.exception-list-card{padding:12px}}
+
+
+@media(max-width:600px){.mobile-record-card .form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mobile-record-card .form-actions button{min-height:34px}}
