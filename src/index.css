@@ -820,3 +820,113 @@ td{color:#405774;border-bottom-color:#e3eaf4}
   .cash-detail-amount-block{padding:18px 8px 15px}
   .cash-detail-amount-block strong{font-size:25px}
 }
+
+
+/* Iuran & Tagihan — semantic, icon-led and compact mobile design */
+.billing-summary-card{display:flex;align-items:center;gap:11px;min-height:94px;padding:13px;border-radius:15px;box-shadow:0 2px 9px rgba(31,66,116,.035)}
+.billing-summary-icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#e8f1ff;color:#2168ce}
+.billing-summary-copy{display:grid;gap:2px;min-width:0}
+.billing-summary-copy span{font-size:11px;font-weight:750;color:#36506f}
+.billing-summary-copy strong{margin:1px 0;font-size:23px;line-height:1.15;color:#18365f;overflow-wrap:anywhere}
+.billing-summary-copy small{font-size:9px;line-height:1.35;color:#788ba5}
+.billing-summary-total{border-color:#d5e5ff;background:#f8fbff}
+.billing-summary-total .billing-summary-icon{background:#e5efff;color:#1765d1}
+.billing-summary-paid{border-color:#cdebd9;background:#f6fcf8}
+.billing-summary-paid .billing-summary-icon{background:#def6e8;color:#13834d}
+.billing-summary-paid .billing-summary-copy span,.billing-summary-paid .billing-summary-copy strong{color:#147b49}
+.billing-summary-partial{border-color:#f8dfb9;background:#fffaf2}
+.billing-summary-partial .billing-summary-icon{background:#fff0d6;color:#bd690b}
+.billing-summary-partial .billing-summary-copy span,.billing-summary-partial .billing-summary-copy strong{color:#a95c09}
+.billing-summary-unpaid{border-color:#f5d1d1;background:#fff8f8}
+.billing-summary-unpaid .billing-summary-icon,.billing-summary-overdue .billing-summary-icon{background:#ffe6e5;color:#cf3939}
+.billing-summary-unpaid .billing-summary-copy span,.billing-summary-unpaid .billing-summary-copy strong,.billing-summary-overdue .billing-summary-copy span,.billing-summary-overdue .billing-summary-copy strong{color:#bd3434}
+.billing-summary-remaining{border-color:#d5e5ff;background:#f7faff}
+.billing-summary-remaining .billing-summary-icon{background:#e5efff;color:#2168ce}
+.billing-summary-overdue{display:flex}
+.billing-section-heading{align-items:center;gap:12px}
+.billing-section-title{display:flex;align-items:center;gap:11px;min-width:0}
+.billing-section-icon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:13px;background:#eaf2ff;color:#2168ce}
+.billing-period-name{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
+.billing-period-name>div{display:grid;gap:4px;min-width:0}
+.billing-period-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:#eaf2ff;color:#2168ce}
+.billing-period-grid small{display:flex;align-items:center;gap:5px}
+.billing-period-grid small svg{color:#7188a8}
+.billing-period-card{border-color:#dbe7f6}
+.billing-action-issue,.billing-action-close{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.billing-action-issue{color:#1763c6}
+.billing-action-close{color:#1763c6}
+.billing-invoice-card{position:relative;cursor:pointer;transition:border-color .16s ease,box-shadow .16s ease}
+.billing-invoice-card:hover{border-color:#b9d2f5;box-shadow:0 5px 16px rgba(35,88,155,.08)}
+.billing-invoice-card:focus-visible{outline:3px solid #9bc2ff;outline-offset:2px}
+.billing-invoice-family{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;min-width:0}
+.billing-invoice-family>div{display:grid;gap:4px;min-width:0}
+.billing-family-avatar{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:50%;background:#e5f6ec;color:#16834f;font-size:11px;font-weight:800}
+.billing-invoice-family b{font-size:13px}
+.billing-invoice-family small{font-size:10px}
+.billing-invoice-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.billing-invoice-grid>div{min-width:0}
+.billing-invoice-open{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;color:#8195b1}
+.payment-partial{background:#fff2dc;color:#a85c09;border:1px solid #f7dfb8}
+.payment-paid-text{color:#16834f!important}
+.payment-unpaid-text{color:#c83f3f!important}
+.billing-detail-person{display:flex;align-items:center;gap:11px;margin:18px 0 8px;padding:12px;border:1px solid #e4edf8;border-radius:13px;background:#f8fbff}
+.billing-detail-person>div{display:grid;gap:4px;min-width:0}
+.billing-detail-person b{font-size:13px;color:#233e63}
+.billing-detail-person small{font-size:10px;color:#7b8da6}
+.billing-detail-total{display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 10px;border-bottom:1px solid #edf2f8}
+.billing-detail-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#eaf2ff;color:#2168ce}
+.billing-detail-total strong{font-size:26px;font-weight:850;color:#18365f}
+.billing-detail-total>small{font-size:10px;color:#7b8da6}
+.billing-detail-rows{margin-top:4px}
+.billing-detail-history{margin-top:16px;padding:13px;border:1px solid #e5edf7;border-radius:13px;background:#fbfdff}
+.billing-detail-history h4{margin:0 0 9px;font-size:12px;color:#29476c}
+.billing-detail-history>p{margin:0;font-size:11px;color:#8292a8}
+.billing-detail-payment{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #edf2f8}
+.billing-detail-payment>span{display:grid;gap:3px;min-width:0}
+.billing-detail-payment b{font-size:11px;color:#34506f}
+.billing-detail-payment small{font-size:9px;color:#8091a8}
+.billing-detail-payment strong{font-size:11px;color:#16834f;white-space:nowrap}
+@media(max-width:600px){
+  .billing-summary-grid{gap:8px;margin-bottom:11px}
+  .billing-summary-card{min-height:82px;padding:9px;border-radius:13px;gap:8px}
+  .billing-summary-icon{width:31px;height:31px;border-radius:10px}
+  .billing-summary-icon svg{width:17px;height:17px}
+  .billing-summary-copy{gap:2px}
+  .billing-summary-copy span{font-size:9px;line-height:1.3}
+  .billing-summary-copy strong{font-size:19px;line-height:1.1}
+  .billing-summary-copy small{font-size:8px;line-height:1.3}
+  .billing-section-heading{align-items:center;gap:8px}
+  .billing-section-title{gap:8px}
+  .billing-section-icon{width:33px;height:33px;border-radius:10px}
+  .billing-section-icon svg{width:17px;height:17px}
+  .billing-section-heading h3{font-size:14px}
+  .billing-section-heading p{font-size:10px}
+  .billing-section-heading .primary-small{min-height:36px;padding:8px 10px;font-size:10px;white-space:nowrap}
+  .billing-card{padding:12px;border-radius:14px}
+  .billing-period-name{gap:8px}
+  .billing-period-icon{width:31px;height:31px}
+  .billing-period-icon svg{width:16px;height:16px}
+  .billing-period-name>div>b{font-size:12px}
+  .billing-period-name>div>small{font-size:9px}
+  .billing-period-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 9px}
+  .billing-period-grid small{font-size:9px}
+  .billing-period-grid small svg{width:11px;height:11px}
+  .billing-period-grid b{font-size:10px}
+  .billing-card-actions{justify-content:flex-start;gap:7px}
+  .billing-card-actions .text-button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:7px 9px;font-size:9px}
+  .billing-invoice-card{padding:11px 28px 11px 11px}
+  .billing-invoice-family{gap:8px}
+  .billing-family-avatar{width:32px;height:32px;font-size:10px}
+  .billing-invoice-family b{font-size:11px}
+  .billing-invoice-family small{font-size:8px}
+  .billing-invoice-card .status-pill{font-size:8px;padding:4px 7px;white-space:nowrap}
+  .billing-invoice-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px;padding-top:10px}
+  .billing-invoice-grid small{font-size:8px}
+  .billing-invoice-grid b{font-size:9px;line-height:1.3}
+  .billing-invoice-open{right:7px;bottom:10px}
+  .billing-detail-backdrop{padding:0}
+  .billing-detail-sheet{max-height:86vh;padding:12px 16px max(18px,env(safe-area-inset-bottom))}
+  .billing-detail-total strong{font-size:24px}
+  .billing-detail-rows>div{padding:10px 0}
+  .billing-detail-rows>div span,.billing-detail-rows>div b{font-size:10px}
+}
