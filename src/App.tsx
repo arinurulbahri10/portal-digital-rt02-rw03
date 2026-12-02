@@ -301,7 +301,7 @@ function App() {
   const exportReportPdf = async () => {
     const doc = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
     const pageWidth=210, margin=15, contentWidth=180;
-    const navy=[23,43,77], blue=[37,99,235], muted=[91,105,125], green=[22,125,68], red=[185,54,54];
+    const navy=[0,0,0], blue=[0,0,0], muted=[0,0,0], green=[0,0,0], red=[0,0,0];
     const periodLabel=reportMonth==="semua"?"Seluruh Periode":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
     const printed=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
     const fmt=(n:number)=>money(n).replace(/\\u00a0/g," ");
