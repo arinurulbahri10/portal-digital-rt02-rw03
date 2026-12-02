@@ -428,7 +428,6 @@ function App() {
       ctx.fillStyle="#f3f6f9";ctx.fillRect(0,0,900,1200);
       ctx.fillStyle="#ffffff";ctx.fillRect(55,45,790,1110);
       ctx.fillStyle="#2563c7";ctx.fillRect(55,45,790,210);
-      ctx.fillStyle="#dce8f0";ctx.beginPath();ctx.arc(760,80,130,0,Math.PI*2);ctx.fill();
       ctx.fillStyle="#ffffff";ctx.font="bold 30px Arial";ctx.fillText("PORTAL DIGITAL RT 02 RW 03",95,110);
       ctx.font="20px Arial";ctx.fillText("BUKTI PEMBAYARAN IURAN",95,155);
       ctx.font="16px Arial";ctx.fillText("Kelurahan Pabuaran · Kecamatan Cibinong · Kabupaten Bogor",95,195);
