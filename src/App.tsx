@@ -222,7 +222,7 @@ function App() {
     const cleanName=profileNameDraft.trim();
     if(!cleanName){setNotice({type:"error",text:"Nama lengkap tidak boleh kosong."});return;}
     setProfileSaving(true);
-    const {data,error}=await supabase.auth.updateUser({data:{full_name:cleanName,name:cleanName,nama_lengkap:cleanName}});
+    const {error}=await supabase.auth.updateUser({data:{full_name:cleanName,name:cleanName,nama_lengkap:cleanName}});
     setProfileSaving(false);
     if(error){setNotice({type:"error",text:"Gagal menyimpan profil: "+error.message});return;}
     setAccountName(cleanName);
