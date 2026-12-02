@@ -1579,6 +1579,7 @@ td small.cell-sub{font-size:11px}
     min-height:100vh;
     min-height:100dvh;
     box-sizing:border-box;
+    justify-content:center;
     justify-content:safe center;
     gap:10px;
     padding:16px 12px;
