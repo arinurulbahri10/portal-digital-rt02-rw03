@@ -508,3 +508,9 @@ body{font-feature-settings:"kern" 1,"liga" 1}
 .finance-expense,.payment-unpaid{color:#d04444!important;font-weight:700}
 .status-pill.payment-paid{background:#eaf7ef;color:#238653!important}
 .status-pill.payment-unpaid{background:#fff0f0;color:#c93636!important}
+
+/* Dashboard recent activity: green income/down arrow, red expense/up arrow */
+.finance-activity-icon.income{background:#eaf7ef;color:#238653}
+.finance-activity-icon.expense{background:#fff0f0;color:#d04444}
+.finance-activity-row>strong.finance-income{color:#238653!important}
+.finance-activity-row>strong.finance-expense{color:#d04444!important}
