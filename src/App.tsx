@@ -31,6 +31,7 @@ const dateID = (v?: string | null) => v ? new Date(v + (v.length === 10 ? "T00:0
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
+  const [accountName,setAccountName]=useState("Pengurus");
   const [role, setRole] = useState<Role | null>(null);
   const [active, setActive] = useState("Dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -85,12 +86,21 @@ function App() {
 
   useEffect(() => {
     if (!supabase) { setSessionReady(true); return; }
+    const resolveAccountName=(user:any)=>{
+      const metadata=user?.user_metadata||{};
+      const name=metadata.full_name||metadata.name||metadata.nama_lengkap||metadata.display_name;
+      const emailName=user?.email?.split("@")[0]?.replace(/[._-]+/g," ");
+      const fallback=emailName?emailName.replace(/\b\w/g,(x:string)=>x.toUpperCase()):"Pengurus";
+      setAccountName(String(name||fallback));
+    };
     supabase.auth.getSession().then(({ data }) => {
       setSignedIn(Boolean(data.session));
+      resolveAccountName(data.session?.user);
       setSessionReady(true);
     });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setSignedIn(Boolean(session));
+      resolveAccountName(session?.user);
       if (!session) setRole(null);
     });
     return () => listener.subscription.unsubscribe();
@@ -203,7 +213,7 @@ function App() {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) setNotice({type:"error",text:error.message});
   }
-  async function signOut() { await supabase?.auth.signOut(); setPassword(""); setActive("Dashboard"); }
+  async function signOut() { await supabase?.auth.signOut(); setPassword(""); setAccountName("Pengurus"); setActive("Dashboard"); }
   const paidByBill = useMemo(() => payments.filter(x=>x.status_pembayaran==="tercatat").reduce((a,x)=>({...a,[x.tagihan_iuran_id]:(a[x.tagihan_iuran_id]||0)+Number(x.nominal_bayar)}),{} as Record<number,number>),[payments]);
   const totalIncome = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
   const totalExpense = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
@@ -546,7 +556,7 @@ function App() {
         <div className="topbar-right"><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div></header>
       <div className="content">
         {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
-        <div className="welcome-row"><div><h2>{active==="Dashboard"?"Selamat datang kembali 👋":active}</h2><p>Portal Digital RT 02 RW 03 · Kelurahan Pabuaran, Cibinong.</p></div><div className="period-pill">{loading?"Memuat data…":"Database tersinkron"}</div></div>
+        <div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div><div className="period-pill">{loading?"Memuat data…":"Database tersinkron"}</div></div>
 
         {active==="Dashboard"&&<>
           <div className="finance-mobile-dashboard">
