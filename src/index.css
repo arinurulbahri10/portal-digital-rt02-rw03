@@ -131,3 +131,8 @@
 .report-actions select{height:36px;min-width:150px;border:1px solid #e3eaf1;border-radius:8px;padding:0 10px;background:#fff;color:#526579;font:500 11px 'DM Sans',sans-serif}
 @media(max-width:600px){.report-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.report-actions select{width:100%;min-width:0}.report-actions button{width:100%;white-space:nowrap}}
 @media print{.report-actions{display:none!important}}
+
+
+.exception-list-card{border-left:3px solid #d9e8ff}
+.exception-list-card .text-button{margin-top:8px}
+@media(max-width:600px){.exception-list-card{padding:12px}}
