@@ -50,6 +50,7 @@ function App() {
   const [reportMonth,setReportMonth]=useState("semua");
   const [exceptionSearch,setExceptionSearch]=useState("");
   const [exceptionStatusFilter,setExceptionStatusFilter]=useState("semua");
+  const [adminSearch,setAdminSearch]=useState("");
   const [families, setFamilies] = useState<Family[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);
   const [bills, setBills] = useState<Bill[]>([]);
@@ -232,6 +233,7 @@ function App() {
     overdueAmount: overdueBills.reduce((n,b)=>n+remainingForBill(b),0),
     overdueCount: overdueBills.length
   };
+  const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
   const filteredExceptions=exceptions.filter(x=>{
     const family=families.find(f=>f.id_kk===x.id_kk);
     const query=exceptionSearch.trim().toLowerCase();
@@ -641,7 +643,9 @@ function App() {
               <label>Kata Sandi Awal<input required type="password" minLength={8} value={adminForm.password} onChange={e=>setAdminForm({...adminForm,password:e.target.value})} placeholder="Minimal 8 karakter"/></label>
               <div className="form-actions"><button className="primary-small" disabled={adminBusy}>{adminBusy?"Menyimpan…":"Buat Akun Admin"}</button></div>
             </form>
-            {renderTable(["Nama","Email","Peran","Tanggal Dibuat","Status","Aksi"],adminUsers.map(u=><tr key={u.id}><td>{u.nama||"—"}</td><td>{u.email||"—"}</td><td>{u.role==="tanpa_role"?"Belum diberi akses":u.role}</td><td>{u.created_at?dateID(u.created_at):"—"}</td><td><span className="status-pill">{u.aktif?"Aktif":"Nonaktif"}</span></td><td>{u.role==="admin"&&u.aktif?<><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Ubah sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></>:u.role==="admin"&&!u.aktif?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan</button>:<span className="muted small">{u.role==="tanpa_role"?"Tidak memiliki akses":"Dilindungi"}</span>}</td></tr>))}</section>}
+            <div className="cash-filter-toolbar"><div className="search-box"><Search size={15}/><input value={adminSearch} onChange={e=>setAdminSearch(e.target.value)} placeholder="Cari nama, email, atau peran akun"/></div><span className="muted small">{filteredAdminUsers.length} akun</span></div>
+            <div className="desktop-record-table">{renderTable(["Nama","Email","Peran","Tanggal Dibuat","Status","Aksi"],filteredAdminUsers.map(u=><tr key={u.id}><td>{u.nama||"—"}</td><td>{u.email||"—"}</td><td>{u.role==="tanpa_role"?"Belum diberi akses":u.role}</td><td>{u.created_at?dateID(u.created_at):"—"}</td><td><span className="status-pill">{u.aktif?"Aktif":"Nonaktif"}</span></td><td>{u.role==="admin"&&u.aktif?<><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Ubah sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></>:u.role==="admin"&&!u.aktif?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan</button>:<span className="muted small">{u.role==="tanpa_role"?"Tidak memiliki akses":"Dilindungi"}</span>}</td></tr>))}</div>
+            <div className="mobile-record-list">{filteredAdminUsers.length===0?<p className="muted small">Tidak ada akun yang cocok.</p>:filteredAdminUsers.map(u=><article className="mobile-record-card" key={u.id}><div className="mobile-record-head"><b>{u.nama||"Tanpa nama"}</b><span className="status-pill">{u.aktif?"Aktif":"Nonaktif"}</span></div><small>{u.email||"Email tidak tersedia"} · {u.role==="tanpa_role"?"Belum diberi akses":u.role}</small><div className="mobile-record-meta"><span>Dibuat</span><b>{u.created_at?dateID(u.created_at):"—"}</b></div>{u.role==="admin"&&u.aktif?<div className="form-actions"><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Ubah sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></div>:u.role==="admin"&&!u.aktif?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan</button>:<span className="muted small">{u.role==="tanpa_role"?"Tidak memiliki akses":"Akun dilindungi"}</span>}</article>)}</div></section>}
           {role==="super_admin"&&<section className="panel"><div className="panel-heading"><div><h3>Edit Identitas RT & Pengurus</h3><p>Perubahan disimpan melalui fungsi otorisasi Super Admin di Supabase.</p></div></div>
             <form className="data-form" onSubmit={saveSettings}>
               <label>Nomor RT<input required value={settingsForm.nomor_rt} onChange={e=>setSettingsForm({...settingsForm,nomor_rt:e.target.value})}/></label>
