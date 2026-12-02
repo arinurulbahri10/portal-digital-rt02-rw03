@@ -1585,3 +1585,60 @@ td small.cell-sub{font-size:11px}
     padding:16px 12px;
   }
 }
+
+
+/* Mobile login identity separated from the white sign-in card */
+@media(max-width:760px){
+  .login-shell{
+    justify-content:center;
+    justify-content:safe center;
+    gap:12px;
+    padding:16px 12px;
+  }
+  .login-mobile-brand{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:min(100%,480px);
+    box-sizing:border-box;
+    padding:19px 16px 17px;
+    border:1px solid #ffffff45;
+    border-radius:21px;
+    background:linear-gradient(145deg,#0b3476 0%,#1459b8 62%,#237fe0 100%);
+    box-shadow:0 12px 28px rgba(4,24,65,.18);
+    text-align:center;
+    color:#fff;
+  }
+  .login-mobile-brand .brand-mark{
+    width:42px;height:42px;margin:0 0 9px;
+    display:grid;place-items:center;border-radius:12px;
+    background:linear-gradient(145deg,#3292ff,#1760ce);
+    color:#fff;box-shadow:0 7px 17px rgba(0,20,65,.24);
+  }
+  .login-mobile-brand .eyebrow{
+    color:#d5e8ff;font-size:9px;letter-spacing:1.1px;
+    margin:0 0 6px;text-align:center;
+  }
+  .login-mobile-brand h1{
+    color:#fff;font-size:clamp(25px,6.8vw,29px);
+    line-height:1.08;letter-spacing:-.9px;
+    margin:0 0 7px;text-align:center;
+  }
+  .login-mobile-brand h1 span{color:#b9dcff}
+  .login-mobile-brand .muted{
+    color:#e3efff;font-size:11px;line-height:1.4;
+    margin:0;text-align:center;
+  }
+  .login-layout{width:min(100%,480px)}
+  .login-card{padding:18px 20px 17px}
+  .login-card .login-divider{display:none}
+}
+@media(max-width:390px){
+  .login-shell{gap:10px;padding:12px 10px}
+  .login-mobile-brand{padding:16px 13px 15px}
+  .login-mobile-brand .brand-mark{width:39px;height:39px;margin-bottom:7px}
+  .login-mobile-brand .eyebrow{font-size:8px;margin-bottom:5px}
+  .login-mobile-brand h1{font-size:24px;margin-bottom:6px}
+  .login-mobile-brand .muted{font-size:10px}
+  .login-card{padding:16px 16px 15px}
+}
