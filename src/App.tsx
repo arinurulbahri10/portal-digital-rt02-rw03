@@ -122,7 +122,7 @@ function App() {
       supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
       supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,target_penerima,status_periode").order("tanggal_mulai",{ascending:false}),
       supabase.from("tagihan_iuran").select("id,periode_iuran_id,id_kk,nominal_tagihan,tanggal_jatuh_tempo,status_tagihan").order("id",{ascending:false}),
-      supabase.from("transaksi_kas").select("id,kategori_id,jenis_transaksi,tanggal_transaksi,nominal,metode_pembayaran,keterangan,status_transaksi").order("tanggal_transaksi",{ascending:false}),
+      supabase.from("transaksi_kas").select("id,kategori_id,jenis_transaksi,tanggal_transaksi,nominal,metode_pembayaran,keterangan,status_transaksi").order("tanggal_transaksi",{ascending:false}).order("id",{ascending:false}),
       supabase.from("kategori_kas").select("id,kode_kategori,nama_kategori,jenis_transaksi,aktif").order("id"),
       supabase.from("pembayaran_iuran").select("id,tagihan_iuran_id,tanggal_bayar,nominal_bayar,metode_pembayaran,status_pembayaran,nomor_bukti,catatan").order("tanggal_bayar",{ascending:false}),
       supabase.from("pembayaran_iuran_batch_detail").select("id,pembayaran_batch_id,tagihan_iuran_id,nominal_bayar"),
