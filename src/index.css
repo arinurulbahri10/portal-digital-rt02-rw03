@@ -1485,3 +1485,52 @@ td small.cell-sub{font-size:11px}
   .login-shell{padding-top:20px;padding-bottom:20px}
   .login-info-panel,.login-card{padding-top:30px;padding-bottom:30px}
 }
+
+
+/* Login compact refinement: reduce first-screen scrolling on phones */
+@media(max-width:760px){
+  .login-shell{gap:12px;padding:16px 13px 14px}
+  .login-layout{width:min(100%,480px);border-radius:21px}
+  .login-card{padding:19px 20px 18px}
+  .login-mobile-brand .brand-mark{width:46px;height:46px;margin-bottom:12px;border-radius:13px}
+  .login-mobile-brand .brand-mark svg{width:23px;height:23px}
+  .login-mobile-brand .eyebrow{font-size:9px;letter-spacing:1.1px;margin-bottom:8px}
+  .login-mobile-brand h1{font-size:clamp(25px,7vw,30px);line-height:1.08;letter-spacing:-.9px;margin-bottom:9px}
+  .login-mobile-brand .muted{font-size:11px;line-height:1.4;margin:0}
+  .login-card .login-divider{margin:15px 0 15px}
+  .login-card h2{font-size:21px;line-height:1.2;margin-bottom:5px}
+  .login-card>.muted{font-size:11px;line-height:1.4;margin:0}
+  .login-form{margin-top:15px;gap:6px}
+  .login-form label{font-size:11px;margin-top:5px}
+  .login-form input{height:43px;padding:0 12px;font-size:13px;border-radius:10px}
+  .login-form .primary-button{height:46px;font-size:13px;border-radius:10px;margin-top:7px}
+  .login-foot{font-size:10px;line-height:1.35;margin:14px 0 0}
+  .login-copyright{font-size:10px;line-height:1.35;padding:0 6px}
+}
+@media(max-width:390px){
+  .login-shell{padding:12px 10px 11px;gap:10px}
+  .login-card{padding:17px 16px 16px}
+  .login-mobile-brand .brand-mark{width:42px;height:42px;margin-bottom:10px}
+  .login-mobile-brand .eyebrow{font-size:8px;margin-bottom:7px}
+  .login-mobile-brand h1{font-size:25px;margin-bottom:7px}
+  .login-mobile-brand .muted{font-size:10px}
+  .login-card .login-divider{margin:13px 0}
+  .login-card h2{font-size:20px}
+  .login-card>.muted{font-size:10px}
+  .login-form{margin-top:12px;gap:5px}
+  .login-form label{font-size:10px}
+  .login-form input{height:41px;font-size:12px}
+  .login-form .primary-button{height:44px;font-size:12px}
+  .login-foot{font-size:9px;margin-top:12px}
+  .login-copyright{font-size:9px}
+}
+@media(min-width:761px){
+  .login-shell{gap:13px;padding:20px 22px}
+  .login-layout{max-width:1000px}
+  .login-info-panel,.login-card{padding-top:clamp(25px,3vw,42px);padding-bottom:clamp(25px,3vw,42px)}
+  .login-info-features{gap:13px;padding:17px 0}
+  .login-info-description{margin:12px 0 19px}
+  .login-form{margin-top:21px}
+  .login-foot{margin-top:19px}
+  .login-copyright{font-size:11px}
+}
