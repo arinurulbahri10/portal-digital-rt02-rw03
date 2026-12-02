@@ -723,3 +723,62 @@ td{color:#405774;border-bottom-color:#e3eaf4}
   .cash-record-content .mobile-record-head b{font-size:10px}
   .cash-record-amount{grid-column:2;justify-self:start;font-size:12px;margin-top:-2px}
 }
+
+
+/* Buku Kas refinement — compact mobile spacing, search and ledger */
+.cash-export-button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.cash-search-row{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.cash-filter-toggle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;border:1px solid #d6e2f2;border-radius:11px;background:#fff;color:#31577f;cursor:pointer}
+.cash-filter-toggle.is-active{background:#edf4ff;border-color:#bfd5f5;color:#1763cc}
+.cash-filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.cash-filter-fields select{width:100%;min-width:0}
+@media(max-width:600px){
+  .cash-page-layout{gap:9px}
+  .cash-overview{gap:8px}
+  .cash-balance-feature{min-height:88px;padding:13px 15px;border-radius:14px;box-shadow:0 6px 16px rgba(29,99,205,.13)}
+  .cash-balance-copy{gap:3px}
+  .cash-balance-copy>span{font-size:10px}
+  .cash-balance-copy strong{font-size:25px;letter-spacing:-.7px}
+  .cash-balance-copy small{font-size:9px}
+  .cash-balance-icon{width:39px;height:39px;border-radius:11px}
+  .cash-balance-icon svg{width:24px;height:24px}
+  .cash-mini-stats{gap:6px}
+  .cash-mini-stat{gap:3px;padding:8px 8px;border-radius:11px}
+  .cash-mini-stat svg{width:23px;height:23px;margin-bottom:1px}
+  .cash-mini-stat span{font-size:8px}
+  .cash-mini-stat b{font-size:clamp(9px,2.6vw,12px);letter-spacing:-.2px}
+  .cash-add-trigger{min-height:42px;padding:9px 14px;border-radius:10px;font-size:11px;box-shadow:0 4px 11px rgba(29,99,205,.12)}
+  .cash-add-trigger svg{width:17px;height:17px}
+  .cash-ledger-panel{padding:12px;border-radius:15px}
+  .cash-ledger-panel .panel-heading{gap:7px;margin-bottom:9px}
+  .cash-ledger-panel .panel-heading h3{font-size:13px}
+  .cash-ledger-panel .panel-heading p{font-size:9px;margin-top:3px}
+  .cash-export-button{min-height:34px;padding:7px 9px!important;border-radius:9px;font-size:9px!important;white-space:nowrap}
+  .cash-export-button svg{width:12px;height:12px}
+  .cash-filter-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:9px 0 10px}
+  .cash-search-row{gap:7px}
+  .cash-filter-toolbar .search-box{display:flex;align-items:center;gap:7px;grid-column:auto;width:100%;height:41px;min-width:0;padding:0 10px;border-radius:10px}
+  .cash-filter-toolbar .search-box svg{width:15px;height:15px;flex:none}
+  .cash-filter-toolbar .search-box input{width:100%;min-width:0;height:100%;font-size:10px}
+  .cash-filter-toggle{width:41px;height:41px;border-radius:10px}
+  .cash-filter-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .cash-filter-fields select{height:37px;padding:0 8px;border-radius:9px;font-size:9px}
+  .cash-mobile-list{gap:7px}
+  .cash-mobile-card{grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;box-shadow:0 1px 5px rgba(31,61,105,.03)}
+  .cash-record-icon{width:31px;height:31px}
+  .cash-record-icon svg{width:16px;height:16px}
+  .cash-record-content .mobile-record-head{gap:5px}
+  .cash-record-content .mobile-record-head b{font-size:9px;line-height:1.25}
+  .cash-record-content small{margin-top:3px;font-size:8px;line-height:1.25}
+  .cash-record-content .mobile-record-description{margin-top:3px;font-size:9px;line-height:1.25}
+  .cash-record-amount{grid-column:auto;justify-self:end;margin-top:0;font-size:10px;align-self:center}
+  .cash-ledger-panel .status-pill{font-size:7px;padding:2px 5px}
+}
+@media(max-width:380px){
+  .cash-mini-stat{padding:7px 6px}
+  .cash-mini-stat span{font-size:7px}
+  .cash-mini-stat b{font-size:9px}
+  .cash-mobile-card{grid-template-columns:29px minmax(0,1fr);gap:7px}
+  .cash-record-icon{width:29px;height:29px}
+  .cash-record-amount{grid-column:2;justify-self:start;margin-top:2px;font-size:10px}
+}
