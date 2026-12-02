@@ -79,3 +79,14 @@
 .finance-category-list{display:grid;gap:8px}.finance-category-list>div{display:grid;grid-template-columns:8px minmax(0,1fr);gap:4px 7px;align-items:center}.finance-category-list>div b{grid-column:2;font-size:9px;color:#405774;overflow-wrap:anywhere}.finance-category-list>div span{font-size:9px;color:#8797aa;overflow-wrap:anywhere}.finance-category-list>small{font-size:9px;color:#97a4b3;line-height:1.5}
 .finance-activity{padding:14px}.finance-activity-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #f0f3f7}.finance-activity-row:last-child{border-bottom:0;padding-bottom:0}.finance-activity-icon{width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:#edf5ff;color:#3478e5;font-weight:800}.finance-activity-icon.expense{background:#f1f4f8;color:#71849c}.finance-activity-row>div{min-width:0;display:grid;gap:4px}.finance-activity-row>div b{font-size:10px;color:#425872;overflow-wrap:anywhere}.finance-activity-row>div small{font-size:9px;color:#97a4b3}.finance-activity-row>strong{font-size:10px;color:#397e63;text-align:right;white-space:nowrap}.finance-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.finance-shortcuts button{display:flex;justify-content:space-between;align-items:center;border:1px solid #e7edf5;background:#fff;border-radius:11px;padding:12px;color:#536b88;font-size:10px;font-weight:600;text-align:left}.finance-shortcuts button span{font-size:16px;color:#7da5d9}
 @media(max-width:600px){.finance-mobile-dashboard{display:block}.finance-desktop-dashboard{display:none}.finance-mobile-dashboard>.panel{box-shadow:0 3px 14px #243b5307}}
+
+
+/* Mobile bottom navigation */
+.mobile-bottom-nav{display:none}
+@media(max-width:600px){
+  .mobile-bottom-nav{position:fixed;z-index:8;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid #e7edf4;box-shadow:0 -8px 24px #20334b0b}
+  .mobile-bottom-nav button{min-width:0;min-height:48px;border:0;border-radius:11px;background:transparent;color:#8795a8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:700}
+  .mobile-bottom-nav button.active{color:#2563eb;background:#edf4ff}
+  .mobile-bottom-nav button svg{flex:none}
+  .content{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
