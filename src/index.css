@@ -1534,3 +1534,41 @@ td small.cell-sub{font-size:11px}
   .login-foot{margin-top:19px}
   .login-copyright{font-size:11px}
 }
+
+/* Final mobile login compact polish — CSS only */
+@media(max-width:760px){
+  .login-shell{gap:10px;padding:12px 12px 10px}
+  .login-layout{width:min(100%,480px);border-radius:21px}
+  .login-card{padding:17px 18px 16px}
+  .login-mobile-brand .brand-mark{width:42px;height:42px;margin-bottom:9px;border-radius:12px}
+  .login-mobile-brand .brand-mark svg{width:22px;height:22px}
+  .login-mobile-brand .eyebrow{font-size:8.5px;letter-spacing:1px;margin-bottom:6px}
+  .login-mobile-brand h1{font-size:clamp(25px,6.8vw,29px);line-height:1.08;letter-spacing:-.9px;margin-bottom:7px}
+  .login-mobile-brand .muted{font-size:11px;line-height:1.35;margin:0}
+  .login-card .login-divider{margin:12px 0}
+  .login-card h2{font-size:20px;line-height:1.2;margin-bottom:4px}
+  .login-card>.muted{font-size:11px;line-height:1.35;margin:0}
+  .login-form{margin-top:12px;gap:5px}
+  .login-form label{font-size:10.5px;margin-top:3px}
+  .login-form input{height:42px;padding:0 12px;font-size:13px;border-radius:10px}
+  .login-form .primary-button{height:45px;font-size:14px;border-radius:10px;margin-top:6px}
+  .login-foot{font-size:10px;line-height:1.35;margin:11px 0 0}
+  .login-copyright{font-size:10px;line-height:1.35;padding:0 6px}
+}
+@media(max-width:390px){
+  .login-shell{padding:10px 10px 9px;gap:9px}
+  .login-card{padding:16px 15px 15px}
+  .login-mobile-brand .brand-mark{width:40px;height:40px;margin-bottom:8px}
+  .login-mobile-brand .eyebrow{font-size:8px;margin-bottom:5px}
+  .login-mobile-brand h1{font-size:24px;margin-bottom:6px}
+  .login-mobile-brand .muted{font-size:10px}
+  .login-card .login-divider{margin:11px 0}
+  .login-card h2{font-size:19px}
+  .login-card>.muted{font-size:10px}
+  .login-form{margin-top:11px;gap:4px}
+  .login-form label{font-size:10px;margin-top:3px}
+  .login-form input{height:41px;font-size:12px}
+  .login-form .primary-button{height:44px;font-size:13px}
+  .login-foot{font-size:9px;margin-top:10px}
+  .login-copyright{font-size:9px}
+}
