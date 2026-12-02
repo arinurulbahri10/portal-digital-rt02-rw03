@@ -1722,3 +1722,77 @@ td small.cell-sub{font-size:11px}
   .sidebar .side-brand{padding:0 9px 30px}
 }
 
+
+
+/* Laporan keuangan: hierarki bersih, ringkas, dan siap dokumen */
+.report-document{background:#fff}
+.report-document .panel-heading{align-items:center}
+.report-document .official-letterhead{gap:14px;padding:18px 8px;border-bottom:2px solid #244d7b}
+.report-document .letterhead-mark{width:48px;height:48px;border:1.5px solid #244d7b;border-radius:10px;font-size:16px}
+.report-document .official-letterhead h2{font-size:14px;color:#172b4d;letter-spacing:.1px}
+.report-document .official-letterhead h3{font-size:10px;color:#405875}
+.report-document .official-letterhead p,.report-document .official-letterhead small{font-size:9px;color:#718096}
+.report-document .report-title{margin:20px 0 14px}
+.report-document .report-title h2{font-size:17px;letter-spacing:.5px;color:#172b4d}
+.report-document .report-title p{margin:0 0 3px;font-size:11px;color:#405875}
+.report-document .report-title small{font-size:9px;color:#8290a3}
+.report-document .report-summary-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0 22px}
+.report-document .report-summary-grid>div{padding:12px;border:1px solid #e4eaf2;border-radius:10px;background:#fafbfd}
+.report-document .report-summary-grid span{font-size:10px;color:#718096;margin-bottom:6px}
+.report-document .report-summary-grid b{font-size:13px;color:#172b4d}
+.report-document .report-summary-grid .report-income-card{background:#f3faf5;border-color:#d8ebdf}
+.report-document .report-summary-grid .report-income-card b{color:#167d44}
+.report-document .report-summary-grid .report-expense-card{background:#fff6f5;border-color:#f1dfdd}
+.report-document .report-summary-grid .report-expense-card b{color:#b93636}
+.report-document .report-summary-grid .report-balance-card{background:#f2f6fc;border-color:#d8e4f4}
+.report-document .report-section-title{font-size:12px;color:#172b4d;margin:20px 0 8px;padding-bottom:7px;border-bottom:1px solid #e8edf4}
+.report-document .table-wrap{margin-bottom:10px}
+.report-document .table-wrap th{background:#f0f4f9;color:#29486f}
+.report-document .table-wrap td,.report-document .table-wrap th{font-size:10px;padding:8px;border-color:#e8edf4}
+.report-mobile-list{display:none}
+.report-recap{max-width:480px;margin:20px 0 12px;padding:14px 16px;border:1px solid #e3eaf2;border-radius:11px}
+.report-recap h3{margin:0 0 10px;color:#172b4d;font-size:12px}
+.report-recap>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #edf1f6;font-size:11px;color:#53657c}
+.report-recap>div b{color:#263f61}
+.report-recap .report-final-balance{margin:5px -5px -4px;padding:10px 7px;border:0;border-radius:7px;background:#edf4ff;font-weight:800;color:#172b4d}
+.report-recap .report-final-balance b{font-size:13px;color:#174fae}
+.report-note{max-width:760px;margin:12px 0;color:#748398;font-size:10px;line-height:1.6}
+.report-document .report-signatures{margin:34px 20px 16px;gap:40px}
+.report-document .report-signatures>div{min-height:100px}
+.report-document .report-signatures i{margin-top:35px;padding-top:5px;border-top:1px solid #8795a8;font-size:11px}
+.report-pdf-button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.report-source-note{margin-top:14px}
+@media(max-width:760px){
+ .report-document .panel-heading{gap:10px}
+ .report-document .report-actions{grid-template-columns:1fr}
+ .report-document .report-actions select,.report-document .report-actions button{height:42px;min-height:42px;font-size:12px}
+ .report-document .official-letterhead{gap:10px;padding:14px 2px;align-items:flex-start}
+ .report-document .letterhead-mark{width:40px;height:40px;flex:0 0 40px;font-size:14px}
+ .report-document .official-letterhead h2{font-size:11px;line-height:1.4}
+ .report-document .official-letterhead h3{font-size:9px;line-height:1.5}
+ .report-document .official-letterhead p,.report-document .official-letterhead small{font-size:8px;line-height:1.5}
+ .report-document .report-title{margin:16px 0 12px}
+ .report-document .report-title h2{font-size:15px}
+ .report-document .report-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+ .report-document .report-summary-grid>div{padding:10px}
+ .report-document .report-summary-grid span{font-size:9px}
+ .report-document .report-summary-grid b{font-size:12px}
+ .report-document .desktop-record-table{display:none}
+ .report-mobile-list{display:grid;gap:0;border-top:1px solid #edf1f6}
+ .report-mobile-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #edf1f6}
+ .report-mobile-row>div{display:grid;gap:4px;min-width:0}
+ .report-mobile-row b{font-size:11px;color:#344b68;overflow-wrap:anywhere}
+ .report-mobile-row small{font-size:9px;color:#8290a3}
+ .report-mobile-row strong{font-size:11px;white-space:nowrap}
+ .report-recap{max-width:none;padding:12px}
+ .report-document .report-signatures{margin:28px 0 12px;gap:16px}
+ .report-document .report-signatures>div{font-size:9px;min-width:0}
+ .report-document .report-signatures i{font-size:9px;overflow-wrap:anywhere}
+}
+@media print{
+ .report-document .report-summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .report-document .report-summary-grid>div{padding:8px}
+ .report-mobile-list{display:none!important}
+ .report-document .desktop-record-table{display:block!important}
+ .report-document .report-signatures{break-inside:avoid}
+}
