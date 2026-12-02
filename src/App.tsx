@@ -299,124 +299,213 @@ function App() {
   const reportCumulativeCash=reportMonth==="semua"?cash.filter(x=>x.status_transaksi==="tercatat"):cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<=reportMonth);
   const reportClosing=opening+reportCumulativeCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportCumulativeCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
   const exportReportPdf = async () => {
-    const doc = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-    const pageWidth=210, pageHeight=297, margin=15, contentWidth=180;
-    const ink=[20,20,20], line=[175,180,188], pale=[245,246,248];
-    const periodLabel=reportMonth==="semua"?"Seluruh Periode":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
-    const printed=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
-    const fmt=(n:number)=>money(n).replace(/\u00a0/g," ");
-    let y=18;
-    const text=(value:string,x:number,yy:number,size=9,bold=false,align?:"left"|"center"|"right")=>{
-      doc.setTextColor(ink[0],ink[1],ink[2]);doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);
-      doc.text(value,x,yy,align?{align}:undefined);
+    const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    const pageWidth = 210, pageHeight = 297, margin = 14, contentWidth = 182;
+    const ink: [number, number, number] = [24, 32, 44];
+    const muted: [number, number, number] = [75, 85, 99];
+    const line: [number, number, number] = [185, 193, 204];
+    const pale: [number, number, number] = [241, 244, 248];
+    const rt = settings?.nomor_rt || "02";
+    const rw = settings?.nomor_rw || "03";
+    const periodLabel = reportMonth === "semua"
+      ? "Seluruh periode pencatatan"
+      : new Date(reportMonth + "-01T00:00:00").toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+    const printed = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" });
+    const dates = reportCash.map(x => x.tanggal_transaksi).filter(Boolean).sort();
+    const dateRange = dates.length
+      ? (dates[0] === dates[dates.length - 1] ? dateID(dates[0]) : dateID(dates[0]) + " s.d. " + dateID(dates[dates.length - 1]))
+      : "Tidak ada transaksi";
+    const fmt = (n: number) => money(n).replace(/\u00a0/g, " ");
+    let y = 16;
+
+    const setText = (value: string, x: number, yy: number, size = 8, bold = false, align?: "left" | "center" | "right") => {
+      doc.setTextColor(ink[0], ink[1], ink[2]);
+      doc.setFont("helvetica", bold ? "bold" : "normal");
+      doc.setFontSize(size);
+      doc.text(value, x, yy, align ? { align } : undefined);
     };
-    const newPage=()=>{doc.addPage();y=18;};
-    const ensure=(height:number)=>{if(y+height>pageHeight-22)newPage();};
-    const section=(label:string)=>{
-      ensure(12);doc.setFillColor(pale[0],pale[1],pale[2]);doc.rect(margin,y,contentWidth,8,"F");
-      doc.setDrawColor(line[0],line[1],line[2]);doc.rect(margin,y,contentWidth,8);
-      text(label.toUpperCase(),margin+3,y+5.4,9,true);y+=12;
+    const addPage = () => { doc.addPage(); y = 17; };
+    const ensure = (height: number) => {
+      if (y + height > pageHeight - 21) addPage();
     };
-    const summaryRow=(label:string,value:string,emphasis=false)=>{
-      ensure(8);doc.setDrawColor(line[0],line[1],line[2]);doc.line(margin,y+2,margin+contentWidth,y+2);
-      text(label,margin+2,y+7,9,emphasis);text(value,margin+contentWidth-2,y+7,9,true,"right");y+=8;
+    const section = (label: string) => {
+      ensure(12);
+      doc.setFillColor(pale[0], pale[1], pale[2]);
+      doc.rect(margin, y, contentWidth, 8, "F");
+      doc.setDrawColor(line[0], line[1], line[2]);
+      doc.rect(margin, y, contentWidth, 8);
+      setText(label.toUpperCase(), margin + 3, y + 5.4, 8.5, true);
+      y += 12;
     };
-    const drawTableHeader=(widths:number[])=>{
-      ensure(10);doc.setFillColor(pale[0],pale[1],pale[2]);doc.rect(margin,y,contentWidth,8,"F");
-      const heads=["No.","Tanggal","Uraian / Keterangan","Kategori","Jumlah"];let x=margin;
-      heads.forEach((h,i)=>{text(h,x+1.5,y+5.4,7.5,true);x+=widths[i];});y+=8;
+    const summaryRow = (label: string, value: string, emphasis = false) => {
+      ensure(8);
+      doc.setDrawColor(line[0], line[1], line[2]);
+      doc.line(margin, y + 2, margin + contentWidth, y + 2);
+      setText(label, margin + 2, y + 7, 8.5, emphasis);
+      setText(value, margin + contentWidth - 2, y + 7, 8.5, true, "right");
+      y += 8;
     };
-    const drawTransactionTable=(label:string,rows:Cash[],total:number)=>{
-      section(label);
-      const widths=[10,24,66,42,38];
-      drawTableHeader(widths);
-      const data=rows.length?rows.map((item,index)=>[
-        String(index+1),dateID(item.tanggal_transaksi),item.keterangan||"—",
-        categories.find(c=>c.id===item.kategori_id)?.nama_kategori||"—",fmt(Number(item.nominal))
-      ]):[["—","—","Tidak ada transaksi pada periode ini","—","—"]];
-      data.forEach((cells)=>{
-        const wrapped=cells.map((cell,i)=>doc.splitTextToSize(String(cell),widths[i]-3));
-        const lines=Math.max(1,...wrapped.map(a=>Math.min(a.length,3)));
-        const height=Math.max(8,lines*4+3);ensure(height);
-        let x=margin;
-        wrapped.forEach((parts,i)=>{
-          text(parts.slice(0,3).join("\n"),x+1.5,y+4.2,7.5,false);
-          x+=widths[i];
-        });
-        doc.setDrawColor(line[0],line[1],line[2]);doc.line(margin,y+height,margin+contentWidth,y+height);y+=height;
+
+    // Kop surat dan identitas dokumen hanya pada halaman pertama.
+    setText("RUKUN TETANGGA " + rt + " / RUKUN WARGA " + rw, margin, y, 12, true); y += 6;
+    setText("KELURAHAN " + (settings?.nama_kelurahan || "Pabuaran") + " · KECAMATAN " + (settings?.nama_kecamatan || "Cibinong"), margin, y, 8.5); y += 5;
+    setText("KABUPATEN/KOTA " + (settings?.nama_kabupaten_kota || "Bogor") + " · PROVINSI " + (settings?.nama_provinsi || "Jawa Barat"), margin, y, 8.5); y += 5;
+    setText("Alamat Sekretariat: " + (settings?.alamat_sekretariat || "Sekretariat RT " + rt + " / RW " + rw), margin, y, 8); y += 5;
+    doc.setDrawColor(ink[0], ink[1], ink[2]); doc.setLineWidth(0.65);
+    doc.line(margin, y, pageWidth - margin, y); y += 9;
+
+    setText("LAPORAN PERTANGGUNGJAWABAN KEUANGAN", pageWidth / 2, y, 13, true, "center"); y += 6;
+    setText("RT " + rt + " / RW " + rw, pageWidth / 2, y, 9, true, "center"); y += 5;
+    setText("Periode: " + periodLabel, pageWidth / 2, y, 8.5, false, "center"); y += 4.5;
+    setText("Rentang transaksi: " + dateRange, pageWidth / 2, y, 7.5, false, "center"); y += 4.5;
+    setText("Tanggal cetak: " + printed, pageWidth / 2, y, 7.5, false, "center"); y += 9;
+
+    section("I. Ringkasan Posisi Kas");
+    summaryRow("Saldo awal", fmt(opening));
+    summaryRow("Total penerimaan kas", fmt(reportIncome));
+    summaryRow("Total pengeluaran kas", fmt(reportExpense));
+    summaryRow("Saldo akhir", fmt(reportClosing), true);
+    y += 5;
+
+    const widths = [10, 22, 65, 35, 22, 28];
+    const headers = ["No.", "Tanggal", "Uraian / Keterangan", "Kategori", "Metode", "Jumlah"];
+    const drawTableHeader = (continued = false) => {
+      doc.setFillColor(pale[0], pale[1], pale[2]);
+      doc.rect(margin, y, contentWidth, 8, "F");
+      doc.setDrawColor(line[0], line[1], line[2]);
+      doc.rect(margin, y, contentWidth, 8);
+      let x = margin;
+      headers.forEach((label, i) => {
+        setText(label, x + 1.3, y + 5.3, 7.1, true);
+        x += widths[i];
       });
-      ensure(10);doc.setFillColor(pale[0],pale[1],pale[2]);doc.rect(margin,y,contentWidth,8,"F");
-      text("JUMLAH "+label.toUpperCase(),margin+3,y+5.4,8,true);
-      text(fmt(total),margin+contentWidth-3,y+5.4,8,true,"right");y+=13;
+      y += 8;
+      if (continued) {
+        setText("(lanjutan)", pageWidth - margin, y - 1, 6.5, false, "right");
+        y += 2;
+      }
+    };
+    const drawLedger = (label: string, rows: Cash[], total: number) => {
+      section(label);
+      drawTableHeader();
+      if (!rows.length) {
+        setText("Tidak ada transaksi pada periode laporan.", margin + 2, y + 5, 7.5);
+        y += 9;
+      } else {
+        rows.forEach((item, index) => {
+          const category = categories.find(c => c.id === item.kategori_id)?.nama_kategori || "—";
+          const cells = [
+            String(index + 1),
+            dateID(item.tanggal_transaksi),
+            item.keterangan || "—",
+            category,
+            item.metode_pembayaran || "—",
+            fmt(Number(item.nominal))
+          ];
+          const wrapped = cells.map((cell, i) => doc.splitTextToSize(String(cell), widths[i] - 3));
+          const rowLines = Math.max(1, ...wrapped.map(parts => parts.length));
+          const rowHeight = Math.max(8, rowLines * 3.8 + 3);
+          if (y + rowHeight > pageHeight - 25) {
+            addPage();
+            setText(label.toUpperCase() + " (LANJUTAN)", margin, y, 8, true);
+            y += 5;
+            drawTableHeader(true);
+          }
+          let x = margin;
+          wrapped.forEach((parts, i) => {
+            const shown = parts.slice(0, 5);
+            doc.setFont("helvetica", i === 5 ? "bold" : "normal");
+            doc.setFontSize(7.1);
+            doc.setTextColor(ink[0], ink[1], ink[2]);
+            if (i === 5) {
+              doc.text(String(cells[i]), x + widths[i] - 1.5, y + 4.5, { align: "right" });
+            } else {
+              doc.text(shown, x + 1.3, y + 4.5);
+            }
+            x += widths[i];
+          });
+          doc.setDrawColor(line[0], line[1], line[2]);
+          doc.line(margin, y + rowHeight, pageWidth - margin, y + rowHeight);
+          y += rowHeight;
+        });
+      }
+      if (y + 11 > pageHeight - 22) {
+        addPage();
+        setText(label.toUpperCase() + " (REKAP)", margin, y, 8, true);
+        y += 5;
+      }
+      doc.setFillColor(pale[0], pale[1], pale[2]);
+      doc.rect(margin, y, contentWidth, 8, "F");
+      setText("JUMLAH " + label.replace(/^[IVX]+\.\s*/, "").toUpperCase(), margin + 3, y + 5.3, 7.8, true);
+      setText(fmt(total), pageWidth - margin - 2, y + 5.3, 8, true, "right");
+      y += 12;
     };
 
-    // Kop laporan resmi
-    text("RUKUN TETANGGA "+(settings?.nomor_rt||"02")+" / RUKUN WARGA "+(settings?.nomor_rw||"03"),margin,y,13,true);y+=7;
-    text("Kelurahan: "+(settings?.nama_kelurahan||"Pabuaran"),margin,y,9);y+=5;
-    text("Kecamatan: "+(settings?.nama_kecamatan||"Cibinong"),margin,y,9);y+=5;
-    text("Kabupaten/Kota: "+(settings?.nama_kabupaten_kota||"Bogor"),margin,y,9);y+=5;
-    text("Provinsi: "+(settings?.nama_provinsi||"Jawa Barat"),margin,y,9);y+=5;
-    text("Alamat Sekretariat: "+(settings?.alamat_sekretariat||"Sekretariat RT 02 / RW 03"),margin,y,8);y+=4;
-    doc.setDrawColor(ink[0],ink[1],ink[2]);doc.setLineWidth(.7);doc.line(margin,y,margin+contentWidth,y);y+=10;
+    drawLedger("II. Laporan Penerimaan Kas", reportCash.filter(x => x.jenis_transaksi === "pemasukan"), reportIncome);
+    drawLedger("III. Laporan Pengeluaran Kas", reportCash.filter(x => x.jenis_transaksi === "pengeluaran"), reportExpense);
 
-    text("LAPORAN KEUANGAN",pageWidth/2,y,16,true,"center");y+=6;
-    text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03"),pageWidth/2,y,10,true,"center");y+=5;
-    text("Periode: "+periodLabel,pageWidth/2,y,9,false,"center");y+=5;
-    text("Tanggal penyusunan: "+printed,pageWidth/2,y,8,false,"center");y+=11;
+    section("IV. Rekapitulasi Keuangan");
+    summaryRow("Saldo awal", fmt(opening));
+    summaryRow("(+) Penerimaan kas", fmt(reportIncome));
+    summaryRow("(-) Pengeluaran kas", fmt(reportExpense));
+    summaryRow("Saldo akhir", fmt(reportClosing), true);
+    y += 4;
 
-    section("Ringkasan Keuangan");
-    summaryRow("Saldo Awal",fmt(opening));
-    summaryRow("Jumlah Pemasukan",fmt(reportIncome));
-    summaryRow("Jumlah Pengeluaran",fmt(reportExpense));
-    summaryRow("Saldo Akhir",fmt(reportClosing),true);
-    y+=5;
-
-    drawTransactionTable("Rincian Pemasukan",reportCash.filter(x=>x.jenis_transaksi==="pemasukan"),reportIncome);
-    drawTransactionTable("Rincian Pengeluaran",reportCash.filter(x=>x.jenis_transaksi==="pengeluaran"),reportExpense);
-
-    section("Rekapitulasi Keuangan");
-    summaryRow("Saldo Awal",fmt(opening));
-    summaryRow("(+) Total Pemasukan",fmt(reportIncome));
-    summaryRow("(-) Total Pengeluaran",fmt(reportExpense));
-    summaryRow("Saldo Akhir",fmt(reportClosing),true);
-    y+=5;
-
-    section("Catatan Laporan");
-    const notes=[
-      "Laporan ini disusun berdasarkan transaksi Buku Kas yang berstatus tercatat pada Portal Digital RT.",
-      "Saldo akhir dihitung dari saldo awal ditambah seluruh pemasukan dan dikurangi seluruh pengeluaran sampai dengan periode laporan yang dipilih.",
-      "Rincian transaksi yang belum tercatat atau dibatalkan tidak dimasukkan dalam perhitungan."
+    section("V. Catatan");
+    const notes = [
+      "Laporan disusun berdasarkan transaksi Buku Kas dengan status tercatat.",
+      "Saldo akhir merupakan saldo awal ditambah penerimaan kas dan dikurangi pengeluaran kas sampai dengan periode laporan yang dipilih.",
+      "Nomor bukti tidak ditampilkan pada tabel ini karena data transaksi Buku Kas yang tersedia untuk ekspor tidak menyediakan kolom nomor bukti tersendiri."
     ];
-    notes.forEach((note,index)=>{
-      const lines=doc.splitTextToSize((index+1)+". "+note,contentWidth-4);
-      ensure(lines.length*4+3);text(lines.join("\n"),margin+2,y+4,8);y+=lines.length*4+3;
+    notes.forEach((note, index) => {
+      const lines = doc.splitTextToSize((index + 1) + ". " + note, contentWidth - 4);
+      ensure(lines.length * 3.8 + 4);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(muted[0], muted[1], muted[2]);
+      doc.text(lines, margin + 2, y + 4);
+      y += lines.length * 3.8 + 4;
     });
 
-    ensure(48);y+=7;
-    const place=settings?.nama_kelurahan||"Pabuaran";
-    text(place+", "+printed,pageWidth- margin,y,9,false,"right");y+=8;
-    text("Mengetahui,",55,y,9,false,"center");text("Bendahara,",155,y,9,false,"center");y+=5;
-    text("Ketua RT "+(settings?.nomor_rt||"02"),55,y,9,true,"center");
-    text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03"),155,y,9,true,"center");y+=22;
-    doc.setDrawColor(ink[0],ink[1],ink[2]);doc.line(30,y,80,y);doc.line(130,y,180,y);y+=5;
-    text(officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________",55,y,9,false,"center");
-    text(officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________",155,y,9,false,"center");
+    // Blok pengesahan dijaga tetap utuh pada satu halaman.
+    if (y + 49 > pageHeight - 22) addPage();
+    y += 8;
+    const place = settings?.nama_kelurahan || "Pabuaran";
+    setText(place + ", " + printed, pageWidth - margin, y, 8, false, "right"); y += 8;
+    setText("Mengetahui,", 58, y, 8, false, "center");
+    setText("Bendahara,", 152, y, 8, false, "center"); y += 5;
+    setText("Ketua RT " + rt, 58, y, 8, true, "center");
+    setText("RT " + rt + " / RW " + rw, 152, y, 8, true, "center"); y += 23;
+    doc.setDrawColor(ink[0], ink[1], ink[2]);
+    doc.line(32, y, 84, y); doc.line(126, y, 178, y); y += 5;
+    setText(officers.find(o => o.jabatan === "Ketua RT")?.nama_petugas || "____________________", 58, y, 8, false, "center");
+    setText(officers.find(o => o.jabatan === "Bendahara")?.nama_petugas || "____________________", 152, y, 8, false, "center");
 
-    // Footer dan nomor halaman pada seluruh halaman
-    const pageCount=doc.getNumberOfPages();
-    for(let page=1;page<=pageCount;page++){
-      doc.setPage(page);doc.setDrawColor(line[0],line[1],line[2]);doc.line(margin,pageHeight-15,pageWidth-margin,pageHeight-15);
-      text("Portal Digital RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03")+" · Laporan Keuangan",margin,pageHeight-9,7);
-      text("Halaman "+page+" dari "+pageCount,pageWidth-margin,pageHeight-9,7,false,"right");
+    // Footer dan nomor halaman otomatis untuk seluruh halaman.
+    const pageCount = doc.getNumberOfPages();
+    for (let page = 1; page <= pageCount; page++) {
+      doc.setPage(page);
+      doc.setDrawColor(line[0], line[1], line[2]);
+      doc.line(margin, pageHeight - 15, pageWidth - margin, pageHeight - 15);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7); doc.setTextColor(muted[0], muted[1], muted[2]);
+      doc.text("Portal Digital RT " + rt + " / RW " + rw + " · Laporan Pertanggungjawaban Keuangan", margin, pageHeight - 9);
+      doc.text("Halaman " + page + " dari " + pageCount, pageWidth - margin, pageHeight - 9, { align: "right" });
     }
 
-    const filename="Laporan-Keuangan-RT"+(settings?.nomor_rt||"02")+"-RW"+(settings?.nomor_rw||"03")+"-"+(reportMonth==="semua"?"Semua-Periode":reportMonth)+".pdf";
-    const blob=doc.output("blob");
-    const file=new File([blob],filename,{type:"application/pdf"});
-    try{
-      if(typeof navigator!=="undefined"&&navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:"Laporan Keuangan RT"});return;}
-    }catch(error){if(error instanceof Error&&error.name==="AbortError")return;}
-    const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=filename;document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+    const filename = "Laporan-Keuangan-RT" + rt + "-RW" + rw + "-" + (reportMonth === "semua" ? "Semua-Periode" : reportMonth) + ".pdf";
+    const blob = doc.output("blob");
+    const file = new File([blob], filename, { type: "application/pdf" });
+    try {
+      if (typeof navigator !== "undefined" && navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], title: "Laporan Keuangan RT" });
+        return;
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = filename;
+    document.body.appendChild(link); link.click(); link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   };
 
   const filteredCash=cash.filter(x=>{
