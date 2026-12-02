@@ -470,20 +470,20 @@ function App() {
       ctx.fillStyle="#ffffff";ctx.font="bold 30px Arial";ctx.fillText("PORTAL DIGITAL RT 02 RW 03",95,110);
       ctx.font="20px Arial";ctx.fillText("BUKTI PEMBAYARAN IURAN",95,155);
       ctx.font="16px Arial";ctx.fillText("Kelurahan Pabuaran · Kecamatan Cibinong · Kabupaten Bogor",95,195);
-      ctx.fillStyle="#254b68";ctx.font="bold 24px Arial";ctx.fillText("KWITANSI PEMBAYARAN",95,315);
+      ctx.fillStyle="#18345d";ctx.font="bold 24px Arial";ctx.fillText("KWITANSI PEMBAYARAN",95,315);
       ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("Nomor: "+receipt.number,95,355);
       ctx.fillStyle="#eaf5ee";ctx.fillRect(630,285,150,54);
       ctx.fillStyle="#287447";ctx.font="bold 18px Arial";ctx.fillText("TERCATAT",646,320);
       ctx.strokeStyle="#e4eaf0";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(95,395);ctx.lineTo(805,395);ctx.stroke();
       const rows=[["▣","Tanggal",dateID(receipt.date)],["●","Nama Kepala Keluarga",receipt.family],["#","Kode KK",receipt.code],["▦","Periode Iuran",receipt.period],["▤","Metode Pembayaran",receipt.method.toUpperCase()],["✓","Status Tagihan",receipt.billStatus],["−","Sisa Tagihan",money(receipt.remaining)]];
       let y=430;
-      for(const [symbol,label,value] of rows){ctx.fillStyle="#eaf2ff";ctx.beginPath();ctx.arc(112,y-6,17,0,Math.PI*2);ctx.fill();ctx.fillStyle="#2166ce";ctx.font="bold 18px Arial";ctx.fillText(symbol,103,y);ctx.fillStyle="#8290a0";ctx.font="16px Arial";ctx.fillText(label,145,y);ctx.fillStyle="#34465a";ctx.font="bold 18px Arial";ctx.fillText(value,440,y);y+=58;}
-      ctx.fillStyle="#f4f7fa";ctx.fillRect(90,850,720,125);
+      for(const [symbol,label,value] of rows){ctx.fillStyle="#eaf2ff";ctx.beginPath();ctx.arc(112,y-6,17,0,Math.PI*2);ctx.fill();ctx.fillStyle="#2166ce";ctx.font="bold 18px Arial";ctx.fillText(symbol,103,y);ctx.fillStyle="#8290a0";ctx.font="16px Arial";ctx.fillText(label,145,y);ctx.fillStyle="#29476d";ctx.font="bold 18px Arial";ctx.fillText(value,440,y);y+=58;}
+      ctx.fillStyle="#edf4ff";ctx.fillRect(90,850,720,125);ctx.strokeStyle="#dbeafe";ctx.lineWidth=2;ctx.strokeRect(90,850,720,125);
       ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("TOTAL DIBAYARKAN",120,900);
-      ctx.fillStyle="#254b68";ctx.font="bold 38px Arial";ctx.fillText(money(receipt.amount),120,950);
+      ctx.fillStyle="#18345d";ctx.font="bold 38px Arial";ctx.fillText(money(receipt.amount),120,950);
       ctx.fillStyle="#8996a4";ctx.font="16px Arial";ctx.fillText("Terima kasih atas partisipasi dan kontribusi Anda.",95,1025);
       ctx.fillText("Simpan bukti pembayaran ini sebagai arsip.",95,1058);
-      ctx.fillStyle="#254b68";ctx.fillRect(55,1090,790,35);
+      ctx.fillStyle="#2563c7";ctx.fillRect(55,1090,790,35);
       canvas.toBlob(resolve,"image/png");
     });
   }
