@@ -299,3 +299,59 @@ tbody tr:hover{background:#fafcff}
  .table-wrap{border-radius:10px}
 }
 @media(max-width:380px){.content{padding-left:11px;padding-right:11px}.topbar-right{gap:6px}}
+
+
+/* Finishing pass: module consistency, mobile ergonomics and accessibility */
+:focus-visible{outline:3px solid rgba(52,127,240,.32);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.panel-heading{gap:14px}
+.panel-heading>div:first-child{min-width:0}
+.panel-heading h3{line-height:1.4}
+.panel-heading p{line-height:1.55}
+.toolbar{flex-wrap:wrap}
+.toolbar>*{flex:none}
+.text-button{border-radius:8px;padding:8px 10px}
+.text-button:hover{background:#f0f5ff;color:#1f60ce}
+.status-pill{white-space:nowrap}
+.data-form label{line-height:1.45}
+.data-form input,.data-form select,.login-form input{transition:border-color .16s,box-shadow .16s}
+.table-wrap::-webkit-scrollbar{height:7px}
+.table-wrap::-webkit-scrollbar-thumb{background:#d8e2f0;border-radius:99px}
+.table-wrap::-webkit-scrollbar-track{background:#f7f9fc}
+.notice{border-radius:12px;box-shadow:0 3px 12px rgba(30,64,115,.025)}
+.empty-state{padding:22px 14px}
+.mobile-bottom-nav button{transition:background .16s,color .16s,transform .16s}
+.mobile-bottom-nav button:active{transform:scale(.96)}
+.finance-shortcuts button:hover{border-color:#c9dcfa;background:#f7faff}
+.finance-activity-row{border-bottom:1px solid #eef2f8}
+.finance-activity-row:last-child{border-bottom:0}
+@media(min-width:761px){
+ .toolbar{justify-content:flex-end}
+ .table-wrap{box-shadow:0 2px 8px rgba(30,64,115,.02)}
+ .content>footer{padding-top:12px;border-top:1px solid #e8eef6}
+}
+@media(max-width:760px){
+ .panel-heading{align-items:flex-start;flex-direction:column}
+ .panel-heading>.toolbar,.panel-heading>.form-actions,.panel-heading>.report-actions{width:100%;justify-content:flex-start}
+ .toolbar{width:100%;justify-content:flex-start;gap:7px}
+ .toolbar .search-box{flex:1 1 100%;min-width:100%}
+ .toolbar .search-box input{width:100%}
+ .toolbar .primary-small,.toolbar .secondary-button{flex:1 1 auto;min-height:42px}
+ .data-form{gap:13px}
+ .data-form input,.data-form select{min-height:46px;font-size:14px}
+ .form-actions{gap:8px}
+ .form-actions button,.form-actions .primary-small,.form-actions .secondary-button{min-height:42px}
+ .table-wrap{margin-top:13px}
+ .mobile-record-list{gap:11px}
+ .mobile-record-card{padding:14px}
+ .mobile-record-meta{row-gap:10px}
+ .mobile-record-meta b{text-align:right}
+ .mobile-bottom-nav{min-height:66px;padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+ .mobile-bottom-nav button{min-height:49px;font-size:9px;letter-spacing:.05px}
+ .content>footer{text-align:center;padding:12px 0 4px;font-size:9px}
+}
+@media(max-width:390px){
+ .mobile-bottom-nav button{font-size:8px;gap:3px}
+ .mobile-bottom-nav button svg{width:18px;height:18px}
+ .toolbar .primary-small,.toolbar .secondary-button{font-size:10px;padding:9px 8px}
+}
