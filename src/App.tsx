@@ -662,7 +662,7 @@ function App() {
       <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><div><b>Portal Pengurus</b><span>Administrasi dan keuangan RT.</span></div></div><button className="nav-item logout" onClick={signOut}><LogOut size={18}/> Keluar</button></div>
     </aside>
     <main className="main-area">
-      <header className="topbar"><div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div><p className="crumb">Portal / {active}</p><h1>{active}</h1></div></div>
+      <header className="topbar"><div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
         <div className="topbar-right"><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div></header>
       <div className="content">
         {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
