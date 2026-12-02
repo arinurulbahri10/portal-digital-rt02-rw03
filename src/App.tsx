@@ -300,63 +300,116 @@ function App() {
   const reportClosing=opening+reportCumulativeCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportCumulativeCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
   const exportReportPdf = async () => {
     const doc = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-    const pageWidth=210, margin=15, contentWidth=180;
-    const navy=[0,0,0], blue=[0,0,0], muted=[0,0,0], green=[0,0,0], red=[0,0,0];
+    const pageWidth=210, pageHeight=297, margin=15, contentWidth=180;
+    const ink=[20,20,20], muted=[65,65,65], line=[175,180,188], pale=[245,246,248];
     const periodLabel=reportMonth==="semua"?"Seluruh Periode":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
     const printed=new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"});
-    const fmt=(n:number)=>money(n).replace(/\\u00a0/g," ");
+    const fmt=(n:number)=>money(n).replace(/\u00a0/g," ");
     let y=18;
-    const section=(label:string)=>{if(y>265){doc.addPage();y=18;}doc.setFillColor(navy[0],navy[1],navy[2]);doc.roundedRect(margin,y,contentWidth,8,1.5,1.5,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text(label,margin+4,y+5.5);y+=12;};
-    const row=(cells:string[],widths:number[],height=8,fill?:number[])=>{
-      if(y+height>278){doc.addPage();y=18;}
-      let x=margin;
-      if(fill){doc.setFillColor(fill[0],fill[1],fill[2]);doc.rect(margin,y,contentWidth,height,"F");}
-      doc.setDrawColor(220,228,238);doc.setLineWidth(.2);doc.line(margin,y+height,margin+contentWidth,y+height);
-      cells.forEach((value,i)=>{doc.setTextColor(45,59,78);doc.setFont("helvetica",i===0?"normal":"normal");doc.setFontSize(8);const lines=doc.splitTextToSize(String(value||"-"),widths[i]-3);doc.text(lines.slice(0,2),x+1.5,y+3.3);x+=widths[i];});
-      y+=height;
+    const text=(value:string,x:number,yy:number,size=9,bold=false,align?:"left"|"center"|"right")=>{
+      doc.setTextColor(ink[0],ink[1],ink[2]);doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(size);
+      doc.text(value,x,yy,align?{align}:undefined);
     };
-    doc.setTextColor(navy[0],navy[1],navy[2]);doc.setFont("helvetica","bold");doc.setFontSize(13);doc.text("RUKUN TETANGGA "+(settings?.nomor_rt||"02")+" / RUKUN WARGA "+(settings?.nomor_rw||"03"),margin,y);y+=6;
-    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(muted[0],muted[1],muted[2]);
-    doc.text("Kelurahan "+(settings?.nama_kelurahan||"Pabuaran")+", Kecamatan "+(settings?.nama_kecamatan||"Cibinong"),margin,y);y+=5;
-    doc.text("Kabupaten "+(settings?.nama_kabupaten_kota||"Bogor")+", Provinsi "+(settings?.nama_provinsi||"Jawa Barat"),margin,y);y+=5;
-    doc.text(settings?.alamat_sekretariat||"Sekretariat RT 02 / RW 03",margin,y);y+=4;
-    doc.setDrawColor(blue[0],blue[1],blue[2]);doc.setLineWidth(.8);doc.line(margin,y,margin+contentWidth,y);y+=9;
-    doc.setTextColor(navy[0],navy[1],navy[2]);doc.setFont("helvetica","bold");doc.setFontSize(16);doc.text("LAPORAN KEUANGAN",pageWidth/2,y,{align:"center"});y+=6;
-    doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(muted[0],muted[1],muted[2]);doc.text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03")+"  |  "+periodLabel,pageWidth/2,y,{align:"center"});y+=6;
-    doc.text("Tanggal cetak: "+printed,pageWidth/2,y,{align:"center"});y+=10;
-    const summary=[["Saldo Awal",fmt(opening)],["Total Pemasukan",fmt(reportIncome)],["Total Pengeluaran",fmt(reportExpense)],["Saldo Akhir",fmt(reportClosing)]];
-    const cardW=43.5;
-    summary.forEach((item,i)=>{const x=margin+i*(cardW+2);const color=i===1?green:i===2?red:navy;doc.setFillColor(247,249,252);doc.setDrawColor(220,228,238);doc.roundedRect(x,y,cardW,19,1.5,1.5,"FD");doc.setTextColor(muted[0],muted[1],muted[2]);doc.setFontSize(7);doc.text(item[0],x+3,y+6);doc.setTextColor(color[0],color[1],color[2]);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(item[1],x+3,y+13);});
-    y+=26;
-    const incomeRows=reportCash.filter(x=>x.jenis_transaksi==="pemasukan");
-    const expenseRows=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran");
-    const widths=[23,73,48,36];
-    const table=(label:string,rows:Cash[],total:number,color:number[])=>{
+    const newPage=()=>{doc.addPage();y=18;};
+    const ensure=(height:number)=>{if(y+height>pageHeight-22)newPage();};
+    const section=(label:string)=>{
+      ensure(12);doc.setFillColor(pale[0],pale[1],pale[2]);doc.rect(margin,y,contentWidth,8,"F");
+      doc.setDrawColor(line[0],line[1],line[2]);doc.rect(margin,y,contentWidth,8);
+      text(label.toUpperCase(),margin+3,y+5.4,9,true);y+=12;
+    };
+    const summaryRow=(label:string,value:string,emphasis=false)=>{
+      ensure(8);doc.setDrawColor(line[0],line[1],line[2]);doc.line(margin,y+2,margin+contentWidth,y+2);
+      text(label,margin+2,y+7,9,emphasis);text(value,margin+contentWidth-2,y+7,9,true,"right");y+=8;
+    };
+    const drawTableHeader=(widths:number[])=>{
+      ensure(10);doc.setFillColor(pale[0],pale[1],pale[2]);doc.rect(margin,y,contentWidth,8,"F");
+      const heads=["No.","Tanggal","Uraian / Keterangan","Kategori","Jumlah"];let x=margin;
+      heads.forEach((h,i)=>{text(h,x+1.5,y+5.4,7.5,true);x+=widths[i];});y+=8;
+    };
+    const drawTransactionTable=(label:string,rows:Cash[],total:number)=>{
       section(label);
-      const header=["Tanggal","Keterangan","Kategori","Jumlah"];
-      doc.setFillColor(238,243,250);doc.rect(margin,y,contentWidth,8,"F");let x=margin;
-      header.forEach((h,i)=>{doc.setTextColor(navy[0],navy[1],navy[2]);doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.text(h,x+1.5,y+5.3);x+=widths[i];});y+=8;
-      rows.forEach((item,index)=>row([dateID(item.tanggal_transaksi),item.keterangan||"-",categories.find(c=>c.id===item.kategori_id)?.nama_kategori||"-",fmt(Number(item.nominal))],widths,8,index%2===1?[250,251,253]:undefined));
-      if(!rows.length)row(["-","Tidak ada transaksi pada periode ini","-", "-"],widths,8);
-      if(y+10>278){doc.addPage();y=18;}
-      doc.setFillColor(color[0],color[1],color[2]);doc.rect(margin,y,contentWidth,8,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text("TOTAL "+label.toUpperCase(),margin+3,y+5.3);doc.text(fmt(total),margin+contentWidth-3,y+5.3,{align:"right"});y+=14;
+      const widths=[10,24,66,42,38];
+      drawTableHeader(widths);
+      const data=rows.length?rows.map((item,index)=>[
+        String(index+1),dateID(item.tanggal_transaksi),item.keterangan||"—",
+        categories.find(c=>c.id===item.kategori_id)?.nama_kategori||"—",fmt(Number(item.nominal))
+      ]):[["—","—","Tidak ada transaksi pada periode ini","—","—"]];
+      data.forEach((cells)=>{
+        const wrapped=cells.map((cell,i)=>doc.splitTextToSize(String(cell),widths[i]-3));
+        const lines=Math.max(1,...wrapped.map(a=>Math.min(a.length,3)));
+        const height=Math.max(8,lines*4+3);ensure(height);
+        let x=margin;
+        wrapped.forEach((parts,i)=>{
+          text(parts.slice(0,3).join("\n"),x+1.5,y+4.2,7.5,false);
+          x+=widths[i];
+        });
+        doc.setDrawColor(line[0],line[1],line[2]);doc.line(margin,y+height,margin+contentWidth,y+height);y+=height;
+      });
+      ensure(10);doc.setFillColor(pale[0],pale[1],pale[2]);doc.rect(margin,y,contentWidth,8,"F");
+      text("JUMLAH "+label.toUpperCase(),margin+3,y+5.4,8,true);
+      text(fmt(total),margin+contentWidth-3,y+5.4,8,true,"right");y+=13;
     };
-    table("Rincian Pemasukan",incomeRows,reportIncome,green);
-    table("Rincian Pengeluaran",expenseRows,reportExpense,red);
-    section("REKAPITULASI KEUANGAN");
-    [["Saldo Awal",fmt(opening)],["Total Pemasukan",fmt(reportIncome)],["Total Pengeluaran",fmt(reportExpense)],["Saldo Akhir",fmt(reportClosing)]].forEach((item,i)=>{row([item[0],item[1]],[125,55],8,i===3?[235,242,252]:undefined);});
+
+    // Kop laporan resmi
+    text("RUKUN TETANGGA "+(settings?.nomor_rt||"02")+" / RUKUN WARGA "+(settings?.nomor_rw||"03"),margin,y,13,true);y+=7;
+    text("Kelurahan: "+(settings?.nama_kelurahan||"Pabuaran"),margin,y,9);y+=5;
+    text("Kecamatan: "+(settings?.nama_kecamatan||"Cibinong"),margin,y,9);y+=5;
+    text("Kabupaten/Kota: "+(settings?.nama_kabupaten_kota||"Bogor"),margin,y,9);y+=5;
+    text("Provinsi: "+(settings?.nama_provinsi||"Jawa Barat"),margin,y,9);y+=5;
+    text("Alamat Sekretariat: "+(settings?.alamat_sekretariat||"Sekretariat RT 02 / RW 03"),margin,y,8);y+=4;
+    doc.setDrawColor(ink[0],ink[1],ink[2]);doc.setLineWidth(.7);doc.line(margin,y,margin+contentWidth,y);y+=10;
+
+    text("LAPORAN KEUANGAN",pageWidth/2,y,16,true,"center");y+=6;
+    text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03"),pageWidth/2,y,10,true,"center");y+=5;
+    text("Periode: "+periodLabel,pageWidth/2,y,9,false,"center");y+=5;
+    text("Tanggal penyusunan: "+printed,pageWidth/2,y,8,false,"center");y+=11;
+
+    section("Ringkasan Keuangan");
+    summaryRow("Saldo Awal",fmt(opening));
+    summaryRow("Jumlah Pemasukan",fmt(reportIncome));
+    summaryRow("Jumlah Pengeluaran",fmt(reportExpense));
+    summaryRow("Saldo Akhir",fmt(reportClosing),true);
     y+=5;
-    doc.setTextColor(muted[0],muted[1],muted[2]);doc.setFont("helvetica","normal");doc.setFontSize(8);
-    const note="Saldo akhir merupakan saldo awal ditambah total pemasukan dan dikurangi total pengeluaran. Data bersumber dari transaksi Buku Kas yang berstatus tercatat.";
-    doc.text(doc.splitTextToSize(note,contentWidth),margin,y);y+=14;
-    if(y>245){doc.addPage();y=20;}
-    doc.text("Pabuaran, "+printed, pageWidth/2,y,{align:"center"});y+=9;
-    const ketua=officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________";
-    const bendahara=officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________";
-    doc.setTextColor(navy[0],navy[1],navy[2]);doc.setFont("helvetica","bold");doc.text("Mengetahui,",55,y,{align:"center"});doc.text("Bendahara,",155,y,{align:"center"});y+=5;
-    doc.text("Ketua RT "+(settings?.nomor_rt||"02"),55,y,{align:"center"});doc.text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03"),155,y,{align:"center"});y+=20;
-    doc.setDrawColor(120,135,155);doc.line(30,y,80,y);doc.line(130,y,180,y);y+=5;
-    doc.setFont("helvetica","normal");doc.text(ketua,55,y,{align:"center"});doc.text(bendahara,155,y,{align:"center"});
+
+    drawTransactionTable("Rincian Pemasukan",reportCash.filter(x=>x.jenis_transaksi==="pemasukan"),reportIncome);
+    drawTransactionTable("Rincian Pengeluaran",reportCash.filter(x=>x.jenis_transaksi==="pengeluaran"),reportExpense);
+
+    section("Rekapitulasi Keuangan");
+    summaryRow("Saldo Awal",fmt(opening));
+    summaryRow("(+) Total Pemasukan",fmt(reportIncome));
+    summaryRow("(-) Total Pengeluaran",fmt(reportExpense));
+    summaryRow("Saldo Akhir",fmt(reportClosing),true);
+    y+=5;
+
+    section("Catatan Laporan");
+    const notes=[
+      "Laporan ini disusun berdasarkan transaksi Buku Kas yang berstatus tercatat pada Portal Digital RT.",
+      "Saldo akhir dihitung dari saldo awal ditambah seluruh pemasukan dan dikurangi seluruh pengeluaran sampai dengan periode laporan yang dipilih.",
+      "Rincian transaksi yang belum tercatat atau dibatalkan tidak dimasukkan dalam perhitungan."
+    ];
+    notes.forEach((note,index)=>{
+      const lines=doc.splitTextToSize((index+1)+". "+note,contentWidth-4);
+      ensure(lines.length*4+3);text(lines.join("\n"),margin+2,y+4,8);y+=lines.length*4+3;
+    });
+
+    ensure(48);y+=7;
+    const place=settings?.nama_kelurahan||"Pabuaran";
+    text(place+", "+printed,pageWidth- margin,y,9,false,"right");y+=8;
+    text("Mengetahui,",55,y,9,false,"center");text("Bendahara,",155,y,9,false,"center");y+=5;
+    text("Ketua RT "+(settings?.nomor_rt||"02"),55,y,9,true,"center");
+    text("RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03"),155,y,9,true,"center");y+=22;
+    doc.setDrawColor(ink[0],ink[1],ink[2]);doc.line(30,y,80,y);doc.line(130,y,180,y);y+=5;
+    text(officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________",55,y,9,false,"center");
+    text(officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________",155,y,9,false,"center");
+
+    // Footer dan nomor halaman pada seluruh halaman
+    const pageCount=doc.getNumberOfPages();
+    for(let page=1;page<=pageCount;page++){
+      doc.setPage(page);doc.setDrawColor(line[0],line[1],line[2]);doc.line(margin,pageHeight-15,pageWidth-margin,pageHeight-15);
+      text("Portal Digital RT "+(settings?.nomor_rt||"02")+" / RW "+(settings?.nomor_rw||"03")+" · Laporan Keuangan",margin,pageHeight-9,7);
+      text("Halaman "+page+" dari "+pageCount,pageWidth-margin,pageHeight-9,7,false,"right");
+    }
+
     const filename="Laporan-Keuangan-RT"+(settings?.nomor_rt||"02")+"-RW"+(settings?.nomor_rw||"03")+"-"+(reportMonth==="semua"?"Semua-Periode":reportMonth)+".pdf";
     const blob=doc.output("blob");
     const file=new File([blob],filename,{type:"application/pdf"});
