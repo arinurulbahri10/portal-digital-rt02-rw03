@@ -514,3 +514,47 @@ body{font-feature-settings:"kern" 1,"liga" 1}
 .finance-activity-icon.expense{background:#fff0f0;color:#d04444}
 .finance-activity-row>strong.finance-income{color:#238653!important}
 .finance-activity-row>strong.finance-expense{color:#d04444!important}
+
+
+/* Color refinement: stronger contrast while preserving the existing layout */
+:root{color:#172b4d;background:#f3f6fc}
+body,.app-shell{background:#f3f6fc;color:#172b4d}
+.topbar h1,.welcome-row h2,.panel-heading h3,.finance-section-head h3,
+.stat-card strong,.billing-summary-card strong{color:#172f52}
+.crumb,.welcome-row p,.panel-heading p,.finance-section-head p,
+.stat-card small,.billing-summary-card small{color:#71839d}
+.nav-item{color:#526985}
+.nav-item:hover{background:#eaf1ff;color:#1d5fc8}
+.nav-item.active{background:#e3edff;color:#1558c0;box-shadow:inset 3px 0 #1d63d8}
+.sidebar{border-right-color:#dce5f2}
+.panel,.stat-card,.family-card,.billing-card,.mobile-record-card{
+  border-color:#dce6f3;
+  box-shadow:0 5px 18px rgba(28,66,120,.055);
+}
+.primary-button,.primary-small{
+  background:#1f5fbd;
+  box-shadow:0 3px 9px rgba(31,95,189,.16);
+}
+.primary-button:hover,.primary-small:hover{background:#174d9d}
+.secondary-button{border-color:#cbd9eb;color:#36577f;background:#fff}
+.text-button,.family-detail-link{color:#1e5fb9}
+.search-box,.data-form input,.data-form select,.billing-filter-toolbar select,
+.payment-history-filters select,.cash-filter-toolbar select,.report-actions select{
+  border-color:#cbd8e9;color:#304968;
+}
+.data-form label{color:#405a7b}
+th{color:#526985;background:#edf3fb}
+td{color:#405774;border-bottom-color:#e3eaf4}
+.status-pill{background:#e8eef7;color:#4b6280}
+.mobile-record-card>small,.mobile-record-meta span{color:#71839a}
+.mobile-record-description{color:#526985}
+.finance-mini-stats span,.finance-category-list>div span,
+.finance-chart-foot span,.finance-donut small{color:#6f829d}
+.finance-category-list>div b,.finance-chart-foot b{color:#304c70}
+.finance-legend span{color:#526985}
+.finance-shortcuts button{border-color:#dce6f3;color:#36577f}
+.finance-shortcuts button span{color:#2563c7}
+.mobile-bottom-nav{border-top-color:#dce6f3}
+.mobile-bottom-nav button{color:#657b99}
+.mobile-bottom-nav button.active{color:#155fc9;background:#e5efff}
+.period-pill{border-color:#cbdcf3;color:#245fae;background:#f7faff}
