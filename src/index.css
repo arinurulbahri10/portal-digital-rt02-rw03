@@ -975,3 +975,46 @@ td{color:#405774;border-bottom-color:#e3eaf4}
     background:#eff5ff;font-size:9px!important;
   }
 }
+
+/* Invoice list: keep title, search and status filter in distinct rows */
+.billing-list-panel>.billing-section-heading{
+  display:flex;align-items:center;justify-content:flex-start;width:100%;
+  margin-bottom:0;
+}
+.billing-list-panel .billing-section-title{width:100%;min-width:0;flex:1}
+.billing-list-panel .billing-section-title>div{min-width:0}
+.billing-list-panel .billing-section-title h3{white-space:normal;overflow-wrap:anywhere}
+.billing-filter-toolbar{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(170px,220px);
+  align-items:center;gap:10px;width:100%;margin:14px 0 16px;
+}
+.billing-filter-toolbar .search-box{width:100%;min-width:0}
+.billing-filter-toolbar .search-box input{width:100%;min-width:0}
+.billing-filter-toolbar select{width:100%;min-width:0}
+@media(max-width:600px){
+  .billing-list-panel>.billing-section-heading{
+    flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+    gap:0!important;
+  }
+  .billing-list-panel .billing-section-title{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:9px!important;width:100%;
+  }
+  .billing-list-panel .billing-section-title>div{flex:1;min-width:0}
+  .billing-list-panel .billing-section-title h3{
+    font-size:15px!important;line-height:1.3!important;white-space:normal!important;
+  }
+  .billing-list-panel .billing-section-title p{
+    margin-top:3px!important;font-size:10px!important;line-height:1.4!important;
+  }
+  .billing-list-panel .billing-section-icon{
+    flex:none;width:36px!important;height:36px!important;
+  }
+  .billing-filter-toolbar{
+    grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
+    margin:12px 0 13px!important;
+  }
+  .billing-filter-toolbar .search-box{min-height:43px!important}
+  .billing-filter-toolbar .search-box input{font-size:12px!important}
+  .billing-filter-toolbar select{width:100%!important;min-height:43px!important;font-size:12px!important}
+}
