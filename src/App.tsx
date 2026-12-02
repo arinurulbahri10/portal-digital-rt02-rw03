@@ -618,14 +618,35 @@ function App() {
   }
 
   if (!sessionReady) return <main className="login-shell"><div className="login-card">Memeriksa sesi masuk…</div></main>;
-  if (!signedIn) return <main className="login-shell"><section className="login-card">
-    <div className="brand-mark"><ShieldCheck size={27}/></div><p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
-    <h1>Portal Digital<br/><span>RT 02 RW 03</span></h1><p className="muted">Kelurahan Pabuaran · Kecamatan Cibinong<br/>Kabupaten Bogor</p>
-    <div className="login-divider"/><h2>Masuk Pengurus</h2><p className="muted small">Gunakan akun yang telah dibuat oleh Super Admin.</p>
-    <form onSubmit={signIn} className="login-form"><label>Email pengurus</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" required/>
-      <label>Kata sandi</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" required/>
-      {notice&&<p className="error-text">{notice.text}</p>}<button className="primary-button">Masuk ke Portal</button></form>
-    <p className="login-foot">Akses terbatas untuk pengurus RT yang berwenang.</p></section></main>;
+  if (!signedIn) return <main className="login-shell">
+    <div className="login-layout">
+      <aside className="login-info-panel">
+        <div className="login-info-brand"><div className="brand-mark login-info-mark"><ShieldCheck size={30}/></div><p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
+          <h1>Portal Digital<br/><span>RT 02 RW 03</span></h1>
+          <p className="login-info-description">Portal Administrasi dan Keuangan Warga</p>
+        </div>
+        <div className="login-info-features">
+          <div><UsersRound size={19}/> <span>Administrasi RT</span></div>
+          <div><WalletCards size={19}/> <span>Pengelolaan Iuran</span></div>
+          <div><FileText size={19}/> <span>Laporan Keuangan</span></div>
+          <div><Home size={19}/> <span>Data Keluarga (KK)</span></div>
+        </div>
+        <p className="login-info-location">Kelurahan Pabuaran<br/>Kecamatan Cibinong<br/>Kabupaten Bogor</p>
+      </aside>
+      <section className="login-card">
+        <div className="login-mobile-brand">
+          <div className="brand-mark"><ShieldCheck size={27}/></div><p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
+          <h1>Portal Digital<br/><span>RT 02 RW 03</span></h1><p className="muted">Kelurahan Pabuaran · Kecamatan Cibinong<br/>Kabupaten Bogor</p>
+        </div>
+        <div className="login-divider"/><h2>Masuk Pengurus</h2><p className="muted small">Gunakan akun yang telah dibuat oleh Super Admin.</p>
+        <form onSubmit={signIn} className="login-form"><label>Email pengurus</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" required/>
+          <label>Kata sandi</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" required/>
+          {notice&&<p className="error-text">{notice.text}</p>}<button className="primary-button">Masuk ke Portal</button></form>
+        <p className="login-foot">Akses terbatas untuk pengurus RT yang berwenang.</p>
+      </section>
+    </div>
+    <footer className="login-copyright">© 2026 Pengurus RT 02 / RW 03 Pabuaran</footer>
+  </main>;
 
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
