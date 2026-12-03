@@ -1796,3 +1796,38 @@ td small.cell-sub{font-size:11px}
  .report-document .desktop-record-table{display:block!important}
  .report-document .report-signatures{break-inside:avoid}
 }
+
+/* Payment page redesign: clear finance overview, compact controls and responsive history */
+.payment-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.payment-overview-card{display:flex;align-items:center;gap:12px;min-width:0;padding:15px 17px;border:1px solid #e0e8f3;border-radius:14px;background:#fff;box-shadow:0 3px 14px rgba(25,55,95,.035)}
+.payment-overview-icon{width:39px;height:39px;flex:none;display:grid;place-items:center;border-radius:50%;background:#e8f1ff;color:#1766d5}
+.payment-overview-card>div{display:grid;gap:4px;min-width:0}
+.payment-overview-card small{font-size:11px;color:#60738d;font-weight:600}
+.payment-overview-card b{font-size:18px;color:#172b4d;font-weight:850;overflow-wrap:anywhere}
+.payment-overview-income .payment-overview-icon{background:#e7f8ed;color:#159653}
+.payment-overview-paid .payment-overview-icon{background:#f0eaff;color:#7145d8}
+.payment-history-heading{align-items:flex-start;flex-wrap:wrap}
+.payment-history-toolbar{display:grid;gap:12px;width:100%;margin-top:6px}
+.payment-type-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.payment-type-tabs button{min-height:34px;padding:0 15px;border:1px solid #d9e2ef;border-radius:22px;background:#fff;color:#536780;font-size:11px;font-weight:700}
+.payment-type-tabs button.active{border-color:#1766d5;background:#1766d5;color:#fff;box-shadow:0 3px 9px rgba(23,102,213,.16)}
+.payment-history-toolbar .billing-filter-toolbar{display:flex;gap:9px;flex-wrap:wrap}
+.payment-history-toolbar .search-box{flex:1;min-width:180px}
+.payment-entry-panel{background:#fff}
+.payment-entry-panel .payment-form{background:#fff;border:0;padding:4px 0 0}
+.payment-entry-panel .payment-summary-grid .payment-summary-remaining{background:#eaf2ff;border-color:#cbdfff}
+.payment-entry-panel .payment-summary-grid .payment-summary-remaining b{color:#0755ca}
+@media(max-width:760px){
+ .payment-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+ .payment-overview-card{display:grid;justify-items:start;gap:7px;padding:10px 9px;border-radius:12px}
+ .payment-overview-icon{width:30px;height:30px}
+ .payment-overview-icon svg{width:16px;height:16px}
+ .payment-overview-card small{font-size:9px;line-height:1.3}
+ .payment-overview-card b{font-size:clamp(11px,3.2vw,14px);line-height:1.3}
+ .payment-history-toolbar{gap:10px}
+ .payment-type-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .payment-type-tabs button{padding:0 7px;font-size:10px;min-width:0}
+ .payment-history-toolbar .billing-filter-toolbar{display:grid;grid-template-columns:1fr 1fr}
+ .payment-history-toolbar .billing-filter-toolbar .search-box{grid-column:1/-1;min-width:0}
+ .payment-entry-panel .payment-form{padding:0}
+}
