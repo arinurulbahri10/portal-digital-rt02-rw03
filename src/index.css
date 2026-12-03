@@ -4883,12 +4883,19 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-export-button {
   min-height:38px;
   padding:8px 13px;
-  border:1px solid #CBD5E1;
+  border:1px solid #DDD6FE;
   border-radius:10px;
-  color:#1E3A8A;
+  background:#F5F3FF;
+  color:#6D28D9;
   font-family:inherit;
   font-size:12px;
   font-weight:750;
+}
+.cash-export-button svg { color:#7C3AED; }
+.cash-export-button:hover {
+  border-color:#C4B5FD;
+  background:#EDE9FE;
+  color:#5B21B6;
 }
 .cash-filter-toolbar { gap:9px; margin:12px 0 14px; }
 .cash-filter-toolbar .search-box {
