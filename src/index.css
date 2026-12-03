@@ -4140,3 +4140,132 @@ button { -webkit-tap-highlight-color: transparent; }
     justify-self: start;
   }
 }
+
+
+/* FAMILY FORM — align Add/Edit with the approved Family List visual system */
+.data-form {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+  color: #0F172A;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(23, 37, 84, .06);
+}
+.data-form > h3 {
+  color: #172554;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -.4px;
+  line-height: 1.25;
+}
+.data-form label {
+  color: #1E3A8A;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.data-form input,
+.data-form select {
+  border: 1.5px solid #CBD5E1;
+  border-radius: 11px;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.data-form input::placeholder {
+  color: #64748B;
+  opacity: 1;
+}
+.data-form input:focus,
+.data-form select:focus {
+  border-color: #2563EB;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
+  outline: none;
+}
+.data-form .primary-small {
+  min-height: 48px;
+  border: 1px solid #1D4ED8;
+  border-radius: 11px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 5px 12px rgba(37, 99, 235, .18);
+}
+.data-form .secondary-button {
+  min-height: 48px;
+  border: 1.5px solid #2563EB;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: #1D4ED8;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+}
+@media (max-width: 600px) {
+  .data-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    margin-top: 14px;
+    padding: 16px 14px 14px;
+    border-radius: 15px;
+    scroll-margin-top: 145px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+  }
+  .data-form > h3,
+  .data-form .wide {
+    grid-column: 1 / -1;
+  }
+  .data-form > h3 {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    margin: -2px -2px 2px;
+    padding: 8px 2px 12px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #DBEAFE;
+    font-size: 20px;
+  }
+  .data-form label {
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 750;
+  }
+  .data-form input,
+  .data-form select {
+    height: 54px;
+    min-height: 54px;
+    padding: 0 13px;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 650;
+  }
+  .data-form .form-actions {
+    position: sticky;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(92px, .45fr);
+    gap: 8px;
+    margin: 2px -14px -14px;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid #DBEAFE;
+    border-radius: 0 0 15px 15px;
+    background: rgba(255, 255, 255, .97);
+    backdrop-filter: blur(12px);
+  }
+  .data-form .form-actions button {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
