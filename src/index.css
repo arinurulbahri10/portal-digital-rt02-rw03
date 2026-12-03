@@ -4501,3 +4501,43 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-section-heading { padding:18px 20px; }
   .billing-period-card { padding:16px 18px; }
 }
+
+
+/* IURAN & TAGIHAN — final typography and color alignment with approved Data Keluarga UI */
+.dues-type-panel,.billing-section-heading,.billing-period-card,.billing-list-panel,.billing-invoice-card,.billing-summary-grid,.billing-summary-card {
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  color:#0F172A;
+}
+.dues-type-panel,.billing-section-heading,.billing-period-card,.billing-list-panel,.billing-invoice-card,.billing-summary-card {
+  background:#FFFFFF;
+  border-color:#CBD5E1;
+}
+.dues-type-panel .billing-section-title h3,.billing-section-heading .billing-section-title h3,.billing-list-panel .billing-section-title h3 {
+  color:#172554;font-family:inherit;font-weight:850;letter-spacing:-.4px;
+}
+.dues-type-panel .billing-section-title p,.billing-section-heading .billing-section-title p,.billing-list-panel .billing-section-title p {
+  color:#475569;font-weight:600;
+}
+.dues-type-panel label,.dues-type-panel .mobile-record-head,.billing-period-card label {
+  color:#1E3A8A;font-family:inherit;font-weight:750;
+}
+.dues-type-panel input,.dues-type-panel select,.billing-filter-toolbar input,.billing-filter-toolbar select {
+  color:#0F172A;font-family:inherit;border-color:#CBD5E1;
+}
+.billing-summary-copy span,.billing-invoice-grid small,.billing-period-grid small,.billing-invoice-family small {
+  color:#475569;font-family:inherit;font-weight:650;
+}
+.billing-summary-copy strong,.billing-invoice-family b,.billing-invoice-grid b,.billing-period-grid b,.billing-period-card strong {
+  color:#0F172A;font-family:inherit;font-weight:850;
+}
+.billing-invoice-card .status-pill,.billing-period-card .status-pill {font-family:inherit;font-weight:850;}
+.billing-summary-card,.billing-period-card,.billing-invoice-card {box-shadow:0 4px 18px rgba(23,37,84,.06);}
+.dues-type-panel .mobile-record-card,.dues-type-form {border-color:#CBD5E1;background:#FFFFFF;}
+.dues-type-panel .mobile-record-head b {color:#172554;}
+.dues-type-panel .mobile-record-card .text-button {font-family:inherit;font-weight:800;}
+.billing-filter-toolbar .search-box:focus-within,.billing-filter-toolbar select:focus {
+  border-color:#2563EB;outline:3px solid rgba(37,99,235,.12);
+}
+.billing-section-heading .primary-small,.dues-type-form .primary-small {
+  background:#2563EB;border-color:#2563EB;color:#FFFFFF;font-family:inherit;font-weight:800;
+}
