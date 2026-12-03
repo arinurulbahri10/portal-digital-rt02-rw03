@@ -3702,3 +3702,15 @@ button { -webkit-tap-highlight-color: transparent; }
     padding: 12px;
   }
 }
+
+
+/* Dashboard mobile follow-up: remove excess space inside statistic cards. */
+@media (max-width: 760px) {
+  .finance-mobile-dashboard .finance-mini-stats article {
+    justify-content: flex-start;
+    gap: 15px;
+  }
+  .finance-mobile-dashboard .finance-mini-stats b {
+    margin-top: 0;
+  }
+}
