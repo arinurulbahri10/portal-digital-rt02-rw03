@@ -3243,3 +3243,264 @@ button { -webkit-tap-highlight-color: transparent; }
 html, body, #root, body * {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif !important;
 }
+
+
+/* =========================================================
+   DASHBOARD VISUAL REFINEMENT — bold, compact, high contrast
+   UI only: preserve all dashboard data, actions and behavior.
+   ========================================================= */
+.finance-desktop-dashboard .stats-grid {
+  gap: 12px;
+}
+.finance-desktop-dashboard .stat-card {
+  position: relative;
+  padding: 18px 19px 16px;
+  border: 1px solid #dbe5f2;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(23, 37, 84, .055);
+}
+.finance-desktop-dashboard .stat-top {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+}
+.finance-desktop-dashboard .stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #eaf1ff;
+  color: #1e40af;
+}
+.finance-desktop-dashboard .stat-icon.income {
+  background: #e8f7ef;
+  color: #15803d;
+}
+.finance-desktop-dashboard .stat-icon.expense {
+  background: #fff0ee;
+  color: #c62828;
+}
+.finance-desktop-dashboard .stat-card strong {
+  margin: 12px 0 5px;
+  color: #0f172a;
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.finance-desktop-dashboard .stat-card small {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+}
+.finance-desktop-dashboard .desktop-trend-panel,
+.finance-desktop-dashboard .desktop-category-panels > .panel,
+.finance-desktop-dashboard .lower-grid > .panel {
+  border: 1px solid #dbe5f2;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(23, 37, 84, .045);
+}
+.finance-desktop-dashboard .panel-heading h3 {
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.2px;
+}
+.finance-desktop-dashboard .panel-heading p {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+}
+.finance-desktop-dashboard .text-button {
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 800;
+}
+.finance-desktop-dashboard .desktop-activity-description b,
+.finance-desktop-dashboard .quick-links button {
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+}
+.finance-desktop-dashboard .desktop-activity-description span {
+  color: #64748b;
+  font-size: 11px;
+}
+.finance-desktop-dashboard .quick-links button {
+  padding: 13px 3px;
+  border-top-color: #e2e8f0;
+}
+.finance-desktop-dashboard .quick-links button span:last-child {
+  color: #1d4ed8;
+  font-size: 16px;
+}
+
+.finance-mobile-dashboard {
+  gap: 0;
+}
+.finance-mobile-dashboard .finance-balance-card {
+  padding: 21px 20px 18px;
+  border: 1px solid #1e40af;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #172554 0%, #1e40af 58%, #2563eb 100%);
+  box-shadow: 0 10px 24px rgba(30, 64, 175, .2);
+}
+.finance-mobile-dashboard .finance-balance-top {
+  color: #dbeafe;
+  font-size: 12px;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-live-pill {
+  padding: 6px 9px;
+  color: #eff6ff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.finance-mobile-dashboard .finance-balance-card > strong {
+  margin: 15px 0 6px;
+  color: #fff;
+  font-size: clamp(30px, 8.5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.1px;
+  line-height: 1.12;
+}
+.finance-mobile-dashboard .finance-balance-card > small {
+  color: #dbeafe;
+  font-size: 11px;
+  font-weight: 500;
+}
+.finance-mobile-dashboard .finance-balance-bottom {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top-color: rgba(255,255,255,.28);
+}
+.finance-mobile-dashboard .finance-balance-bottom span {
+  color: #dbeafe;
+  font-size: 11px;
+  font-weight: 600;
+}
+.finance-mobile-dashboard .finance-balance-bottom b {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.finance-mobile-dashboard .finance-mini-stats {
+  gap: 9px;
+  margin: 10px 0;
+}
+.finance-mobile-dashboard .finance-mini-stats article {
+  padding: 13px;
+  border: 1px solid #dbe5f2;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(23, 37, 84, .045);
+}
+.finance-mobile-dashboard .finance-mini-stats span {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+}
+.finance-mobile-dashboard .finance-mini-stats b {
+  color: #0f172a;
+  font-size: 19px;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-chart-panel,
+.finance-mobile-dashboard .finance-donut-panel,
+.finance-mobile-dashboard .finance-activity {
+  padding: 16px;
+  border: 1px solid #dbe5f2;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(23, 37, 84, .04);
+}
+.finance-mobile-dashboard .finance-section-head h3 {
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-section-head p {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+}
+.finance-mobile-dashboard .finance-chart-tag {
+  color: #1e40af;
+  background: #eaf1ff;
+  font-size: 10px;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-legend span {
+  color: #475569;
+  font-size: 10px;
+  font-weight: 600;
+}
+.finance-mobile-dashboard .finance-chart-foot span {
+  color: #475569;
+  font-size: 10px;
+}
+.finance-mobile-dashboard .finance-chart-foot b {
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-category-list > div {
+  color: #334155;
+  font-size: 11px;
+}
+.finance-mobile-dashboard .finance-category-list > div b {
+  color: #0f172a;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-activity-row {
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.finance-mobile-dashboard .finance-activity-row > div b {
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-activity-row > div small {
+  color: #64748b;
+  font-size: 10px;
+}
+.finance-mobile-dashboard .finance-activity-row > strong {
+  font-size: 11px;
+  font-weight: 800;
+}
+.finance-mobile-dashboard .finance-shortcuts {
+  gap: 8px;
+  margin-top: 10px;
+}
+.finance-mobile-dashboard .finance-shortcuts button {
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #dbe5f2;
+  border-radius: 12px;
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(23, 37, 84, .035);
+}
+.finance-mobile-dashboard .finance-shortcuts button span {
+  color: #1d4ed8;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+@media (min-width: 761px) {
+  .finance-desktop-dashboard .stats-grid { gap: 14px; }
+  .finance-desktop-dashboard .lower-grid { gap: 14px; margin-top: 14px; }
+}
+@media (max-width: 760px) {
+  .finance-mobile-dashboard { display: block; }
+  .finance-mobile-dashboard .finance-chart-panel,
+  .finance-mobile-dashboard .finance-donut-panel,
+  .finance-mobile-dashboard .finance-activity { margin-top: 10px; }
+}
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-balance-card { padding: 18px 16px 16px; }
+  .finance-mobile-dashboard .finance-balance-card > strong { font-size: clamp(27px, 8vw, 32px); }
+  .finance-mobile-dashboard .finance-shortcuts button { font-size: 10px; }
+}
