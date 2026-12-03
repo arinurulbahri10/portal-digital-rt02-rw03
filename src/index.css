@@ -5002,3 +5002,100 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-ledger-panel .panel-heading p { font-size:13px; }
   .cash-mobile-card { padding:13px 14px; }
 }
+
+
+/* BUKU KAS — compact transaction detail sheet */
+.cash-detail-sheet {
+  width:min(100%,500px);
+  max-height:min(78vh,680px);
+  padding:11px 16px max(14px,env(safe-area-inset-bottom));
+  border-color:#CBD5E1;
+  border-radius:20px 20px 16px 16px;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+}
+.cash-detail-handle { width:34px; height:4px; margin-bottom:11px; }
+.cash-detail-heading { gap:10px; }
+.cash-detail-heading span { color:#64748B; font-size:11px; font-weight:600; }
+.cash-detail-heading h3 {
+  margin-top:2px;
+  color:#172554;
+  font-size:19px;
+  font-weight:850;
+  letter-spacing:-.45px;
+}
+.cash-detail-close {
+  width:40px;
+  height:40px;
+  border:1px solid #DCE6F3;
+  border-radius:12px;
+  color:#64748B;
+}
+.cash-detail-amount-block {
+  gap:6px;
+  padding:15px 8px 12px;
+  margin-top:5px;
+  border-color:#E2E8F0;
+}
+.cash-detail-amount-block .cash-record-icon { width:42px; height:42px; }
+.cash-detail-amount-block .cash-record-icon svg { width:20px; height:20px; }
+.cash-detail-amount-block strong {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:-.65px;
+}
+.cash-detail-amount-block .status-pill {
+  padding:5px 11px;
+  border:1px solid #BBE7CC;
+  border-radius:999px;
+  background:#EAF7EF;
+  color:#16834F;
+  font-size:10px;
+  font-weight:800;
+}
+.cash-detail-amount-block small { color:#64748B; font-size:11px; }
+.cash-detail-rows>div {
+  align-items:center;
+  gap:12px;
+  padding:9px 0;
+  border-color:#E2E8F0;
+}
+.cash-detail-rows>div span {
+  flex:0 0 40%;
+  color:#64748B;
+  font-size:11px;
+  font-weight:550;
+}
+.cash-detail-rows>div b {
+  max-width:60%;
+  color:#334155;
+  font-size:11px;
+  line-height:1.4;
+  font-weight:750;
+}
+.cash-detail-rows>div b.cash-detail-description { font-weight:650; }
+.cash-detail-done {
+  min-height:40px;
+  margin-top:12px;
+  border-color:#2563EB;
+  border-radius:10px;
+  background:#2563EB;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:800;
+}
+@media(max-width:600px) {
+  .cash-detail-sheet {
+    width:100%;
+    max-height:78vh;
+    padding:10px 15px max(13px,env(safe-area-inset-bottom));
+    border-radius:20px 20px 0 0;
+  }
+  .cash-detail-heading h3 { font-size:18px; }
+  .cash-detail-close { width:38px; height:38px; }
+  .cash-detail-amount-block { padding:13px 7px 10px; margin-top:4px; }
+  .cash-detail-amount-block .cash-record-icon { width:40px; height:40px; }
+  .cash-detail-amount-block strong { font-size:24px; }
+  .cash-detail-rows>div { padding:8px 0; }
+  .cash-detail-rows>div span,.cash-detail-rows>div b { font-size:10px; }
+  .cash-detail-done { min-height:40px; margin-top:11px; }
+}
