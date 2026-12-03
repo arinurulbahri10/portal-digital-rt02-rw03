@@ -53,6 +53,7 @@ function App() {
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState<Notice | null>(null);
   const [loading, setLoading] = useState(false);
+  const [databaseConnected, setDatabaseConnected] = useState(false);
   const [search, setSearch] = useState("");
   const [billSearch,setBillSearch]=useState("");
   const [billStatusFilter,setBillStatusFilter]=useState("semua");
@@ -133,11 +134,12 @@ function App() {
   }, []);
 
   async function loadData() {
-    if (!supabase) return;
+    if (!supabase) { setDatabaseConnected(false); return; }
     setLoading(true);
+    setDatabaseConnected(false);
     const {data:roleData,error:roleError}=await supabase.rpc("get_my_role");
     if (!roleError && roleData) setRole(roleData as Role);
-    else { setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut(); setLoading(false); return; }
+    else { setDatabaseConnected(false); setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut(); setLoading(false); return; }
     const baseQueries = await Promise.all([
       supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
       supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,target_penerima,status_periode").order("tanggal_mulai",{ascending:false}),
@@ -154,6 +156,7 @@ function App() {
     ]);
     const [f,p,b,c,k,py,bd,pb,t,s,o,pr] = baseQueries;
     const firstError = baseQueries.find(x=>x.error)?.error;
+    setDatabaseConnected(!firstError);
     if (roleData==="super_admin") {
       const ex=await supabase.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false});
       if(ex.data) setExceptions(ex.data as Exception[]);
@@ -925,10 +928,10 @@ function App() {
     </aside>
     <main className="main-area">
       <header className="topbar"><div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
-        <div className="topbar-right"><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div></header>
+        <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div></header>
       <div className="content">
         {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
-        {active!=="Buku Kas"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div><div className="period-pill">{loading?"Memuat data…":"Database tersinkron"}</div></div>}
+        {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div></div>}
 
         {active==="Dashboard"&&<>
           <div className="finance-mobile-dashboard">
