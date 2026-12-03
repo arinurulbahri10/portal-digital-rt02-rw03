@@ -2761,3 +2761,164 @@ td small.cell-sub{font-size:11px}
     grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr);
   }
 }
+
+
+/* Desktop-only Data Keluarga refinement */
+.family-desktop-summary { display: none; }
+@media (min-width: 761px) {
+  .family-desktop-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0 4px;
+  }
+  .family-desktop-summary > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3px 12px;
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid #e3eaf4;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
+    box-shadow: 0 3px 11px rgba(24, 54, 96, .035);
+  }
+  .family-desktop-summary span {
+    color: #71839a;
+    font-size: 11px;
+    font-weight: 650;
+  }
+  .family-desktop-summary b {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: #1e416b;
+    font-size: 23px;
+    line-height: 1;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .family-desktop-summary small {
+    color: #91a0b3;
+    font-size: 9px;
+  }
+  .panel:has(.family-table-desktop) > .panel-heading {
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .panel:has(.family-table-desktop) > .panel-heading > .toolbar {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .panel:has(.family-table-desktop) > .panel-heading > .toolbar .search-box {
+    flex: 1 1 190px;
+    min-width: 175px;
+    max-width: 260px;
+    height: 38px;
+    border-radius: 9px;
+  }
+  .panel:has(.family-table-desktop) > .panel-heading > .toolbar .secondary-button,
+  .panel:has(.family-table-desktop) > .panel-heading > .toolbar .primary-small {
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .family-table-desktop {
+    margin-top: 15px;
+  }
+  .family-table-desktop .table-wrap {
+    overflow-x: auto;
+    border-color: #dfe8f2;
+    border-radius: 12px;
+  }
+  .family-table-desktop table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .family-table-desktop th,
+  .family-table-desktop .table-wrap th {
+    padding: 13px 14px;
+    background: #f2f6fb;
+    color: #536b87;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .35px;
+  }
+  .family-table-desktop td,
+  .family-table-desktop .table-wrap td {
+    padding: 13px 14px;
+    color: #405671;
+    font-size: 11px;
+    line-height: 1.45;
+    border-bottom: 1px solid #edf1f6;
+  }
+  .family-table-desktop tbody tr {
+    transition: background .14s ease;
+  }
+  .family-table-desktop tbody tr:hover {
+    background: #f7faff;
+  }
+  .family-table-desktop td:first-child b {
+    color: #315985;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .15px;
+  }
+  .family-table-desktop .family-detail-link {
+    color: #245fa5;
+    font-size: 11px;
+    font-weight: 750;
+    text-align: left;
+  }
+  .family-table-desktop .family-detail-link:hover {
+    color: #123e75;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .family-table-desktop .text-button {
+    min-height: 28px;
+    margin-right: 4px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .family-table-desktop .text-button:not(.danger-text) {
+    background: #eef5ff;
+    color: #245d9e;
+  }
+  .family-table-desktop .text-button.danger-text {
+    background: #fff2f1;
+    color: #b64b45;
+  }
+  .family-table-desktop .status-pill {
+    padding: 5px 9px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .family-desktop-summary { gap: 9px; }
+  .family-desktop-summary > div { padding: 12px; }
+  .panel:has(.family-table-desktop) > .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .panel:has(.family-table-desktop) > .panel-heading > .toolbar {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .panel:has(.family-table-desktop) > .panel-heading > .toolbar .search-box {
+    max-width: none;
+  }
+}
