@@ -4790,3 +4790,12 @@ button { -webkit-tap-highlight-color: transparent; }
   .payment-history-heading .payment-history-toolbar { min-width:min(580px,62%); }
   .payment-history-heading .billing-filter-toolbar { grid-template-columns:minmax(220px,1.5fr) repeat(2,minmax(140px,1fr)); }
 }
+
+
+/* Status "Tercatat" on the payment page uses the green success treatment. */
+.receipt-recorded {
+  background:#EAF7EF !important;
+  color:#16834C !important;
+  border:1px solid #BBE7CC;
+}
+.receipt-recorded svg { color:#16834C !important; }
