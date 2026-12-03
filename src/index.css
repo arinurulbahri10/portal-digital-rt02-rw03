@@ -5099,3 +5099,237 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-detail-rows>div span,.cash-detail-rows>div b { font-size:10px; }
   .cash-detail-done { min-height:40px; margin-top:11px; }
 }
+
+
+/* LAPORAN — screen-only visual refinement; preserve report content and print format */
+@media screen {
+  .report-document {
+    border:1px solid #CBD5E1;
+    border-radius:16px;
+    background:#FFFFFF;
+    box-shadow:0 4px 16px rgba(23,37,84,.045);
+    color:#0F172A;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  }
+  .report-document .panel-heading { gap:12px; margin-bottom:12px; }
+  .report-document .panel-heading h3 {
+    color:#172554;
+    font-size:20px;
+    font-weight:850;
+    letter-spacing:-.5px;
+  }
+  .report-document .panel-heading p {
+    margin-top:4px;
+    color:#64748B;
+    font-size:12px;
+    line-height:1.5;
+  }
+  .report-document .report-actions { gap:9px; }
+  .report-document .report-actions select {
+    min-height:42px;
+    border:1px solid #CBD5E1;
+    border-radius:10px;
+    background:#F8FAFC;
+    color:#0F172A;
+    font:600 13px -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  }
+  .report-document .report-actions select:focus {
+    border-color:#2563EB;
+    outline:0;
+    box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  }
+  .report-document .report-pdf-button {
+    min-height:42px;
+    padding:0 14px;
+    border:1px solid #2563EB;
+    border-radius:10px;
+    background:#2563EB;
+    color:#FFFFFF;
+    font:750 12px -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+    box-shadow:0 4px 10px rgba(37,99,235,.13);
+  }
+  .report-document .official-letterhead {
+    gap:12px;
+    padding:16px 4px;
+    border-bottom:2px solid #1E3A8A;
+  }
+  .report-document .letterhead-mark {
+    width:46px;
+    height:46px;
+    flex:0 0 46px;
+    border:1.5px solid #1E3A8A;
+    border-radius:11px;
+    color:#1E3A8A;
+    font-size:15px;
+    font-weight:850;
+  }
+  .report-document .official-letterhead h2 {
+    color:#172554;
+    font-size:13px;
+    font-weight:850;
+    line-height:1.45;
+  }
+  .report-document .official-letterhead h3 {
+    color:#334155;
+    font-size:11px;
+    font-weight:700;
+    line-height:1.5;
+  }
+  .report-document .official-letterhead p,
+  .report-document .official-letterhead small {
+    color:#64748B;
+    font-size:10px;
+    line-height:1.55;
+  }
+  .report-document .report-title { margin:17px 0 13px; }
+  .report-document .report-title h2 {
+    color:#172554;
+    font-size:17px;
+    font-weight:850;
+    letter-spacing:.45px;
+  }
+  .report-document .report-title p {
+    color:#334155;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.5;
+  }
+  .report-document .report-title small {
+    color:#64748B;
+    font-size:10px;
+  }
+  .report-document .report-summary-grid {
+    gap:9px;
+    margin:14px 0 19px;
+  }
+  .report-document .report-summary-grid>div {
+    min-width:0;
+    padding:11px;
+    border:1px solid #DCE5F1;
+    border-radius:12px;
+    background:#F8FAFC;
+  }
+  .report-document .report-summary-grid span {
+    margin-bottom:6px;
+    color:#64748B;
+    font-size:10px;
+    font-weight:650;
+  }
+  .report-document .report-summary-grid b {
+    color:#172554;
+    font-size:14px;
+    font-weight:900;
+    overflow-wrap:anywhere;
+  }
+  .report-document .report-summary-grid .report-income-card {
+    border-color:#CDEAD9;
+    background:#F0FAF4;
+  }
+  .report-document .report-summary-grid .report-income-card b { color:#16834F; }
+  .report-document .report-summary-grid .report-expense-card {
+    border-color:#F3D6D3;
+    background:#FFF5F4;
+  }
+  .report-document .report-summary-grid .report-expense-card b { color:#D13F3F; }
+  .report-document .report-summary-grid .report-balance-card {
+    border-color:#D5E2F5;
+    background:#F1F6FD;
+  }
+  .report-document .report-section-title {
+    margin:17px 0 8px;
+    padding-bottom:7px;
+    border-bottom:1px solid #DCE5F1;
+    color:#172554;
+    font-size:14px;
+    font-weight:850;
+  }
+  .report-document .table-wrap { border:1px solid #DCE5F1; border-radius:10px; overflow:hidden; }
+  .report-document .table-wrap th {
+    background:#F1F5F9;
+    color:#334155;
+    font-weight:800;
+  }
+  .report-document .table-wrap td,
+  .report-document .table-wrap th {
+    border-color:#E2E8F0;
+    color:#334155;
+    font-size:11px;
+    padding:9px 10px;
+  }
+  .report-document .report-mobile-list { border-top-color:#E2E8F0; }
+  .report-document .report-mobile-row {
+    padding:10px 2px;
+    border-bottom-color:#E2E8F0;
+  }
+  .report-document .report-mobile-row b {
+    color:#172554;
+    font-size:12px;
+    font-weight:750;
+  }
+  .report-document .report-mobile-row small {
+    color:#64748B;
+    font-size:10px;
+  }
+  .report-document .report-mobile-row strong { font-size:12px; font-weight:850; }
+  .report-document .report-recap {
+    border-color:#DCE5F1;
+    border-radius:12px;
+    background:#FFFFFF;
+  }
+  .report-document .report-recap h3 {
+    color:#172554;
+    font-size:13px;
+    font-weight:850;
+  }
+  .report-document .report-recap>div {
+    padding:8px 0;
+    border-bottom-color:#E2E8F0;
+    color:#64748B;
+    font-size:11px;
+  }
+  .report-document .report-recap>div b { color:#334155; font-weight:800; }
+  .report-document .report-recap .report-final-balance {
+    background:#EFF6FF;
+    color:#172554;
+  }
+  .report-document .report-recap .report-final-balance b { color:#1D4ED8; }
+  .report-document .report-note,
+  .report-document .report-source-note {
+    color:#64748B;
+    font-size:10px;
+    line-height:1.6;
+  }
+  .report-document .report-signatures>div { color:#475569; }
+  .report-document .report-signatures b,
+  .report-document .report-signatures i { color:#172554; }
+  @media(max-width:600px) {
+    .report-document { padding:13px; border-radius:14px; }
+    .report-document .panel-heading h3 { font-size:18px; }
+    .report-document .panel-heading p { font-size:11px; }
+    .report-document .report-actions { gap:8px; }
+    .report-document .report-actions select,
+    .report-document .report-actions button { min-height:41px; height:41px; font-size:12px; }
+    .report-document .official-letterhead { gap:9px; padding:12px 1px; }
+    .report-document .letterhead-mark { width:39px; height:39px; flex-basis:39px; font-size:13px; }
+    .report-document .official-letterhead h2 { font-size:10px; }
+    .report-document .official-letterhead h3 { font-size:9px; }
+    .report-document .official-letterhead p,
+    .report-document .official-letterhead small { font-size:8px; line-height:1.5; }
+    .report-document .report-title { margin:14px 0 10px; }
+    .report-document .report-title h2 { font-size:15px; }
+    .report-document .report-title p { font-size:10px; }
+    .report-document .report-title small { font-size:9px; }
+    .report-document .report-summary-grid { gap:7px; margin:11px 0 15px; }
+    .report-document .report-summary-grid>div { padding:9px; border-radius:10px; }
+    .report-document .report-summary-grid span { font-size:9px; margin-bottom:5px; }
+    .report-document .report-summary-grid b { font-size:12px; }
+    .report-document .report-section-title { margin:14px 0 7px; font-size:12px; }
+    .report-document .report-mobile-row { padding:9px 1px; }
+    .report-document .report-mobile-row b { font-size:11px; }
+    .report-document .report-mobile-row small { font-size:9px; }
+    .report-document .report-mobile-row strong { font-size:11px; }
+    .report-document .report-recap { margin:15px 0 10px; padding:10px; }
+    .report-document .report-note { margin:9px 0; font-size:9px; }
+    .report-document .report-signatures { margin:22px 0 10px; gap:12px; }
+  }
+}
