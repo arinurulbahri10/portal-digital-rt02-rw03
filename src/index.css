@@ -3940,3 +3940,203 @@ button { -webkit-tap-highlight-color: transparent; }
     box-shadow: 0 0 0 2px #B45309;
   }
 }
+
+
+/* FAMILY DETAIL — refined hierarchy and mobile readability
+   Presentation only: existing fields, calculations, records and actions are unchanged. */
+.family-detail-panel {
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+.family-detail-panel .panel-heading {
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.family-detail-panel .panel-heading h3 {
+  color: #172554;
+  font-size: 21px;
+  font-weight: 850;
+  letter-spacing: -.45px;
+  line-height: 1.25;
+}
+.family-detail-panel .panel-heading p {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+.family-detail-panel .family-code {
+  display: inline-flex;
+  padding: 5px 9px;
+  border: 1px solid #93C5FD;
+  border-radius: 8px;
+  background: #DBEAFE;
+  color: #1E40AF;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .25px;
+}
+.family-detail-panel .icon-button {
+  flex: 0 0 auto;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+  color: #334155;
+}
+.family-detail-grid {
+  gap: 12px;
+  border-top: 0;
+}
+.family-detail-grid > div {
+  min-height: 58px;
+  padding: 10px 11px;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  background: #FFFFFF;
+}
+.family-detail-grid small,
+.family-detail-finance small,
+.family-detail-row small {
+  color: #475569;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.family-detail-grid b {
+  color: #0F172A;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.family-detail-finance {
+  gap: 9px;
+  border: 1px solid #BFDBFE;
+  background: #EFF6FF;
+}
+.family-detail-finance > div {
+  min-width: 0;
+  padding: 9px 8px;
+  border-radius: 9px;
+  background: #FFFFFF;
+}
+.family-detail-finance b {
+  color: #172554;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.family-detail-finance > div:last-child b {
+  color: #B91C1C;
+}
+.family-detail-history {
+  padding: 13px;
+  border: 1px solid #CBD5E1;
+  border-radius: 13px;
+  background: #FFFFFF;
+}
+.family-detail-history h4 {
+  margin-bottom: 9px;
+  color: #172554;
+  font-size: 14px;
+  font-weight: 850;
+}
+.family-detail-row {
+  border-top-color: #E2E8F0;
+}
+.family-detail-row b {
+  color: #0F172A;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.family-detail-row .status-pill {
+  font-size: 10px;
+  font-weight: 850;
+}
+@media (max-width: 600px) {
+  .family-detail-overlay {
+    background: rgba(15, 23, 42, .58);
+    align-items: flex-end;
+    padding: 0;
+  }
+  .family-detail-panel {
+    width: 100%;
+    max-height: 90dvh;
+    padding: 16px 14px calc(20px + env(safe-area-inset-bottom));
+    border: 1px solid #CBD5E1;
+    border-bottom: 0;
+    border-radius: 19px 19px 0 0;
+    box-shadow: 0 -12px 40px rgba(15, 23, 42, .18);
+    overscroll-behavior: contain;
+  }
+  .family-detail-panel .panel-heading {
+    gap: 10px;
+    padding-bottom: 13px;
+  }
+  .family-detail-panel .panel-heading h3 {
+    font-size: 19px;
+  }
+  .family-detail-grid {
+    gap: 8px;
+    padding: 12px 0 4px;
+  }
+  .family-detail-grid > div {
+    min-height: 58px;
+    padding: 9px 10px;
+    border-radius: 10px;
+  }
+  .family-detail-grid small {
+    font-size: 10px;
+  }
+  .family-detail-grid b {
+    font-size: 12px;
+  }
+  .family-detail-finance {
+    gap: 7px;
+    padding: 9px;
+    margin: 9px 0 14px;
+    border-radius: 12px;
+  }
+  .family-detail-finance > div {
+    padding: 8px 6px;
+  }
+  .family-detail-finance small {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+  .family-detail-finance b {
+    font-size: 11px;
+  }
+  .family-detail-history {
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 12px;
+  }
+  .family-detail-history h4 {
+    font-size: 13px;
+  }
+  .family-detail-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+    gap: 7px;
+    padding: 10px 0;
+  }
+  .family-detail-row > div {
+    min-width: 0;
+  }
+  .family-detail-row > div:nth-child(2) {
+    text-align: right;
+  }
+  .family-detail-row b {
+    font-size: 11px;
+  }
+  .family-detail-row small {
+    font-size: 10px;
+  }
+  .family-detail-row > .status-pill {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
