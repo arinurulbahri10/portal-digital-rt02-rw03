@@ -348,10 +348,10 @@ function App() {
     };
 
     // Kop surat dan identitas dokumen hanya pada halaman pertama.
-    setText("RUKUN TETANGGA " + rt + " / RUKUN WARGA " + rw, margin, y, 12, true); y += 6;
-    setText("KELURAHAN " + (settings?.nama_kelurahan || "Pabuaran") + " · KECAMATAN " + (settings?.nama_kecamatan || "Cibinong"), margin, y, 8.5); y += 5;
-    setText("KABUPATEN/KOTA " + (settings?.nama_kabupaten_kota || "Bogor") + " · PROVINSI " + (settings?.nama_provinsi || "Jawa Barat"), margin, y, 8.5); y += 5;
-    setText("Alamat Sekretariat: " + (settings?.alamat_sekretariat || "Sekretariat RT " + rt + " / RW " + rw), margin, y, 8); y += 5;
+    setText("RUKUN TETANGGA " + rt + " / RUKUN WARGA " + rw, pageWidth / 2, y, 12, true, "center"); y += 6;
+    setText("KELURAHAN " + (settings?.nama_kelurahan || "Pabuaran") + " · KECAMATAN " + (settings?.nama_kecamatan || "Cibinong"), pageWidth / 2, y, 8.5, false, "center"); y += 5;
+    setText("KABUPATEN/KOTA " + (settings?.nama_kabupaten_kota || "Bogor") + " · PROVINSI " + (settings?.nama_provinsi || "Jawa Barat"), pageWidth / 2, y, 8.5, false, "center"); y += 5;
+    setText("Alamat Sekretariat: " + (settings?.alamat_sekretariat || "Sekretariat RT " + rt + " / RW " + rw), pageWidth / 2, y, 8, false, "center"); y += 5;
     doc.setDrawColor(ink[0], ink[1], ink[2]); doc.setLineWidth(0.65);
     doc.line(margin, y, pageWidth - margin, y); y += 9;
 
