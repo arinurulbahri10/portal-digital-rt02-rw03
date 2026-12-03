@@ -2656,3 +2656,108 @@ td small.cell-sub{font-size:11px}
     min-height: 190px;
   }
 }
+
+
+/* Desktop dashboard layout polish — scoped away from mobile */
+@media (min-width: 761px) {
+  .finance-desktop-dashboard .stats-grid {
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .finance-desktop-dashboard .stat-card {
+    min-height: 124px;
+    padding: 17px 18px;
+    border-radius: 14px;
+  }
+  .finance-desktop-dashboard .desktop-finance-analytics {
+    grid-template-columns: minmax(0, 1.42fr) minmax(290px, .88fr);
+    gap: 13px;
+    margin-top: 14px;
+    align-items: stretch;
+  }
+  .finance-desktop-dashboard .desktop-trend-panel {
+    min-height: 292px;
+    padding: 18px 19px;
+  }
+  .finance-desktop-dashboard .desktop-trend-svg.desktop-bar-chart svg {
+    min-height: 218px;
+    max-height: 245px;
+  }
+  .finance-desktop-dashboard .desktop-category-panels {
+    gap: 13px;
+  }
+  .finance-desktop-dashboard .desktop-category-panels > .panel {
+    min-height: 136px;
+    padding: 17px 18px;
+  }
+  .finance-desktop-dashboard .desktop-category-list > div {
+    min-height: 34px;
+    gap: 9px;
+  }
+  .finance-desktop-dashboard .lower-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+    gap: 13px;
+    margin-top: 14px;
+    align-items: stretch;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel {
+    min-width: 0;
+    padding: 18px 19px;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:first-child .quick-links {
+    margin-top: 9px;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:first-child .quick-links > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 10px 2px;
+    border-top: 1px solid #edf1f6;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:first-child .quick-links > div b {
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 750;
+    color: #304b6c;
+    overflow-wrap: anywhere;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:first-child .quick-links > div span {
+    color: #8292a8;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:last-child .quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:last-child .quick-links button {
+    min-height: 42px;
+    padding: 10px 11px;
+    border: 1px solid #e5edf8;
+    border-radius: 10px;
+    background: #f8faff;
+    color: #31577f;
+    font-size: 10px;
+    font-weight: 700;
+    transition: background .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:last-child .quick-links button:hover {
+    background: #edf4ff;
+    border-color: #cbdcf3;
+    transform: translateY(-1px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .finance-desktop-dashboard .desktop-finance-analytics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .finance-desktop-dashboard .desktop-trend-panel {
+    min-height: 280px;
+  }
+  .finance-desktop-dashboard .lower-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr);
+  }
+}
