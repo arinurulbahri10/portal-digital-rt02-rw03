@@ -1978,3 +1978,261 @@ td small.cell-sub{font-size:11px}
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Desktop-only refinement: Iuran, Pembayaran, and Buku Kas */
+@media (min-width: 761px) {
+  .billing-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .billing-summary-card {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+    min-height: 94px;
+    padding: 14px 16px;
+    border: 1px solid #dfe7f2;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(24, 54, 96, .035);
+  }
+  .billing-summary-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+  }
+  .billing-summary-copy {
+    min-width: 0;
+  }
+  .billing-summary-card span {
+    font-size: 10px;
+    line-height: 1.35;
+    color: #687d98;
+  }
+  .billing-summary-card strong {
+    margin: 5px 0 2px;
+    font-size: clamp(17px, 1.35vw, 22px);
+    line-height: 1.25;
+    letter-spacing: -.55px;
+    overflow-wrap: anywhere;
+  }
+  .billing-summary-card small {
+    font-size: 9px;
+    line-height: 1.4;
+  }
+  .dues-type-panel,
+  .billing-section-heading,
+  .billing-list-panel,
+  .payment-entry-panel,
+  .cash-entry-panel,
+  .cash-ledger-panel {
+    border: 1px solid #dfe7f2;
+    border-radius: 14px;
+    box-shadow: 0 3px 13px rgba(24, 54, 96, .04);
+  }
+  .billing-section-heading,
+  .payment-entry-panel .panel-heading,
+  .cash-ledger-panel .panel-heading {
+    align-items: center;
+  }
+  .billing-section-title,
+  .payment-entry-title {
+    min-width: 0;
+  }
+  .billing-section-heading .primary-small {
+    flex: none;
+  }
+  .billing-table-desktop,
+  .desktop-record-table {
+    min-width: 0;
+    margin-top: 12px;
+  }
+  .billing-table-desktop .table-wrap,
+  .desktop-record-table .table-wrap {
+    border-color: #e2e9f2;
+    border-radius: 11px;
+    box-shadow: none;
+  }
+  .billing-table-desktop th,
+  .desktop-record-table th {
+    padding: 11px 12px;
+    color: #526985;
+    background: #f3f6fb;
+    font-size: 9px;
+    letter-spacing: .45px;
+  }
+  .billing-table-desktop td,
+  .desktop-record-table td {
+    padding: 11px 12px;
+    color: #405671;
+    font-size: 10px;
+    line-height: 1.5;
+    vertical-align: middle;
+  }
+  .billing-table-desktop td b,
+  .desktop-record-table td b {
+    color: #263f60;
+  }
+  .billing-table-desktop .cell-sub {
+    display: block;
+    margin-top: 3px;
+    color: #8797ab;
+    font-size: 9px;
+  }
+  .billing-filter-toolbar {
+    min-width: 0;
+    margin: 12px 0 14px;
+    gap: 9px;
+  }
+  .billing-filter-toolbar .search-box {
+    min-width: 240px;
+  }
+  .billing-filter-toolbar select,
+  .cash-filter-toolbar select {
+    height: 38px;
+    border-color: #dce5f0;
+    border-radius: 9px;
+    color: #425a78;
+    font-size: 10px;
+  }
+
+  .payment-overview-grid {
+    gap: 13px;
+    margin-bottom: 15px;
+  }
+  .payment-overview-card {
+    min-height: 86px;
+    padding: 15px 18px;
+    border-color: #dfe7f2;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(24, 54, 96, .035);
+  }
+  .payment-overview-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .payment-overview-card small {
+    color: #6d8099;
+    font-size: 10px;
+  }
+  .payment-overview-card b {
+    font-size: clamp(17px, 1.4vw, 21px);
+    letter-spacing: -.5px;
+  }
+  .payment-entry-panel {
+    margin-bottom: 15px;
+  }
+  .payment-entry-panel .payment-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    padding: 16px 0 2px;
+  }
+  .payment-entry-panel .payment-field {
+    min-width: 0;
+  }
+  .payment-entry-panel .payment-form .payment-auto-summary,
+  .payment-entry-panel .payment-form .payment-form-actions {
+    grid-column: 1 / -1;
+  }
+  .payment-entry-panel .payment-form .payment-form-actions {
+    justify-content: flex-end;
+    margin-top: 2px;
+  }
+  .payment-history-heading {
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .payment-history-toolbar {
+    max-width: 760px;
+    margin-top: 0;
+    gap: 9px;
+  }
+  .payment-type-tabs button {
+    min-height: 32px;
+    padding: 0 13px;
+    font-size: 10px;
+  }
+  .payment-history-toolbar .billing-filter-toolbar {
+    gap: 8px;
+  }
+  .payment-history-toolbar .billing-filter-toolbar select {
+    min-width: 145px;
+  }
+
+  .cash-page-layout {
+    gap: 14px;
+  }
+  .cash-overview {
+    grid-template-columns: minmax(250px, .9fr) minmax(0, 1.7fr);
+    gap: 13px;
+  }
+  .cash-balance-feature {
+    min-height: 118px;
+    padding: 19px 21px;
+    border-radius: 14px;
+    box-shadow: 0 7px 18px rgba(29, 99, 205, .13);
+  }
+  .cash-balance-copy strong {
+    font-size: clamp(23px, 2vw, 30px);
+    letter-spacing: -.8px;
+  }
+  .cash-mini-stats {
+    gap: 10px;
+  }
+  .cash-mini-stat {
+    min-width: 0;
+    padding: 15px 14px;
+    border-radius: 13px;
+  }
+  .cash-mini-stat span {
+    font-size: 10px;
+  }
+  .cash-mini-stat b {
+    font-size: clamp(15px, 1.3vw, 20px);
+    overflow-wrap: anywhere;
+  }
+  .cash-add-trigger {
+    width: auto;
+    min-width: 190px;
+    min-height: 42px;
+    align-self: flex-start;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+  .cash-entry-panel .data-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+  }
+  .cash-entry-panel .data-form .wide {
+    grid-column: span 2;
+  }
+  .cash-ledger-panel .panel-heading {
+    gap: 14px;
+  }
+  .cash-filter-toolbar {
+    margin: 12px 0 14px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .billing-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .payment-history-heading {
+    flex-direction: column;
+  }
+  .payment-history-toolbar {
+    width: 100%;
+    max-width: none;
+  }
+  .cash-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cash-mini-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
