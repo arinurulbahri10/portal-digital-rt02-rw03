@@ -3128,3 +3128,107 @@ td small.cell-sub{font-size:11px}
     grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
   }
 }
+
+
+/* =========================================================
+   FINTECH VISUAL SYSTEM — visual-only refinement
+   Preserves existing page structure, responsive layouts and behavior.
+   ========================================================= */
+:root {
+  --ui-blue: #2563EB;
+  --ui-navy: #1E3A8A;
+  --ui-midnight: #172554;
+  --ui-bg: #F8FAFC;
+  --ui-card: #FFFFFF;
+  --ui-text: #0F172A;
+  --ui-muted: #334155;
+  --ui-border: #CBD5E1;
+  --ui-income: #15803D;
+  --ui-expense: #DC2626;
+  --ui-pending: #B45309;
+  color-scheme: light;
+}
+html, body, #root {
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+button { -webkit-tap-highlight-color: transparent; }
+:where(h1,h2,h3,h4,.page-title,.section-title) {
+  color: var(--ui-text);
+  letter-spacing: -.025em;
+}
+:where(p, small, .muted, .text-muted) { color: var(--ui-muted); }
+:where(.panel,.card,.stat-card,.summary-card,.dashboard-card,.content-card,.modal-content) {
+  background: var(--ui-card);
+  border-color: var(--ui-border);
+  box-shadow: 0 1px 3px rgba(15,23,42,.055), 0 5px 16px rgba(15,23,42,.035);
+}
+:where(input,select,textarea) {
+  color: var(--ui-text);
+  background-color: #fff;
+  border-color: #94A3B8;
+}
+:where(input,select,textarea)::placeholder { color: #64748B; opacity: 1; }
+:where(input,select,textarea):focus-visible {
+  outline: 2px solid rgba(37,99,235,.28);
+  outline-offset: 1px;
+  border-color: var(--ui-blue);
+}
+:where(table) { color: var(--ui-text); }
+:where(th) {
+  color: #1E293B;
+  background: #EFF4FC;
+  font-weight: 750;
+}
+:where(td) { color: #1E293B; }
+:where(tr) { border-color: #E2E8F0; }
+:where(a) { color: var(--ui-blue); }
+:where(button,.btn,.button,.primary-button) {
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+:where(button:focus-visible,a:focus-visible,[role="button"]:focus-visible) {
+  outline: 3px solid rgba(37,99,235,.32);
+  outline-offset: 2px;
+}
+/* Preserve existing semantic colors while making statuses readable */
+:where(.text-green-600,.text-green-700,.status-paid,.status-lunas,.amount-income,.is-income) { color: var(--ui-income); }
+:where(.text-red-600,.text-red-700,.status-late,.status-terlambat,.amount-expense,.is-expense) { color: var(--ui-expense); }
+:where(.text-amber-600,.text-amber-700,.status-pending,.status-draft) { color: var(--ui-pending); }
+
+/* Desktop: retain the existing desktop composition; strengthen hierarchy */
+@media (min-width: 761px) {
+  :where(h1,.page-title) { font-size: clamp(24px, 2vw, 28px); font-weight: 800; }
+  :where(h2) { font-weight: 800; }
+  :where(.panel,.card,.stat-card,.summary-card,.content-card) { border-radius: 14px; }
+  :where(.stat-card strong,.summary-value,.amount,.currency,.tabular-number) {
+    color: var(--ui-text);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  :where(.panel-heading h3,.section-title) { color: #0F172A; font-weight: 800; }
+  :where(th,td) { font-size: 13px; }
+}
+/* Mobile: preserve mobile-specific stacking/navigation; improve legibility and touch comfort */
+@media (max-width: 760px) {
+  :where(h1,.page-title) { font-size: clamp(20px, 5.4vw, 23px); line-height: 1.3; font-weight: 800; }
+  :where(h2) { font-size: 18px; font-weight: 800; }
+  :where(.stat-card strong,.summary-value,.amount,.currency,.tabular-number) {
+    font-size: clamp(20px, 5.5vw, 26px);
+    color: var(--ui-text);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  :where(.panel,.card,.stat-card,.summary-card,.content-card) { border-radius: 13px; }
+  :where(th,td) { font-size: 13px; }
+  :where(button,.btn,.button,.primary-button) { min-height: 40px; }
+  :where(input,select,textarea) { min-height: 42px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
