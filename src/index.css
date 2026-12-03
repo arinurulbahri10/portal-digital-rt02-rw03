@@ -4269,3 +4269,235 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size: 13px;
   }
 }
+
+
+/* Iuran & Tagihan — compact refinement aligned with the Data Keluarga master UI */
+.billing-summary-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:0 0 16px;
+}
+.billing-summary-card {
+  min-width:0;
+  min-height:104px;
+  padding:16px 17px;
+  border:1px solid #d8e4f3;
+  border-radius:15px;
+  box-shadow:0 3px 12px rgba(23,37,84,.045);
+  gap:12px;
+}
+.billing-summary-copy { min-width:0; }
+.billing-summary-copy span {
+  color:#334e75;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.3;
+}
+.billing-summary-copy strong {
+  display:block;
+  margin:3px 0;
+  color:#172f55;
+  font-size:clamp(21px,2vw,27px);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-.65px;
+  overflow-wrap:anywhere;
+}
+.billing-summary-copy small {
+  color:#647b9b;
+  font-size:11px;
+  line-height:1.4;
+}
+.dues-type-panel,
+.billing-list-panel,
+.billing-section-heading {
+  border:1px solid #d8e4f3;
+  border-radius:16px;
+  box-shadow:0 3px 13px rgba(23,37,84,.045);
+}
+.dues-type-panel { padding:20px; }
+.dues-type-panel>.panel-heading { margin-bottom:14px; }
+.dues-type-panel .billing-section-title h3,
+.billing-section-heading .billing-section-title h3 {
+  color:#172f55;
+  font-weight:800;
+  letter-spacing:-.45px;
+}
+.dues-type-panel .billing-section-title p,
+.billing-section-heading .billing-section-title p {
+  color:#647b9b;
+  line-height:1.45;
+}
+.dues-type-form {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:12px;
+  padding:15px;
+  border:1px solid #d8e4f3;
+  border-radius:14px;
+  background:#fff;
+}
+.dues-type-form label { min-width:0; gap:7px; color:#24446f; font-weight:750; }
+.dues-type-form input {
+  min-height:44px;
+  border:1px solid #cbd8e8;
+  border-radius:10px;
+  background:#f8fafc;
+  color:#172f55;
+  font-size:14px;
+}
+.dues-type-form .form-actions { margin:0; padding:0; border:0; }
+.dues-type-form .primary-small {
+  min-height:44px;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:13px;
+  font-weight:750;
+}
+.dues-type-panel .mobile-record-list { display:none; }
+.dues-type-panel .desktop-record-table { margin-top:12px; }
+.dues-type-panel .desktop-record-table .text-button {
+  min-height:32px;
+  padding:6px 9px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:700;
+}
+.billing-period-grid { gap:10px 14px; }
+.billing-period-card,
+.billing-invoice-card {
+  border:1px solid #d8e4f3;
+  border-radius:14px;
+  box-shadow:0 3px 12px rgba(23,37,84,.04);
+}
+.billing-list-panel { padding:20px; }
+.billing-filter-toolbar { margin:12px 0 14px; gap:10px; }
+.billing-filter-toolbar .search-box,
+.billing-filter-toolbar select {
+  min-height:44px;
+  border:1px solid #cbd8e8;
+  border-radius:10px;
+  background:#fff;
+}
+.billing-filter-toolbar .search-box input,
+.billing-filter-toolbar select { color:#243f66; font-size:13px; }
+.billing-invoice-card { padding:15px; }
+.billing-invoice-family b { color:#172f55; font-size:14px; font-weight:800; }
+.billing-invoice-family small { color:#7187a5; font-size:11px; }
+.billing-invoice-grid { gap:12px; }
+.billing-invoice-grid small { color:#7187a5; font-size:11px; }
+.billing-invoice-grid b { color:#334e75; font-size:13px; font-weight:800; overflow-wrap:anywhere; }
+.billing-invoice-open { color:#6d86a8; }
+
+@media (max-width:760px) {
+  .billing-summary-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    margin-bottom:13px;
+  }
+  .billing-summary-card {
+    min-height:88px;
+    padding:12px 11px;
+    gap:9px;
+    border-radius:13px;
+  }
+  .billing-summary-icon {
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    border-radius:10px;
+  }
+  .billing-summary-icon svg { width:17px; height:17px; }
+  .billing-summary-copy span { font-size:10px; line-height:1.25; }
+  .billing-summary-copy strong { margin:3px 0; font-size:21px; }
+  .billing-summary-copy small { font-size:9px; line-height:1.35; }
+  .dues-type-panel,
+  .billing-list-panel { padding:14px; border-radius:15px; }
+  .dues-type-panel>.panel-heading { margin-bottom:11px; }
+  .dues-type-panel .billing-section-title,
+  .billing-section-heading .billing-section-title { gap:9px; }
+  .dues-type-panel .billing-section-title h3,
+  .billing-section-heading .billing-section-title h3 { font-size:17px; }
+  .dues-type-panel .billing-section-title p,
+  .billing-section-heading .billing-section-title p { font-size:12px; }
+  .dues-type-form {
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+    padding:12px;
+    border-radius:13px;
+  }
+  .dues-type-form label { font-size:12px; }
+  .dues-type-form input { min-height:42px; font-size:13px; }
+  .dues-type-form .form-actions { justify-content:flex-start; }
+  .dues-type-form .primary-small { min-height:40px; padding:9px 13px; font-size:12px; }
+  .dues-type-panel .desktop-record-table { display:none; }
+  .dues-type-panel .mobile-record-list {
+    display:grid;
+    gap:8px;
+    margin-top:10px;
+  }
+  .dues-type-panel .mobile-record-card {
+    padding:12px;
+    border:1px solid #d8e4f3;
+    border-radius:12px;
+    background:#fff;
+  }
+  .dues-type-panel .mobile-record-head b { color:#203d65; font-size:13px; font-weight:800; }
+  .dues-type-panel .mobile-record-card .form-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin-top:8px;
+    padding-top:8px;
+    border-top:1px solid #e8eef7;
+  }
+  .dues-type-panel .mobile-record-card .text-button {
+    min-height:30px;
+    padding:5px 8px;
+    border-radius:8px;
+    background:#f0f5fd;
+    font-size:11px;
+    font-weight:750;
+  }
+  .billing-section-heading { padding:14px; border-radius:15px; }
+  .billing-section-heading .primary-small {
+    min-height:36px;
+    padding:8px 11px;
+    border-radius:9px;
+    font-size:11px;
+    white-space:nowrap;
+  }
+  .billing-period-card {
+    padding:12px;
+    border-radius:13px;
+  }
+  .billing-period-card .billing-period-grid { gap:9px 11px; }
+  .billing-period-card .billing-period-grid small { font-size:10px; }
+  .billing-period-card .billing-period-grid b { font-size:12px; }
+  .billing-list-panel { padding:14px; }
+  .billing-filter-toolbar {
+    grid-template-columns:minmax(0,1fr);
+    gap:8px;
+    margin:10px 0 12px;
+  }
+  .billing-filter-toolbar .search-box,
+  .billing-filter-toolbar select { min-height:42px; }
+  .billing-filter-toolbar .search-box input,
+  .billing-filter-toolbar select { font-size:12px; }
+  .billing-cards-mobile { gap:8px; }
+  .billing-invoice-card { padding:12px; border-radius:13px; }
+  .billing-invoice-family { gap:8px; }
+  .billing-family-avatar { width:34px; height:34px; font-size:11px; }
+  .billing-invoice-family b { font-size:12px; }
+  .billing-invoice-family small { font-size:9px; }
+  .billing-invoice-card .status-pill { font-size:9px; padding:5px 8px; }
+  .billing-invoice-grid { gap:7px; margin-top:9px; padding-top:9px; }
+  .billing-invoice-grid small { font-size:9px; line-height:1.3; }
+  .billing-invoice-grid b { font-size:11px; line-height:1.3; }
+}
+@media (min-width:761px) {
+  .billing-section-heading { padding:18px 20px; }
+  .billing-period-card { padding:16px 18px; }
+}
