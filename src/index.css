@@ -4799,3 +4799,199 @@ button { -webkit-tap-highlight-color: transparent; }
   border:1px solid #BBE7CC;
 }
 .receipt-recorded svg { color:#16834C !important; }
+
+
+/* BUKU KAS — align financial overview and ledger with approved master UI */
+.cash-page-layout {
+  gap:14px;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+}
+.cash-balance-feature {
+  border-color:#1D4ED8;
+  background:linear-gradient(115deg,#2563EB 0%,#1E40AF 100%);
+  box-shadow:0 7px 18px rgba(37,99,235,.14);
+}
+.cash-balance-copy>span { font-size:13px; font-weight:750; color:#EFF6FF; }
+.cash-balance-copy strong { font-size:clamp(27px,3vw,34px); letter-spacing:-1px; }
+.cash-balance-copy small { font-size:11px; color:#DBEAFE; }
+.cash-mini-stat {
+  border-color:#CBD5E1;
+  border-radius:13px;
+  box-shadow:0 3px 10px rgba(23,37,84,.035);
+}
+.cash-mini-stat span { color:#64748B; font-size:11px; font-weight:650; }
+.cash-mini-stat b { color:#172554; font-weight:850; }
+.cash-opening b { color:#172554; }
+.cash-income b { color:#16834F; }
+.cash-expense b { color:#DC423A; }
+.cash-add-trigger {
+  border-color:#1D4ED8;
+  background:#2563EB;
+  box-shadow:0 5px 13px rgba(37,99,235,.15);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-size:14px;
+  font-weight:850;
+}
+.cash-entry-panel,.cash-ledger-panel {
+  border:1px solid #CBD5E1;
+  border-radius:16px;
+  background:#FFFFFF;
+  box-shadow:0 4px 16px rgba(23,37,84,.045);
+}
+.cash-entry-panel { padding:18px; }
+.cash-entry-panel .panel-heading h3,
+.cash-ledger-panel .panel-heading h3 {
+  color:#172554;
+  font-size:20px;
+  font-weight:850;
+  letter-spacing:-.45px;
+}
+.cash-entry-panel .panel-heading p,
+.cash-ledger-panel .panel-heading p {
+  color:#64748B;
+  font-size:12px;
+  font-weight:550;
+}
+.cash-entry-panel .data-form { gap:12px; }
+.cash-entry-panel .data-form label {
+  color:#1E3A8A;
+  font-size:12px;
+  font-weight:750;
+}
+.cash-entry-panel .data-form input,
+.cash-entry-panel .data-form select {
+  min-height:43px;
+  border:1px solid #CBD5E1;
+  border-radius:10px;
+  background:#F8FAFC;
+  color:#0F172A;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+}
+.cash-entry-panel .data-form input:focus,
+.cash-entry-panel .data-form select:focus {
+  border-color:#2563EB;
+  background:#FFFFFF;
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  outline:none;
+}
+.cash-ledger-panel { padding:18px; }
+.cash-ledger-panel .panel-heading { margin-bottom:13px; }
+.cash-ledger-panel .panel-heading h3 { font-size:20px; }
+.cash-ledger-panel .panel-heading p { margin-top:4px; font-size:12px; }
+.cash-export-button {
+  min-height:38px;
+  padding:8px 13px;
+  border:1px solid #CBD5E1;
+  border-radius:10px;
+  color:#1E3A8A;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:750;
+}
+.cash-filter-toolbar { gap:9px; margin:12px 0 14px; }
+.cash-filter-toolbar .search-box {
+  min-height:42px;
+  border:1px solid #CBD5E1;
+  border-radius:10px;
+  background:#FFFFFF;
+}
+.cash-filter-toolbar .search-box input {
+  color:#0F172A;
+  font-family:inherit;
+  font-size:13px;
+}
+.cash-filter-toolbar .search-box input::placeholder { color:#94A3B8; }
+.cash-filter-toggle {
+  width:42px;
+  height:42px;
+  border-color:#BFDBFE;
+  border-radius:10px;
+  background:#EFF6FF;
+  color:#1D4ED8;
+}
+.cash-filter-fields { gap:9px; }
+.cash-filter-fields select {
+  min-height:42px;
+  height:42px;
+  padding:0 12px;
+  border:1px solid #CBD5E1;
+  border-radius:10px;
+  background:#FFFFFF;
+  color:#0F172A;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:600;
+}
+.cash-mobile-card {
+  border-color:#CBD5E1;
+  border-radius:13px;
+  box-shadow:0 2px 7px rgba(23,37,84,.035);
+}
+.cash-record-content .mobile-record-head b {
+  color:#172554;
+  font-size:13px;
+  font-weight:850;
+}
+.cash-record-content small { color:#64748B; font-size:11px; font-weight:550; }
+.cash-record-content .mobile-record-description { color:#475569; font-size:12px; }
+.cash-record-amount { font-size:14px; font-weight:900; }
+.cash-ledger-panel .status-pill {
+  border:1px solid #BBE7CC;
+  background:#EAF7EF;
+  color:#16834F;
+  font-size:10px;
+  font-weight:800;
+}
+.cash-ledger-panel .desktop-record-table th {
+  background:#F1F5F9;
+  color:#475569;
+  font-weight:800;
+}
+.cash-ledger-panel .desktop-record-table td { color:#334155; }
+.cash-detail-sheet {
+  border:1px solid #CBD5E1;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+}
+.cash-detail-heading h3 { color:#172554; font-weight:850; }
+.cash-detail-rows span { color:#64748B; }
+.cash-detail-rows b { color:#0F172A; }
+@media(max-width:600px) {
+  .cash-page-layout { gap:10px; }
+  .cash-balance-feature { min-height:88px; padding:13px 15px; }
+  .cash-balance-copy>span { font-size:11px; }
+  .cash-balance-copy strong { font-size:26px; }
+  .cash-mini-stat { padding:9px 8px; }
+  .cash-mini-stat span { font-size:9px; }
+  .cash-mini-stat b { font-size:clamp(10px,2.8vw,13px); }
+  .cash-add-trigger { min-height:43px; font-size:13px; }
+  .cash-entry-panel,.cash-ledger-panel { padding:13px; border-radius:14px; }
+  .cash-entry-panel .panel-heading h3,.cash-ledger-panel .panel-heading h3 { font-size:17px; }
+  .cash-entry-panel .panel-heading p,.cash-ledger-panel .panel-heading p { font-size:11px; }
+  .cash-entry-panel .data-form { gap:10px; }
+  .cash-entry-panel .data-form label { font-size:11px; }
+  .cash-entry-panel .data-form input,.cash-entry-panel .data-form select { min-height:42px; font-size:13px; }
+  .cash-ledger-panel .panel-heading { gap:8px; }
+  .cash-ledger-panel .panel-heading h3 { font-size:17px; }
+  .cash-ledger-panel .panel-heading p { font-size:10px; }
+  .cash-export-button { min-height:35px; padding:7px 9px; font-size:10px; }
+  .cash-filter-toolbar { gap:7px; margin:10px 0 11px; }
+  .cash-filter-toolbar .search-box { min-height:41px; }
+  .cash-filter-toolbar .search-box input { font-size:12px; }
+  .cash-filter-toggle { width:41px; height:41px; }
+  .cash-filter-fields { gap:7px; }
+  .cash-filter-fields select { min-height:39px; height:39px; padding:0 8px; font-size:11px; }
+  .cash-mobile-list { gap:8px; }
+  .cash-mobile-card { padding:10px; border-radius:12px; }
+  .cash-record-content .mobile-record-head b { font-size:11px; }
+  .cash-record-content small { font-size:9px; }
+  .cash-record-content .mobile-record-description { font-size:10px; }
+  .cash-record-amount { font-size:12px; }
+  .cash-ledger-panel .status-pill { font-size:8px; padding:3px 6px; }
+}
+@media(min-width:761px) {
+  .cash-ledger-panel .panel-heading h3 { font-size:21px; }
+  .cash-ledger-panel .panel-heading p { font-size:13px; }
+  .cash-mobile-card { padding:13px 14px; }
+}
