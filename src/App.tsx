@@ -28,6 +28,17 @@ const nav = [
 ] as const;
 const money = (v: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(v) || 0);
 const dateID = (v?: string | null) => v ? new Date(v + (v.length === 10 ? "T00:00:00" : "")).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "—";
+const formatOfficialAddress = (value: string, rt: string, rw: string) => {
+  const normalized = value.trim()
+    .replace(/^JL\\.?\\s*/i, "Jalan ")
+    .replace(/\\bKel\\.?\\s*/gi, "Kelurahan ")
+    .replace(/\\bKec\\.?\\s*/gi, "Kecamatan ")
+    .replace(/\\bKab\\.?\\s*/gi, "Kabupaten ")
+    .replace(/\\bRT\\s*0*(\\d+)/gi, "RT $1")
+    .replace(/\\bRW\\s*0*(\\d+)/gi, "RW $1");
+  const titled = normalized.toLocaleLowerCase("id-ID").replace(/(^|[\\s,./-])([a-zà-ÿ])/g, (_match, prefix, letter) => prefix + letter.toLocaleUpperCase("id-ID"));
+  return titled.replace(/\\bRt\\s+(\\d+)/g, "RT $1").replace(/\\bRw\\s+(\\d+)/g, "RW $1") || `Sekretariat RT ${rt} / RW ${rw}`;
+};
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -349,9 +360,9 @@ function App() {
 
     // Kop surat dan identitas dokumen hanya pada halaman pertama.
     setText("RUKUN TETANGGA " + rt + " / RUKUN WARGA " + rw, pageWidth / 2, y, 12, true, "center"); y += 6;
-    setText("KELURAHAN " + (settings?.nama_kelurahan || "Pabuaran") + " · KECAMATAN " + (settings?.nama_kecamatan || "Cibinong"), pageWidth / 2, y, 8.5, false, "center"); y += 5;
-    setText("KABUPATEN/KOTA " + (settings?.nama_kabupaten_kota || "Bogor") + " · PROVINSI " + (settings?.nama_provinsi || "Jawa Barat"), pageWidth / 2, y, 8.5, false, "center"); y += 5;
-    setText("Alamat Sekretariat: " + (settings?.alamat_sekretariat || "Sekretariat RT " + rt + " / RW " + rw), pageWidth / 2, y, 8, false, "center"); y += 5;
+    setText("Kelurahan " + (settings?.nama_kelurahan || "Pabuaran") + " · Kecamatan " + (settings?.nama_kecamatan || "Cibinong"), pageWidth / 2, y, 8.5, false, "center"); y += 5;
+    setText("Kabupaten " + (settings?.nama_kabupaten_kota || "Bogor") + " · Provinsi " + (settings?.nama_provinsi || "Jawa Barat"), pageWidth / 2, y, 8.5, false, "center"); y += 5;
+    setText("Alamat Sekretariat: " + formatOfficialAddress(settings?.alamat_sekretariat || "", rt, rw), pageWidth / 2, y, 8, false, "center"); y += 5;
     doc.setDrawColor(ink[0], ink[1], ink[2]); doc.setLineWidth(0.65);
     doc.line(margin, y, pageWidth - margin, y); y += 9;
 
@@ -975,7 +986,7 @@ function App() {
 
         {active==="Laporan"&&<section className="panel report-document">
           <div className="panel-heading no-print"><div><h3>Laporan Keuangan RT</h3><p>Ringkasan dan rincian mutasi kas yang tercatat.</p></div><div className="report-actions"><select aria-label="Pilih periode laporan" value={reportMonth} onChange={e=>setReportMonth(e.target.value)}><option value="semua">Semua Periode</option>{reportMonths.map(m=><option key={m} value={m}>{new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</option>)}</select><button className="secondary-button report-pdf-button" onClick={exportReportPdf}><Download size={15}/> Unduh / Bagikan PDF</button></div></div>
-          <header className="official-letterhead"><div className="letterhead-mark">RT</div><div><h2>RUKUN TETANGGA {settings?.nomor_rt||"02"} · RUKUN WARGA {settings?.nomor_rw||"03"}</h2><h3>KELURAHAN {String(settings?.nama_kelurahan||"PABUARAN").toUpperCase()} · KECAMATAN {String(settings?.nama_kecamatan||"CIBINONG").toUpperCase()}</h3><p>KABUPATEN {String(settings?.nama_kabupaten_kota||"BOGOR").toUpperCase()} · PROVINSI {String(settings?.nama_provinsi||"JAWA BARAT").toUpperCase()}</p><small>{settings?.alamat_sekretariat||"Sekretariat RT 02 / RW 03"}</small></div></header>
+          <header className="official-letterhead"><div className="letterhead-mark">RT</div><div><h2>RUKUN TETANGGA {settings?.nomor_rt||"02"} · RUKUN WARGA {settings?.nomor_rw||"03"}</h2><h3>Kelurahan {settings?.nama_kelurahan||"Pabuaran"} · Kecamatan {settings?.nama_kecamatan||"Cibinong"}</h3><p>Kabupaten {settings?.nama_kabupaten_kota||"Bogor"} · Provinsi {settings?.nama_provinsi||"Jawa Barat"}</p><small>Alamat Sekretariat: {formatOfficialAddress(settings?.alamat_sekretariat||"",settings?.nomor_rt||"02",settings?.nomor_rw||"03")}</small></div></header>
           <div className="report-title"><h2>LAPORAN KEUANGAN</h2><p>RT {settings?.nomor_rt||"02"} / RW {settings?.nomor_rw||"03"} · {reportMonth==="semua"?"Seluruh Periode Pencatatan":new Date(reportMonth+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"})}</p><small>Tanggal cetak: {new Date().toLocaleDateString("id-ID",{day:"2-digit",month:"long",year:"numeric"})}</small></div>
           <div className="report-grid report-summary-grid"><div><span>Saldo Awal</span><b>{money(reportOpening)}</b></div><div className="report-income-card"><span>Total Pemasukan</span><b>{money(reportIncome)}</b></div><div className="report-expense-card"><span>Total Pengeluaran</span><b>{money(reportExpense)}</b></div><div className="report-balance-card"><span>Saldo Akhir</span><b>{money(reportClosing)}</b></div></div>
           <h3 className="report-section-title">Rincian Pemasukan</h3><div className="desktop-record-table">{renderTable(["Tanggal","Keterangan","Kategori","Jumlah"],reportCash.filter(x=>x.jenis_transaksi==="pemasukan").map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{x.keterangan||"—"}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td className="income-text">{money(x.nominal)}</td></tr>))}</div><div className="report-mobile-list">{reportCash.filter(x=>x.jenis_transaksi==="pemasukan").length===0?<p className="muted small">Tidak ada pemasukan pada periode ini.</p>:reportCash.filter(x=>x.jenis_transaksi==="pemasukan").map(x=><article className="report-mobile-row" key={x.id}><div><b>{x.keterangan||"Pemasukan"}</b><small>{dateID(x.tanggal_transaksi)} · {categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</small></div><strong className="income-text">{money(x.nominal)}</strong></article>)}</div>
