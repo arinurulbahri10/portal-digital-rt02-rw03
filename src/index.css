@@ -8666,3 +8666,13 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-period-card .billing-card-grid{gap:8px}
   .billing-list-panel{margin-top:12px}
 }
+
+
+/* Iuran & Tagihan — use the agreed Inter typography on mobile only */
+@media (max-width: 600px) {
+  .content:has(.billing-page-heading) *,
+  .content:has(.billing-page-heading) *::before,
+  .content:has(.billing-page-heading) *::after {
+    font-family: Inter, sans-serif !important;
+  }
+}
