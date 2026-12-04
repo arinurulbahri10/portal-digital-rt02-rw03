@@ -9102,3 +9102,111 @@ button { -webkit-tap-highlight-color: transparent; }
     margin: 0 !important;
   }
 }
+
+
+/* Jenis Tagihan only — balanced compact layout for mobile */
+@media (max-width:600px) {
+  #billing-types-anchor .dues-type-panel {
+    padding:13px !important;
+    border-radius:16px !important;
+  }
+  #billing-types-anchor .dues-type-panel > .panel-heading {
+    margin:0 0 12px !important;
+  }
+  #billing-types-anchor .dues-type-panel .billing-section-title {
+    align-items:center;
+    gap:10px !important;
+  }
+  #billing-types-anchor .dues-type-panel .billing-section-icon {
+    width:42px !important;
+    height:42px !important;
+    flex:0 0 42px !important;
+    border-radius:12px !important;
+  }
+  #billing-types-anchor .dues-type-panel .billing-section-icon svg {
+    width:19px !important;
+    height:19px !important;
+  }
+  #billing-types-anchor .dues-type-panel .billing-section-title h3 {
+    margin:0 0 3px !important;
+    font-size:17px !important;
+    line-height:1.25 !important;
+    letter-spacing:-.35px;
+  }
+  #billing-types-anchor .dues-type-panel .billing-section-title p {
+    margin:0 !important;
+    font-size:11.5px !important;
+    line-height:1.45 !important;
+  }
+  #billing-types-anchor .dues-type-form {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:8px !important;
+    margin:0 !important;
+    padding:12px !important;
+    border-radius:13px !important;
+  }
+  #billing-types-anchor .dues-type-form label {
+    display:grid;
+    gap:6px !important;
+    font-size:12px !important;
+    line-height:1.3;
+  }
+  #billing-types-anchor .dues-type-form input {
+    width:100%;
+    min-width:0;
+    min-height:44px !important;
+    height:44px;
+    padding:0 12px !important;
+    border-radius:10px !important;
+    font-size:13px !important;
+  }
+  #billing-types-anchor .dues-type-form .form-actions {
+    justify-content:flex-start !important;
+    margin:0 !important;
+  }
+  #billing-types-anchor .dues-type-form .primary-small {
+    width:auto !important;
+    min-width:0;
+    min-height:40px !important;
+    padding:9px 13px !important;
+    border-radius:10px !important;
+    font-size:12px !important;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  #billing-types-anchor .dues-type-panel .mobile-record-list {
+    gap:8px !important;
+    margin-top:9px !important;
+  }
+  #billing-types-anchor .dues-type-panel .mobile-record-card {
+    padding:11px 12px !important;
+    border-radius:12px !important;
+  }
+  #billing-types-anchor .dues-type-panel .mobile-record-head {
+    align-items:center;
+    gap:8px;
+    padding-bottom:9px;
+    border-bottom:1px solid #e5edf7;
+  }
+  #billing-types-anchor .dues-type-panel .mobile-record-head b {
+    min-width:0;
+    font-size:14px !important;
+    line-height:1.3;
+  }
+  #billing-types-anchor .dues-type-panel .mobile-record-head .status-pill {
+    flex:0 0 auto;
+    padding:5px 10px;
+    font-size:10px;
+  }
+  #billing-types-anchor .dues-type-panel .mobile-record-card .form-actions {
+    gap:7px !important;
+    margin-top:9px !important;
+  }
+  #billing-types-anchor .dues-type-panel .mobile-record-card .text-button {
+    min-height:34px !important;
+    padding:7px 11px !important;
+    border-radius:9px !important;
+    font-size:11px !important;
+  }
+}
