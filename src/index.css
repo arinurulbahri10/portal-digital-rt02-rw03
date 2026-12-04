@@ -8095,3 +8095,65 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .family-mobile-summary > i { display:none !important; }
 }
+
+
+/* Final mobile family page cleanup: remove the outer panel and collapse card actions */
+@media (max-width:600px) {
+  .panel:has(.family-cards-mobile) {
+    display:flex !important;
+    flex-direction:column !important;
+    gap:12px !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    overflow:visible !important;
+  }
+  .panel:has(.family-cards-mobile) > .family-page-heading {
+    margin:0 !important;
+    padding:2px 1px 0 !important;
+    background:transparent !important;
+  }
+  .family-card {
+    padding:10px 11px !important;
+    border-radius:14px !important;
+  }
+  .family-home-icon {
+    width:43px !important;
+    height:43px !important;
+    flex-basis:43px !important;
+  }
+  .family-card-identity h4 { font-size:14px !important; }
+  .family-card-details {
+    margin:7px 0 0 52px !important;
+    gap:5px 11px !important;
+  }
+  .family-card-actions {
+    display:none !important;
+    margin:8px 0 0 52px !important;
+    padding-top:7px !important;
+  }
+  .family-card-actions.is-expanded {
+    display:flex !important;
+  }
+  .family-actions-toggle {
+    display:grid;
+    place-items:center;
+    width:25px;
+    height:34px;
+    flex:0 0 25px;
+    padding:0;
+    border:0;
+    border-radius:8px;
+    background:transparent;
+    color:#547092;
+    transition:transform .18s ease,background .18s ease;
+  }
+  .family-actions-toggle.active {
+    transform:rotate(180deg);
+    background:#edf5ff;
+    color:#0868ca;
+  }
+}
