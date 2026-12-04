@@ -9022,3 +9022,15 @@ button { -webkit-tap-highlight-color: transparent; }
     box-shadow: none !important;
   }
 }
+
+/* Mobile: keep the billing period header content, remove only its card surface */
+@media screen and (max-width:600px) {
+  #billing-period-anchor > .billing-section-heading {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+}
