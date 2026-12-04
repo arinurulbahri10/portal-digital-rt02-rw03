@@ -991,7 +991,6 @@ function App() {
 
         {active==="Iuran & Tagihan"&&<><header className="billing-page-heading"><div className="billing-page-heading-icon"><ReceiptText size={22}/></div><div className="billing-page-heading-copy"><h2>Iuran &amp; Tagihan</h2><p>Kelola tagihan iuran warga</p></div></header><nav className="billing-mobile-tabs" aria-label="Navigasi iuran">
           <a className="active" href="#billing-list-anchor"><ReceiptText size={17}/>Tagihan</a>
-          <button type="button" onClick={()=>setActive("Pembayaran")}><WalletCards size={17}/>Pembayaran</button>
           <a href="#billing-period-anchor"><CalendarDays size={17}/>Periode</a>
           <a href="#billing-types-anchor"><Layers size={17}/>Jenis Iuran</a>
         </nav>
