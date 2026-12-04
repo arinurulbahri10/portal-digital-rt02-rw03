@@ -8239,3 +8239,31 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size:14px !important;
   }
 }
+
+
+/* Shared active-status treatment across all modules */
+.status-pill.status-active {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  min-height:23px;
+  padding:4px 11px !important;
+  border:1px solid #c5ecd2 !important;
+  border-radius:999px !important;
+  background:#e5f8eb !important;
+  color:#087b3d !important;
+  font-size:10px !important;
+  line-height:1.1 !important;
+  font-weight:750 !important;
+  letter-spacing:0 !important;
+  text-transform:none !important;
+  white-space:nowrap;
+  box-shadow:none !important;
+}
+@media (max-width:600px) {
+  .status-pill.status-active {
+    min-height:23px;
+    padding:4px 10px !important;
+    font-size:10px !important;
+  }
+}
