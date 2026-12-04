@@ -6144,3 +6144,23 @@ button { -webkit-tap-highlight-color: transparent; }
     right: 6px;
   }
 }
+
+
+/* MOBILE MORE MENU — UI-only navigation; desktop sidebar remains unchanged */
+.mobile-more-page{display:none}
+@media(max-width:600px){
+  .sidebar,.scrim,.menu-toggle{display:none!important}
+  .mobile-more-page{display:block;min-height:calc(100vh - 180px)}
+  .mobile-more-heading{margin:2px 0 18px}
+  .mobile-more-heading>span{font-size:9px;letter-spacing:1.25px;font-weight:800;color:#7f91a7}
+  .mobile-more-heading h2{font:800 22px/1.2 'Plus Jakarta Sans',sans-serif;letter-spacing:-.55px;color:#203b5d;margin:7px 0 5px}
+  .mobile-more-heading p{font-size:11px;line-height:1.55;color:#8796a9;margin:0}
+  .mobile-more-grid{display:grid;gap:9px}
+  .mobile-more-item{width:100%;min-height:68px;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #e3ebf4;border-radius:14px;background:#fff;color:#36506e;text-align:left;box-shadow:0 3px 12px rgba(26,64,117,.035)}
+  .mobile-more-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#edf4fc;color:#3477c9}
+  .mobile-more-copy{display:grid;gap:4px;flex:1;min-width:0}
+  .mobile-more-copy b{font-size:12px;font-weight:800;color:#263f61}
+  .mobile-more-copy small{font-size:10px;line-height:1.4;color:#8999ad}
+  .mobile-more-item>svg{color:#9aa9ba;flex:none}
+  .mobile-more-logout{width:100%;min-height:46px;margin-top:17px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #f0dfdc;border-radius:12px;background:#fff8f7;color:#a85a50;font-size:11px;font-weight:750}
+}
