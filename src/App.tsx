@@ -931,6 +931,11 @@ function App() {
         <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div></header>
       <div className="content">
         {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
+        {active==="Lainnya"&&<section className="mobile-more-page">
+          <div className="mobile-more-heading"><span>MENU TAMBAHAN</span><h2>Menu Lainnya</h2><p>Akses pengelolaan dan informasi portal lainnya.</p></div>
+          <div className="mobile-more-grid">{nav.filter(([label])=>!["Dashboard","Data Keluarga","Iuran & Tagihan","Pembayaran"].includes(label)).filter(([label])=>label!=="Pengecualian Iuran"||role==="super_admin").map(([label,Icon])=><button type="button" key={label} className="mobile-more-item" onClick={()=>{setActive(label);setSearch("");setSidebarOpen(false);}}><span className="mobile-more-icon"><Icon size={20}/></span><span className="mobile-more-copy"><b>{label}</b><small>{label==="Buku Kas"?"Catatan pemasukan dan pengeluaran":label==="Laporan"?"Ringkasan dan laporan keuangan":label==="Pengaturan"?"Pengaturan portal dan akun":"Pengelolaan pengecualian iuran"}</small></span><ChevronRight size={17}/></button>)}</div>
+          <button type="button" className="mobile-more-logout" onClick={signOut}><LogOut size={17}/> Keluar dari akun</button>
+        </section>}
         {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div></div>}
 
         {active==="Dashboard"&&<>
@@ -1082,7 +1087,7 @@ function App() {
         ["Iuran & Tagihan",FileText,"Iuran"],
         ["Pembayaran",Wallet,"Bayar"]
       ].map(([target,Icon,label]:any)=><button key={target} className={active===target?"active":""} onClick={()=>{setActive(target);setSearch("");setSidebarOpen(false);}}><Icon size={19}/><span>{label}</span></button>)}
-      <button className={sidebarOpen||!["Dashboard","Data Keluarga","Iuran & Tagihan","Pembayaran"].includes(active)?"active":""} onClick={()=>setSidebarOpen(true)}><Menu size={19}/><span>Lainnya</span></button>
+      <button className={active==="Lainnya"||!["Dashboard","Data Keluarga","Iuran & Tagihan","Pembayaran"].includes(active)?"active":""} onClick={()=>{setActive("Lainnya");setSidebarOpen(false);}}><Layers size={19}/><span>Lainnya</span></button>
     </nav>
   </div>;
 }
