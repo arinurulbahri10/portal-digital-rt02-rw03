@@ -5359,3 +5359,32 @@ button { -webkit-tap-highlight-color: transparent; }
     line-height:1.5;
   }
 }
+
+
+/* Laporan: samakan hierarki judul dengan standar visual Data Keluarga */
+.report-document > .panel-heading h3 {
+  color: var(--ui-midnight, #172554);
+  font-family: inherit;
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+  margin: 0 0 5px;
+}
+.report-document > .panel-heading p {
+  color: var(--ui-muted, #475569);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .report-document > .panel-heading h3 {
+    font-size: 20px;
+    letter-spacing: -0.55px;
+  }
+  .report-document > .panel-heading p {
+    font-size: 12px;
+  }
+}
