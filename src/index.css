@@ -7870,3 +7870,15 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-top:16px;
   }
 }
+
+
+/* Final correction: reduce only the dashboard-to-footer gap on mobile. */
+@media(max-width:760px){
+  .content:has(.finance-mobile-dashboard) > footer{
+    margin-top:8px !important;
+    padding-top:0 !important;
+  }
+  .content:has(.finance-mobile-dashboard) .finance-mobile-dashboard{
+    margin-bottom:0 !important;
+  }
+}
