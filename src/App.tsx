@@ -1082,12 +1082,12 @@ function App() {
     </main>
     <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
       {[
-        ["Dashboard",LayoutDashboard,"Home"],
+        ["Dashboard",LayoutDashboard,"Beranda"],
         ["Data Keluarga",Users,"Keluarga"],
         ["Iuran & Tagihan",FileText,"Iuran"],
-        ["Pembayaran",Wallet,"Bayar"]
+        ["Laporan",Activity,"Laporan"]
       ].map(([target,Icon,label]:any)=><button key={target} className={active===target?"active":""} onClick={()=>{setActive(target);setSearch("");setSidebarOpen(false);}}><Icon size={19}/><span>{label}</span></button>)}
-      <button className={active==="Lainnya"||!["Dashboard","Data Keluarga","Iuran & Tagihan","Pembayaran"].includes(active)?"active":""} onClick={()=>{setActive("Lainnya");setSidebarOpen(false);}}><Layers size={19}/><span>Lainnya</span></button>
+      <button className={active==="Lainnya"||!["Dashboard","Data Keluarga","Iuran & Tagihan","Laporan"].includes(active)?"active":""} onClick={()=>{setActive("Lainnya");setSidebarOpen(false);}}><Layers size={19}/><span>Lainnya</span></button>
     </nav>
   </div>;
 }
