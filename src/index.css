@@ -5588,3 +5588,51 @@ button { -webkit-tap-highlight-color: transparent; }
   .settings-accordion .table-wrap th,
   .settings-accordion .table-wrap td { padding: 7px 8px; font-size: 10px; }
 }
+
+/* Settings forms: keep the save action in normal document flow.
+   Prevent the action row from overlapping the last fields on mobile Safari. */
+@media (max-width: 600px) {
+  .settings-accordion form.data-form {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    align-content: start;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding-bottom: 16px !important;
+  }
+
+  .settings-accordion form.data-form > label {
+    position: relative;
+    min-width: 0;
+  }
+
+  .settings-accordion form.data-form > .form-actions {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    grid-column: 1 / -1 !important;
+    display: flex !important;
+    width: 100% !important;
+    margin: 12px 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    z-index: auto !important;
+  }
+
+  .settings-accordion form.data-form > .form-actions > button {
+    position: static !important;
+    width: 100% !important;
+    min-height: 46px;
+    margin: 0 !important;
+    transform: none !important;
+  }
+
+  .settings-accordion[open] {
+    overflow: visible;
+  }
+}
