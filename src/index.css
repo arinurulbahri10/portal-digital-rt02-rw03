@@ -9068,3 +9068,37 @@ button { -webkit-tap-highlight-color: transparent; }
 #billing-period-anchor .status-pill.status-published{background:#E8F7EE!important;color:#167343!important;border:1px solid #B8E5C8!important}
 #billing-period-anchor .status-pill.status-closed{background:#FDECEC!important;color:#B42318!important;border:1px solid #F5C2C0!important}
 #billing-period-anchor .status-pill.status-draft{background:#FFF6DF!important;color:#946200!important;border:1px solid #F2DDA0!important}
+
+
+/* Iuran > Tagihan: remove the redundant list heading and tighten the content flow */
+@media screen and (max-width:600px) {
+  .billing-list-panel {
+    margin-top: 10px !important;
+    padding: 12px !important;
+    border-radius: 16px !important;
+  }
+  .billing-list-panel .billing-filter-toolbar {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 8px !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+  }
+  .billing-list-panel .billing-filter-toolbar .search-box,
+  .billing-list-panel .billing-filter-toolbar select {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 43px !important;
+    height: 43px !important;
+    border-radius: 11px !important;
+  }
+  .billing-list-panel .billing-cards-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .billing-list-panel .billing-invoice-card {
+    margin: 0 !important;
+  }
+}
