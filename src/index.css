@@ -7551,3 +7551,12 @@ button { -webkit-tap-highlight-color: transparent; }
     border-radius:17px;
   }
 }
+
+
+/* Dashboard shortcuts: clear icon-led actions; income/expense totals live only in their own cards. */
+@media(max-width:600px){
+  .finance-mobile-dashboard .finance-balance-bottom{display:none}
+  .finance-mobile-dashboard .finance-shortcuts button{gap:7px}
+  .finance-mobile-dashboard .finance-shortcuts button>svg{display:block;width:22px;height:22px;color:#2877d2;stroke-width:2.1;flex:none}
+  .finance-mobile-dashboard .finance-shortcuts button>span{font-size:10px;line-height:1.25;text-align:center;color:#102d60}
+}
