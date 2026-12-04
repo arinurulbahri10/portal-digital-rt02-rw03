@@ -7882,3 +7882,19 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-bottom:0 !important;
   }
 }
+
+
+/* Small locality subtitle under the portal name on login branding. */
+.login-brand-location{
+  margin:5px 0 0;
+  color:#71839a;
+  font-size:11px;
+  line-height:1.35;
+  font-weight:600;
+  letter-spacing:.12px;
+}
+.login-info-brand .login-brand-location{
+  color:rgba(255,255,255,.76);
+  font-size:11px;
+  margin-top:5px;
+}
