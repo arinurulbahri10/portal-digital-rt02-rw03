@@ -8267,3 +8267,135 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size:10px !important;
   }
 }
+
+
+/* Family sub-detail: compact mobile sheet and denser history tables */
+@media (max-width:600px) {
+  .family-detail-panel {
+    padding:12px 12px calc(14px + env(safe-area-inset-bottom)) !important;
+    max-height:88dvh !important;
+    border-radius:17px 17px 0 0 !important;
+  }
+  .family-detail-panel .panel-heading {
+    position:relative !important;
+    display:block !important;
+    min-height:0 !important;
+    padding:0 44px 9px 0 !important;
+    margin:0 0 7px !important;
+    border-bottom:1px solid #e1eaf5 !important;
+  }
+  .family-detail-panel .panel-heading > div {
+    min-width:0;
+  }
+  .family-detail-panel .family-code {
+    display:inline-flex !important;
+    min-height:26px !important;
+    align-items:center !important;
+    padding:3px 9px !important;
+    border-radius:8px !important;
+    font-size:11px !important;
+    letter-spacing:.7px !important;
+  }
+  .family-detail-panel .panel-heading h3 {
+    margin:6px 0 1px !important;
+    font-size:17px !important;
+    line-height:1.2 !important;
+    letter-spacing:-.3px !important;
+  }
+  .family-detail-panel .panel-heading p {
+    margin:2px 0 0 !important;
+    font-size:11px !important;
+    line-height:1.3 !important;
+  }
+  .family-detail-panel .panel-heading .icon-button {
+    position:absolute !important;
+    top:0 !important;
+    right:0 !important;
+    width:34px !important;
+    height:34px !important;
+    min-width:34px !important;
+    border-radius:10px !important;
+  }
+  .family-detail-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:6px !important;
+    padding:7px 0 2px !important;
+  }
+  .family-detail-grid > div {
+    min-height:48px !important;
+    padding:7px 8px !important;
+    border-radius:9px !important;
+  }
+  .family-detail-grid small {
+    margin-bottom:3px !important;
+    font-size:9px !important;
+    line-height:1.2 !important;
+  }
+  .family-detail-grid b {
+    font-size:11px !important;
+    line-height:1.25 !important;
+    overflow-wrap:anywhere;
+  }
+  .family-detail-finance {
+    gap:5px !important;
+    padding:6px !important;
+    margin:7px 0 9px !important;
+    border-radius:10px !important;
+  }
+  .family-detail-finance > div {
+    min-width:0;
+    padding:6px 5px !important;
+    border-radius:8px !important;
+  }
+  .family-detail-finance small {
+    display:block;
+    font-size:8px !important;
+    line-height:1.2 !important;
+  }
+  .family-detail-finance b {
+    display:block;
+    margin-top:3px;
+    font-size:10px !important;
+    line-height:1.2 !important;
+    overflow-wrap:anywhere;
+  }
+  .family-detail-history {
+    margin-top:8px !important;
+    padding:9px !important;
+    border-radius:10px !important;
+  }
+  .family-detail-history h4 {
+    margin:0 0 5px !important;
+    padding-bottom:6px !important;
+    font-size:12px !important;
+    line-height:1.2 !important;
+  }
+  .family-detail-row {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) auto !important;
+    align-items:center !important;
+    gap:3px 8px !important;
+    padding:7px 0 !important;
+    border-bottom:1px solid #edf2f8 !important;
+  }
+  .family-detail-row:last-child { border-bottom:0 !important; }
+  .family-detail-row b {
+    font-size:10px !important;
+    line-height:1.25 !important;
+  }
+  .family-detail-row small {
+    margin-top:2px !important;
+    font-size:9px !important;
+    line-height:1.2 !important;
+  }
+  .family-detail-row > div:nth-child(2) {
+    text-align:right !important;
+  }
+  .family-detail-row > .status-pill {
+    grid-column:1 / -1 !important;
+    justify-self:start !important;
+    min-height:19px !important;
+    padding:3px 8px !important;
+    font-size:9px !important;
+  }
+}
