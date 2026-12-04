@@ -3,5 +3,5 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/portal-digital-rt02-rw03/",
+  base: process.env.VERCEL ? "/" : "/portal-digital-rt02-rw03/",
 });
