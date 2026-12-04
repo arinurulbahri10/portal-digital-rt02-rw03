@@ -7431,10 +7431,12 @@ button { -webkit-tap-highlight-color: transparent; }
     border-radius:13px 13px 16px 16px;
     background:rgba(255,255,255,.08);
   }
+  .mobile-brand-copy { display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0; }
   .mobile-brand b {
     color:#fff;font-size:15px;line-height:1.2;
     font-weight:900;letter-spacing:-.25px;
   }
+  .mobile-brand-copy small { color:rgba(255,255,255,.82);font-size:10px;line-height:1.2;font-weight:600;letter-spacing:.1px;white-space:nowrap; }
   .topbar-left { display:none !important; }
   .topbar-right {
     position:relative;z-index:1;
