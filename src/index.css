@@ -7659,3 +7659,16 @@ button { -webkit-tap-highlight-color: transparent; }
   .finance-mobile-dashboard .mobile-expense-stat>b{color:#e3293b}
   .finance-mobile-dashboard .mobile-stat-label svg{flex:none}
 }
+
+
+/* Mobile finance trend chart: tighter vertical rhythm without changing data or totals. */
+@media(max-width:600px){
+  .finance-mobile-dashboard .finance-chart-panel{padding:15px 14px 13px;}
+  .finance-mobile-dashboard .finance-chart-panel .finance-section-head{margin-bottom:0;}
+  .finance-mobile-dashboard .finance-chart-panel .finance-legend{margin:7px 0 0;gap:14px;}
+  .finance-mobile-dashboard .finance-chart-panel .finance-chart-scroll{max-height:132px;margin-top:0;}
+  .finance-mobile-dashboard .finance-chart-panel .finance-chart-scroll svg{max-height:132px;}
+  .finance-mobile-dashboard .finance-chart-panel .finance-chart-foot{margin-top:3px;padding-top:7px;gap:10px;border-top:1px solid #e5edf7;}
+  .finance-mobile-dashboard .finance-chart-panel .finance-chart-foot span{font-size:9px;}
+  .finance-mobile-dashboard .finance-chart-panel .finance-chart-foot b{font-size:11px;margin-top:3px;}
+}
