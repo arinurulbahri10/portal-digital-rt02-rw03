@@ -8529,7 +8529,9 @@ button { -webkit-tap-highlight-color: transparent; }
     box-shadow:0 2px 5px rgba(24,67,122,.09);font:700 11px/1 'Plus Jakarta Sans',sans-serif;
     text-decoration:none;white-space:nowrap;
   }
-  .billing-mobile-tabs a.active{border-color:#1478e8;background:linear-gradient(135deg,#1599f5,#0759c8);color:#fff;box-shadow:0 4px 10px rgba(17,105,210,.22)}
+  .billing-mobile-tabs a.active,.billing-mobile-tabs button.active{border-color:#1478e8;background:linear-gradient(135deg,#1599f5,#0759c8);color:#fff;box-shadow:0 4px 10px rgba(17,105,210,.22)}
+  .billing-mobile-tabs button{cursor:pointer}
+  .billing-active-period[role="button"]{cursor:pointer}
   .billing-mobile-tabs svg{flex:none}
   .billing-active-period{
     display:flex;align-items:center;gap:10px;min-height:78px;margin:0 0 12px;padding:10px 13px;
