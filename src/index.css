@@ -8399,3 +8399,67 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size:9px !important;
   }
 }
+
+
+/* Family add/edit form: compact mobile spacing and portal-blue primary action */
+@media screen and (max-width:600px) {
+  form.data-form:has(> h3) {
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:9px !important;
+    padding:12px !important;
+    border-radius:14px !important;
+  }
+  form.data-form:has(> h3) > h3 {
+    margin:0 0 2px !important;
+    padding:0 0 9px !important;
+    font-size:20px !important;
+    line-height:1.2 !important;
+    letter-spacing:-.45px !important;
+  }
+  form.data-form:has(> h3) > label {
+    display:flex !important;
+    flex-direction:column !important;
+    gap:4px !important;
+    margin:0 !important;
+    font-size:12px !important;
+    line-height:1.25 !important;
+  }
+  form.data-form:has(> h3) > label input,
+  form.data-form:has(> h3) > label select {
+    width:100% !important;
+    height:56px !important;
+    min-height:56px !important;
+    padding:0 12px !important;
+    border:1.5px solid #d5e2f1 !important;
+    border-radius:11px !important;
+    background:#f8fbff !important;
+    font-size:15px !important;
+    line-height:1.2 !important;
+  }
+  form.data-form:has(> h3) > .form-actions {
+    display:flex !important;
+    gap:9px !important;
+    margin-top:5px !important;
+    padding:10px 0 0 !important;
+  }
+  form.data-form:has(> h3) > .form-actions > button {
+    min-height:48px !important;
+    height:48px !important;
+    border-radius:12px !important;
+    font-size:13px !important;
+    font-weight:800 !important;
+  }
+  form.data-form:has(> h3) > .form-actions > .primary-small {
+    flex:1.35 1 0 !important;
+    border:1px solid #0756bd !important;
+    background:linear-gradient(105deg,#087df2 0%,#0754b8 100%) !important;
+    color:#fff !important;
+    box-shadow:0 5px 12px rgba(7,84,184,.18) !important;
+  }
+  form.data-form:has(> h3) > .form-actions > .secondary-button {
+    flex:.65 1 0 !important;
+    border:1.5px solid #2563eb !important;
+    background:#fff !important;
+    color:#1746a2 !important;
+  }
+}
