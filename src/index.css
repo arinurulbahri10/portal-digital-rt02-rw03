@@ -8427,13 +8427,13 @@ button { -webkit-tap-highlight-color: transparent; }
   form.data-form:has(> h3) > label input,
   form.data-form:has(> h3) > label select {
     width:100% !important;
-    height:56px !important;
-    min-height:56px !important;
-    padding:0 12px !important;
+    height:48px !important;
+    min-height:48px !important;
+    padding:0 11px !important;
     border:1.5px solid #d5e2f1 !important;
     border-radius:11px !important;
     background:#f8fbff !important;
-    font-size:15px !important;
+    font-size:14px !important;
     line-height:1.2 !important;
   }
   form.data-form:has(> h3) > .form-actions {
@@ -8461,5 +8461,18 @@ button { -webkit-tap-highlight-color: transparent; }
     border:1.5px solid #2563eb !important;
     background:#fff !important;
     color:#1746a2 !important;
+  }
+}
+
+
+/* Approved compact mobile family form typography */
+@media screen and (max-width:600px) {
+  form.data-form:has(> h3) > label {
+    font-size:12px !important;
+    line-height:1.2 !important;
+    gap:4px !important;
+  }
+  form.data-form:has(> h3) > label input::placeholder {
+    font-size:13px !important;
   }
 }
