@@ -5863,3 +5863,103 @@ button { -webkit-tap-highlight-color: transparent; }
   .finance-desktop-dashboard .desktop-finance-analytics { gap: 16px; }
   .finance-desktop-dashboard .lower-grid { gap: 16px; }
 }
+
+
+/* =========================================================
+   DASHBOARD FINAL PASS — compact desktop proportions
+   UI-only: existing dashboard markup, data and actions unchanged.
+   ========================================================= */
+@media screen and (min-width: 1101px) {
+  .finance-desktop-dashboard > .stats-grid {
+    gap: 13px;
+  }
+  .finance-desktop-dashboard > .stats-grid > .stat-card {
+    min-height: 132px;
+    padding: 16px 18px;
+    border-radius: 15px;
+    gap: 9px;
+  }
+  .finance-desktop-dashboard .stat-top {
+    min-height: 31px;
+    font-size: 11px;
+  }
+  .finance-desktop-dashboard .stat-icon {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+    border-radius: 10px;
+  }
+  .finance-desktop-dashboard .stat-card strong {
+    font-size: clamp(21px, 1.65vw, 26px);
+    line-height: 1.2;
+  }
+  .finance-desktop-dashboard .desktop-finance-analytics {
+    grid-template-columns: minmax(0, 1.4fr) minmax(330px, .9fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .finance-desktop-dashboard .desktop-trend-panel {
+    min-height: 286px;
+    padding: 17px 19px;
+  }
+  .finance-desktop-dashboard .desktop-trend-svg.desktop-bar-chart {
+    margin-top: 9px;
+  }
+  .finance-desktop-dashboard .desktop-trend-svg.desktop-bar-chart svg {
+    min-height: 205px;
+    max-height: 225px;
+  }
+  .finance-desktop-dashboard .desktop-category-panels {
+    gap: 14px;
+  }
+  .finance-desktop-dashboard .desktop-category-panels > .panel {
+    min-height: 136px;
+    padding: 14px 16px;
+  }
+  .finance-desktop-dashboard .desktop-donut-layout {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 11px;
+    margin-top: 5px;
+  }
+  .finance-desktop-dashboard .desktop-donut-chart,
+  .finance-desktop-dashboard .desktop-donut-chart svg {
+    width: 104px;
+    height: 104px;
+  }
+  .finance-desktop-dashboard .lower-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(290px, .75fr);
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel {
+    min-height: 228px;
+    padding: 16px 18px;
+  }
+  .finance-desktop-dashboard .desktop-activity-item {
+    min-height: 55px;
+    padding: 9px 0;
+    gap: 10px;
+  }
+  .finance-desktop-dashboard .desktop-activity-icon {
+    width: 33px;
+    height: 33px;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:last-child .quick-links {
+    gap: 8px;
+  }
+  .finance-desktop-dashboard .lower-grid > .panel:last-child .quick-links button {
+    min-height: 43px;
+    padding: 9px 10px;
+  }
+}
+@media screen and (min-width: 761px) and (max-width: 1100px) {
+  .finance-desktop-dashboard > .stats-grid > .stat-card {
+    min-height: 126px;
+    padding: 16px;
+  }
+  .finance-desktop-dashboard .desktop-finance-analytics,
+  .finance-desktop-dashboard .lower-grid {
+    gap: 13px;
+    margin-top: 14px;
+  }
+}
