@@ -9056,3 +9056,15 @@ button { -webkit-tap-highlight-color: transparent; }
     display: none !important;
   }
 }
+
+
+/* Billing period palette: consistent soft-blue surfaces and clear status accents */
+#billing-period-anchor{background:#FFFFFF;border:1px solid #D8E6F7;box-shadow:0 4px 18px rgba(23,37,84,.055)}
+#billing-period-anchor .billing-period-card{background:#FFFFFF;border:1px solid #D7E4F4;box-shadow:0 3px 12px rgba(37,99,235,.055)}
+#billing-period-anchor .billing-section-title h3{color:#172F55}
+#billing-period-anchor .billing-section-title p{color:#647B9B}
+#billing-period-anchor .billing-section-icon,#billing-period-anchor .billing-period-icon{background:#EAF2FF;color:#2563EB}
+#billing-period-anchor .billing-section-heading>.primary-small{background:#2563EB;border-color:#2563EB;color:#FFFFFF}
+#billing-period-anchor .status-pill.status-published{background:#E8F7EE!important;color:#167343!important;border:1px solid #B8E5C8!important}
+#billing-period-anchor .status-pill.status-closed{background:#FDECEC!important;color:#B42318!important;border:1px solid #F5C2C0!important}
+#billing-period-anchor .status-pill.status-draft{background:#FFF6DF!important;color:#946200!important;border:1px solid #F2DDA0!important}
