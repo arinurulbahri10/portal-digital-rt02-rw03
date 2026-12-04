@@ -8157,3 +8157,85 @@ button { -webkit-tap-highlight-color: transparent; }
     color:#0868ca;
   }
 }
+
+
+/* Data Keluarga mobile: remove the actual section panel shell and normalize controls */
+@media (max-width:600px) {
+  .content > section.panel:has(.family-page-heading) {
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    outline:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    overflow:visible !important;
+  }
+  .content > section.panel:has(.family-page-heading)::before,
+  .content > section.panel:has(.family-page-heading)::after {
+    display:none !important;
+    content:none !important;
+  }
+  .content > section.panel:has(.family-page-heading) > .family-page-heading {
+    border:0 !important;
+    outline:0 !important;
+    box-shadow:none !important;
+    background:transparent !important;
+  }
+  .family-page-heading .family-heading-copy h3 {
+    font-size:20px !important;
+    line-height:1.16 !important;
+    letter-spacing:-.35px !important;
+    font-weight:850 !important;
+  }
+  .family-page-heading .family-heading-copy p {
+    margin-top:3px !important;
+    font-size:12px !important;
+    line-height:1.3 !important;
+  }
+  .family-page-heading .family-heading-icon {
+    width:42px !important;
+    height:42px !important;
+    flex-basis:42px !important;
+    border-radius:12px !important;
+  }
+  .family-toolbar .family-filter-row {
+    gap:7px !important;
+    align-items:center !important;
+  }
+  .family-toolbar .family-filter-tabs {
+    gap:7px !important;
+    overflow-x:auto !important;
+  }
+  .family-toolbar .family-filter-tabs button {
+    min-height:39px !important;
+    height:39px !important;
+    padding:0 11px !important;
+    gap:5px !important;
+    border-radius:21px !important;
+    font-size:11px !important;
+    line-height:1 !important;
+    font-weight:750 !important;
+    white-space:nowrap !important;
+  }
+  .family-toolbar .family-filter-tabs button svg {
+    width:14px !important;
+    height:14px !important;
+  }
+  .family-toolbar .family-filter-toggle {
+    width:39px !important;
+    height:39px !important;
+    flex-basis:39px !important;
+    border-radius:11px !important;
+  }
+  .family-toolbar .family-admin-tools .secondary-button {
+    min-height:39px !important;
+    padding:0 8px !important;
+    font-size:10px !important;
+    border-radius:10px !important;
+  }
+  .family-toolbar .family-add-button {
+    min-height:48px !important;
+    font-size:14px !important;
+  }
+}
