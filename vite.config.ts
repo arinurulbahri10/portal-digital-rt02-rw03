@@ -3,6 +3,6 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  // GitHub Pages serves the app from a repository subpath; Vercel serves it at the domain root.
-  base: process.env.VERCEL ? "/" : "/portal-digital-rt02-rw03/",
+  // Allow the preview build to live under /preview/ while production stays at the repository root.
+  base: process.env.VITE_BASE_PATH || "/portal-digital-rt02-rw03/",
 });
