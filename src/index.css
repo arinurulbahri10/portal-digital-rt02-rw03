@@ -9034,3 +9034,25 @@ button { -webkit-tap-highlight-color: transparent; }
     border-radius: 0 !important;
   }
 }
+
+
+/* Mobile correction: flatten the Periode Iuran heading inside its outer panel */
+@media screen and (max-width:600px) {
+  #billing-period-anchor > .panel-heading.billing-section-heading {
+    display:flex !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    padding: 0 0 11px !important;
+    margin: 0 0 11px !important;
+  }
+  #billing-period-anchor > .panel-heading.billing-section-heading::before,
+  #billing-period-anchor > .panel-heading.billing-section-heading::after {
+    content: none !important;
+    display: none !important;
+  }
+}
