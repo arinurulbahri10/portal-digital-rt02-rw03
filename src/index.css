@@ -7862,3 +7862,11 @@ button { -webkit-tap-highlight-color: transparent; }
   .finance-mobile-dashboard .finance-activity-icon{width:34px;height:34px}
   .finance-mobile-dashboard .finance-activity-row>strong{font-size:10px;max-width:100px}
 }
+
+
+/* Dashboard only: bring the closing footer closer to the final category card. */
+@media(max-width:760px){
+  .content:has(.finance-mobile-dashboard)>footer{
+    margin-top:16px;
+  }
+}
