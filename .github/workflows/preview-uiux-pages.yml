@@ -1,0 +1,76 @@
+name: Publish UI/UX preview on GitHub Pages
+
+on:
+  push:
+    branches: ["uiux-app-shell-refresh"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout UI/UX preview branch
+        uses: actions/checkout@v4
+
+      - name: Checkout current production source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-source
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build current production site
+        working-directory: main-source
+        run: |
+          npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Build UI/UX preview
+        run: |
+          npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm run build
+        env:
+          VITE_BASE_PATH: /portal-digital-rt02-rw03/preview/
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Assemble production and preview site
+        run: |
+          mkdir -p publish/preview
+          cp -a main-source/dist/. publish/
+          cp -a dist/. publish/preview/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          token: ${{ github.token }}
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./publish
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
