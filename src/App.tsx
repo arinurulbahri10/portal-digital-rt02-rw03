@@ -888,12 +888,14 @@ function App() {
       <div className="brand-mark"><ShieldCheck size={27}/></div>
       <p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
       <h1>Portal Digital<br/><span>RT 02 / RW 03</span></h1>
-      <p className="muted">Kelurahan Pabuaran · Kecamatan Cibinong<br/>Kabupaten Bogor</p>
+      <p className="login-brand-location">Kel. Pabuaran Kec. Cibinong</p>
+      <p className="muted">Kabupaten Bogor</p>
     </div>
     <div className="login-layout">
       <aside className="login-info-panel">
         <div className="login-info-brand"><div className="brand-mark login-info-mark"><ShieldCheck size={30}/></div><p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
           <h1>Portal Digital<br/><span>RT 02 RW 03</span></h1>
+          <p className="login-brand-location">Kel. Pabuaran Kec. Cibinong</p>
           <p className="login-info-description">Portal Administrasi dan Keuangan Warga</p>
         </div>
         <div className="login-info-features">
