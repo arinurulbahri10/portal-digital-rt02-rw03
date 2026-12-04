@@ -8923,3 +8923,57 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size: 10px;
   }
 }
+
+/* Compact mobile form for creating billing periods */
+@media screen and (max-width:600px) {
+  #billing-period-anchor > form.data-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px 11px !important;
+    margin-top: 12px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+  }
+  #billing-period-anchor > form.data-form > label {
+    min-width: 0;
+    gap: 5px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    font-weight: 750 !important;
+  }
+  #billing-period-anchor > form.data-form > label input,
+  #billing-period-anchor > form.data-form > label select {
+    width: 100% !important;
+    min-width: 0;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 9px !important;
+    border-radius: 9px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+  }
+  #billing-period-anchor > form.data-form > label input[type="date"] {
+    padding: 0 7px !important;
+    font-size: 11px !important;
+    letter-spacing: -.2px;
+  }
+  #billing-period-anchor > form.data-form > .recipient-picker {
+    grid-column: 1 / -1 !important;
+  }
+  #billing-period-anchor > form.data-form > .form-actions {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: minmax(0, 1fr) minmax(84px, .42fr) !important;
+    gap: 8px !important;
+    margin: 2px -12px -12px !important;
+    padding: 9px 12px calc(9px + env(safe-area-inset-bottom)) !important;
+    border-radius: 0 0 12px 12px !important;
+  }
+  #billing-period-anchor > form.data-form > .form-actions button {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 8px 9px !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+  }
+}
