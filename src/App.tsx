@@ -999,7 +999,7 @@ function App() {
           <span className="billing-active-period-icon"><CalendarDays size={22}/></span>
           <div className="billing-active-period-copy"><small>Periode Aktif</small><strong>{periods.filter(p=>p.status_periode==="diterbitkan").slice().sort((a,b)=>String(b.tanggal_mulai||"").localeCompare(String(a.tanggal_mulai||"")))[0]?.nama_periode||"Belum ada periode terbit"}</strong></div>
           <span className="billing-active-period-status"><CheckCircle2 size={15}/>{periods.filter(p=>p.status_periode==="diterbitkan").length?"Diterbitkan":"Belum terbit"}</span>
-          <a href="#billing-period-anchor" aria-label="Lihat periode"><ChevronRight size={21}/></a>
+          <span aria-hidden="true"><ChevronRight size={21}/></span>
         </section>
         <section className="billing-summary-grid">
           <article className="billing-summary-card billing-summary-total"><div className="billing-summary-icon"><ReceiptText size={19}/></div><div className="billing-summary-copy"><span>Total Tagihan</span><strong>{billSummary.total}</strong><small>Tagihan yang sudah diterbitkan</small></div></article>
