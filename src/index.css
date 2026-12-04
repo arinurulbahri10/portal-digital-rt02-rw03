@@ -5416,3 +5416,48 @@ button { -webkit-tap-highlight-color: transparent; }
   .exception-page-panel .data-form select { min-height: 44px; }
   .exception-page-panel .form-actions button { min-height: 48px; }
 }
+
+
+/* Pengaturan — penyelarasan tipografi dan komponen dengan halaman portal */
+.settings-accordion { border:1px solid #d8e4f3; border-radius:18px; box-shadow:0 3px 12px rgba(29,64,112,.045); }
+.settings-accordion + .settings-accordion { margin-top:14px; }
+.settings-accordion-head { min-height:82px; padding:17px 19px; gap:13px; }
+.settings-accordion-head h3 { margin:0 0 5px; color:#1c3558; font-family:'Plus Jakarta Sans',sans-serif; font-size:18px; font-weight:750; line-height:1.3; letter-spacing:-.035em; }
+.settings-accordion-head p { color:#7185a3; font-size:13px; line-height:1.5; font-weight:450; }
+.settings-accordion-icon { width:42px; height:42px; border-radius:13px; background:#eaf1ff; color:#1764d2; }
+.settings-accordion-chevron { width:34px; height:34px; border-radius:11px; background:#eaf1ff; color:#1764d2; font-size:20px; }
+.settings-accordion[open] > .settings-accordion-head { background:#f8fbff; border-bottom-color:#e1eaf5; }
+.settings-accordion > .data-form,.settings-accordion > .report-grid,.settings-accordion > .table-wrap,.settings-accordion > .desktop-record-table,.settings-accordion > .mobile-record-list,.settings-accordion > .cash-filter-toolbar,.settings-accordion > .settings-accordion-content { margin:17px 19px 19px; }
+.settings-accordion .data-form { gap:13px; }
+.settings-accordion .data-form label { color:#365477; font-size:13px; font-weight:700; gap:7px; }
+.settings-accordion .data-form input,.settings-accordion .data-form select { min-height:44px; border-radius:11px; font-size:14px; }
+.settings-accordion .report-grid > div { min-width:0; padding:12px 13px; border-radius:12px; }
+.settings-accordion .report-grid span { font-size:11px; }
+.settings-accordion .report-grid b { font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+.settings-accordion .table-wrap { overflow-x:auto; }
+.settings-accordion .table-wrap table { min-width:540px; }
+.settings-status-pill { display:inline-flex; align-items:center; justify-content:center; min-height:25px; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:750; line-height:1.2; }
+.settings-status-active { color:#16834a!important; background:#e8f7ee!important; border:1px solid #ccebd8; }
+.settings-status-inactive { color:#c83d3d!important; background:#fff0f0!important; border:1px solid #f4d0d0; }
+.settings-accordion .settings-inline-action .secondary-button { min-height:38px; border-radius:10px; }
+.settings-accordion .mobile-record-card { padding:13px 14px; border:1px solid #dce6f3; border-radius:14px; gap:9px; }
+.settings-accordion .mobile-record-head b { color:#1c3558; font-size:14px; }
+.settings-accordion .mobile-record-card small { color:#7185a3; font-size:12px; line-height:1.45; overflow-wrap:anywhere; }
+.settings-accordion .text-button { font-weight:700; }
+@media(max-width:600px) {
+ .settings-accordion { border-radius:16px; }
+ .settings-accordion + .settings-accordion { margin-top:11px; }
+ .settings-accordion-head { min-height:76px; padding:14px 15px; gap:11px; }
+ .settings-accordion-head h3 { font-size:16px; line-height:1.3; margin-bottom:4px; }
+ .settings-accordion-head p { font-size:12px; line-height:1.45; }
+ .settings-accordion-icon { width:38px; height:38px; border-radius:12px; }
+ .settings-accordion-chevron { width:32px; height:32px; }
+ .settings-accordion > .data-form,.settings-accordion > .report-grid,.settings-accordion > .table-wrap,.settings-accordion > .desktop-record-table,.settings-accordion > .mobile-record-list,.settings-accordion > .cash-filter-toolbar,.settings-accordion > .settings-accordion-content { margin:13px 14px 15px; }
+ .settings-accordion .data-form { gap:11px; }
+ .settings-accordion .data-form label { font-size:12px; }
+ .settings-accordion .data-form input,.settings-accordion .data-form select { min-height:43px; font-size:14px; }
+ .settings-accordion .report-grid { gap:9px; }
+ .settings-accordion .report-grid > div { padding:10px 11px; }
+ .settings-accordion .report-grid b { font-size:12px; }
+ .settings-accordion .mobile-record-list { gap:9px; }
+}
