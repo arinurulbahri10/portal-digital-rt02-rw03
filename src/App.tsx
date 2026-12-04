@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import ExcelJS from "exceljs";
 import { jsPDF } from "jspdf";
 import {
-  Activity, ArrowDownLeft, ArrowUpRight, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, ListFilter, LockKeyhole, Send,
+  Activity, ArrowDownLeft, ArrowUpRight, Bell, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, ListFilter, LockKeyhole, Send,
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings, Layers,
   ShieldCheck, Wallet, Users, UserRound, Landmark, Settings2, X, RefreshCw, Plus, Search, CheckCircle2, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download
 } from "lucide-react";
@@ -927,8 +927,11 @@ function App() {
       <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><div><b>Portal Pengurus</b><span>Administrasi dan keuangan RT.</span></div></div><button className="nav-item logout" onClick={signOut}><LogOut size={18}/> Keluar</button></div>
     </aside>
     <main className="main-area">
-      <header className="topbar"><div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
-        <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div></header>
+      <header className="topbar">
+        <div className="mobile-brand"><span className="mobile-brand-mark"><Home size={31}/></span><b>Portal Digital<br/>RT 02 / RW 03</b></div>
+        <div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
+        <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><button className="icon-button mobile-notification" onClick={()=>setNotice({type:"success",text:"Tidak ada notifikasi baru."})} title="Notifikasi"><Bell size={19}/></button><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div>
+      </header>
       <div className="content">
         {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
         {active==="Lainnya"&&<section className="mobile-more-page">
