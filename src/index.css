@@ -8510,3 +8510,57 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .billing-detail-footer .cash-detail-done{grid-column:1/-1}
 }
+
+
+/* Iuran mobile top controls — reference-matched layout */
+.billing-mobile-tabs{display:none}
+.billing-active-period{display:none}
+.billing-create-period-cta{display:none}
+@media(max-width:600px){
+  .billing-mobile-tabs{
+    display:flex;align-items:center;gap:8px;width:100%;overflow-x:auto;
+    padding:2px 1px 10px;margin:0 0 10px;scrollbar-width:none;
+  }
+  .billing-mobile-tabs::-webkit-scrollbar{display:none}
+  .billing-mobile-tabs a,.billing-mobile-tabs button{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:43px;padding:0 13px;border:1px solid #dce7f5;border-radius:24px;
+    background:linear-gradient(180deg,#fff 0%,#f6faff 100%);color:#172b4d;
+    box-shadow:0 2px 5px rgba(24,67,122,.09);font:700 11px/1 'Plus Jakarta Sans',sans-serif;
+    text-decoration:none;white-space:nowrap;
+  }
+  .billing-mobile-tabs a.active{border-color:#1478e8;background:linear-gradient(135deg,#1599f5,#0759c8);color:#fff;box-shadow:0 4px 10px rgba(17,105,210,.22)}
+  .billing-mobile-tabs svg{flex:none}
+  .billing-active-period{
+    display:flex;align-items:center;gap:10px;min-height:78px;margin:0 0 12px;padding:10px 13px;
+    border:1px solid #dce8f7;border-radius:17px;background:linear-gradient(110deg,#fff 0%,#f8fbff 100%);
+    box-shadow:0 3px 10px rgba(28,74,130,.09);
+  }
+  .billing-active-period-icon{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:14px;background:#e6f1ff;color:#1471dc}
+  .billing-active-period-copy{display:grid;gap:4px;min-width:0;flex:1}
+  .billing-active-period-copy small{font:600 10px 'Plus Jakarta Sans',sans-serif;color:#526783}
+  .billing-active-period-copy strong{font:800 17px/1.15 'Plus Jakarta Sans',sans-serif;color:#142b50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .billing-active-period-status{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;border-radius:20px;background:#e4f8eb;color:#168044;font:700 10px 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+  .billing-active-period>a{display:grid;place-items:center;flex:none;color:#10294e;text-decoration:none}
+  .billing-summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:0 0 11px!important}
+  .billing-summary-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:119px;padding:9px 4px 8px!important;border:1px solid #e5edf7!important;border-radius:16px!important;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%)!important;box-shadow:0 3px 8px rgba(31,75,128,.09)}
+  .billing-summary-icon{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 5px;border-radius:50%;background:#e6f2ff;color:#0875df}
+  .billing-summary-paid .billing-summary-icon{background:#dcf8e5;color:#15934d}
+  .billing-summary-partial .billing-summary-icon{background:#fff1cc;color:#d89113}
+  .billing-summary-unpaid .billing-summary-icon{background:#ffe5e7;color:#e23d48}
+  .billing-summary-copy{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;width:100%;text-align:center}
+  .billing-summary-card .billing-summary-copy span{font:700 9px/1.2 'Plus Jakarta Sans',sans-serif;color:#1b2c4a!important;white-space:normal}
+  .billing-summary-card .billing-summary-copy strong{font:800 17px/1.15 'Plus Jakarta Sans',sans-serif;color:#10264a!important;margin:2px 0 0}
+  .billing-summary-card .billing-summary-copy small{display:none}
+  .billing-summary-remaining,.billing-summary-overdue{display:none!important}
+  .billing-create-period-cta{
+    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:53px;
+    margin:0 0 14px;padding:10px 14px;border:0;border-radius:16px;
+    background:linear-gradient(105deg,#159cf4 0%,#0864d5 58%,#0648a8 100%);
+    color:#fff;box-shadow:0 5px 12px rgba(12,91,190,.2);
+    font:800 14px 'Plus Jakarta Sans',sans-serif;
+  }
+  .billing-create-period-cta svg{flex:none}
+  .billing-section-heading .primary-small{display:none}
+  .billing-types-anchor{scroll-margin-top:18px}
+}
