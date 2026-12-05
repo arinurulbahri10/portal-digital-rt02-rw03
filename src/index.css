@@ -11425,3 +11425,38 @@ button { -webkit-tap-highlight-color: transparent; }
   .report-document .report-summary-grid>div{padding:9px 7px}
   .report-document .report-summary-grid>div b{font-size:10px}
 }
+
+
+/* Menu Lainnya — penyelarasan judul dan ikon kelompok */
+.mobile-more-heading{
+  display:flex;align-items:center;gap:11px;
+  margin:2px 0 18px;padding:0 0 2px;
+}
+.mobile-more-heading-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;
+  border-radius:13px;background:#E7F0FF;color:#1766C4;
+}
+.mobile-more-heading-copy{min-width:0}
+.mobile-more-heading-copy h2{
+  margin:0 0 4px!important;
+  color:#17365F!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
+  font-size:19px!important;line-height:1.25!important;
+  font-weight:800!important;letter-spacing:-.35px!important;
+}
+.mobile-more-heading-copy p{
+  margin:0!important;color:#71839B!important;
+  font-size:11px!important;line-height:1.45!important;
+}
+.mobile-more-group>h3{
+  display:flex;align-items:center;gap:10px;
+}
+.mobile-more-group>h3 svg{width:19px;height:19px;flex:0 0 19px;stroke-width:2.2}
+@media(max-width:760px){
+  .mobile-more-heading{gap:10px;margin:2px 0 17px}
+  .mobile-more-heading-icon{width:39px;height:39px;flex-basis:39px;border-radius:12px}
+  .mobile-more-heading-icon svg{width:20px;height:20px}
+  .mobile-more-heading-copy h2{font-size:18px!important;letter-spacing:-.3px!important}
+  .mobile-more-heading-copy p{font-size:10px!important}
+}
