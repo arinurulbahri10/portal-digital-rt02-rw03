@@ -9336,3 +9336,34 @@ button { -webkit-tap-highlight-color: transparent; }
  .billing-period-switcher>span{min-width:42px;font-size:10px}
  .billing-active-period-copy strong{font-size:14px}
 }
+
+
+/* Fix: keep the Periode Iuran title row anchored to the left */
+@media(max-width:600px){
+  .billing-active-period .billing-active-period-heading{
+    display:flex;
+    width:100%;
+    align-self:stretch;
+    justify-content:flex-start;
+    align-items:center;
+    text-align:left;
+    margin-inline:0;
+  }
+  .billing-active-period .billing-active-period-icon{
+    margin:0;
+    flex:0 0 38px;
+  }
+  .billing-active-period .billing-active-period-heading-copy{
+    flex:1 1 auto;
+    min-width:0;
+    justify-items:start;
+    text-align:left;
+    margin:0;
+  }
+  .billing-active-period .billing-active-period-heading-copy strong,
+  .billing-active-period .billing-active-period-heading-copy small{
+    display:block;
+    width:100%;
+    text-align:left;
+  }
+}
