@@ -11581,3 +11581,18 @@ button { -webkit-tap-highlight-color: transparent; }
   color:#0875df!important;stroke:#0875df!important;
   flex:none!important;margin:0!important;
 }
+
+
+/* Bottom navigation — approved vertical blue gradient, brighter at top and darker at bottom. */
+@media(max-width:600px){
+  .mobile-bottom-nav{
+    background:linear-gradient(to top,#103d80 0%,#0758bf 54%,#0878e8 100%)!important;
+    box-shadow:0 -5px 20px rgba(4,42,102,.20)!important;
+  }
+  .mobile-bottom-nav button{color:rgba(255,255,255,.82)!important}
+  .mobile-bottom-nav button.active{
+    color:#fff!important;
+    background:rgba(255,255,255,.17)!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;
+  }
+}
