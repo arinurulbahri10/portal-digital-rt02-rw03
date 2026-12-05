@@ -5,7 +5,7 @@ import { jsPDF } from "jspdf";
 import {
   Activity, ArrowDownLeft, ArrowDown, ArrowUp, ArrowUpRight, Bell, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send,
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings, Layers,
-  ShieldCheck, Wallet, Users, UserRound, Landmark, Settings2, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode
+  ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 
@@ -117,7 +117,6 @@ function App() {
   const [cashFiltersOpen,setCashFiltersOpen]=useState(true);
   const [selectedCashId,setSelectedCashId]=useState<number|null>(null);
   const [selectedBillId,setSelectedBillId]=useState<number|null>(null);
-  const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
   useEffect(() => {
     if (!supabase) { setSessionReady(true); return; }
@@ -849,19 +848,6 @@ function App() {
     if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}
     const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);
     if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}
-  }
-  async function addCategory(e:FormEvent) {
-    e.preventDefault();if(!supabase||role!=="super_admin")return;
-    const payload={kode_kategori:categoryForm.kode_kategori.trim().toUpperCase(),nama_kategori:categoryForm.nama_kategori.trim(),jenis_transaksi:categoryForm.jenis_transaksi,aktif:true};
-    const {error}=await supabase.from("kategori_kas").insert(payload);
-    if(error)setNotice({type:"error",text:error.message});
-    else{setNotice({type:"success",text:"Kategori kas berhasil ditambahkan."});setCategoryForm({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});loadData();}
-  }
-  async function toggleCategory(id:number,aktif:boolean) {
-    if(!supabase||role!=="super_admin")return;
-    const {error}=await supabase.from("kategori_kas").update({aktif:!aktif}).eq("id",id);
-    if(error)setNotice({type:"error",text:error.message});
-    else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}
   }
   async function saveSettings(e:FormEvent) {
     e.preventDefault(); if(!supabase||role!=="super_admin")return;
