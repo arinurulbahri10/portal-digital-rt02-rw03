@@ -11222,10 +11222,12 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .cash-add-trigger{
   border-color:#1766c4!important;
-  background:#1766c4!important;
-  box-shadow:0 5px 13px rgba(23,102,196,.18)!important;
+  background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%)!important;
+  box-shadow:0 5px 13px rgba(7,88,191,.20)!important;
 }
-.cash-add-trigger:hover{background:#1453a6!important}
+.cash-add-trigger:hover{
+  background:linear-gradient(112deg,#076bd0 0%,#064eaa 54%,#0d3470 100%)!important;
+}
 .cash-add-trigger.is-open{
   border-color:#c9dcf5!important;
   background:#eaf3ff!important;
