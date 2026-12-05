@@ -5,7 +5,7 @@ import { jsPDF } from "jspdf";
 import {
   Activity, ArrowDownLeft, ArrowDown, ArrowUp, ArrowUpRight, Bell, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send,
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings, Layers,
-  ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode
+  ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode, Megaphone
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 
@@ -961,9 +961,9 @@ function App() {
       <div className="content">
         {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
         {active==="Lainnya"&&<section className="mobile-more-page">
-          <div className="mobile-more-heading"><span>MENU TAMBAHAN</span><h2>Menu Lainnya</h2><p>Akses pengelolaan dan informasi portal lainnya.</p></div>
+          <div className="mobile-more-heading"><span className="mobile-more-heading-icon"><Layers size={21}/></span><div className="mobile-more-heading-copy"><h2>Menu Lainnya</h2><p>Akses pengelolaan dan informasi portal lainnya.</p></div></div>
           <section className="mobile-more-group">
-            <h3><Settings size={17}/>Pengelolaan Keuangan</h3>
+            <h3><Wallet size={18}/>Pengelolaan Keuangan</h3>
             <div className="mobile-more-grid">
               <button type="button" className="mobile-more-item" onClick={()=>{setActive("Buku Kas");setSearch("");}}><span className="mobile-more-icon"><BookOpen size={25}/></span><b>Buku Kas</b><small>Catatan pemasukan dan pengeluaran</small></button>
               <button type="button" className="mobile-more-item mobile-more-icon-income" onClick={()=>{setActive("Laporan");setSearch("");}}><span className="mobile-more-icon"><Activity size={25}/></span><b>Laporan</b><small>Ringkasan dan laporan keuangan</small></button>
@@ -971,7 +971,7 @@ function App() {
             </div>
           </section>
           <section className="mobile-more-group">
-            <h3><Layers size={17}/>Pengaturan Sistem</h3>
+            <h3><Settings size={18}/>Pengaturan Sistem</h3>
             <div className="mobile-more-grid">
               <button type="button" className="mobile-more-item" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><Settings size={25}/></span><b>Pengaturan</b><small>Pengaturan portal dan RT</small></button>
               {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><UsersRound size={25}/></span><b>Kelola Admin</b><small>Manajemen akun pengurus</small></button>}
@@ -979,7 +979,7 @@ function App() {
             </div>
           </section>
           <section className="mobile-more-group">
-            <h3><Menu size={17}/>Layanan &amp; Informasi</h3>
+            <h3><Megaphone size={18}/>Layanan &amp; Informasi</h3>
             <div className="mobile-more-grid">
               <button type="button" className="mobile-more-item mobile-more-icon-red" onClick={()=>setComingSoonMenu("Pengumuman")}><span className="mobile-more-icon"><MessageCircle size={25}/></span><b>Pengumuman</b><small>Info dan pengumuman resmi RT</small><em>Segera Hadir</em></button>
               <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setComingSoonMenu("Agenda & Rapat")}><span className="mobile-more-icon"><CalendarDays size={25}/></span><b>Agenda &amp; Rapat</b><small>Jadwal kegiatan dan rapat RT</small><em>Segera Hadir</em></button>
