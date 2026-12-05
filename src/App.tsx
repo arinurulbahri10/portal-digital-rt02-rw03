@@ -272,10 +272,9 @@ function App() {
   const selectedPaymentRemaining=selectedPaymentBill?Math.max(0,Number(selectedPaymentBill.nominal_tagihan)-selectedPaymentPaid):0;
   const selectedPaymentAmount=Number(paymentForm.amount)||0;
   const selectedPaymentAfter=Math.max(0,selectedPaymentRemaining-selectedPaymentAmount);
-  const officialCash = cash.filter(x=>x.tanggal_transaksi >= "2027-01-01");
-  const totalIncome = officialCash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
-  const totalExpense = officialCash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
-  const opening = officialCash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="saldo_awal").reduce((a,x)=>a+Number(x.nominal),0);
+  const totalIncome = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
+  const totalExpense = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
+  const opening = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="saldo_awal").reduce((a,x)=>a+Number(x.nominal),0);
   const balance = opening + totalIncome - totalExpense;
   const selectedFamily=families.find(x=>x.id_kk===selectedFamilyId)||null;
   const selectedFamilyBills=bills.filter(b=>b.id_kk===selectedFamilyId).sort((a,b)=>b.id-a.id);
@@ -286,15 +285,15 @@ function App() {
   const selectedFamilyRemaining=Math.max(0,selectedFamilyBilled-selectedFamilyPaid);
 
   const financeMonths = (() => {
-    const dates=officialCash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi).filter(Boolean).sort();
+    const dates=cash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi).filter(Boolean).sort();
     if(!dates.length)return [];
     const latest=new Date(dates[dates.length-1]+"T00:00:00");
     const end=new Date(latest.getFullYear(),latest.getMonth(),1);
-    return Array.from({length:6},(_,i)=>{const d=new Date(end.getFullYear(),end.getMonth()-(5-i),1);const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");const rows=officialCash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi?.slice(0,7)===key);return {key,label:d.toLocaleDateString("id-ID",{month:"short"}),income:rows.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0),expense:rows.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0)};});
+    return Array.from({length:6},(_,i)=>{const d=new Date(end.getFullYear(),end.getMonth()-(5-i),1);const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");const rows=cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi?.slice(0,7)===key);return {key,label:d.toLocaleDateString("id-ID",{month:"short"}),income:rows.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0),expense:rows.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0)};});
   })();
   const maxTrend=Math.max(1,...financeMonths.flatMap(x=>[x.income,x.expense]));
-  const incomeByCategory=categories.map(c=>({name:c.nama_kategori,value:officialCash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pemasukan"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
-  const expenseByCategory=categories.map(c=>({name:c.nama_kategori,value:officialCash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pengeluaran"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
+  const incomeByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pemasukan"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
+  const expenseByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pengeluaran"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
   const donutStyle=(items:{name:string;value:number}[])=>{const colors=["#2563eb","#4f8df7","#7cb4ff","#9bc8ff","#b9dcff","#d4e8ff"];let cursor=0;const parts=items.map((x,i)=>{const start=cursor;cursor+=x.value;return colors[i%colors.length]+" "+(start/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"% "+(cursor/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"%";});return {background:parts.length?"conic-gradient("+parts.join(",")+")":"#eaf0f7"};};
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const activeExceptionIds = new Set(exceptions.filter(x=>x.aktif&&x.berlaku_mulai<=jakartaToday&&(!x.berlaku_sampai||x.berlaku_sampai>=jakartaToday)).map(x=>x.id_kk));
@@ -334,11 +333,11 @@ function App() {
     const matchesStatus=exceptionStatusFilter==="semua"||(exceptionStatusFilter==="aktif"?x.aktif:!x.aktif);
     return matchesSearch&&matchesStatus;
   });
-  const reportMonths=[...new Set(officialCash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi.slice(0,7)))].sort().reverse();
-  const reportCash=officialCash.filter(x=>x.status_transaksi==="tercatat"&&(reportMonth==="semua"||x.tanggal_transaksi.slice(0,7)===reportMonth));
+  const reportMonths=[...new Set(cash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi.slice(0,7)))].sort().reverse();
+  const reportCash=cash.filter(x=>x.status_transaksi==="tercatat"&&(reportMonth==="semua"||x.tanggal_transaksi.slice(0,7)===reportMonth));
   const reportIncome=reportCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0);
   const reportExpense=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportPriorCash=reportMonth==="semua"?[]:officialCash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<reportMonth);
+  const reportPriorCash=reportMonth==="semua"?[]:cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<reportMonth);
   const reportOpening=opening+reportPriorCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportPriorCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
   const reportClosing=reportOpening+reportIncome-reportExpense;
   const exportReportPdf = async () => {
