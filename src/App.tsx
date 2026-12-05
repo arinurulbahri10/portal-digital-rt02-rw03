@@ -12,6 +12,7 @@ import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "./constants/reports";
 import { DASHBOARD_DONUT_COLORS } from "./constants/dashboard";
+import { NoticeToast } from "./components/NoticeToast";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
@@ -933,7 +934,7 @@ function App() {
         <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><span className="icon-button mobile-notification" aria-label="Notifikasi"><Bell size={19}/></span><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div>
       </header>
       <div className="content">
-        {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
+        {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
         {active==="Lainnya"&&<section className="mobile-more-page">
           <div className="mobile-more-heading"><span className="mobile-more-heading-icon"><Layers size={21}/></span><div className="mobile-more-heading-copy"><h2>Menu Lainnya</h2><p>Akses pengelolaan dan informasi portal lainnya.</p></div></div>
           <section className="mobile-more-group">
