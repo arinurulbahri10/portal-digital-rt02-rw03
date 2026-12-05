@@ -273,7 +273,6 @@ function App() {
   const selectedPaymentAmount=Number(paymentForm.amount)||0;
   const selectedPaymentAfter=Math.max(0,selectedPaymentRemaining-selectedPaymentAmount);
   const officialCash = cash.filter(x=>x.tanggal_transaksi >= "2027-01-01");
-  const testCash = cash.filter(x=>x.tanggal_transaksi >= "2026-12-01" && x.tanggal_transaksi < "2027-01-01");
   const totalIncome = officialCash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
   const totalExpense = officialCash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
   const opening = officialCash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="saldo_awal").reduce((a,x)=>a+Number(x.nominal),0);
