@@ -11257,3 +11257,43 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .cash-mobile-card{border-color:#d5e1f0!important}
 .cash-ledger-panel{border-color:#d5e1f0!important}
+
+
+/* MENU LAINNYA — grouped compact cards inspired by the approved reference.
+   Scoped to this page; global header and bottom navigation remain untouched. */
+@media(max-width:600px){
+  .mobile-more-page{display:flex;flex-direction:column;gap:14px;padding-bottom:12px}
+  .mobile-more-heading{margin:2px 0 0;padding:0 0 2px}
+  .mobile-more-heading h2{font-size:23px;letter-spacing:-.65px;color:#17365f}
+  .mobile-more-heading p{font-size:11px;color:#7187a2}
+  .mobile-more-group{overflow:hidden;border:1px solid #dce8f7;border-radius:17px;background:#fff;box-shadow:0 5px 16px rgba(24,75,140,.06)}
+  .mobile-more-group>h3{display:flex;align-items:center;gap:9px;margin:0;padding:11px 14px;background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%);color:#fff;font-size:13px;line-height:1.25;font-weight:850;letter-spacing:-.15px}
+  .mobile-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:9px}
+  .mobile-more-item{position:relative;min-width:0;min-height:144px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:11px 6px 9px;border:1px solid #e3ebf5;border-radius:15px;background:linear-gradient(180deg,#fff 0%,#f9fbff 100%);color:#18365e;text-align:center;box-shadow:0 3px 9px rgba(26,64,117,.055)}
+  .mobile-more-icon{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:15px;background:#e8f2ff;color:#1766c4}
+  .mobile-more-copy{display:contents}
+  .mobile-more-item>b{font-size:11px;line-height:1.2;font-weight:850;color:#19365e;overflow-wrap:anywhere}
+  .mobile-more-item>small{font-size:9px;line-height:1.35;color:#637b99;overflow-wrap:anywhere}
+  .mobile-more-item>svg:last-child{display:none}
+  .mobile-more-icon-income .mobile-more-icon{background:#e5f7ed;color:#168b55}
+  .mobile-more-icon-purple .mobile-more-icon{background:#eeeaff;color:#7051cf}
+  .mobile-more-icon-gold .mobile-more-icon{background:#fff4dc;color:#d69b19}
+  .mobile-more-icon-red .mobile-more-icon{background:#ffebeb;color:#d64b4b}
+  .mobile-more-icon-blue .mobile-more-icon{background:#e5f1ff;color:#1766c4}
+  .mobile-more-item>em{margin-top:auto;padding:3px 6px;border-radius:999px;background:#eef3f9;color:#71839b;font-size:8px;font-style:normal;font-weight:800;line-height:1.2}
+  .mobile-more-logout{min-height:48px;margin-top:0;border-radius:13px;font-size:12px}
+  .mobile-more-modal-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(13,31,57,.48);backdrop-filter:blur(3px)}
+  .mobile-more-modal{width:min(100%,330px);display:flex;flex-direction:column;align-items:center;padding:23px 20px 18px;border:1px solid #dce8f7;border-radius:20px;background:#fff;text-align:center;box-shadow:0 18px 55px rgba(10,35,75,.22)}
+  .mobile-more-modal-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#eaf3ff;color:#1766c4}
+  .mobile-more-modal h3{margin:13px 0 5px;color:#17365f;font-size:17px;font-weight:850}
+  .mobile-more-modal>b{color:#315477;font-size:12px;font-weight:800}
+  .mobile-more-modal p{margin:8px 0 17px;color:#71839b;font-size:11px;line-height:1.55}
+  .mobile-more-modal>button{width:100%;min-height:42px;border:0;border-radius:11px;background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%);color:#fff;font-size:12px;font-weight:850}
+}
+@media(max-width:370px){
+  .mobile-more-grid{gap:5px;padding:7px}
+  .mobile-more-item{min-height:138px;padding:9px 4px}
+  .mobile-more-icon{width:43px;height:43px}
+  .mobile-more-item>b{font-size:10px}
+  .mobile-more-item>small{font-size:8px}
+}
