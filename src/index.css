@@ -11460,3 +11460,94 @@ button { -webkit-tap-highlight-color: transparent; }
   .mobile-more-heading-copy h2{font-size:18px!important;letter-spacing:-.3px!important}
   .mobile-more-heading-copy p{font-size:10px!important}
 }
+
+
+/* MASTER PAGE HEADER — mengikuti acuan Data Keluarga */
+.page-standard-heading{
+  display:flex;align-items:center;gap:12px;
+  min-width:0;margin:0 0 18px;padding:2px 1px 0;
+}
+.page-standard-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;
+  border-radius:13px;background:#e6f2ff;color:#0875df;
+}
+.page-standard-heading>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.page-standard-heading h2,
+.billing-page-heading-copy h2,
+.mobile-more-heading-copy h2{
+  margin:0!important;color:#102d60!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
+  font-size:20px!important;line-height:1.16!important;
+  font-weight:850!important;letter-spacing:-.35px!important;
+}
+.page-standard-heading p,
+.billing-page-heading-copy p{
+  margin:0!important;color:#466486!important;
+  font-size:12px!important;line-height:1.3!important;font-weight:550!important;
+}
+.billing-page-heading{
+  display:flex;align-items:center;gap:12px;
+  margin:0 0 18px;padding:2px 1px 0;
+}
+.billing-page-heading-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;border-radius:13px;
+  background:#e6f2ff;color:#0875df;
+}
+.billing-page-heading-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.family-page-heading .family-heading-copy{display:flex;align-items:center;gap:12px}
+.family-page-heading .family-heading-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;border-radius:13px;
+  background:#e6f2ff;color:#0875df;
+}
+.family-page-heading .family-heading-copy h3{
+  margin:0!important;color:#102d60!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
+  font-size:20px!important;line-height:1.16!important;
+  font-weight:850!important;letter-spacing:-.35px!important;
+}
+.family-page-heading .family-heading-copy p{
+  margin:3px 0 0!important;color:#466486!important;
+  font-size:12px!important;line-height:1.3!important;font-weight:550!important;
+}
+.report-page-heading .report-heading-title{display:flex;align-items:center;gap:12px}
+.report-page-heading .report-heading-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;border-radius:13px;
+  background:#e6f2ff;color:#0875df;
+}
+.report-page-heading .report-heading-title h3{
+  margin:0!important;color:#102d60!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
+  font-size:20px!important;line-height:1.16!important;
+  font-weight:850!important;letter-spacing:-.35px!important;
+}
+.report-page-heading .report-heading-title p{
+  margin:3px 0 0!important;color:#466486!important;
+  font-size:12px!important;line-height:1.3!important;font-weight:550!important;
+}
+.mobile-more-heading{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+.mobile-more-heading-icon{
+  width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  border-radius:13px;background:#e6f2ff;color:#0875df;
+}
+.mobile-more-heading-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mobile-more-heading-copy h2{margin:0!important}
+.mobile-more-heading-copy p{margin:0!important;color:#466486!important;font-size:12px!important;line-height:1.3!important}
+@media(max-width:760px){
+  .page-standard-heading,.billing-page-heading{gap:12px;margin:0 0 17px;padding:2px 1px 0}
+  .page-standard-icon,.billing-page-heading-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px}
+  .page-standard-heading h2,.billing-page-heading-copy h2,.mobile-more-heading-copy h2,
+  .report-page-heading .report-heading-title h3,
+  .family-page-heading .family-heading-copy h3{font-size:20px!important;line-height:1.16!important}
+  .page-standard-heading p,.billing-page-heading-copy p,
+  .report-page-heading .report-heading-title p,
+  .family-page-heading .family-heading-copy p,.mobile-more-heading-copy p{font-size:12px!important;line-height:1.3!important}
+  .report-page-heading{align-items:flex-start!important}
+  .report-page-heading .report-heading-title{gap:12px}
+  .report-page-heading .report-heading-icon{width:42px;height:42px;flex-basis:42px}
+  .mobile-more-heading{gap:12px;margin:2px 0 18px}
+  .mobile-more-heading-icon{width:42px;height:42px;flex-basis:42px}
+}
