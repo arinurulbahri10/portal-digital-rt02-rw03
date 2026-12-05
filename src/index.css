@@ -11551,3 +11551,33 @@ button { -webkit-tap-highlight-color: transparent; }
   .mobile-more-heading{gap:12px;margin:2px 0 18px}
   .mobile-more-heading-icon{width:42px;height:42px;flex-basis:42px}
 }
+
+
+/* Final correction: icon color and true centering in page headers */
+.mobile-more-heading-icon{
+  color:#0875df!important;
+  background:#e6f2ff!important;
+  display:grid!important;
+  place-items:center!important;
+}
+.mobile-more-heading-icon svg{
+  width:25px!important;height:25px!important;
+  color:#0875df!important;stroke:#0875df!important;
+  flex:none!important;
+}
+.billing-page-heading>.billing-page-heading-icon{
+  display:grid!important;
+  place-items:center!important;
+  flex-direction:initial!important;
+  align-self:center!important;
+  width:42px!important;height:42px!important;
+  min-width:42px!important;min-height:42px!important;
+  padding:0!important;margin:0!important;
+  background:#e6f2ff!important;color:#0875df!important;
+}
+.billing-page-heading>.billing-page-heading-icon svg{
+  display:block!important;
+  width:25px!important;height:25px!important;
+  color:#0875df!important;stroke:#0875df!important;
+  flex:none!important;margin:0!important;
+}
