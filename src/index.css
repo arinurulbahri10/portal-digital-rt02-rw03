@@ -10915,3 +10915,115 @@ button { -webkit-tap-highlight-color: transparent; }
     font-weight:800!important;
   }
 }
+
+
+/* Payment page refinements: summary alignment, concise amount hint, 3-up method choices */
+@media(max-width:600px){
+  .payment-overview-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:8px!important;
+  }
+  .payment-overview-card{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    min-height:78px!important;
+    padding:10px 8px!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:7px!important;
+  }
+  .payment-overview-icon{
+    width:30px!important;height:30px!important;
+    flex:0 0 30px!important;
+    display:grid!important;
+    place-items:center!important;
+  }
+  .payment-overview-icon svg{width:17px!important;height:17px!important}
+  .payment-overview-card>div{
+    min-width:0!important;
+    flex:1 1 auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    gap:3px!important;
+  }
+  .payment-overview-card small{
+    display:block!important;
+    min-width:0!important;
+    font-size:9px!important;
+    line-height:1.15!important;
+    font-weight:750!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+  }
+  .payment-overview-card b{
+    display:block!important;
+    min-width:0!important;
+    font-size:clamp(12px,3.35vw,15px)!important;
+    line-height:1.12!important;
+    letter-spacing:-.3px!important;
+    white-space:nowrap!important;
+  }
+  .payment-form .payment-amount-hint{
+    display:block!important;
+    box-sizing:border-box!important;
+    margin:-5px 0 0!important;
+    padding:6px 9px!important;
+    border-radius:8px!important;
+    background:#eef5ff!important;
+    color:#526b8c!important;
+    font-size:10px!important;
+    line-height:1.25!important;
+    font-weight:550!important;
+  }
+  .payment-method-field{gap:6px!important}
+  .payment-method-options{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+    width:100%!important;
+  }
+  .payment-method-options button{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    min-height:42px!important;
+    height:42px!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:5px!important;
+    padding:5px 6px!important;
+    border-radius:10px!important;
+  }
+  .payment-method-options button svg{
+    width:16px!important;height:16px!important;
+    flex:0 0 16px!important;
+  }
+  .payment-method-options button b{
+    min-width:0!important;
+    flex:0 1 auto!important;
+    font-size:10px!important;
+    line-height:1!important;
+    white-space:nowrap!important;
+  }
+  .payment-method-options button i{
+    flex:0 0 auto!important;
+    font-size:10px!important;
+    line-height:1!important;
+  }
+}
+@media(max-width:360px){
+  .payment-overview-grid{gap:5px!important}
+  .payment-overview-card{padding:8px 5px!important;gap:5px!important}
+  .payment-overview-icon{width:27px!important;height:27px!important;flex-basis:27px!important}
+  .payment-overview-card small{font-size:8px!important}
+  .payment-overview-card b{font-size:11px!important}
+  .payment-method-options{gap:4px!important}
+  .payment-method-options button{gap:3px!important;padding-inline:4px!important}
+  .payment-method-options button svg{width:14px!important;height:14px!important;flex-basis:14px!important}
+  .payment-method-options button b{font-size:9px!important}
+}
