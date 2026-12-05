@@ -8,6 +8,7 @@ import {
   ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode, Megaphone
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
+import { invokeAdminManagement } from "./services/adminService";
 import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "./constants/reports";
@@ -197,7 +198,7 @@ function App() {
 
   async function manageAdminUsers(action:string,payload:Record<string,unknown>={}) {
     if(!supabase||role!=="super_admin")return null;
-    const {data,error}=await supabase.functions.invoke("manage-rt-staff",{body:{action,...payload}});
+    const {data,error}=await invokeAdminManagement(supabase,action,payload);
     if(error){setNotice({type:"error",text:data?.error||error.message||"Permintaan pengelolaan akun gagal."});return null;}
     if(data?.error){setNotice({type:"error",text:data.error});return null;}
     return data;
