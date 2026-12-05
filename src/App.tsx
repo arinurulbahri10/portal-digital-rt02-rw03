@@ -53,6 +53,7 @@ function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
   const [search, setSearch] = useState("");
@@ -961,8 +962,32 @@ function App() {
         {notice&&<div className={`notice ${notice.type==="error"?"notice-error":"notice-success"}`}><span>{notice.type==="success"?"✓":"!"}</span><span>{notice.text}</span><button className="notice-dismiss" onClick={()=>setNotice(null)}>×</button></div>}
         {active==="Lainnya"&&<section className="mobile-more-page">
           <div className="mobile-more-heading"><span>MENU TAMBAHAN</span><h2>Menu Lainnya</h2><p>Akses pengelolaan dan informasi portal lainnya.</p></div>
-          <div className="mobile-more-grid">{nav.filter(([label])=>!["Dashboard","Data Keluarga","Iuran & Tagihan","Pembayaran"].includes(label)).filter(([label])=>label!=="Pengecualian Iuran"||role==="super_admin").map(([label,Icon])=><button type="button" key={label} className="mobile-more-item" onClick={()=>{setActive(label);setSearch("");setSidebarOpen(false);}}><span className="mobile-more-icon"><Icon size={20}/></span><span className="mobile-more-copy"><b>{label}</b><small>{label==="Buku Kas"?"Catatan pemasukan dan pengeluaran":label==="Laporan"?"Ringkasan dan laporan keuangan":label==="Pengaturan"?"Pengaturan portal dan akun":"Pengelolaan pengecualian iuran"}</small></span><ChevronRight size={17}/></button>)}</div>
+          <section className="mobile-more-group">
+            <h3><Settings size={17}/>Pengelolaan Keuangan</h3>
+            <div className="mobile-more-grid">
+              <button type="button" className="mobile-more-item" onClick={()=>{setActive("Buku Kas");setSearch("");}}><span className="mobile-more-icon"><BookOpen size={25}/></span><b>Buku Kas</b><small>Catatan pemasukan dan pengeluaran</small></button>
+              <button type="button" className="mobile-more-item mobile-more-icon-income" onClick={()=>{setActive("Laporan");setSearch("");}}><span className="mobile-more-icon"><Activity size={25}/></span><b>Laporan</b><small>Ringkasan dan laporan keuangan</small></button>
+              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>{setActive("Pengecualian Iuran");setSearch("");}}><span className="mobile-more-icon"><ShieldCheck size={25}/></span><b>Pengecualian Iuran</b><small>Kelola pengecualian tagihan iuran</small></button>}
+            </div>
+          </section>
+          <section className="mobile-more-group">
+            <h3><Layers size={17}/>Pengaturan Sistem</h3>
+            <div className="mobile-more-grid">
+              <button type="button" className="mobile-more-item" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><Settings size={25}/></span><b>Pengaturan</b><small>Pengaturan portal dan RT</small></button>
+              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><UsersRound size={25}/></span><b>Kelola Admin</b><small>Manajemen akun pengurus</small></button>}
+              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-gold" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><Coins size={25}/></span><b>Kategori Transaksi</b><small>Kelola kategori pemasukan dan pengeluaran</small></button>}
+            </div>
+          </section>
+          <section className="mobile-more-group">
+            <h3><Menu size={17}/>Layanan &amp; Informasi</h3>
+            <div className="mobile-more-grid">
+              <button type="button" className="mobile-more-item mobile-more-icon-red" onClick={()=>setComingSoonMenu("Pengumuman")}><span className="mobile-more-icon"><MessageCircle size={25}/></span><b>Pengumuman</b><small>Info dan pengumuman resmi RT</small><em>Segera Hadir</em></button>
+              <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setComingSoonMenu("Agenda & Rapat")}><span className="mobile-more-icon"><CalendarDays size={25}/></span><b>Agenda &amp; Rapat</b><small>Jadwal kegiatan dan rapat RT</small><em>Segera Hadir</em></button>
+              <button type="button" className="mobile-more-item mobile-more-icon-blue" onClick={()=>setComingSoonMenu("Surat Resmi")}><span className="mobile-more-icon"><FileText size={25}/></span><b>Surat Resmi</b><small>Kelola surat dan dokumen RT</small><em>Segera Hadir</em></button>
+            </div>
+          </section>
           <button type="button" className="mobile-more-logout" onClick={signOut}><LogOut size={17}/> Keluar dari akun</button>
+          {comingSoonMenu&&<div className="mobile-more-modal-backdrop" role="presentation" onClick={()=>setComingSoonMenu(null)}><section className="mobile-more-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title" onClick={e=>e.stopPropagation()}><span className="mobile-more-modal-icon"><Clock3 size={25}/></span><h3 id="coming-soon-title">{comingSoonMenu}</h3><b>Masih dalam proses pengembangan</b><p>Fitur ini sedang kami persiapkan dan akan tersedia pada pembaruan portal berikutnya.</p><button type="button" onClick={()=>setComingSoonMenu(null)}>Mengerti</button></section></div>}
         </section>}
         {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div></div>}
 
