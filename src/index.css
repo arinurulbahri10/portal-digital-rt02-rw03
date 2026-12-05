@@ -9932,3 +9932,29 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-active-period .billing-active-period-meta>span:first-child{font-size:8.5px}
   .billing-active-period .billing-active-period-meta>.billing-active-period-status{padding:5px 8px;font-size:8px}
 }
+
+
+/* Fine spacing pass: inset the fixed period arrows from the card edges
+   and keep equal breathing room around the centered period label. */
+.billing-active-period .billing-period-switcher{
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  gap:14px;
+  padding-inline:8px;
+}
+.billing-active-period .billing-period-switcher button{
+  justify-self:center;
+}
+@media(max-width:600px){
+  .billing-active-period .billing-period-switcher{
+    grid-template-columns:42px minmax(0,1fr) 42px;
+    gap:12px;
+    padding-inline:6px;
+  }
+}
+@media(max-width:360px){
+  .billing-active-period .billing-period-switcher{
+    grid-template-columns:38px minmax(0,1fr) 38px;
+    gap:9px;
+    padding-inline:4px;
+  }
+}
