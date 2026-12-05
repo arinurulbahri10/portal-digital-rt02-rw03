@@ -10420,3 +10420,222 @@ button { -webkit-tap-highlight-color: transparent; }
   .payment-family-picker-info{flex:1 1 0;min-width:0}
   .payment-family-picker-amount{max-width:35%;min-width:0}
 }
+
+
+/* Riwayat Pembayaran — compact mobile treatment aligned with the payment form palette */
+.payment-history-panel{
+  border:1px solid #D9E5F3;
+  border-radius:18px;
+  background:#FFFFFF;
+  box-shadow:0 5px 16px rgba(27,66,115,.055);
+}
+.payment-history-title{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+.payment-history-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:#EAF2FF;
+  color:#1768D5;
+}
+.payment-history-title h3{color:#17365F;letter-spacing:-.45px}
+.payment-history-title p{color:#647B9B}
+@media(max-width:760px){
+  .payment-history-panel{padding:14px!important;border-radius:17px!important}
+  .payment-history-heading{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px!important;
+    margin:0 0 12px!important;
+  }
+  .payment-history-title{gap:9px}
+  .payment-history-icon{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+  .payment-history-icon svg{width:18px;height:18px}
+  .payment-history-title h3{
+    margin:0!important;
+    color:#17365F!important;
+    font-size:17px!important;
+    font-weight:850!important;
+    line-height:1.2!important;
+    letter-spacing:-.35px;
+  }
+  .payment-history-title p{
+    margin:3px 0 0!important;
+    color:#647B9B!important;
+    font-size:10px!important;
+    line-height:1.35!important;
+  }
+  .payment-history-heading .payment-history-toolbar{
+    display:flex;
+    flex-direction:column;
+    gap:9px!important;
+    width:100%;
+    min-width:0;
+  }
+  .payment-history-heading .payment-type-tabs{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    width:100%;
+  }
+  .payment-history-heading .payment-type-tabs button{
+    min-width:0;
+    min-height:36px;
+    padding:7px 5px;
+    border:1px solid #CBD8E8;
+    border-radius:10px;
+    background:#FFFFFF;
+    color:#475569;
+    font-size:11px;
+    font-weight:750;
+  }
+  .payment-history-heading .payment-type-tabs button.active{
+    border-color:#2563EB;
+    background:#2563EB;
+    color:#FFFFFF;
+    box-shadow:0 4px 10px rgba(37,99,235,.15);
+  }
+  .payment-history-heading .billing-filter-toolbar{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    width:100%;
+    margin:0;
+  }
+  .payment-history-heading .billing-filter-toolbar .search-box{
+    grid-column:1/-1;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+    min-height:42px;
+    height:42px;
+    padding:0 11px;
+    border:1px solid #CBD8E8;
+    border-radius:10px;
+    background:#FFFFFF;
+  }
+  .payment-history-heading .billing-filter-toolbar .search-box svg{width:16px;height:16px;flex:none;color:#49627F}
+  .payment-history-heading .billing-filter-toolbar input{
+    width:100%;
+    min-width:0;
+    height:40px;
+    padding:0;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:#172B4D;
+    font-size:16px!important;
+  }
+  .payment-history-heading .billing-filter-toolbar input::placeholder{color:#91A2B8}
+  .payment-history-heading .billing-filter-toolbar select{
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    min-height:40px;
+    height:40px;
+    padding:0 9px;
+    border:1px solid #CBD8E8;
+    border-radius:10px;
+    background:#FFFFFF;
+    color:#263B59;
+    font-size:11px;
+    font-weight:650;
+  }
+  .payment-history-panel .mobile-record-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .payment-history-panel .mobile-record-card{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin:0!important;
+    padding:10px 11px!important;
+    border:1px solid #D6E1EE!important;
+    border-radius:12px!important;
+    background:#FFFFFF!important;
+    box-shadow:0 2px 7px rgba(23,54,95,.035);
+  }
+  .payment-history-panel .mobile-record-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-width:0;
+  }
+  .payment-history-panel .mobile-record-head>b{
+    min-width:0;
+    overflow:hidden;
+    color:#17365F!important;
+    font-size:13px!important;
+    font-weight:850!important;
+    line-height:1.25;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .payment-history-panel .mobile-record-head .status-pill{
+    flex:none;
+    padding:4px 9px;
+    border-radius:999px;
+    background:#EAF7EF;
+    color:#16834C;
+    font-size:9px;
+    font-weight:800;
+  }
+  .payment-history-panel .mobile-record-card>small{
+    color:#71839C!important;
+    font-size:10px!important;
+    line-height:1.25;
+  }
+  .payment-history-panel .mobile-record-compact-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin:0!important;
+  }
+  .payment-history-panel .mobile-record-compact-meta>span{
+    color:#52657F!important;
+    font-size:10px!important;
+    font-weight:650;
+  }
+  .payment-history-panel .mobile-record-compact-meta>b{
+    color:#172F55!important;
+    font-size:15px!important;
+    font-weight:900!important;
+    white-space:nowrap;
+  }
+  .payment-history-panel .payment-receipt-actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:2px;
+    padding-top:7px;
+    border-top:1px solid #E1EAF4;
+  }
+  .payment-history-panel .payment-receipt-actions .text-button{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:31px;
+    padding:6px 9px;
+    border:1px solid #BFDBFE;
+    border-radius:8px;
+    background:#EFF6FF;
+    color:#1D4ED8;
+    font-size:10px;
+    font-weight:800;
+  }
+}
+@media(max-width:360px){
+  .payment-history-panel{padding:11px!important}
+  .payment-history-heading .billing-filter-toolbar select{font-size:10px}
+  .payment-history-panel .mobile-record-card{padding:9px!important}
+  .payment-history-panel .mobile-record-compact-meta>b{font-size:14px!important}
+}
