@@ -3,5 +3,6 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/portal-digital-rt02-rw03/",
+  // Allow the preview build to live under /preview/ while production stays at the repository root.
+  base: process.env.VITE_BASE_PATH || "/portal-digital-rt02-rw03/",
 });
