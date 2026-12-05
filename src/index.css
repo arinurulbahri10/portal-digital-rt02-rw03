@@ -11104,3 +11104,110 @@ button { -webkit-tap-highlight-color: transparent; }
     line-height:1.2!important;
   }
 }
+
+
+/* Buku Kas approved visual refresh — content area only.
+   Header and bottom navigation are intentionally untouched.
+   Presentation-only CSS; all cash state, handlers, calculations and exports remain unchanged. */
+.cash-page-layout{gap:12px}
+.cash-overview{gap:10px}
+.cash-balance-feature{
+  min-height:112px;
+  padding:18px 20px;
+  border-radius:17px;
+  background:linear-gradient(118deg,#1769df 0%,#1747b5 100%);
+  box-shadow:0 8px 20px rgba(29,83,180,.16);
+}
+.cash-balance-icon{order:0;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.18)}
+.cash-balance-copy{order:1;flex:1}
+.cash-balance-copy>span{font-size:12px;letter-spacing:.1px}
+.cash-balance-copy strong{font-size:clamp(25px,3vw,33px);font-variant-numeric:tabular-nums}
+.cash-mini-stats{gap:9px}
+.cash-mini-stat{padding:12px 11px;border-radius:14px;border-color:#d5e1f0;box-shadow:0 3px 10px rgba(30,64,115,.035)}
+.cash-add-trigger{min-height:48px;border-radius:12px;font-size:13px;box-shadow:0 5px 13px rgba(29,99,205,.13)}
+.cash-ledger-panel{padding:18px;border:1px solid #dce6f3;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(30,64,115,.045)}
+.cash-ledger-panel .panel-heading{gap:10px;margin-bottom:13px}
+.cash-ledger-panel .panel-heading h3{font-size:18px;font-weight:850;letter-spacing:-.45px;color:#17365f}
+.cash-ledger-panel .panel-heading p{margin-top:4px;font-size:11px;color:#71839d}
+.cash-export-button{min-height:38px;padding:8px 11px;border:1px solid #d9d7fb;border-radius:10px;background:#f6f4ff;color:#6736d8;font-size:11px;font-weight:800}
+.cash-filter-toolbar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.cash-search-row{gap:8px}
+.cash-search-row .search-box{min-height:42px;height:42px;padding:0 11px;border:1px solid #cbd8e8;border-radius:11px;background:#fff}
+.cash-search-row .search-box input{font-size:14px}
+.cash-filter-toggle{width:42px;height:42px;border-radius:11px;background:#f1f6ff;border-color:#c7dafa;color:#1763cc}
+.cash-filter-fields{gap:8px}
+.cash-filter-fields select{height:41px;min-height:41px;padding:0 10px;border:1px solid #cbd8e8;border-radius:10px;background:#fff;color:#243b5b;font-size:12px;font-weight:650}
+.cash-mobile-list{gap:8px}
+.cash-mobile-card{
+  position:relative;
+  grid-template-columns:38px minmax(0,1fr) auto;
+  gap:9px;
+  padding:11px 22px 11px 11px;
+  border:1px solid #d5e0ed;
+  border-radius:13px;
+  box-shadow:0 2px 7px rgba(31,61,105,.03);
+}
+.cash-record-icon{width:36px;height:36px}
+.cash-record-content .mobile-record-head{gap:6px}
+.cash-record-content .mobile-record-head b{font-size:12px;font-weight:850;color:#192f59}
+.cash-record-content small{margin-top:4px;font-size:10px;color:#71839d}
+.cash-record-content .mobile-record-description{margin-top:4px;font-size:10px;color:#52657f}
+.cash-record-amount{font-size:12px;font-weight:850;letter-spacing:-.15px}
+.cash-ledger-panel .status-pill{padding:3px 7px;font-size:8px}
+.cash-card-open-hint{right:7px;bottom:7px}
+@media(max-width:600px){
+  .cash-page-layout{gap:10px}
+  .cash-overview{grid-template-columns:1fr;gap:8px}
+  .cash-balance-feature{min-height:94px;padding:13px 15px;border-radius:15px;gap:12px}
+  .cash-balance-icon{width:42px;height:42px;border-radius:12px}
+  .cash-balance-icon svg{width:24px;height:24px}
+  .cash-balance-copy{gap:3px}
+  .cash-balance-copy>span{font-size:10px}
+  .cash-balance-copy strong{font-size:clamp(23px,6.3vw,28px);letter-spacing:-.7px}
+  .cash-balance-copy small{font-size:9px}
+  .cash-mini-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .cash-mini-stat{
+    display:grid;
+    grid-template-columns:25px minmax(0,1fr);
+    grid-template-rows:auto auto;
+    align-items:center;
+    column-gap:6px;
+    row-gap:3px;
+    min-width:0;
+    padding:9px 7px;
+    border-radius:12px;
+  }
+  .cash-mini-stat svg{grid-row:span 2;width:25px;height:25px;margin:0;padding:5px}
+  .cash-mini-stat span{min-width:0;font-size:9px;line-height:1.15;white-space:normal}
+  .cash-mini-stat b{grid-column:2;min-width:0;font-size:clamp(9px,2.8vw,12px);line-height:1.15;letter-spacing:-.25px;white-space:nowrap}
+  .cash-add-trigger{min-height:46px;padding:10px 14px;font-size:13px}
+  .cash-ledger-panel{padding:14px;border-radius:16px}
+  .cash-ledger-panel .panel-heading{display:flex;flex-direction:row;align-items:center;gap:8px;margin-bottom:11px}
+  .cash-ledger-panel .panel-heading h3{font-size:17px;line-height:1.2}
+  .cash-ledger-panel .panel-heading p{font-size:10px;line-height:1.3}
+  .cash-export-button{flex:none;min-height:36px;padding:7px 9px;font-size:10px}
+  .cash-filter-toolbar{gap:7px;margin-bottom:10px}
+  .cash-search-row .search-box{min-height:40px;height:40px}
+  .cash-search-row .search-box input{font-size:14px!important}
+  .cash-filter-toggle{width:40px;height:40px}
+  .cash-filter-fields{gap:7px}
+  .cash-filter-fields select{height:40px;min-height:40px;padding:0 8px;font-size:11px}
+  .cash-mobile-list{gap:7px}
+  .cash-mobile-card{grid-template-columns:34px minmax(0,1fr) auto;gap:7px;padding:9px 21px 9px 9px;border-radius:12px}
+  .cash-record-icon{width:33px;height:33px}
+  .cash-record-icon svg{width:17px;height:17px}
+  .cash-record-content .mobile-record-head b{font-size:11px}
+  .cash-record-content small{margin-top:3px;font-size:9px}
+  .cash-record-content .mobile-record-description{margin-top:3px;font-size:9px}
+  .cash-record-amount{max-width:100%;font-size:clamp(9px,2.8vw,11px);letter-spacing:-.2px}
+  .cash-ledger-panel .status-pill{padding:3px 6px;font-size:8px}
+}
+@media(max-width:370px){
+  .cash-mini-stat{grid-template-columns:22px minmax(0,1fr);column-gap:4px;padding:8px 5px}
+  .cash-mini-stat svg{width:22px;height:22px}
+  .cash-mini-stat span{font-size:8px}
+  .cash-mini-stat b{font-size:9px}
+  .cash-ledger-panel{padding:12px}
+  .cash-ledger-panel .panel-heading h3{font-size:15px}
+  .cash-export-button{gap:4px;padding:6px 7px;font-size:9px}
+}
