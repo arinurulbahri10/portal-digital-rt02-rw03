@@ -1011,19 +1011,19 @@ function App() {
           <div className="billing-active-period-body">
             {selectedBillingPeriod?<>
               <div className="billing-active-period-selection">
-                <div className="billing-active-period-copy">
-                  <small>Periode terpilih</small>
-                  <strong>{selectedBillingPeriod.nama_periode}</strong>
-                  <div className="billing-active-period-meta">
-                    <span>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span>
-                    <span className={`billing-active-period-status ${selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"is-active":selectedBillingPeriod.status_periode==="ditutup"?"is-closed":"is-draft"}`}>{selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"Aktif":selectedBillingPeriod.status_periode==="ditutup"?"Ditutup":"Draft"}</span>
+                <div className="billing-period-switcher">
+                  <button type="button" aria-label="Periode sebelumnya" disabled={selectedBillingPeriodIndex<=0} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex-1]?.id??null)}><ChevronLeft size={20}/></button>
+                  <div className="billing-active-period-copy">
+                    <small>Periode Terpilih</small>
+                    <strong>{selectedBillingPeriod.nama_periode}</strong>
                   </div>
+                  <button type="button" aria-label="Periode berikutnya" disabled={selectedBillingPeriodIndex<0||selectedBillingPeriodIndex>=sortedBillingPeriods.length-1} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex+1]?.id??null)}><ChevronRight size={20}/></button>
                 </div>
-              </div>
-              <div className="billing-period-switcher">
-                <button type="button" aria-label="Periode sebelumnya" disabled={selectedBillingPeriodIndex<=0} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex-1]?.id??null)}><ChevronLeft size={17}/></button>
-                <span>{String(selectedBillingPeriodIndex+1).padStart(2,"0")} / {String(sortedBillingPeriods.length).padStart(2,"0")}<small>periode</small></span>
-                <button type="button" aria-label="Periode berikutnya" disabled={selectedBillingPeriodIndex<0||selectedBillingPeriodIndex>=sortedBillingPeriods.length-1} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex+1]?.id??null)}><ChevronRight size={17}/></button>
+                <div className="billing-active-period-meta">
+                  <span><CalendarDays size={15}/>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span>
+                  <span className={`billing-active-period-status ${selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"is-active":selectedBillingPeriod.status_periode==="ditutup"?"is-closed":"is-draft"}`}>{selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"Aktif":selectedBillingPeriod.status_periode==="ditutup"?"Ditutup":"Draft"}</span>
+                </div>
+                <div className="billing-period-count">{String(selectedBillingPeriodIndex+1).padStart(2,"0")} / {String(sortedBillingPeriods.length).padStart(2,"0")} <small>periode</small></div>
               </div>
             </>:<div className="billing-active-period-empty">Belum ada periode iuran.</div>}
           </div>
