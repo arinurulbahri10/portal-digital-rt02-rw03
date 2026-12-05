@@ -9292,3 +9292,47 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-active-period-status{padding:6px 8px;font-size:9px}
   .billing-period-switcher button{width:28px;height:28px}
 }
+
+
+/* Approved compact horizontal layout — selected Periode Iuran panel only */
+.billing-active-period{gap:12px;padding:15px 16px}
+.billing-active-period-body{display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
+.billing-active-period-selection{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:0;border:0}
+.billing-active-period-copy{gap:4px}
+.billing-active-period-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;min-width:0}
+.billing-active-period-copy strong{font-size:20px;line-height:1.2}
+.billing-active-period-copy>span{font-size:11px;line-height:1.35}
+.billing-active-period-status{padding:6px 10px;font-size:10px}
+.billing-period-switcher{display:flex;align-items:center;justify-content:center;gap:12px;min-width:145px;margin:0;padding:0 0 0 16px;border:0;border-left:1px solid #dce7f5}
+.billing-period-switcher button{width:38px;height:38px;border-radius:11px}
+.billing-period-switcher button svg{width:18px;height:18px}
+.billing-period-switcher>span{display:grid;gap:2px;min-width:64px;text-align:center;font-size:13px;line-height:1.15}
+.billing-period-switcher>span small{font:500 10px/1.2 'Plus Jakarta Sans',sans-serif;color:#64748b}
+.billing-no-active-period{margin-top:10px}
+@media(max-width:600px){
+ .billing-active-period{gap:12px;margin-bottom:12px;padding:13px 14px;border-radius:16px}
+ .billing-active-period-heading{gap:9px}
+ .billing-active-period-icon{width:38px;height:38px}
+ .billing-active-period-heading-copy strong{font-size:15px}
+ .billing-active-period-heading-copy small{font-size:9px}
+ .billing-active-period-selection{grid-template-columns:minmax(0,1fr) auto;gap:9px;padding:11px 0 0;border-top:1px solid #edf1f7}
+ .billing-active-period-copy{gap:4px}
+ .billing-active-period-copy small{font-size:9px}
+ .billing-active-period-copy strong{font-size:16px;letter-spacing:-.25px}
+ .billing-active-period-copy>span{font-size:9px}
+ .billing-active-period-name-row{gap:7px}
+ .billing-active-period-status{padding:5px 8px;font-size:9px}
+ .billing-period-switcher{gap:6px;min-width:116px;padding-left:9px}
+ .billing-period-switcher button{width:30px;height:34px;border-radius:9px}
+ .billing-period-switcher button svg{width:16px;height:16px}
+ .billing-period-switcher>span{min-width:48px;font-size:11px}
+ .billing-period-switcher>span small{font-size:9px}
+ .billing-no-active-period{margin-top:9px;padding:8px 9px}
+}
+@media(max-width:360px){
+ .billing-active-period-selection{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .billing-period-switcher{min-width:102px;gap:4px;padding-left:7px}
+ .billing-period-switcher button{width:27px;height:32px}
+ .billing-period-switcher>span{min-width:42px;font-size:10px}
+ .billing-active-period-copy strong{font-size:14px}
+}
