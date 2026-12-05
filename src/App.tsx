@@ -5,7 +5,7 @@ import { jsPDF } from "jspdf";
 import {
   Activity, ArrowDownLeft, ArrowDown, ArrowUp, ArrowUpRight, Bell, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send,
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings, Layers,
-  ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode, Megaphone
+  ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, EyeOff, Mail, LogIn, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode, Megaphone
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 
@@ -52,6 +52,7 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -906,39 +907,44 @@ function App() {
     else { setNotice({type:"success",text:"Tagihan berhasil diterbitkan."}); loadData(); }
   }
 
-  if (!sessionReady) return <main className="login-shell"><div className="login-card">Memeriksa sesi masuk…</div></main>;
-  if (!signedIn) return <main className="login-shell">
-    <div className="login-mobile-brand">
-      <div className="brand-mark"><ShieldCheck size={27}/></div>
-      <p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
+  if (!sessionReady) return <main className="login-shell login-shell-refresh"><div className="login-loading-card">Memeriksa sesi masuk…</div></main>;
+  if (!signedIn) return <main className="login-shell login-shell-refresh">
+    <div className="login-decor login-decor-top" aria-hidden="true"/>
+    <div className="login-scene" aria-hidden="true">
+      <svg viewBox="0 0 640 230" role="presentation">
+        <defs><linearGradient id="houseRoof" x1="0" x2="1"><stop offset="0" stopColor="#063D85"/><stop offset="1" stopColor="#0B2D67"/></linearGradient><linearGradient id="houseWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF"/><stop offset="1" stopColor="#DCEBFA"/></linearGradient></defs>
+        <path d="M0 205 Q90 170 170 198 T340 192 T640 190 V230 H0Z" fill="#4CA5ED" opacity=".24"/>
+        <g fill="#155D9F" opacity=".55"><circle cx="72" cy="164" r="26"/><circle cx="94" cy="151" r="22"/><rect x="82" y="170" width="9" height="38" rx="4"/><circle cx="535" cy="152" r="31"/><circle cx="563" cy="165" r="24"/><rect x="546" y="174" width="10" height="35" rx="4"/></g>
+        <ellipse cx="322" cy="205" rx="180" ry="13" fill="#0B5AA4" opacity=".18"/>
+        <path d="M172 128 L318 24 L466 128 L450 144 L318 52 L188 146Z" fill="url(#houseRoof)"/>
+        <path d="M205 126 L318 54 L432 126 V202 H205Z" fill="url(#houseWall)" stroke="#B6D3F0" strokeWidth="3"/>
+        <path d="M286 202 V137 Q318 104 350 137 V202Z" fill="#0C4B91"/>
+        <path d="M220 142 H270 V184 H220Z M367 142 H416 V184 H367Z" fill="#75C8F6" stroke="#0C4B91" strokeWidth="5"/>
+        <path d="M245 142 V184 M220 163 H270 M392 142 V184 M367 163 H416" stroke="#FFFFFF" strokeWidth="4"/>
+        <path d="M302 202 V149 Q318 132 334 149 V202" fill="#E8F5FF"/>
+        <path d="M160 202 H480" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity=".7"/>
+      </svg>
+    </div>
+    <section className="login-identity">
+      <div className="login-home-mark"><Home size={39}/><UsersRound size={18}/></div>
+      <p className="login-identity-eyebrow">PORTAL ADMINISTRASI RT</p>
       <h1>Portal Digital<br/><span>RT 02 / RW 03</span></h1>
-      <p className="login-brand-location">Kel. Pabuaran Kec. Cibinong</p>
-      <p className="muted">Kabupaten Bogor</p>
-    </div>
-    <div className="login-layout">
-      <aside className="login-info-panel">
-        <div className="login-info-brand"><div className="brand-mark login-info-mark"><ShieldCheck size={30}/></div><p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
-          <h1>Portal Digital<br/><span>RT 02 RW 03</span></h1>
-          <p className="login-brand-location">Kel. Pabuaran Kec. Cibinong</p>
-          <p className="login-info-description">Portal Administrasi dan Keuangan Warga</p>
-        </div>
-        <div className="login-info-features">
-          <div><UsersRound size={19}/> <span>Administrasi RT</span></div>
-          <div><WalletCards size={19}/> <span>Pengelolaan Iuran</span></div>
-          <div><FileText size={19}/> <span>Laporan Keuangan</span></div>
-          <div><Home size={19}/> <span>Data Keluarga (KK)</span></div>
-        </div>
-        <p className="login-info-location">Kelurahan Pabuaran<br/>Kecamatan Cibinong<br/>Kabupaten Bogor</p>
-      </aside>
-      <section className="login-card">
-        <div className="login-divider"/><h2>Masuk Pengurus</h2><p className="muted small">Gunakan akun yang telah dibuat oleh Super Admin.</p>
-        <form onSubmit={signIn} className="login-form"><label>Email pengurus</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" required/>
-          <label>Kata sandi</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" required/>
-          {notice&&<p className="error-text">{notice.text}</p>}<button className="primary-button">Masuk ke Portal</button></form>
-        <p className="login-foot">Akses terbatas untuk pengurus RT yang berwenang.</p>
-      </section>
-    </div>
-    <footer className="login-copyright">© 2026 Pengurus RT 02 / RW 03 Pabuaran</footer>
+      <p className="login-identity-location">Kelurahan Pabuaran, Kecamatan Cibinong<br/>Kabupaten Bogor</p>
+    </section>
+    <section className="login-card login-card-refresh">
+      <div className="login-card-heading"><h2>Masuk ke Portal</h2><p>Silakan login menggunakan akun admin</p></div>
+      <form onSubmit={signIn} className="login-form login-form-refresh">
+        <label htmlFor="portal-login-email">Email</label>
+        <div className="login-input-wrap"><Mail size={21}/><input id="portal-login-email" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" autoComplete="username" required/></div>
+        <label htmlFor="portal-login-password">Password</label>
+        <div className="login-input-wrap"><LockKeyhole size={21}/><input id="portal-login-password" type={showPassword?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" autoComplete="current-password" required/><button type="button" className="login-password-toggle" aria-label={showPassword?"Sembunyikan password":"Tampilkan password"} onClick={()=>setShowPassword(v=>!v)}>{showPassword?<EyeOff size={21}/>:<Eye size={21}/>}</button></div>
+        {notice&&<p className="error-text">{notice.text}</p>}
+        <button className="primary-button login-submit-refresh"><LogIn size={23}/>Masuk</button>
+      </form>
+      <div className="login-access-note"><ShieldCheck size={31}/><div><b>Akses khusus pengurus RT</b><span>Akun dibuat dan dikelola oleh Super Admin.</span></div></div>
+    </section>
+    <footer className="login-copyright login-copyright-refresh">© 2026 Pengurus RT 02 / RW 03 Pabuaran</footer>
+    <div className="login-neighborhood" aria-hidden="true"><span/><span/><span/><span/><span/><span/><span/></div>
   </main>;
 
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
