@@ -8,15 +8,11 @@ import {
   ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode, Megaphone
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
+import { nav } from "./constants/navigation";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
-const nav = [
-  ["Dashboard", LayoutDashboard], ["Data Keluarga", Users],
-  ["Iuran & Tagihan", FileText], ["Pembayaran", Wallet],
-  ["Buku Kas", BookOpen], ["Laporan", Activity], ["Pengecualian Iuran", ShieldCheck], ["Pengaturan", Settings]
-] as const;
 
 
 function App() {
