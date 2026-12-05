@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { nav } from "./constants/navigation";
+import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
@@ -577,7 +578,7 @@ function App() {
     if (result.error) setNotice({type:"error",text:result.error.message});
     else { setNotice({type:"success",text:editingFamilyId?"Data keluarga berhasil diperbarui.":"Data keluarga berhasil ditambahkan."}); setShowFamilyForm(false);setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});loadData(); }
   }
-  const familyExcelHeaders = ["nama_kepala_keluarga","blok","no_rumah","no_hp","jenis_hunian","jumlah_anggota","status_hunian","catatan"];
+  const familyExcelHeaders = FAMILY_EXCEL_HEADERS;
   async function downloadFamilyTemplate() {
     const wb=new ExcelJS.Workbook();
     const ws=wb.addWorksheet("Data Keluarga");
