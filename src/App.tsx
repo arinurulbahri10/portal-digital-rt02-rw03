@@ -10,6 +10,7 @@ import {
 import { supabase } from "./lib/supabase";
 import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
+import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "./constants/reports";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
@@ -385,8 +386,8 @@ function App() {
     summaryRow("Saldo akhir", fmt(reportClosing), true);
     y += 5;
 
-    const widths = [10, 22, 65, 35, 22, 28];
-    const headers = ["No.", "Tanggal", "Uraian / Keterangan", "Kategori", "Metode", "Jumlah"];
+    const widths = REPORT_PDF_COLUMN_WIDTHS;
+    const headers = REPORT_PDF_HEADERS;
     const drawTableHeader = (continued = false) => {
       doc.setFillColor(pale[0], pale[1], pale[2]);
       doc.rect(margin, y, contentWidth, 8, "F");
@@ -470,11 +471,7 @@ function App() {
     y += 4;
 
     section("V. Catatan");
-    const notes = [
-      "Laporan disusun berdasarkan transaksi Buku Kas dengan status tercatat.",
-      "Saldo akhir merupakan saldo awal ditambah penerimaan kas dan dikurangi pengeluaran kas sampai dengan periode laporan yang dipilih.",
-      "Nomor bukti tidak ditampilkan pada tabel ini karena data transaksi Buku Kas yang tersedia untuk ekspor tidak menyediakan kolom nomor bukti tersendiri."
-    ];
+    const notes = REPORT_PDF_NOTES;
     notes.forEach((note, index) => {
       const lines = doc.splitTextToSize((index + 1) + ". " + note, contentWidth - 4);
       ensure(lines.length * 3.8 + 4);
