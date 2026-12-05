@@ -11211,3 +11211,47 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-ledger-panel .panel-heading h3{font-size:15px}
   .cash-export-button{gap:4px;padding:6px 7px;font-size:9px}
 }
+
+
+/* Buku Kas — align content colors with the portal-wide blue identity.
+   Scoped to Buku Kas content; portal header and bottom navigation are untouched. */
+.cash-balance-feature{
+  border-color:#1453a6!important;
+  background:linear-gradient(118deg,#1453a6 0%,#103d80 100%)!important;
+  box-shadow:0 8px 20px rgba(16,61,128,.16)!important;
+}
+.cash-add-trigger{
+  border-color:#1453a6!important;
+  background:#1453a6!important;
+  box-shadow:0 5px 13px rgba(20,83,166,.16)!important;
+}
+.cash-add-trigger:hover{background:#103d80!important}
+.cash-add-trigger.is-open{
+  border-color:#c9dcf5!important;
+  background:#eaf3ff!important;
+  color:#1453a6!important;
+}
+.cash-balance-icon{background:rgba(255,255,255,.17)!important}
+.cash-opening svg{background:#eaf3ff!important;color:#1453a6!important}
+.cash-export-button{
+  border-color:#c9dcf5!important;
+  background:#eaf3ff!important;
+  color:#1453a6!important;
+}
+.cash-filter-toggle{
+  border-color:#c9dcf5!important;
+  background:#eaf3ff!important;
+  color:#1453a6!important;
+}
+.cash-filter-toggle.is-active{
+  border-color:#1453a6!important;
+  background:#dceaff!important;
+  color:#103d80!important;
+}
+.cash-search-row .search-box:focus-within,
+.cash-filter-fields select:focus{
+  border-color:#1453a6!important;
+  box-shadow:0 0 0 2px rgba(20,83,166,.10)!important;
+}
+.cash-mobile-card{border-color:#d5e1f0!important}
+.cash-ledger-panel{border-color:#d5e1f0!important}
