@@ -11,6 +11,7 @@ import { supabase } from "./lib/supabase";
 import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "./constants/reports";
+import { DASHBOARD_DONUT_COLORS } from "./constants/dashboard";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
@@ -271,7 +272,7 @@ function App() {
   const maxTrend=Math.max(1,...financeMonths.flatMap(x=>[x.income,x.expense]));
   const incomeByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pemasukan"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
   const expenseByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pengeluaran"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
-  const donutStyle=(items:{name:string;value:number}[])=>{const colors=["#2563eb","#4f8df7","#7cb4ff","#9bc8ff","#b9dcff","#d4e8ff"];let cursor=0;const parts=items.map((x,i)=>{const start=cursor;cursor+=x.value;return colors[i%colors.length]+" "+(start/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"% "+(cursor/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"%";});return {background:parts.length?"conic-gradient("+parts.join(",")+")":"#eaf0f7"};};
+  const donutStyle=(items:{name:string;value:number}[])=>{const colors=DASHBOARD_DONUT_COLORS;let cursor=0;const parts=items.map((x,i)=>{const start=cursor;cursor+=x.value;return colors[i%colors.length]+" "+(start/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"% "+(cursor/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"%";});return {background:parts.length?"conic-gradient("+parts.join(",")+")":"#eaf0f7"};};
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const activeExceptionIds = new Set(exceptions.filter(x=>x.aktif&&x.berlaku_mulai<=jakartaToday&&(!x.berlaku_sampai||x.berlaku_sampai>=jakartaToday)).map(x=>x.id_kk));
   const filteredFamilies = families.filter(x=>{
