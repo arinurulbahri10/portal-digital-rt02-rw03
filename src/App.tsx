@@ -117,6 +117,8 @@ function App() {
   const [cashFiltersOpen,setCashFiltersOpen]=useState(true);
   const [selectedCashId,setSelectedCashId]=useState<number|null>(null);
   const [selectedBillId,setSelectedBillId]=useState<number|null>(null);
+  const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
+  const [categoryPanelOpen,setCategoryPanelOpen]=useState(false);
 
   useEffect(() => {
     if (!supabase) { setSessionReady(true); return; }
@@ -849,6 +851,19 @@ function App() {
     const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);
     if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}
   }
+  async function addCategory(e:FormEvent) {
+    e.preventDefault();if(!supabase||role!=="super_admin")return;
+    const payload={kode_kategori:categoryForm.kode_kategori.trim().toUpperCase(),nama_kategori:categoryForm.nama_kategori.trim(),jenis_transaksi:categoryForm.jenis_transaksi,aktif:true};
+    const {error}=await supabase.from("kategori_kas").insert(payload);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Kategori kas berhasil ditambahkan."});setCategoryForm({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});loadData();}
+  }
+  async function toggleCategory(id:number,aktif:boolean) {
+    if(!supabase||role!=="super_admin")return;
+    const {error}=await supabase.from("kategori_kas").update({aktif:!aktif}).eq("id",id);
+    if(error)setNotice({type:"error",text:error.message});
+    else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}
+  }
   async function saveSettings(e:FormEvent) {
     e.preventDefault(); if(!supabase||role!=="super_admin")return;
     const p_pengurus=[
@@ -961,7 +976,7 @@ function App() {
             <div className="mobile-more-grid">
               <button type="button" className="mobile-more-item" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><Settings size={25}/></span><b>Pengaturan</b><small>Pengaturan portal dan RT</small></button>
               {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><UsersRound size={25}/></span><b>Kelola Admin</b><small>Manajemen akun pengurus</small></button>}
-              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-gold" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><Coins size={25}/></span><b>Kategori Transaksi</b><small>Kelola kategori pemasukan dan pengeluaran</small></button>}
+              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-gold" onClick={()=>{setActive("Pengaturan");setCategoryPanelOpen(true);}}><span className="mobile-more-icon"><Coins size={25}/></span><b>Kategori Transaksi</b><small>Kelola kategori pemasukan dan pengeluaran</small></button>}
             </div>
           </section>
           <section className="mobile-more-group">
@@ -1131,6 +1146,15 @@ function App() {
             <div className="cash-filter-toolbar"><div className="search-box"><Search size={15}/><input value={adminSearch} onChange={e=>setAdminSearch(e.target.value)} placeholder="Cari nama, email, atau peran akun"/></div><span className="muted small">{filteredAdminUsers.length} akun</span></div>
             <div className="desktop-record-table">{renderTable(["Nama","Email","Peran","Tanggal Dibuat","Status","Aksi"],filteredAdminUsers.map(u=><tr key={u.id}><td>{u.nama||"—"}</td><td>{u.email||"—"}</td><td>{u.role==="tanpa_role"?"Belum diberi akses":u.role}</td><td>{u.created_at?dateID(u.created_at):"—"}</td><td><span className={`status-pill settings-status-pill ${u.aktif?"settings-status-active":"settings-status-inactive"}`}>{u.aktif?"Aktif":"Nonaktif"}</span></td><td>{u.role==="admin"&&u.aktif?<><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Ubah sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></>:u.role==="admin"&&!u.aktif?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan</button>:<span className="muted small">{u.role==="tanpa_role"?"Tidak memiliki akses":"Dilindungi"}</span>}</td></tr>))}</div>
             <div className="mobile-record-list">{filteredAdminUsers.length===0?<p className="muted small">Tidak ada akun yang cocok.</p>:filteredAdminUsers.map(u=><article className="mobile-record-card" key={u.id}><div className="mobile-record-head"><b>{u.nama||"Tanpa nama"}</b><span className={`status-pill settings-status-pill ${u.aktif?"settings-status-active":"settings-status-inactive"}`}>{u.aktif?"Aktif":"Nonaktif"}</span></div><small>{u.email||"Email tidak tersedia"} · {u.role==="tanpa_role"?"Belum diberi akses":u.role}</small><div className="mobile-record-meta"><span>Dibuat</span><b>{u.created_at?dateID(u.created_at):"—"}</b></div>{u.role==="admin"&&u.aktif?<div className="form-actions"><button className="text-button" onClick={()=>resetAdminPassword(u.id)}>Ubah sandi</button><button className="text-button danger-text" onClick={()=>toggleAdminUser(u.id,false)}>Nonaktifkan</button></div>:u.role==="admin"&&!u.aktif?<button className="text-button" onClick={()=>toggleAdminUser(u.id,true)}>Aktifkan</button>:<span className="muted small">{u.role==="tanpa_role"?"Tidak memiliki akses":"Akun dilindungi"}</span>}</article>)}</div></div></details>}
+          {role==="super_admin"&&<details className="panel settings-accordion" open={categoryPanelOpen} onToggle={e=>setCategoryPanelOpen(e.currentTarget.open)}><summary className="settings-accordion-head"><span className="settings-accordion-icon"><Coins size={18}/></span><div><h3>Kategori Kas</h3><p>Kelola kategori pemasukan dan pengeluaran Buku Kas.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
+            <form className="data-form" onSubmit={addCategory}>
+              <label>Kode Kategori<input required value={categoryForm.kode_kategori} onChange={e=>setCategoryForm({...categoryForm,kode_kategori:e.target.value.toUpperCase().replace(/\\s+/g,"-")})} placeholder="PEMASUKAN-DONASI"/></label>
+              <label>Nama Kategori<input required value={categoryForm.nama_kategori} onChange={e=>setCategoryForm({...categoryForm,nama_kategori:e.target.value})} placeholder="Donasi Warga"/></label>
+              <label>Jenis Transaksi<select value={categoryForm.jenis_transaksi} onChange={e=>setCategoryForm({...categoryForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select></label>
+              <div className="form-actions"><button className="primary-small">Tambah Kategori</button></div>
+            </form>
+            {renderTable(["Kode","Nama Kategori","Jenis","Status","Aksi"],categories.map(c=><tr key={c.id}><td>{c.kode_kategori}</td><td>{c.nama_kategori}</td><td>{c.jenis_transaksi}</td><td><span className={`status-pill settings-status-pill ${c.aktif?"settings-status-active status-active":"settings-status-inactive"}`}>{c.aktif?"Aktif":"Nonaktif"}</span></td><td><button className="text-button" onClick={()=>toggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></td></tr>))}
+          </details>}
           <details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><Landmark size={18}/></span><div><h3>Identitas RT & Pengurus</h3><p>Informasi wilayah dan susunan pengurus RT. Super Admin dapat mengubah data di bagian ini.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
             <div className="settings-accordion-content"><h4>Informasi Wilayah</h4><div className="report-grid">{[["RT",settings?.nomor_rt],["RW",settings?.nomor_rw],["Kelurahan",settings?.nama_kelurahan],["Kecamatan",settings?.nama_kecamatan],["Kabupaten/Kota",settings?.nama_kabupaten_kota],["Provinsi",settings?.nama_provinsi],["Alamat Sekretariat",settings?.alamat_sekretariat]].map(([k,v])=><div key={k}><span>{k}</span><b>{v||"Belum diatur"}</b></div>)}</div><h4>Susunan Pengurus</h4>{renderTable(["Jabatan","Nama","No. HP"],officers.map(o=><tr key={o.id}><td>{o.jabatan}</td><td>{o.nama_petugas}</td><td>{o.no_hp||"—"}</td></tr>))}</div>
             {role==="super_admin"&&<><div className="settings-accordion-content"><h4>Edit Informasi</h4></div><form className="data-form" onSubmit={saveSettings}>
