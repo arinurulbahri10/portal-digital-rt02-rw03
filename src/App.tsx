@@ -1009,14 +1009,23 @@ function App() {
             <div className="billing-active-period-heading-copy"><strong>Periode Iuran</strong><small>Pantau status dan tagihan setiap periode</small></div>
           </div>
           <div className="billing-active-period-body">
-            {selectedBillingPeriod?<div className="billing-active-period-selection">
-              <div className="billing-active-period-copy"><small>Periode terpilih</small><div className="billing-active-period-name-row"><strong>{selectedBillingPeriod.nama_periode}</strong><span className={`billing-active-period-status ${selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"is-active":selectedBillingPeriod.status_periode==="ditutup"?"is-closed":"is-draft"}`}>{selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"Aktif":selectedBillingPeriod.status_periode==="ditutup"?"Ditutup":"Draft"}</span></div><span>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span></div>
+            {selectedBillingPeriod?<>
+              <div className="billing-active-period-selection">
+                <div className="billing-active-period-copy">
+                  <small>Periode terpilih</small>
+                  <strong>{selectedBillingPeriod.nama_periode}</strong>
+                  <div className="billing-active-period-meta">
+                    <span>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span>
+                    <span className={`billing-active-period-status ${selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"is-active":selectedBillingPeriod.status_periode==="ditutup"?"is-closed":"is-draft"}`}>{selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"Aktif":selectedBillingPeriod.status_periode==="ditutup"?"Ditutup":"Draft"}</span>
+                  </div>
+                </div>
+              </div>
               <div className="billing-period-switcher">
                 <button type="button" aria-label="Periode sebelumnya" disabled={selectedBillingPeriodIndex<=0} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex-1]?.id??null)}><ChevronLeft size={17}/></button>
                 <span>{String(selectedBillingPeriodIndex+1).padStart(2,"0")} / {String(sortedBillingPeriods.length).padStart(2,"0")}<small>periode</small></span>
                 <button type="button" aria-label="Periode berikutnya" disabled={selectedBillingPeriodIndex<0||selectedBillingPeriodIndex>=sortedBillingPeriods.length-1} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex+1]?.id??null)}><ChevronRight size={17}/></button>
               </div>
-            </div>:<div className="billing-active-period-empty">Belum ada periode iuran.</div>}
+            </>:<div className="billing-active-period-empty">Belum ada periode iuran.</div>}
           </div>
           {!activeBillingPeriods.length&&<div className="billing-no-active-period"><Info size={15}/><div><strong>Tidak ada periode aktif</strong><small>Belum ada periode iuran yang diterbitkan untuk saat ini.</small></div></div>}
         </section>
