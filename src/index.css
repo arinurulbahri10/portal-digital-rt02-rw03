@@ -11216,16 +11216,16 @@ button { -webkit-tap-highlight-color: transparent; }
 /* Buku Kas — align content colors with the portal-wide blue identity.
    Scoped to Buku Kas content; portal header and bottom navigation are untouched. */
 .cash-balance-feature{
-  border-color:#1453a6!important;
-  background:linear-gradient(118deg,#1453a6 0%,#103d80 100%)!important;
-  box-shadow:0 8px 20px rgba(16,61,128,.16)!important;
+  border-color:#1766c4!important;
+  background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%)!important;
+  box-shadow:0 8px 20px rgba(7,88,191,.18)!important;
 }
 .cash-add-trigger{
-  border-color:#1453a6!important;
-  background:#1453a6!important;
-  box-shadow:0 5px 13px rgba(20,83,166,.16)!important;
+  border-color:#1766c4!important;
+  background:#1766c4!important;
+  box-shadow:0 5px 13px rgba(23,102,196,.18)!important;
 }
-.cash-add-trigger:hover{background:#103d80!important}
+.cash-add-trigger:hover{background:#1453a6!important}
 .cash-add-trigger.is-open{
   border-color:#c9dcf5!important;
   background:#eaf3ff!important;
