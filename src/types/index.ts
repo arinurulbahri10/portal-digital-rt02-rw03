@@ -1,0 +1,11 @@
+export type Role = "super_admin" | "admin";
+export type Family = { id: string; id_kk: number; kode_kk: string; nama_kepala_keluarga: string; blok: string | null; no_rumah: string | null; no_hp: string | null; status_hunian: string; jenis_hunian: string; jumlah_anggota: number; catatan: string | null };
+export type Period = { id: number; jenis_iuran_id: number; kode_periode: string; nama_periode: string; nominal: number; tanggal_mulai: string; tanggal_akhir: string; tanggal_jatuh_tempo: string | null; target_penerima:string; status_periode: string };
+export type Bill = { id: number; periode_iuran_id: number; id_kk: number; nominal_tagihan: number; tanggal_jatuh_tempo: string | null; status_tagihan: string };
+export type Cash = { id: number; kategori_id: number; jenis_transaksi: string; tanggal_transaksi: string; nominal: number; metode_pembayaran: string | null; keterangan: string | null; status_transaksi: string };
+export type Category = { id: number; kode_kategori: string; nama_kategori: string; jenis_transaksi: string; aktif: boolean };
+export type Payment = { id: number; tagihan_iuran_id: number; tanggal_bayar: string; nominal_bayar: number; metode_pembayaran: string; status_pembayaran: string; nomor_bukti: string | null; catatan: string | null };
+export type ImportRow = { kode_kk:string|null; nama_kepala_keluarga:string; blok:string|null; no_rumah:string|null; no_hp:string|null; jenis_hunian:"tetap"|"kontrak"; jumlah_anggota:number; status_hunian:"aktif"|"tidak_aktif"; catatan:string|null };
+export type Exception = { id:number; id_kk:number; jenis_perlakuan:"nominal_khusus"|"bebas_iuran"; nominal_khusus:number|null; alasan:string|null; aktif:boolean; berlaku_mulai:string; berlaku_sampai:string|null };
+export type Receipt = { batchId:number; number:string; date:string; family:string; code:string; period:string; amount:number; method:string; status:string; billStatus:string; remaining:number; billTotal:number };
+export type Notice = { type: "success" | "error"; text: string };
