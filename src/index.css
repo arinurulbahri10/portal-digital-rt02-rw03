@@ -9438,11 +9438,12 @@ button { -webkit-tap-highlight-color: transparent; }
     line-height:14px;
   }
   .billing-active-period .billing-period-switcher{
+    box-sizing:border-box;
     display:grid;
-    grid-template-columns:38px minmax(0,1fr) 38px;
+    grid-template-columns:32px minmax(0,1fr) 32px;
     align-items:center;
     justify-items:center;
-    gap:5px;
+    gap:4px;
     width:124px;
     min-width:124px;
     height:80px;
@@ -9452,10 +9453,11 @@ button { -webkit-tap-highlight-color: transparent; }
     border-left:1px solid #dce7f5;
   }
   .billing-active-period .billing-period-switcher button{
+    box-sizing:border-box;
     display:grid;
     place-items:center;
-    width:34px;
-    height:38px;
+    width:30px;
+    height:36px;
     margin:0;
     padding:0;
     flex:none;
@@ -9484,15 +9486,17 @@ button { -webkit-tap-highlight-color: transparent; }
     column-gap:7px;
   }
   .billing-active-period .billing-period-switcher{
-    grid-template-columns:32px minmax(0,1fr) 32px;
+    box-sizing:border-box;
+    grid-template-columns:28px minmax(0,1fr) 28px;
     width:112px;
     min-width:112px;
-    gap:4px;
+    gap:3px;
     padding-left:7px;
   }
   .billing-active-period .billing-period-switcher button{
-    width:30px;
-    height:36px;
+    box-sizing:border-box;
+    width:27px;
+    height:34px;
   }
   .billing-active-period .billing-active-period-name-row{
     grid-template-columns:minmax(0,1fr) 48px;
