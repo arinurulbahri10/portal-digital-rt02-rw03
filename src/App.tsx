@@ -1007,6 +1007,7 @@ function App() {
           </details>
         </section>}
         {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div></div>}
+        {active==="Dashboard"&&<div className="panel" style={{marginTop:12,borderColor:"#f3d28b",background:"#fffbeb",color:"#854d0e"}}><b>Mode uji coba Desember 2026</b><p className="small" style={{margin:"4px 0 0"}}>Transaksi dan iuran bertanggal Desember 2026 hanya untuk simulasi dan tidak masuk saldo maupun laporan operasional resmi mulai Januari 2027.</p></div>}
 
         {active==="Dashboard"&&<>
           <div className="finance-mobile-dashboard">
