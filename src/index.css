@@ -9958,3 +9958,131 @@ button { -webkit-tap-highlight-color: transparent; }
     padding-inline:4px;
   }
 }
+
+
+/* Pembayaran mobile — compact, aligned form controls; presentation only. */
+@media(max-width:600px){
+  .payment-overview-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
+    margin-bottom:12px;
+  }
+  .payment-overview-card{
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:30px minmax(0,1fr);
+    align-items:center;
+    column-gap:7px;
+    min-width:0;
+    min-height:82px;
+    padding:10px 8px;
+    border-radius:13px;
+  }
+  .payment-overview-card .payment-overview-icon{
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:30px;
+    height:30px;
+    margin:0;
+    border-radius:10px;
+  }
+  .payment-overview-card>div{
+    grid-column:2;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+  .payment-overview-card small{
+    font-size:9px;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+  }
+  .payment-overview-card b{
+    font-size:clamp(12px,3.5vw,16px);
+    line-height:1.2;
+    letter-spacing:-.25px;
+    overflow-wrap:anywhere;
+  }
+  .payment-entry-panel{
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    padding:14px;
+    margin-bottom:16px;
+    overflow:visible;
+  }
+  .payment-entry-heading{margin-bottom:9px}
+  .payment-entry-title{min-width:0;align-items:center}
+  .payment-entry-title h3{font-size:17px;line-height:1.25}
+  .payment-entry-title p{font-size:10.5px;line-height:1.35}
+  .payment-form{
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    gap:9px;
+  }
+  .payment-form .payment-field{
+    box-sizing:border-box;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+    min-width:0;
+    gap:4px;
+    font-size:11.5px;
+    line-height:1.3;
+  }
+  .payment-form .payment-field>span{
+    min-width:0;
+    gap:6px;
+    font-size:11.5px;
+    line-height:1.3;
+  }
+  .payment-form .payment-field>span svg{width:14px;height:14px;flex:none}
+  .payment-form input,
+  .payment-form select{
+    box-sizing:border-box;
+    display:block;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    min-height:42px;
+    height:42px;
+    padding:0 11px;
+    border-radius:10px;
+    font-size:13px;
+    line-height:normal;
+  }
+  .payment-form input[type="date"]{
+    -webkit-appearance:none;
+    appearance:none;
+    text-align:left;
+    padding-right:9px;
+  }
+  .payment-form input[type="date"]::-webkit-date-and-time-value{
+    text-align:left;
+    min-width:0;
+  }
+  .payment-form .payment-field-hint{
+    margin-top:1px;
+    font-size:9.5px;
+    line-height:1.35;
+  }
+  .payment-form .form-actions.payment-form-actions{margin-top:4px}
+  .payment-form-actions .primary-small{
+    min-height:43px;
+    border-radius:10px;
+    font-size:12px;
+  }
+}
+@media(max-width:360px){
+  .payment-overview-card{
+    grid-template-columns:26px minmax(0,1fr);
+    column-gap:5px;
+    padding:9px 6px;
+  }
+  .payment-overview-card .payment-overview-icon{width:26px;height:26px}
+  .payment-overview-card small{font-size:8px}
+  .payment-overview-card b{font-size:12px}
+  .payment-entry-panel{padding:12px}
+}
