@@ -9,36 +9,15 @@ import {
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 
-type Role = "super_admin" | "admin";
-type Family = { id: string; id_kk: number; kode_kk: string; nama_kepala_keluarga: string; blok: string | null; no_rumah: string | null; no_hp: string | null; status_hunian: string; jenis_hunian: string; jumlah_anggota: number; catatan: string | null };
-type Period = { id: number; jenis_iuran_id: number; kode_periode: string; nama_periode: string; nominal: number; tanggal_mulai: string; tanggal_akhir: string; tanggal_jatuh_tempo: string | null; target_penerima:string; status_periode: string };
-type Bill = { id: number; periode_iuran_id: number; id_kk: number; nominal_tagihan: number; tanggal_jatuh_tempo: string | null; status_tagihan: string };
-type Cash = { id: number; kategori_id: number; jenis_transaksi: string; tanggal_transaksi: string; nominal: number; metode_pembayaran: string | null; keterangan: string | null; status_transaksi: string };
-type Category = { id: number; kode_kategori: string; nama_kategori: string; jenis_transaksi: string; aktif: boolean };
-type Payment = { id: number; tagihan_iuran_id: number; tanggal_bayar: string; nominal_bayar: number; metode_pembayaran: string; status_pembayaran: string; nomor_bukti: string | null; catatan: string | null };
-type ImportRow = { kode_kk:string|null; nama_kepala_keluarga:string; blok:string|null; no_rumah:string|null; no_hp:string|null; jenis_hunian:"tetap"|"kontrak"; jumlah_anggota:number; status_hunian:"aktif"|"tidak_aktif"; catatan:string|null };
-type Exception = { id:number; id_kk:number; jenis_perlakuan:"nominal_khusus"|"bebas_iuran"; nominal_khusus:number|null; alasan:string|null; aktif:boolean; berlaku_mulai:string; berlaku_sampai:string|null };
-type Receipt = { batchId:number; number:string; date:string; family:string; code:string; period:string; amount:number; method:string; status:string; billStatus:string; remaining:number; billTotal:number };
-type Notice = { type: "success" | "error"; text: string };
+import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
+import { money, dateID, formatOfficialAddress } from "./utils/format";
 
 const nav = [
   ["Dashboard", LayoutDashboard], ["Data Keluarga", Users],
   ["Iuran & Tagihan", FileText], ["Pembayaran", Wallet],
   ["Buku Kas", BookOpen], ["Laporan", Activity], ["Pengecualian Iuran", ShieldCheck], ["Pengaturan", Settings]
 ] as const;
-const money = (v: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(v) || 0);
-const dateID = (v?: string | null) => v ? new Date(v + (v.length === 10 ? "T00:00:00" : "")).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }) : "—";
-const formatOfficialAddress = (value: string, rt: string, rw: string) => {
-  const normalized = value.trim()
-    .replace(/^JL\.?\s*/i, "Jalan ")
-    .replace(/\bKel\.?\s*/gi, "Kelurahan ")
-    .replace(/\bKec\.?\s*/gi, "Kecamatan ")
-    .replace(/\bKab\.?\s*/gi, "Kabupaten ")
-    .replace(/\bRT\s*0*(\d+)/gi, "RT $1")
-    .replace(/\bRW\s*0*(\d+)/gi, "RW $1");
-  const titled = normalized.toLocaleLowerCase("id-ID").replace(/(^|[\s,./-])([a-zà-ÿ])/g, (_match, prefix, letter) => prefix + letter.toLocaleUpperCase("id-ID"));
-  return titled.replace(/\bRt\s+(\d+)/g, "RT $1").replace(/\bRw\s+(\d+)/g, "RW $1") || "Sekretariat RT " + rt + " / RW " + rw;
-};
+
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
