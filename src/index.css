@@ -11658,7 +11658,10 @@ button { -webkit-tap-highlight-color: transparent; }
   outline:none;
   background:#fbfcfe;
   color:#172b49;
-  font:500 14px/1.4 inherit;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.4;
   transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
 }
 .content > section.panel:has(.family-page-heading) .family-form input:focus,
