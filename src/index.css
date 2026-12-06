@@ -8508,7 +8508,6 @@ button { -webkit-tap-highlight-color: transparent; }
 /* Iuran mobile top controls — reference-matched layout */
 .billing-mobile-tabs{display:none}
 .billing-active-period{display:none}
-.billing-create-period-cta{display:none}
 @media(max-width:600px){
   .billing-mobile-tabs{
     display:flex;align-items:center;gap:8px;width:100%;overflow-x:auto;
@@ -8548,14 +8547,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-summary-card .billing-summary-copy strong{font:800 17px/1.15 'Plus Jakarta Sans',sans-serif;color:#10264a!important;margin:2px 0 0}
   .billing-summary-card .billing-summary-copy small{display:none}
   .billing-summary-remaining,.billing-summary-overdue{display:none!important}
-  .billing-create-period-cta{
-    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:53px;
-    margin:0 0 14px;padding:10px 14px;border:0;border-radius:16px;
-    background:linear-gradient(105deg,#159cf4 0%,#0864d5 58%,#0648a8 100%);
-    color:#fff;box-shadow:0 5px 12px rgba(12,91,190,.2);
-    font:800 14px 'Plus Jakarta Sans',sans-serif;
-  }
-  .billing-create-period-cta svg{flex:none}
   .billing-section-heading .primary-small{display:none}
   .billing-types-anchor{scroll-margin-top:18px}
 }
@@ -8625,10 +8616,6 @@ button { -webkit-tap-highlight-color: transparent; }
     overflow-wrap:anywhere;
   }
   .billing-summary-card .billing-summary-copy strong{font-size:18px;line-height:1.15}
-  .billing-create-period-cta{
-    min-height:52px;margin:0 0 14px;border-radius:14px;
-    font-size:14px;letter-spacing:-.1px;
-  }
   #billing-period-anchor.panel{
     padding:12px!important;border-radius:16px!important;
   }
