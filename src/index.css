@@ -179,12 +179,7 @@
 .desktop-trend-svg svg{display:block;width:100%;height:auto;overflow:visible}
 .desktop-category-panels{display:grid;grid-template-columns:1fr;gap:15px;min-width:0}
 .desktop-category-panels>.panel{border-radius:17px;padding:19px;box-shadow:0 5px 18px rgba(30,70,120,.04)}
-.desktop-category-list{display:grid;gap:12px;margin-top:18px}
-.desktop-category-list>div{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #edf2f8}
-.desktop-category-list>div:last-child{padding-bottom:0;border-bottom:0}
 .desktop-category-dot{width:9px;height:9px;border-radius:50%}
-.desktop-category-list>div>span:nth-child(2){font-size:11px;color:#71839a;overflow-wrap:anywhere}
-.desktop-category-list b{font-size:11px;color:#344e6c;white-space:nowrap}
 .finance-desktop-dashboard .lower-grid{margin-top:16px;gap:15px}
 .finance-desktop-dashboard .lower-grid>.panel{border-radius:17px;box-shadow:0 5px 18px rgba(30,70,120,.04)}
 @media(min-width:761px){.finance-desktop-dashboard{display:block}.finance-mobile-dashboard{display:none}}
@@ -1916,23 +1911,9 @@ td small.cell-sub{font-size:11px}
   .finance-desktop-dashboard .desktop-category-panels {
     gap: 14px;
   }
-  .finance-desktop-dashboard .desktop-category-list {
-    gap: 9px;
-    margin-top: 13px;
-  }
-  .finance-desktop-dashboard .desktop-category-list > div {
-    grid-template-columns: 8px minmax(0, 1fr) auto;
-    gap: 8px;
-    padding-bottom: 8px;
-  }
   .finance-desktop-dashboard .desktop-category-dot {
     width: 8px;
     height: 8px;
-  }
-  .finance-desktop-dashboard .desktop-category-list > div > span:nth-child(2),
-  .finance-desktop-dashboard .desktop-category-list b {
-    font-size: 10px;
-    line-height: 1.4;
   }
   .finance-desktop-dashboard .lower-grid {
     grid-template-columns: minmax(0, 1.45fr) minmax(280px, .85fr);
@@ -2682,10 +2663,6 @@ td small.cell-sub{font-size:11px}
   .finance-desktop-dashboard .desktop-category-panels > .panel {
     min-height: 136px;
     padding: 17px 18px;
-  }
-  .finance-desktop-dashboard .desktop-category-list > div {
-    min-height: 34px;
-    gap: 9px;
   }
   .finance-desktop-dashboard .lower-grid {
     grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
