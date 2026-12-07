@@ -11839,3 +11839,31 @@ button { -webkit-tap-highlight-color: transparent; }
     align-self: flex-start;
   }
 }
+
+
+/* PWA navigation refinement — flat active state, no selection tile */
+@media (max-width: 600px) {
+  .mobile-bottom-nav button,
+  .mobile-bottom-nav button:hover,
+  .mobile-bottom-nav button:active {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: rgba(255,255,255,.72) !important;
+    border-radius: 0 !important;
+    transition: color .18s ease, opacity .18s ease !important;
+  }
+  .mobile-bottom-nav button.active,
+  .mobile-bottom-nav button.active:hover,
+  .mobile-bottom-nav button.active:active {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    border-radius: 0 !important;
+  }
+  .mobile-bottom-nav button svg {
+    color: currentColor !important;
+    stroke: currentColor !important;
+  }
+}
