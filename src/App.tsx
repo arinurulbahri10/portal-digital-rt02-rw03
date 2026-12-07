@@ -1185,7 +1185,7 @@ function App() {
     </main>
     <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
       {[
-        ["Dashboard",LayoutDashboard,"Beranda"],
+        ["Dashboard",Home,"Beranda"],
         ["Data Keluarga",Users,"Keluarga"],
         ["Iuran & Tagihan",FileText,"Iuran"],
         ["Pembayaran",Wallet,"Bayar"]
