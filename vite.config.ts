@@ -8,7 +8,7 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "auto",
-      includeAssets: ["favicon.svg"],
+      includeAssets: ["favicon.svg", "apple-touch-icon.png"],
       manifest: {
         name: "Portal Digital Keuangan RT 02 / RW 03",
         short_name: "Portal RT 02/03",
@@ -21,18 +21,11 @@ export default defineConfig({
         theme_color: "#172554",
         background_color: "#172554",
         icons: [
-          {
-            src: "icons/portal-rt.svg",
-            sizes: "any",
-            type: "image/svg+xml",
-            purpose: "any"
-          },
-          {
-            src: "icons/portal-rt-maskable.svg",
-            sizes: "any",
-            type: "image/svg+xml",
-            purpose: "maskable"
-          }
+          { src: "icons/portal-rt-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "icons/portal-rt-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: "icons/portal-rt-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+          { src: "icons/portal-rt.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
+          { src: "icons/portal-rt-maskable.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" }
         ]
       },
       workbox: {
