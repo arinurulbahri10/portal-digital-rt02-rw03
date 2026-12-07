@@ -12234,3 +12234,37 @@ button { -webkit-tap-highlight-color: transparent; }
 @keyframes dialog-fade-in{from{opacity:0}to{opacity:1}}@keyframes dialog-pop-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.notice-dialog,.action-confirm-dialog{width:100%;padding:30px 22px 23px;border-radius:24px}.notice-dialog-icon,.action-confirm-icon{width:72px;height:72px;margin-bottom:20px;border-radius:21px}.notice-dialog h2,.action-confirm-dialog h2{font-size:22px}.notice-dialog p,.action-confirm-dialog>p{font-size:14px;line-height:1.65}.notice-dialog-button{min-height:52px}.action-confirm-actions{gap:9px}.action-confirm-actions button{min-height:49px;padding:9px 8px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.notice-dialog-backdrop,.action-confirm-backdrop,.notice-dialog,.action-confirm-dialog{animation:none}}
+
+
+/* UX Improvement #4 — branded loading experience for Portal Digital RT 02/RW 03 */
+.portal-loading-screen{
+  position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  min-height:100dvh;padding:28px 22px;
+  background:radial-gradient(circle at 50% 42%,#eff6ff 0%,#f8fafc 48%,#fff 100%);
+  font-family:'Plus Jakarta Sans',sans-serif;color:#172554;
+}
+.portal-loading-brand{display:flex;flex-direction:column;align-items:center;width:min(100%,390px);text-align:center}
+.portal-loading-emblem{position:relative;display:grid;place-items:center;width:116px;height:116px;margin-bottom:30px}
+.portal-loading-orbit{position:absolute;inset:3px;border:3px solid #dbeafe;border-top-color:#2563eb;border-right-color:#60a5fa;border-radius:50%;animation:portal-orbit-spin 1.35s linear infinite}
+.portal-loading-house{display:grid;place-items:center;width:82px;height:82px;border:1px solid #dbeafe;border-radius:27px;background:linear-gradient(145deg,#fff 8%,#eff6ff 100%);color:#1e3a8a;box-shadow:0 10px 28px rgba(37,99,235,.12)}
+.portal-loading-eyebrow{margin:0 0 8px;color:#647b9a;font-size:11px;font-weight:800;letter-spacing:1.7px}
+.portal-loading-brand h1{margin:0;color:#1e3a8a;font-size:27px;font-weight:850;letter-spacing:.3px;line-height:1.25}
+.portal-loading-location{margin:9px 0 0;color:#64748b;font-size:12px;font-weight:500;line-height:1.6}
+.portal-loading-progress{position:relative;overflow:hidden;width:min(220px,72%);height:4px;margin-top:30px;border-radius:99px;background:#dbeafe}
+.portal-loading-progress span{position:absolute;inset:0 auto 0 0;width:42%;border-radius:inherit;background:linear-gradient(90deg,#2563eb,#60a5fa);animation:portal-progress-slide 1.55s ease-in-out infinite}
+.portal-loading-message{margin:13px 0 0;color:#64748b;font-size:12px;font-weight:600;letter-spacing:.05px}
+.refresh-action.is-loading svg{animation:portal-orbit-spin .9s linear infinite}
+.refresh-action:disabled{cursor:wait;opacity:.75}
+@keyframes portal-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes portal-progress-slide{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
+@media(max-width:600px){
+  .portal-loading-emblem{width:108px;height:108px;margin-bottom:26px}
+  .portal-loading-house{width:76px;height:76px;border-radius:24px}
+  .portal-loading-brand h1{font-size:25px}
+  .portal-loading-location{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal-loading-orbit,.portal-loading-progress span,.refresh-action.is-loading svg{animation:none!important}
+  .portal-loading-orbit{border-top-color:#2563eb;border-right-color:#dbeafe}
+  .portal-loading-progress span{width:65%;transform:none}
+}
