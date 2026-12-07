@@ -39,6 +39,7 @@ function App() {
   function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
   const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [initialDataReady, setInitialDataReady] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
   const [isOnline, setIsOnline] = useState(() => typeof navigator === "undefined" ? true : navigator.onLine);
 
@@ -139,12 +140,13 @@ function App() {
   }, []);
 
   async function loadData() {
-    if (!supabase) { setDatabaseConnected(false); return; }
+    if (!supabase) { setDatabaseConnected(false); setInitialDataReady(true); return; }
     setLoading(true);
     setDatabaseConnected(false);
+    try {
     const {data:roleData,error:roleError}=await supabase.rpc("get_my_role");
     if (!roleError && roleData) setRole(roleData as Role);
-    else { setDatabaseConnected(false); setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut(); setLoading(false); return; }
+    else { setDatabaseConnected(false); setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut(); return; }
     const baseQueries = await Promise.all([
       supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
       supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,target_penerima,status_periode").order("tanggal_mulai",{ascending:false}),
@@ -203,7 +205,13 @@ function App() {
       (pr.data as {periode_iuran_id:number;id_kk:number}[]).forEach(x => { (grouped[x.periode_iuran_id] ||= []).push(x.id_kk); });
       setPeriodRecipients(grouped);
     }
-    setLoading(false);
+    } catch (error) {
+      setDatabaseConnected(false);
+      setNotice({type:"error",text:error instanceof Error ? "Gagal memuat data: "+error.message : "Gagal memuat data portal. Periksa koneksi lalu coba lagi."});
+    } finally {
+      setLoading(false);
+      setInitialDataReady(true);
+    }
   }
 
   useEffect(() => { if (signedIn) loadData(); }, [signedIn]);
@@ -926,7 +934,16 @@ function App() {
     requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await db.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
   }
 
-  if (!sessionReady) return <main className="login-shell"><div className="login-card">Memeriksa sesi masuk…</div></main>;
+  if (!sessionReady || (signedIn && !initialDataReady)) return <main className="portal-loading-screen" aria-live="polite" aria-busy="true">
+    <div className="portal-loading-brand">
+      <div className="portal-loading-emblem"><span className="portal-loading-orbit"/><span className="portal-loading-house"><Home size={42} strokeWidth={1.8}/></span></div>
+      <p className="portal-loading-eyebrow">PORTAL DIGITAL KEUANGAN</p>
+      <h1>RT 02 / RW 03</h1>
+      <p className="portal-loading-location">Pabuaran · Cibinong · Kabupaten Bogor</p>
+      <div className="portal-loading-progress" aria-hidden="true"><span/></div>
+      <p className="portal-loading-message">{!sessionReady ? "Memeriksa sesi masuk..." : "Menyiapkan portal dan menyinkronkan data..."}</p>
+    </div>
+  </main>;
   if (!signedIn) return <main className="login-shell">
     <div className="login-mobile-brand">
       <div className="brand-mark"><ShieldCheck size={27}/></div>
@@ -976,7 +993,7 @@ function App() {
       <header className="topbar">
         <div className="mobile-brand"><span className="mobile-brand-mark"><Home size={31}/></span><span className="mobile-brand-copy"><b>Portal Digital<br/>RT 02 / RW 03</b><small>Kel. Pabuaran Kec. Cibinong</small></span></div>
         <div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
-        <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><span className={`icon-button mobile-notification notice-bell-${notice?.type||"idle"}`} role="status" aria-label={notice?.type==="success"?"Pemberitahuan berhasil":notice?.type==="error"?"Pemberitahuan gagal":"Tidak ada pemberitahuan"}><Bell size={21}/></span><button className="icon-button" onClick={loadData} title="Muat ulang"><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div>
+        <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><span className={`icon-button mobile-notification notice-bell-${notice?.type||"idle"}`} role="status" aria-label={notice?.type==="success"?"Pemberitahuan berhasil":notice?.type==="error"?"Pemberitahuan gagal":"Tidak ada pemberitahuan"}><Bell size={21}/></span><button className={`icon-button refresh-action ${loading?"is-loading":""}`} onClick={loadData} title={loading?"Sedang memuat data":"Muat ulang"} aria-label={loading?"Sedang memuat data":"Muat ulang data"} disabled={loading}><RefreshCw size={18}/></button><div className="user-chip"><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</b><span>{role||"Memeriksa peran…"}</span></div><ChevronDown size={15}/></div><button className="topbar-logout" onClick={signOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div>
       </header>
       <div className="content">
         {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
