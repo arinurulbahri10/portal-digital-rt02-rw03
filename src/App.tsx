@@ -661,7 +661,7 @@ function App() {
       let inspectedCells=0;
       let tooManyRows=false;
       let unsafeContent=false;
-      const populatedRows:{number:number;row:ExcelJS.Row}[]=[];
+      const populatedRows:{number:number;row:ReturnType<typeof ws.getRow>}[]=[];
       ws.eachRow({includeEmpty:false},(row,rowNumber)=>{
         if(rowNumber===1||tooManyRows||unsafeContent)return;
         let hasData=false;
@@ -684,7 +684,7 @@ function App() {
         const val=(key:string)=>{const col=headers.get(key);return col?row.getCell(col).value:null;};
         const str=(v:any)=>v==null?"":String(v).trim();
         const name=str(val("nama_kepala_keluarga"));
-        if(!name){let hasData=false;row.eachCell({includeEmpty:false},cell=>{if(cell.value!=null&&String(cell.value).trim()!=="")hasData=true;});if(hasData)errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
+        if(!name){let hasData=false;row.eachCell({includeEmpty:false},(cell:any)=>{if(cell.value!=null&&String(cell.value).trim()!=="")hasData=true;});if(hasData)errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
         const tenure=(str(val("jenis_hunian"))||"tetap").toLowerCase();
         const status=(str(val("status_hunian"))||"aktif").toLowerCase();
         const rawCount=val("jumlah_anggota");const count=rawCount==null||rawCount===""?1:Number(rawCount);
