@@ -12223,7 +12223,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .notice-dialog-backdrop,.action-confirm-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:rgba(18,38,66,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:dialog-fade-in .18s ease-out}
 .notice-dialog,.action-confirm-dialog{position:relative;width:min(100%,560px);max-height:min(86dvh,760px);overflow:auto;padding:34px 32px 30px;border:1px solid #e3ebf5;border-radius:26px;background:#fff;box-shadow:0 24px 70px rgba(10,35,70,.24);text-align:center;font-family:'Plus Jakarta Sans',sans-serif;animation:dialog-pop-in .2s ease-out}
 .notice-dialog-icon,.action-confirm-icon{display:grid;place-items:center;width:82px;height:82px;margin:0 auto 24px;border-radius:24px}
-.notice-dialog-success .notice-dialog-icon{background:#e5f7eb;color:#168044}.notice-dialog-error .notice-dialog-icon{background:#ffebea;color:#d92d35}
+.notice-dialog-success .notice-dialog-icon{background:#e5f7eb;color:#168044}.notice-dialog-error .notice-dialog-icon{background:#ffebea;color:#d92d35}.notice-dialog-warning .notice-dialog-icon{background:#fff4d6;color:#a15c00}
 .notice-dialog h2,.action-confirm-dialog h2{margin:0 0 12px;color:#17365f;font-size:25px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
 .notice-dialog p,.action-confirm-dialog>p{margin:0 auto 25px;max-width:450px;color:#647b99;font-size:15px;font-weight:500;line-height:1.7;overflow-wrap:anywhere}
 .notice-dialog-button{width:100%;min-height:54px;border:0;border-radius:15px;background:linear-gradient(100deg,#0878e8,#123f86);color:#fff;font:750 16px 'Plus Jakarta Sans',sans-serif}
