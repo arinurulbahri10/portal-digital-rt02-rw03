@@ -2,7 +2,7 @@ name: Publish UI/UX preview on GitHub Pages
 
 on:
   push:
-    branches: ["uiux-app-shell-refresh"]
+    branches: ["uiux-app-shell-refresh", "feature/responsive-layout-system"]
   workflow_dispatch:
 
 permissions:
@@ -71,10 +71,10 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./publish
-          name: github-pages-${{ github.run_attempt }}
+
+      - name: Wait for Pages artifact metadata
+        run: sleep 10
 
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}
