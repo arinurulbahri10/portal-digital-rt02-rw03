@@ -1,6 +1,8 @@
 name: Audit PWA Dependencies
 
 on:
+  push:
+    branches: ["security/pwa-dependencies"]
   pull_request:
     branches: ["main"]
     paths:
@@ -23,10 +25,10 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install --ignore-scripts --no-audit --no-fund
-      - name: Generate dependency audit report
+        run: npm install --ignore-scripts --no-fund
+      - name: Enforce dependency security audit
         run: |
-          npm audit --json > npm-audit-report.json || true
+          npm audit --json > npm-audit-report.json || audit_status=$?
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           const report = JSON.parse(fs.readFileSync('npm-audit-report.json', 'utf8'));
@@ -43,3 +45,7 @@ jobs:
             }));
           }
           NODE
+          if [ "${audit_status:-0}" -ne 0 ]; then
+            echo "::error::npm audit found vulnerabilities at moderate severity or higher."
+            exit "$audit_status"
+          fi
