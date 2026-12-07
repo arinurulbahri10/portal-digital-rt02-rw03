@@ -587,7 +587,9 @@ function App() {
   }
   async function addFamily(e: FormEvent) {
     e.preventDefault(); if (!supabase) return;
-    const payload={nama_kepala_keluarga:familyForm.nama_kepala_keluarga.trim(),blok:familyForm.blok||null,no_rumah:familyForm.no_rumah||null,no_hp:familyForm.no_hp||null,jenis_hunian:familyForm.jenis_hunian,jumlah_anggota:Number(familyForm.jumlah_anggota),catatan:familyForm.catatan||null};
+    const namaKepalaKeluarga=familyForm.nama_kepala_keluarga.trim();
+    if(!namaKepalaKeluarga){setNotice({type:"error",text:"Nama Kepala Keluarga wajib diisi."});return;}
+    const payload={nama_kepala_keluarga:namaKepalaKeluarga,blok:familyForm.blok||null,no_rumah:familyForm.no_rumah||null,no_hp:familyForm.no_hp||null,jenis_hunian:familyForm.jenis_hunian,jumlah_anggota:Number(familyForm.jumlah_anggota),catatan:familyForm.catatan||null};
     const result=editingFamilyId?await supabase.from("keluarga").update(payload).eq("id",editingFamilyId):await supabase.from("keluarga").insert(payload);
     if (result.error) setNotice({type:"error",text:result.error.message});
     else { setNotice({type:"success",text:editingFamilyId?"Data keluarga berhasil diperbarui.":"Data keluarga berhasil ditambahkan."}); setShowFamilyForm(false);setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});loadData(); }
@@ -794,7 +796,10 @@ function App() {
   async function recordCash(e: FormEvent) {
     e.preventDefault(); if (!supabase) return;
     const cat = categories.find(x=>x.id===Number(cashForm.categoryId));
-    if (!cat || Number(cashForm.amount)<=0) return;
+    if(!cat){setNotice({type:"error",text:"Kategori wajib dipilih."});return;}
+    if(!Number.isFinite(Number(cashForm.amount))||Number(cashForm.amount)<=0){setNotice({type:"error",text:"Nominal wajib diisi dengan angka lebih dari 0."});return;}
+    if(!cashForm.date){setNotice({type:"error",text:"Tanggal wajib diisi."});return;}
+    if(!cashForm.note.trim()){setNotice({type:"error",text:"Keterangan wajib diisi."});return;}
     const { error } = await supabase.rpc("catat_transaksi_kas", { p_kategori_id:cat.id, p_jenis_transaksi:cat.jenis_transaksi, p_nominal:Number(cashForm.amount), p_tanggal:cashForm.date, p_metode_pembayaran:cashForm.method, p_keterangan:cashForm.note||null });
     if (error) setNotice({type:"error",text:error.message});
     else { setNotice({type:"success",text:"Transaksi kas berhasil dicatat."}); setCashForm({...cashForm,amount:"",note:""}); setCashFormOpen(false); loadData(); }
@@ -836,6 +841,9 @@ function App() {
     if (periodForm.target_penerima==="kk_tertentu" && selectedRecipients.length===0) {
       setNotice({type:"error",text:"Pilih minimal satu KK penerima untuk periode ini."}); return;
     }
+    if(!periodForm.jenis_iuran_id||!periodForm.kode_periode.trim()||!periodForm.nama_periode.trim()||!periodForm.tanggal_mulai||!periodForm.tanggal_akhir||!Number.isFinite(Number(periodForm.nominal))||Number(periodForm.nominal)<=0){
+      setNotice({type:"error",text:"Lengkapi seluruh kolom wajib periode dengan nilai yang valid."});return;
+    }
     const payload = {
       jenis_iuran_id:Number(periodForm.jenis_iuran_id), kode_periode:periodForm.kode_periode.trim(),
       nama_periode:periodForm.nama_periode.trim(), nominal:Number(periodForm.nominal),
@@ -855,6 +863,8 @@ function App() {
   }
   async function saveException(e:FormEvent) {
     e.preventDefault(); if(!supabase) return;
+    if(!exceptionForm.id_kk||!exceptionForm.berlaku_mulai){setNotice({type:"error",text:"Kepala Keluarga dan tanggal mulai wajib diisi."});return;}
+    if(exceptionForm.jenis_perlakuan==="nominal_khusus"&&(!Number.isFinite(Number(exceptionForm.nominal_khusus))||Number(exceptionForm.nominal_khusus)<0)){setNotice({type:"error",text:"Nominal Khusus wajib diisi dengan angka 0 atau lebih."});return;}
     const {data:{user}}=await supabase.auth.getUser();
     if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}
     const payload:any={id_kk:Number(exceptionForm.id_kk),jenis_perlakuan:exceptionForm.jenis_perlakuan,nominal_khusus:exceptionForm.jenis_perlakuan==="nominal_khusus"?Number(exceptionForm.nominal_khusus):null,alasan:exceptionForm.alasan||null,berlaku_mulai:exceptionForm.berlaku_mulai,berlaku_sampai:exceptionForm.berlaku_sampai||null,aktif:true,created_by:user.id};
@@ -871,7 +881,9 @@ function App() {
   }
   async function addCategory(e:FormEvent) {
     e.preventDefault();if(!supabase||role!=="super_admin")return;
-    const payload={kode_kategori:categoryForm.kode_kategori.trim().toUpperCase(),nama_kategori:categoryForm.nama_kategori.trim(),jenis_transaksi:categoryForm.jenis_transaksi,aktif:true};
+    const kode=categoryForm.kode_kategori.trim().toUpperCase(),nama=categoryForm.nama_kategori.trim();
+    if(!kode||!nama){setNotice({type:"error",text:"Kode dan Nama Kategori wajib diisi."});return;}
+    const payload={kode_kategori:kode,nama_kategori:nama,jenis_transaksi:categoryForm.jenis_transaksi,aktif:true};
     const {error}=await supabase.from("kategori_kas").insert(payload);
     if(error)setNotice({type:"error",text:error.message});
     else{setNotice({type:"success",text:"Kategori kas berhasil ditambahkan."});setCategoryForm({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});loadData();}
