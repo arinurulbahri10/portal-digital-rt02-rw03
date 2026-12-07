@@ -1,4 +1,5 @@
 name: Publish isolated PWA preview on GitHub Pages
+# Rebuild the isolated preview when the PWA candidate branch changes.
 
 on:
   push:
