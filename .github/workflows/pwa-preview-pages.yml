@@ -2,7 +2,7 @@ name: Publish PWA preview on GitHub Pages
 
 on:
   push:
-    branches: ["feature/pwa-portal-rt", "security/pwa-dependencies"]
+    branches: ["feature/pwa-portal-rt"]
   workflow_dispatch:
 
 permissions:
