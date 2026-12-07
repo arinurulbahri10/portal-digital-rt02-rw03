@@ -823,7 +823,7 @@ function App() {
   }
   async function toggleDuesType(id:number,aktif:boolean) {
     if(!supabase||role!=="super_admin")return;const db=supabase;
-    const item=duesTypes.find(x=>x.id===id);
+    const item=types.find(x=>x.id===id);
     requestConfirmation({title:aktif?"Nonaktifkan Jenis Tagihan?":"Aktifkan Jenis Tagihan?",message:"Jenis tagihan "+(item?.nama_iuran||"ini")+(aktif?" tidak akan tersedia untuk periode baru. Riwayat lama tetap dipertahankan.":" akan tersedia kembali untuk digunakan pada periode baru."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {error}=await db.from("jenis_iuran").update({aktif:!aktif}).eq("id",id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:aktif?"Jenis tagihan dinonaktifkan.":"Jenis tagihan diaktifkan kembali."});loadData();}});
   }
   async function deleteDuesType(id:number,nama:string) {
@@ -873,7 +873,7 @@ function App() {
   }
   async function toggleException(id:number,aktif:boolean) {
     if(!supabase)return;const db=supabase;const exception=exceptions.find(x=>x.id===id);
-    requestConfirmation({title:aktif?"Nonaktifkan Pengecualian Iuran?":"Aktifkan Pengecualian Iuran?",message:"Status pengecualian untuk "+(exception?.nama_kepala_keluarga||"keluarga ini")+(aktif?" akan dinonaktifkan.":" akan diaktifkan kembali."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {data:{user}}=await db.auth.getUser();if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}const {error}=await db.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}}});
+    requestConfirmation({title:aktif?"Nonaktifkan Pengecualian Iuran?":"Aktifkan Pengecualian Iuran?",message:"Status pengecualian untuk "+(exception?familyName(exception.id_kk):"keluarga ini")+(aktif?" akan dinonaktifkan.":" akan diaktifkan kembali."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {data:{user}}=await db.auth.getUser();if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}const {error}=await db.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}}});
   }
   async function addCategory(e:FormEvent) {
     e.preventDefault();if(!supabase||role!=="super_admin")return;
