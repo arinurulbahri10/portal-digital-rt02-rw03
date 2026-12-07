@@ -1,39 +1,19 @@
-import { useEffect } from "react";
-import { AlertCircle, CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, AlertCircle, X } from "lucide-react";
 import type { Notice } from "../types";
 
-type NoticeToastProps = {
-  notice: Notice;
-  onDismiss: () => void;
-};
+type NoticeToastProps = { notice: Notice; onDismiss: () => void };
 
 export function NoticeToast({ notice, onDismiss }: NoticeToastProps) {
   const isError = notice.type === "error";
-
-  useEffect(() => {
-    const timeout = window.setTimeout(onDismiss, isError ? 6000 : 4200);
-    return () => window.clearTimeout(timeout);
-  }, [notice, isError, onDismiss]);
-
   return (
-    <div
-      className={`notice ${isError ? "notice-error" : "notice-success"}`}
-      role={isError ? "alert" : "status"}
-      aria-live={isError ? "assertive" : "polite"}
-      aria-atomic="true"
-    >
-      <span className="notice-icon" aria-hidden="true">
-        {isError ? <AlertCircle size={25} strokeWidth={2.2} /> : <CheckCircle2 size={27} strokeWidth={2.2} />}
-      </span>
-      <span className="notice-message">{notice.text}</span>
-      <button
-        type="button"
-        className="notice-dismiss"
-        onClick={onDismiss}
-        aria-label="Tutup pemberitahuan"
-      >
-        <X size={19} />
-      </button>
+    <div className="notice-dialog-backdrop" role="presentation" onClick={onDismiss}>
+      <section className={`notice-dialog ${isError ? "notice-dialog-error" : "notice-dialog-success"}`} role={isError ? "alertdialog" : "dialog"} aria-modal="true" aria-labelledby="notice-dialog-title" aria-describedby="notice-dialog-message" onClick={event => event.stopPropagation()}>
+        <span className="notice-dialog-icon" aria-hidden="true">{isError ? <AlertCircle size={34} strokeWidth={2.1}/> : <CheckCircle2 size={36} strokeWidth={2.1}/>}</span>
+        <h2 id="notice-dialog-title">{isError ? "Gagal Diproses" : "Berhasil Disimpan"}</h2>
+        <p id="notice-dialog-message">{notice.text}</p>
+        <button type="button" className="notice-dialog-button" onClick={onDismiss}>Mengerti</button>
+        <button type="button" className="notice-dialog-close" aria-label="Tutup pemberitahuan" onClick={onDismiss}><X size={18}/></button>
+      </section>
     </div>
   );
 }
