@@ -12063,3 +12063,92 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.4;
   margin-top: 1px;
 }
+
+
+/* Notification toast — clearer hierarchy and balanced icon/text proportions */
+.notice{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:min(100%,680px);
+  min-height:76px;
+  padding:15px 17px;
+  border-radius:16px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.5;
+  box-shadow:0 12px 30px rgba(19,43,76,.12);
+  animation:notice-enter .2s ease-out;
+}
+.notice-success{
+  background:#f0faf3;
+  border:1px solid #ccebd6;
+  color:#176b3a;
+}
+.notice-error{
+  background:#fff5f4;
+  border:1px solid #f2d0cc;
+  color:#a52f2a;
+}
+.notice-icon{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  border-radius:14px;
+}
+.notice-success .notice-icon{background:#d9f4e2;color:#168044}
+.notice-error .notice-icon{background:#fee2df;color:#d12f2f}
+.notice-message{
+  flex:1 1 auto;
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.5;
+}
+.notice-dismiss{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  margin-left:2px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:inherit;
+  opacity:.72;
+}
+.notice-dismiss:hover{background:rgba(20,50,35,.07);opacity:1}
+.mobile-notification{
+  transition:color .18s ease;
+}
+.mobile-notification.notice-bell-idle{color:#fff!important}
+.mobile-notification.notice-bell-success{color:#4ade80!important}
+.mobile-notification.notice-bell-error{color:#f87171!important}
+.mobile-notification.notice-bell-warning{color:#fbbf24!important}
+@keyframes notice-enter{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+  .notice{
+    gap:11px;
+    min-height:72px;
+    padding:13px 14px;
+    border-radius:15px;
+    font-size:13px;
+  }
+  .notice-icon{
+    width:42px;height:42px;flex-basis:42px;border-radius:13px;
+  }
+  .notice-message{font-size:13px;line-height:1.45}
+  .notice-dismiss{width:32px;height:32px;flex-basis:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .notice{animation:none}
+}
