@@ -12208,3 +12208,12 @@ button { -webkit-tap-highlight-color: transparent; }
 .family-empty-state>span:not(.family-empty-icon){font:400 11px/1.65 'Plus Jakarta Sans',sans-serif;color:#64748b;max-width:340px}
 .family-empty-state .primary-small,.family-empty-state .secondary-button{margin-top:5px;min-height:40px}
 @media(max-width:600px){.family-empty-state{min-height:230px;padding:24px 18px;margin-top:6px;border-radius:14px}.family-empty-state .family-empty-icon{width:58px;height:58px;border-radius:18px}.family-empty-state b{font-size:13px}.family-empty-state>span:not(.family-empty-icon){font-size:10px;max-width:280px}.family-empty-state .primary-small,.family-empty-state .secondary-button{width:100%;max-width:230px;justify-content:center}}
+
+
+/* UX Improvement 1.0 — Empty states Iuran & Tagihan */
+.billing-empty-state{min-height:220px;padding:26px 20px;margin:12px 0;border:1px dashed #dbe5ef;border-radius:16px;background:linear-gradient(180deg,#fbfdff 0%,#f7faff 100%);gap:10px}
+.billing-empty-state .billing-empty-icon{width:60px;height:60px;border-radius:19px;background:#eaf1ff;color:#2563eb;display:grid;place-items:center;margin-bottom:3px}
+.billing-empty-state b{font:700 13px 'Plus Jakarta Sans',sans-serif;color:#172554}
+.billing-empty-state>span:not(.billing-empty-icon){font:400 11px/1.65 'Plus Jakarta Sans',sans-serif;color:#64748b;max-width:340px}
+.billing-empty-state .primary-small,.billing-empty-state .secondary-button{margin-top:5px;min-height:40px}
+@media(max-width:600px){.billing-empty-state{min-height:210px;padding:22px 16px;margin:6px 0;border-radius:14px}.billing-empty-state .billing-empty-icon{width:54px;height:54px;border-radius:17px}.billing-empty-state b{font-size:12px}.billing-empty-state>span:not(.billing-empty-icon){font-size:10px;max-width:275px}.billing-empty-state .primary-small,.billing-empty-state .secondary-button{width:100%;max-width:230px;justify-content:center}}
