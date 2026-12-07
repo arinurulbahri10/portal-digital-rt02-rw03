@@ -12359,3 +12359,57 @@ button { -webkit-tap-highlight-color: transparent; }
   .account-menu-wrap{position:relative;z-index:2}
   .account-dropdown{position:absolute;top:calc(100% + 9px);right:0;left:auto;z-index:1600;width:min(258px,calc(100vw - 28px));max-height:calc(100dvh - 112px);overflow-y:auto}
 }
+
+
+/* Mobile header decoration containment + full-width viewport guard */
+@media screen and (max-width: 600px) {
+  /* Keep the dashboard canvas fitted to the handset viewport. */
+  html,
+  body,
+  #root,
+  .app-shell,
+  .main-area {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root,
+  .app-shell,
+  .main-area {
+    overflow-x: clip;
+  }
+  .content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* The popover must be allowed to extend below the header. Keep its
+     decorative rings inside the header instead of clipping the menu. */
+  .topbar {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+  .topbar::before {
+    width: min(230px, 60vw);
+    height: 54px;
+    right: 8px;
+    bottom: 2px;
+  }
+  .topbar::after {
+    width: min(132px, 36vw);
+    height: 34px;
+    right: 24px;
+    bottom: 5px;
+  }
+  .topbar-right,
+  .account-menu-wrap {
+    overflow: visible;
+  }
+}
