@@ -12283,3 +12283,37 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 @keyframes refresh-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.dashboard-refresh-action.is-loading svg{animation:none}}
+
+
+/* Header account menu — profile shortcut, role information, and sign-out */
+.account-menu-wrap{position:relative;display:flex;align-items:center;flex:0 0 auto}
+.account-menu-wrap .user-chip{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font:inherit;text-align:left}
+.account-menu-wrap .user-chip:focus-visible{outline:3px solid rgba(59,130,246,.35);outline-offset:4px;border-radius:12px}
+.account-menu-wrap .user-chip.is-open>svg{transform:rotate(180deg)}
+.account-menu-wrap .user-chip>svg{transition:transform .18s ease}
+.account-dropdown{position:absolute;top:calc(100% + 12px);right:0;z-index:1500;width:292px;padding:9px;border:1px solid #e4ebf5;border-radius:16px;background:#fff;box-shadow:0 16px 42px rgba(17,42,78,.18);color:#263b59;font-family:'Plus Jakarta Sans',sans-serif}
+.account-dropdown-heading{display:flex;flex-direction:column;gap:4px;padding:12px 12px 13px;border-bottom:1px solid #edf1f7}
+.account-dropdown-heading b{font-size:13px;font-weight:800;color:#1e3558;overflow-wrap:anywhere}
+.account-dropdown-heading span{font-size:11px;color:#7c8da5}
+.account-dropdown>button,.account-role-info{display:flex;align-items:center;gap:11px;width:100%;min-height:49px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#536984;text-align:left}
+.account-dropdown>button{cursor:pointer}
+.account-dropdown>button:hover{background:#f3f7fd}
+.account-dropdown>button>svg,.account-role-info>svg{flex:0 0 17px;color:#3478d8}
+.account-dropdown>button span,.account-role-info span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.account-dropdown>button b,.account-role-info b{font-size:11px;font-weight:750;color:#2e4565}
+.account-dropdown small{font-size:10px;font-weight:500;line-height:1.45;color:#8797ad}
+.account-role-info{align-items:flex-start;border-top:1px solid #f0f3f8;border-bottom:1px solid #f0f3f8;border-radius:0}
+.account-role-info>svg{margin-top:2px}
+.account-dropdown>button.account-dropdown-logout{margin-top:5px;color:#bd4545}
+.account-dropdown>button.account-dropdown-logout>svg{color:#d34c4c}
+.account-dropdown>button.account-dropdown-logout span{font-size:11px;font-weight:750}
+@media(max-width:600px){
+  .account-menu-wrap{position:relative}
+  .account-menu-wrap .user-chip{width:40px;height:40px;min-width:40px;max-width:40px;justify-content:center;overflow:visible;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.16)}
+  .account-menu-wrap .user-chip .avatar{width:34px;height:34px;border-radius:50%;background:#e8f4ff;color:#1254a5;font-size:12px;font-weight:900}
+  .account-menu-wrap .user-chip>div:not(.avatar),.account-menu-wrap .user-chip>svg{display:none!important}
+  .account-dropdown{top:calc(100% + 10px);right:-4px;width:min(292px,calc(100vw - 28px));padding:8px;border-radius:15px}
+  .account-dropdown-heading{padding:11px 10px 12px}
+  .account-dropdown>button,.account-role-info{min-height:47px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.account-menu-wrap .user-chip>svg{transition:none}}
