@@ -21,7 +21,7 @@ import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Ex
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
 const normalizeFamilyDuplicateValue = (value: unknown) =>
-  String(value ?? "").trim().replace(/\\s+/g, " ").toLocaleLowerCase("id-ID");
+  String(value ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
 
 function isLikelyDuplicateFamily(candidate: { nama_kepala_keluarga?: unknown; blok?: unknown; no_rumah?: unknown }, existing: { nama_kepala_keluarga?: unknown; blok?: unknown; no_rumah?: unknown }) {
   const name = normalizeFamilyDuplicateValue(candidate.nama_kepala_keluarga);
@@ -713,7 +713,7 @@ function App() {
       });
       if(invalidHeader){reject("Header tidak sesuai templat resmi atau terdapat nama kolom ganda.");return;}
       if(!headers.has("nama_kepala_keluarga")){reject("Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu.");return;}
-      const errors:string[]=[];const rows:ImportRow[]=[];
+      const errors:string[]=[];const rows:ImportRow[]=[];const rowNumbers:number[]=[];
       let inspectedCells=0;
       let tooManyRows=false;
       let unsafeContent=false;
@@ -748,6 +748,7 @@ function App() {
         if(!["aktif","tidak_aktif"].includes(status))errors.push("Baris "+n+": status_hunian harus aktif atau tidak_aktif.");
         if(!Number.isInteger(count)||count<1)errors.push("Baris "+n+": jumlah_anggota harus angka minimal 1.");
         rows.push({kode_kk:null,nama_kepala_keluarga:name,blok:str(val("blok"))||null,no_rumah:str(val("no_rumah"))||null,no_hp:str(val("no_hp"))||null,jenis_hunian:tenure==="kontrak"?"kontrak":"tetap",jumlah_anggota:Number.isInteger(count)&&count>0?count:1,status_hunian:status==="tidak_aktif"?"tidak_aktif":"aktif",catatan:str(val("catatan"))||null});
+        rowNumbers.push(n);
       }
       if(rows.length>500)errors.push("Maksimal 500 keluarga per proses impor.");
       const acceptedRows: ImportRow[] = [];
@@ -756,7 +757,7 @@ function App() {
         const existingFamily = families.find(family => isLikelyDuplicateFamily(candidate, family));
         const earlierRow = acceptedRows.find(previous => isLikelyDuplicateFamily(candidate, previous));
         if (existingFamily || earlierRow) {
-          const excelRow = populatedRows[index]?.number ?? index + 2;
+          const excelRow = rowNumbers[index] ?? index + 2;
           const matchedLabel = existingFamily
             ? "sudah ada di portal"
             : "berulang di dalam file Excel";
@@ -775,15 +776,38 @@ function App() {
   }
   async function importFamilyRows() {
     if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length||importing)return;
-    const db=supabase, rowsToImport=[...importRows];
+    const db=supabase;
     requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+rowsToImport.length+" data keluarga dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Data akan diproses bertahap; jika terjadi kegagalan, sebagian kelompok sebelumnya mungkin sudah tersimpan.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
       setImporting(true);
+      const {data:currentFamilies,error:familyCheckError}=await db.from("keluarga").select("nama_kepala_keluarga,blok,no_rumah");
+      if(familyCheckError){
+        setNotice({type:"error",text:"Tidak dapat memeriksa data keluarga terbaru sebelum impor: "+familyCheckError.message});
+        setImporting(false);
+        return;
+      }
+      const rowsToImport: ImportRow[] = [];
+      let newlyDetectedDuplicates = 0;
+      for (const candidate of importRows) {
+        const existsInDatabase = (currentFamilies||[]).some((family:any)=>isLikelyDuplicateFamily(candidate,family));
+        const existsInBatch = rowsToImport.some(previous=>isLikelyDuplicateFamily(candidate,previous));
+        if (existsInDatabase || existsInBatch) {
+          newlyDetectedDuplicates++;
+          continue;
+        }
+        rowsToImport.push(candidate);
+      }
+      if (!rowsToImport.length) {
+        setNotice({type:"warning",text:"Tidak ada data baru untuk diimpor. "+newlyDetectedDuplicates+" baris terdeteksi sebagai kemungkinan duplikat dan dilewati."});
+        setImporting(false);
+        await loadData();
+        return;
+      }
       for(let i=0;i<rowsToImport.length;i+=100){
         const rows=rowsToImport.slice(i,i+100).map(({kode_kk,...row})=>row);
         const {error}=await db.from("keluarga").insert(rows);
-        if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Periksa kemungkinan sebagian kelompok sebelumnya sudah tersimpan."});setImporting(false);return;}
+        if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Data yang sudah berhasil disimpan akan diperiksa ulang pada percobaan berikutnya."});setImporting(false);await loadData();return;}
       }
-      setNotice({type:"success",text:rowsToImport.length+" data keluarga berhasil diimpor. Kode KK dibuat otomatis oleh sistem."});
+      setNotice({type:"success",text:rowsToImport.length+" data keluarga berhasil diimpor. "+(newlyDetectedDuplicates?newlyDetectedDuplicates+" baris duplikat dilewati. ":"")+"Kode KK dibuat otomatis oleh sistem."});
       setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);setImportFileName("");setImporting(false);loadData();
     }});
   }
