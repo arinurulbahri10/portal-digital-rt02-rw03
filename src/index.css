@@ -12350,3 +12350,12 @@ button { -webkit-tap-highlight-color: transparent; }
  .account-dropdown>button{min-height:44px}
  .account-profile-panel,.account-access-panel{padding:15px}
 }
+
+
+/* Fix: keep the mobile account popover anchored to the avatar inside the sticky blurred header */
+@media(max-width:600px){
+  .topbar{overflow:visible}
+  .topbar-right{overflow:visible}
+  .account-menu-wrap{position:relative;z-index:2}
+  .account-dropdown{position:absolute;top:calc(100% + 9px);right:0;left:auto;z-index:1600;width:min(258px,calc(100vw - 28px));max-height:calc(100dvh - 112px);overflow-y:auto}
+}
