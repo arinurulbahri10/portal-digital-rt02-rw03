@@ -628,6 +628,10 @@ function App() {
       family.id !== editingFamilyId && isLikelyDuplicateFamily(payload, family)
     );
     const saveFamily = async () => {
+      if (!supabase) {
+        setNotice({type:"error",text:"Koneksi database belum tersedia. Periksa konfigurasi dan koneksi, lalu coba kembali."});
+        return;
+      }
       const result = editingFamilyId
         ? await supabase.from("keluarga").update(payload).eq("id", editingFamilyId)
         : await supabase.from("keluarga").insert(payload);
