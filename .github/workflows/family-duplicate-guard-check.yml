@@ -1,0 +1,31 @@
+name: Family Duplicate Guard Build Check
+
+on:
+  push:
+    branches:
+      - feature/pwa-family-duplicate-guard
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: family-duplicate-guard-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: TypeScript and Vite production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout isolated branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run TypeScript check and production build
+        run: npm run build
