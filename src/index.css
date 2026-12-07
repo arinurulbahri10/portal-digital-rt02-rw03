@@ -12413,3 +12413,50 @@ button { -webkit-tap-highlight-color: transparent; }
     overflow: visible;
   }
 }
+
+
+
+/* Refine mobile header ornament: subtle, contained, and clear of page content */
+@media screen and (max-width: 600px) {
+  .topbar {
+    position: sticky;
+    isolation: isolate;
+    overflow: visible; /* keep the avatar dropdown usable */
+  }
+  .topbar::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: -22px;
+    bottom: auto;
+    width: min(218px, 56vw);
+    height: 58px;
+    border: 1.5px solid rgba(105, 211, 255, .30);
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    box-shadow: none;
+    clip-path: inset(0 round 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    bottom: auto;
+    width: min(118px, 31vw);
+    height: 29px;
+    border-radius: 50%;
+    background: rgba(105, 211, 255, .075);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .topbar-left,
+  .topbar-right,
+  .mobile-brand,
+  .topbar-title {
+    position: relative;
+    z-index: 1;
+  }
+}
