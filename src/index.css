@@ -11900,3 +11900,288 @@ button { -webkit-tap-highlight-color: transparent; }
     min-width: 0;
   }
 }
+
+
+/* DESKTOP/TABLET VISUAL CONSISTENCY — phone layout (0–760px) intentionally untouched.
+   Shared typography, card sizing and page spacing for widths >= 761px only. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap') screen and (min-width: 761px);
+
+@media screen and (min-width: 761px) {
+  .app-shell,
+  .app-shell button,
+  .app-shell input,
+  .app-shell select,
+  .app-shell textarea {
+    font-family: 'Plus Jakarta Sans', Inter, sans-serif;
+  }
+
+  .content {
+    min-width: 0;
+  }
+
+  .content > .panel,
+  .content > section.panel,
+  .content .settings-accordion,
+  .content .category-management-panel,
+  .content .dues-type-panel,
+  .content .payment-entry-panel,
+  .content .payment-history-panel,
+  .content .cash-entry-panel,
+  .content .cash-ledger-panel,
+  .content .billing-list-panel {
+    border-radius: 15px;
+  }
+
+  .content .panel-heading h3,
+  .content .finance-section-head h3 {
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+  }
+
+  .content .panel-heading p,
+  .content .finance-section-head p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .content .stat-card,
+  .content .billing-summary-card,
+  .content .payment-overview-card,
+  .content .cash-mini-stat,
+  .content .report-document .report-summary-grid > div {
+    min-width: 0;
+    border-radius: 14px;
+  }
+
+  .content .stat-card {
+    min-height: 132px;
+    padding: 18px 19px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .content .stat-card strong {
+    font-size: 26px;
+    line-height: 1.25;
+    margin: 12px 0 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .content .stat-card small,
+  .content .stat-top {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .content .billing-summary-grid {
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .content .billing-summary-card {
+    min-height: 126px;
+    padding: 17px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .content .billing-summary-card .billing-summary-copy {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .content .billing-summary-card span {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .content .billing-summary-card strong {
+    font-size: 25px;
+    line-height: 1.25;
+    margin: 10px 0 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .content .billing-summary-card small {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .content .payment-overview-grid {
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: stretch;
+  }
+
+  .content .payment-overview-card {
+    min-height: 96px;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+
+  .content .payment-overview-card small {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .content .payment-overview-card b {
+    font-size: 20px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .content .cash-balance-feature {
+    min-height: 126px;
+    padding: 22px 24px;
+  }
+
+  .content .cash-mini-stats {
+    gap: 12px;
+  }
+
+  .content .cash-mini-stat {
+    min-height: 88px;
+    padding: 16px 15px;
+  }
+
+  .content .cash-mini-stat span {
+    font-size: 11px;
+  }
+
+  .content .cash-mini-stat b {
+    font-size: clamp(14px, 1.35vw, 18px);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .content .report-document .report-summary-grid {
+    gap: 12px;
+  }
+
+  .content .report-document .report-summary-grid > div {
+    min-height: 84px;
+    padding: 14px;
+  }
+
+  .content .report-document .report-summary-grid span {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .content .report-document .report-summary-grid b {
+    font-size: 15px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .content .data-form {
+    gap: 16px;
+    padding: 20px;
+    border-radius: 13px;
+  }
+
+  .content .data-form label {
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .content .data-form input,
+  .content .data-form select,
+  .content .data-form textarea {
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  .content .table-wrap th,
+  .content .billing-table-desktop th,
+  .content .family-table-desktop th,
+  .content .desktop-record-table th {
+    padding: 12px 14px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .content .table-wrap td,
+  .content .billing-table-desktop td,
+  .content .family-table-desktop td,
+  .content .desktop-record-table td {
+    padding: 13px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .content .table-wrap td small.cell-sub {
+    font-size: 11px;
+  }
+
+  .content .status-pill {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .content .settings-accordion-head {
+    min-height: 78px;
+    padding: 18px 21px;
+  }
+
+  .content .settings-accordion-head h3 {
+    font-size: 15px;
+  }
+
+  .content .settings-accordion-head p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .content .exception-list-card {
+    padding: 17px 19px;
+    border-radius: 13px;
+  }
+
+  .content .family-detail-panel {
+    padding: 26px;
+  }
+}
+
+@media screen and (min-width: 761px) and (max-width: 1100px) {
+  .content .stat-card,
+  .content .billing-summary-card {
+    min-height: 122px;
+  }
+
+  .content .billing-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content .payment-overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content .cash-mini-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content .report-document .report-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1101px) {
+  .content .stat-card,
+  .content .billing-summary-card {
+    min-height: 132px;
+  }
+
+  .content .billing-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content .report-document .report-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
