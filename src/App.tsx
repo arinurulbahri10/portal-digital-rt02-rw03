@@ -35,6 +35,8 @@ function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState<Notice | null>(null);
+  const [confirmation,setConfirmation]=useState<{title:string;message:string;details?:string[];confirmLabel:string;tone:"danger"|"warning"|"primary";onConfirm:()=>void}|null>(null);
+  function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
   const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
@@ -234,9 +236,7 @@ function App() {
     if(data?.success)setNotice({type:"success",text:"Kata sandi Admin berhasil diperbarui."});
   }
   async function toggleAdminUser(userId:string,active:boolean) {
-    if(!confirm(active?"Aktifkan kembali akun ini?":"Nonaktifkan akses akun ini?"))return;
-    const data=await manageAdminUsers(active?"enable":"disable",{id:userId});
-    if(data?.success){setNotice({type:"success",text:active?"Akun Admin diaktifkan.":"Akun Admin dinonaktifkan."});await loadAdminUsers();}
+    requestConfirmation({title:active?"Aktifkan Akun Admin?":"Nonaktifkan Akun Admin?",message:active?"Akun ini akan dapat digunakan kembali untuk masuk ke portal.":"Akun ini tidak dapat digunakan untuk masuk sampai diaktifkan kembali.",confirmLabel:active?"Ya, Aktifkan":"Ya, Nonaktifkan",tone:active?"primary":"warning",onConfirm:async()=>{const data=await manageAdminUsers(active?"enable":"disable",{id:userId});if(data?.success){setNotice({type:"success",text:active?"Akun Admin diaktifkan.":"Akun Admin dinonaktifkan."});await loadAdminUsers();}}});
   }
 
   async function signIn(e: FormEvent) {
@@ -580,10 +580,7 @@ function App() {
   }
   async function deleteFamily(id:string,name:string) {
     if(!supabase||role!=="super_admin")return;
-    if(!confirm("Hapus data keluarga "+name+"? Penghapusan akan ditolak database bila data sudah terkait tagihan atau transaksi."))return;
-    const {error}=await supabase.rpc("hapus_keluarga",{p_id:id});
-    if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}
-    setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();
+    requestConfirmation({title:"Hapus Data Keluarga?",message:"Data keluarga atas nama "+name+" akan dihapus. Penghapusan tidak dapat dilakukan jika data sudah terkait tagihan atau transaksi.",confirmLabel:"Ya, Hapus Data",tone:"danger",onConfirm:async()=>{const {error}=await supabase.rpc("hapus_keluarga",{p_id:id});if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();}});
   }
   async function addFamily(e: FormEvent) {
     e.preventDefault(); if (!supabase) return;
@@ -829,11 +826,7 @@ function App() {
     const {data:used,error:checkError}=await supabase.from("periode_iuran").select("id").eq("jenis_iuran_id",id).limit(1);
     if(checkError){setNotice({type:"error",text:"Tidak dapat memeriksa riwayat penggunaan: "+checkError.message});return;}
     if(used&&used.length>0){setNotice({type:"error",text:"Jenis tagihan ‘"+nama+"’ sudah digunakan pada periode. Nonaktifkan saja agar riwayat tetap aman."});return;}
-    if(!window.confirm("Hapus jenis tagihan ‘"+nama+"’? Tindakan ini hanya tersedia jika belum pernah digunakan."))return;
-    const {error}=await supabase.from("jenis_iuran").delete().eq("id",id);
-    if(error){setNotice({type:"error",text:error.message});return;}
-    setNotice({type:"success",text:"Jenis tagihan berhasil dihapus."});
-    loadData();
+    requestConfirmation({title:"Hapus Jenis Tagihan?",message:"Jenis tagihan ‘"+nama+"’ akan dihapus. Tindakan ini hanya tersedia jika belum pernah digunakan.",confirmLabel:"Ya, Hapus",tone:"danger",onConfirm:async()=>{const {error}=await supabase.from("jenis_iuran").delete().eq("id",id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:"Jenis tagihan berhasil dihapus."});loadData();}});
   }
 
   async function createPeriod(e:FormEvent) {
@@ -925,16 +918,12 @@ function App() {
     ]);
   }
   async function closePeriod(id:number) {
-    if (!supabase || !confirm("Tutup periode ini? Periode yang ditutup tidak dapat diproses kembali.")) return;
-    const {error}=await supabase.rpc("tutup_periode_iuran",{p_periode_iuran_id:id});
-    if(error)setNotice({type:"error",text:error.message});
-    else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}
+    if(!supabase)return;const period=periods.find(x=>x.id===id);
+    requestConfirmation({title:"Tutup Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan ditutup. Setelah ditutup, periode tidak dapat diproses kembali.",details:["Pastikan seluruh data tagihan sudah benar.","Pembayaran yang masih diperbolehkan mengikuti aturan sistem."],confirmLabel:"Ya, Tutup Periode",tone:"warning",onConfirm:async()=>{const {error}=await supabase.rpc("tutup_periode_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}}});
   }
   async function issuePeriod(id:number) {
-    if (!supabase || !confirm("Terbitkan tagihan untuk periode ini? Pastikan penerima dan nominal sudah benar.")) return;
-    const { error } = await supabase.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});
-    if (error) setNotice({type:"error",text:error.message});
-    else { setNotice({type:"success",text:"Tagihan berhasil diterbitkan."}); loadData(); }
+    if(!supabase)return;const period=periods.find(x=>x.id===id);const recipients=periodRecipients[id]||[];
+    requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await supabase.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
   }
 
   if (!sessionReady) return <main className="login-shell"><div className="login-card">Memeriksa sesi masuk…</div></main>;
@@ -991,6 +980,7 @@ function App() {
       </header>
       <div className="content">
         {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
+        {confirmation&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>setConfirmation(null)}><section className="action-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="action-confirm-title" aria-describedby="action-confirm-message" onClick={e=>e.stopPropagation()}><span className={"action-confirm-icon "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"is-primary")}>{confirmation.tone==="danger"?<Trash2 size={29}/>:confirmation.tone==="warning"?<TriangleAlert size={29}/>:<CircleHelp size={29}/>}</span><h2 id="action-confirm-title">{confirmation.title}</h2><p id="action-confirm-message">{confirmation.message}</p>{confirmation.details?.length? <ul>{confirmation.details.map((detail,i)=><li key={i}>{detail}</li>)}</ul>:null}<div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>setConfirmation(null)}>Batal</button><button type="button" className={"action-confirm-submit "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"")} onClick={()=>{const action=confirmation.onConfirm;setConfirmation(null);void action();}}>{confirmation.confirmLabel}</button></div></section></div>}
         {active==="Lainnya"&&<section className="mobile-more-page">
           <div className="mobile-more-heading"><span className="mobile-more-heading-icon"><Layers size={21}/></span><div className="mobile-more-heading-copy"><h2>Menu Lainnya</h2><p>Akses pengelolaan dan informasi portal lainnya.</p></div></div>
           <section className="mobile-more-group">
