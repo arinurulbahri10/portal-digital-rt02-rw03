@@ -11971,3 +11971,69 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* ==========================================================
+   Form Controls 1.1 — compact mobile sizing and readable typing
+   Visual-only overrides. Preserve form structure and behavior.
+   ========================================================== */
+@media (max-width: 760px) {
+  /* Standard data-entry fields: compact 44px controls, readable 16px text. */
+  .data-form input:not([type="checkbox"]):not([type="radio"]),
+  .data-form select,
+  .data-form textarea,
+  .login-form input,
+  .content > section.panel:has(.family-page-heading) .family-form input,
+  .content > section.panel:has(.family-page-heading) .family-form select,
+  .payment-form .payment-field input,
+  .payment-form .payment-field select {
+    min-height: 44px !important;
+    height: 44px !important;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.35;
+  }
+
+  .data-form textarea {
+    height: auto !important;
+    min-height: 88px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* Search inputs keep their focus and typing behavior; only prevent iOS auto-zoom. */
+  .search-box input,
+  .cash-search-row .search-box input,
+  .billing-filter-toolbar .search-box input,
+  .payment-history-heading .billing-filter-toolbar input,
+  .payment-family-picker-search input {
+    min-height: 0 !important;
+    height: auto !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.35;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .payment-family-picker-search {
+    min-height: 44px !important;
+  }
+
+  .payment-family-picker-search input {
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+
+  /* Keep the compact search/filter controls compact; don't resize their containers. */
+  .cash-search-row .search-box {
+    min-height: 40px;
+    height: 40px;
+  }
+
+  /* Family form had a separate 48px rule; align it with the shared 44px standard. */
+  .content > section.panel:has(.family-page-heading) .family-form .form-actions button {
+    min-height: 46px;
+  }
+}
+
