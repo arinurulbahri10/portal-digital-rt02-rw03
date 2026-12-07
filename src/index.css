@@ -12217,3 +12217,20 @@ button { -webkit-tap-highlight-color: transparent; }
 .billing-empty-state>span:not(.billing-empty-icon){font:400 11px/1.65 'Plus Jakarta Sans',sans-serif;color:#64748b;max-width:340px}
 .billing-empty-state .primary-small,.billing-empty-state .secondary-button{margin-top:5px;min-height:40px}
 @media(max-width:600px){.billing-empty-state{min-height:210px;padding:22px 16px;margin:6px 0;border-radius:14px}.billing-empty-state .billing-empty-icon{width:54px;height:54px;border-radius:17px}.billing-empty-state b{font-size:12px}.billing-empty-state>span:not(.billing-empty-icon){font-size:10px;max-width:275px}.billing-empty-state .primary-small,.billing-empty-state .secondary-button{width:100%;max-width:230px;justify-content:center}}
+
+
+/* UX Improvement 1.0 — centered adaptive feedback and action confirmation dialogs */
+.notice-dialog-backdrop,.action-confirm-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:rgba(18,38,66,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:dialog-fade-in .18s ease-out}
+.notice-dialog,.action-confirm-dialog{position:relative;width:min(100%,560px);max-height:min(86dvh,760px);overflow:auto;padding:34px 32px 30px;border:1px solid #e3ebf5;border-radius:26px;background:#fff;box-shadow:0 24px 70px rgba(10,35,70,.24);text-align:center;font-family:'Plus Jakarta Sans',sans-serif;animation:dialog-pop-in .2s ease-out}
+.notice-dialog-icon,.action-confirm-icon{display:grid;place-items:center;width:82px;height:82px;margin:0 auto 24px;border-radius:24px}
+.notice-dialog-success .notice-dialog-icon{background:#e5f7eb;color:#168044}.notice-dialog-error .notice-dialog-icon{background:#ffebea;color:#d92d35}
+.notice-dialog h2,.action-confirm-dialog h2{margin:0 0 12px;color:#17365f;font-size:25px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
+.notice-dialog p,.action-confirm-dialog>p{margin:0 auto 25px;max-width:450px;color:#647b99;font-size:15px;font-weight:500;line-height:1.7;overflow-wrap:anywhere}
+.notice-dialog-button{width:100%;min-height:54px;border:0;border-radius:15px;background:linear-gradient(100deg,#0878e8,#123f86);color:#fff;font:750 16px 'Plus Jakarta Sans',sans-serif}
+.notice-dialog-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:11px;background:#f1f5f9;color:#64748b}
+.action-confirm-icon.is-danger{background:#ffeded;color:#dc3838}.action-confirm-icon.is-warning{background:#fff3d8;color:#d18a00}.action-confirm-icon.is-primary{background:#e8f2ff;color:#1769c2}
+.action-confirm-dialog ul{margin:0 0 25px;padding:15px 18px 15px 35px;border-radius:14px;background:#f3f7fc;color:#435a78;text-align:left;font-size:13px;line-height:1.75}
+.action-confirm-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}.action-confirm-actions button{min-height:52px;padding:10px 14px;border:0;border-radius:13px;font:750 14px 'Plus Jakarta Sans',sans-serif}.action-confirm-cancel{background:#edf2f8;color:#304762}.action-confirm-submit{background:linear-gradient(100deg,#0878e8,#123f86);color:#fff}.action-confirm-submit.is-danger{background:#dc3545}.action-confirm-submit.is-warning{background:#d99000}
+@keyframes dialog-fade-in{from{opacity:0}to{opacity:1}}@keyframes dialog-pop-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.notice-dialog,.action-confirm-dialog{width:100%;padding:30px 22px 23px;border-radius:24px}.notice-dialog-icon,.action-confirm-icon{width:72px;height:72px;margin-bottom:20px;border-radius:21px}.notice-dialog h2,.action-confirm-dialog h2{font-size:22px}.notice-dialog p,.action-confirm-dialog>p{font-size:14px;line-height:1.65}.notice-dialog-button{min-height:52px}.action-confirm-actions{gap:9px}.action-confirm-actions button{min-height:49px;padding:9px 8px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.notice-dialog-backdrop,.action-confirm-backdrop,.notice-dialog,.action-confirm-dialog{animation:none}}
