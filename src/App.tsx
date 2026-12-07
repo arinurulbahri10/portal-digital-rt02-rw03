@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import ExcelJS from "exceljs";
 import { jsPDF } from "jspdf";
@@ -37,6 +37,13 @@ function App() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [pullState, setPullState] = useState<"idle" | "pulling" | "ready" | "refreshing">("idle");
+  const [pullDistance, setPullDistance] = useState(0);
+  const pullStartYRef = useRef<number | null>(null);
+  const pullDistanceRef = useRef(0);
+  const pullRefreshingRef = useRef(false);
+  const loadingRef = useRef(false);
+  loadingRef.current = loading;
   const [databaseConnected, setDatabaseConnected] = useState(false);
   const [search, setSearch] = useState("");
   const [familyFilter, setFamilyFilter] = useState<"semua"|"aktif"|"pengecualian">("semua");
@@ -193,6 +200,87 @@ function App() {
   }
 
   useEffect(() => { if (signedIn) loadData(); }, [signedIn]);
+
+  // Pull to Refresh khusus layar mobile: hanya aktif dari bagian paling atas
+  // dan tidak mengambil alih gesture pada form maupun area scroll internal.
+  useEffect(() => {
+    if (!signedIn) return;
+
+    const findScrollableAncestor = (target: EventTarget | null) => {
+      let node = target instanceof HTMLElement ? target : null;
+      while (node && node !== document.body) {
+        const style = window.getComputedStyle(node);
+        if (/(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 2) return node;
+        node = node.parentElement;
+      }
+      return null;
+    };
+
+    const resetPull = () => {
+      pullStartYRef.current = null;
+      pullDistanceRef.current = 0;
+      setPullDistance(0);
+      setPullState("idle");
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (window.innerWidth > 760 || window.scrollY > 1 || loadingRef.current || pullRefreshingRef.current) return;
+      const target = event.target instanceof HTMLElement ? event.target : null;
+      if (target?.closest("input, textarea, select, button, a, [contenteditable='true'], [role='dialog']")) return;
+      if (findScrollableAncestor(target)) return;
+      pullStartYRef.current = event.touches[0]?.clientY ?? null;
+      pullDistanceRef.current = 0;
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      if (pullStartYRef.current === null || !event.touches.length) return;
+      if (window.scrollY > 1 || loadingRef.current || pullRefreshingRef.current) {
+        resetPull();
+        return;
+      }
+      const delta = event.touches[0].clientY - pullStartYRef.current;
+      if (delta <= 0) {
+        resetPull();
+        return;
+      }
+      if (delta > 8 && event.cancelable) event.preventDefault();
+      const distance = Math.min(96, delta * 0.55);
+      pullDistanceRef.current = distance;
+      setPullDistance(distance);
+      setPullState(distance >= 72 ? "ready" : "pulling");
+    };
+
+    const onTouchEnd = () => {
+      if (pullStartYRef.current === null) return;
+      const shouldRefresh = pullDistanceRef.current >= 72;
+      pullStartYRef.current = null;
+      pullDistanceRef.current = 0;
+      if (!shouldRefresh || loadingRef.current || pullRefreshingRef.current) {
+        setPullDistance(0);
+        setPullState("idle");
+        return;
+      }
+      pullRefreshingRef.current = true;
+      setPullState("refreshing");
+      setPullDistance(0);
+      void loadData().finally(() => {
+        pullRefreshingRef.current = false;
+        setPullState("idle");
+      });
+    };
+
+    const onTouchCancel = () => resetPull();
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("touchcancel", onTouchCancel, { passive: true });
+    return () => {
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
+      window.removeEventListener("touchcancel", onTouchCancel);
+    };
+  }, [signedIn]);
   useEffect(() => { if (signedIn && role==="super_admin" && active==="Pengaturan") loadAdminUsers(); }, [signedIn,role,active]);
 
 
@@ -960,6 +1048,15 @@ function App() {
       <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><div><b>Portal Pengurus</b><span>Administrasi dan keuangan RT.</span></div></div><button className="nav-item logout" onClick={signOut}><LogOut size={18}/> Keluar</button></div>
     </aside>
     <main className="main-area">
+      {pullState !== "idle" && <div
+        className={`pull-refresh-indicator is-visible ${pullState}`}
+        style={{ top: `calc(env(safe-area-inset-top, 0px) + ${Math.max(8, pullDistance - 24)}px)` }}
+        role="status"
+        aria-live="polite"
+      >
+        <RefreshCw size={15} className={pullState === "refreshing" ? "pull-refresh-spinner" : ""} />
+        <span>{pullState === "refreshing" ? "Memperbarui data..." : pullState === "ready" ? "Lepaskan untuk memperbarui" : "Tarik untuk memperbarui"}</span>
+      </div>}
       <header className="topbar">
         <div className="mobile-brand"><span className="mobile-brand-mark"><Home size={31}/></span><span className="mobile-brand-copy"><b>Portal Digital<br/>RT 02 / RW 03</b><small>Kel. Pabuaran Kec. Cibinong</small></span></div>
         <div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
