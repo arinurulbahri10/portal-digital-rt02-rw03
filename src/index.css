@@ -11818,3 +11818,24 @@ button { -webkit-tap-highlight-color: transparent; }
   .network-status{width:28px;height:28px;margin-left:8px}
   .network-status svg{width:17px;height:17px}
 }
+
+
+/* PWA mobile dashboard — keep network indicator aligned with the welcome text */
+@media (max-width: 760px) {
+  .welcome-row:has(.network-status) {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .welcome-row:has(.network-status) > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .welcome-row:has(.network-status) .network-status {
+    flex: 0 0 28px;
+    margin: 2px 0 0 8px;
+    align-self: flex-start;
+  }
+}
