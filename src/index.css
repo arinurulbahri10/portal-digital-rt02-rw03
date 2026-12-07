@@ -11867,3 +11867,107 @@ button { -webkit-tap-highlight-color: transparent; }
     stroke: currentColor !important;
   }
 }
+
+/* ==========================================================
+   Unified Form Controls 1.0
+   Visual-only consistency for data-entry forms.
+   Keeps existing form layout, field order, and behavior.
+   ========================================================== */
+.data-form label {
+  gap: 7px;
+  color: #405a7b;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.data-form input:not([type="checkbox"]):not([type="radio"]),
+.data-form select,
+.data-form textarea,
+.login-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #cbd8e9;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  color: #203b60;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.data-form textarea {
+  min-height: 88px;
+  padding: 11px 12px;
+  resize: vertical;
+}
+.data-form input:not([type="checkbox"]):not([type="radio"]):focus,
+.data-form select:focus,
+.data-form textarea:focus,
+.login-form input:focus {
+  border-color: #2878e5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.12);
+}
+.data-form input::placeholder,
+.data-form textarea::placeholder,
+.login-form input::placeholder {
+  color: #91a1b6;
+  opacity: 1;
+}
+.data-form input[type="checkbox"],
+.data-form input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  accent-color: #2563eb;
+}
+.data-form .form-actions button {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.payment-form .payment-field > span {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.payment-form .payment-field input,
+.payment-form .payment-field select {
+  min-height: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.login-form input {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .data-form label {
+    font-size: 13px;
+  }
+  .data-form input:not([type="checkbox"]):not([type="radio"]),
+  .data-form select,
+  .data-form textarea,
+  .login-form input,
+  .payment-form .payment-field input,
+  .payment-form .payment-field select {
+    min-height: 48px;
+    height: 48px;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 16px !important;
+  }
+  .data-form textarea {
+    height: auto;
+    min-height: 88px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  .data-form .form-actions button {
+    min-height: 48px;
+  }
+}
+
