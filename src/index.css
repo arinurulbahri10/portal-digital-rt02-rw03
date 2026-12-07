@@ -12460,3 +12460,22 @@ button { -webkit-tap-highlight-color: transparent; }
     z-index: 1;
   }
 }
+
+
+
+/* Clean mobile surfaces: remove decorative rings from header and balance card */
+@media screen and (max-width: 600px) {
+  /* Keep the approved blue header gradient and all header controls unchanged. */
+  .topbar::before,
+  .topbar::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Keep the balance card gradient, amount, sync badge, and wallet icon.
+     Remove only the large decorative curved ring. */
+  .finance-mobile-dashboard .finance-balance-card::after {
+    content: none !important;
+    display: none !important;
+  }
+}
