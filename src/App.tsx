@@ -606,7 +606,7 @@ function App() {
   async function downloadFamilyTemplate() {
     const wb=new ExcelJS.Workbook();
     const ws=wb.addWorksheet("Data Keluarga");
-    ws.addRow(familyExcelHeaders);
+    ws.addRow([...familyExcelHeaders]);
     ws.addRow(["Contoh Nama Kepala Keluarga","A","01","","tetap",4,"aktif",""]);
     ws.getRow(1).font={bold:true,color:{argb:"FFFFFFFF"}};
     ws.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF315A78"}};
