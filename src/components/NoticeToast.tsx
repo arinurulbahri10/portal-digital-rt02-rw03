@@ -6,11 +6,25 @@ type NoticeToastProps = {
 };
 
 export function NoticeToast({ notice, onDismiss }: NoticeToastProps) {
+  const isError = notice.type === "error";
+
   return (
-    <div className={`notice ${notice.type === "error" ? "notice-error" : "notice-success"}`}>
-      <span>{notice.type === "success" ? "✓" : "!"}</span>
+    <div
+      className={`notice ${isError ? "notice-error" : "notice-success"}`}
+      role={isError ? "alert" : "status"}
+      aria-live={isError ? "assertive" : "polite"}
+      aria-atomic="true"
+    >
+      <span aria-hidden="true">{isError ? "!" : "✓"}</span>
       <span>{notice.text}</span>
-      <button className="notice-dismiss" onClick={onDismiss}>×</button>
+      <button
+        type="button"
+        className="notice-dismiss"
+        onClick={onDismiss}
+        aria-label="Tutup pemberitahuan"
+      >
+        ×
+      </button>
     </div>
   );
 }
