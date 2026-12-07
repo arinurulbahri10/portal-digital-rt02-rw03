@@ -963,7 +963,7 @@ function App() {
       </aside>
       <section className="login-card">
         <div className="login-divider"/><h2>Masuk Pengurus</h2><p className="muted small">Gunakan akun yang telah dibuat oleh Super Admin.</p>
-        <form onSubmit={signIn} className="login-form"><label className="required-label">Email pengurus</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" required/>
+        <form onSubmit={signIn} className="login-form" onInvalidCapture={(event)=>{event.preventDefault();event.currentTarget.classList.add("validation-attempted");}} onChangeCapture={(event)=>{if(event.currentTarget.checkValidity())event.currentTarget.classList.remove("validation-attempted");}}><label className="required-label">Email pengurus</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" required/>
           <label className="required-label">Kata sandi</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" required/>
           {notice&&<p className="error-text">{notice.text}</p>}<button className="primary-button">Masuk ke Portal</button></form>
         <p className="login-foot">Akses terbatas untuk pengurus RT yang berwenang.</p>
