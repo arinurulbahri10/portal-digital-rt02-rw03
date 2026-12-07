@@ -8,4 +8,4 @@ export type Payment = { id: number; tagihan_iuran_id: number; tanggal_bayar: str
 export type ImportRow = { kode_kk:string|null; nama_kepala_keluarga:string; blok:string|null; no_rumah:string|null; no_hp:string|null; jenis_hunian:"tetap"|"kontrak"; jumlah_anggota:number; status_hunian:"aktif"|"tidak_aktif"; catatan:string|null };
 export type Exception = { id:number; id_kk:number; jenis_perlakuan:"nominal_khusus"|"bebas_iuran"; nominal_khusus:number|null; alasan:string|null; aktif:boolean; berlaku_mulai:string; berlaku_sampai:string|null };
 export type Receipt = { batchId:number; number:string; date:string; family:string; code:string; period:string; amount:number; method:string; status:string; billStatus:string; remaining:number; billTotal:number };
-export type Notice = { type: "success" | "error"; text: string };
+export type Notice = { type: "success" | "error" | "warning"; text: string };
