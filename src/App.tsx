@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import ExcelJS from "exceljs";
 import { jsPDF } from "jspdf";
 import {
-  Activity, ArrowDownLeft, ArrowDown, ArrowUp, ArrowUpRight, Bell, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send,
+  Activity, Cloud, CloudOff, ArrowDownLeft, ArrowDown, ArrowUp, ArrowUpRight, Bell, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send,
   CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings, Layers,
   ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, Trash2, TrendingUp, TrendingDown, Filter, Download, Banknote, QrCode, Megaphone
 } from "lucide-react";
@@ -38,6 +38,18 @@ function App() {
   const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
+  const [isOnline, setIsOnline] = useState(() => typeof navigator === "undefined" ? true : navigator.onLine);
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
   const [search, setSearch] = useState("");
   const [familyFilter, setFamilyFilter] = useState<"semua"|"aktif"|"pengecualian">("semua");
   const [familyAdvancedOpen, setFamilyAdvancedOpen] = useState(false);
@@ -997,7 +1009,7 @@ function App() {
           {comingSoonMenu&&<div className="mobile-more-modal-backdrop" role="presentation" onClick={()=>setComingSoonMenu(null)}><section className="mobile-more-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title" onClick={e=>e.stopPropagation()}><span className="mobile-more-modal-icon"><Clock3 size={25}/></span><h3 id="coming-soon-title">{comingSoonMenu}</h3><b>Masih dalam proses pengembangan</b><p>Fitur ini sedang kami persiapkan dan akan tersedia pada pembaruan portal berikutnya.</p><button type="button" onClick={()=>setComingSoonMenu(null)}>Mengerti</button></section></div>}
         </section>}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} renderTable={renderTable} />}
-        {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div></div>}
+        {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div><span className={`network-status ${isOnline?"is-online":"is-offline"}`} role="img" aria-label={isOnline?"Internet terhubung":"Tidak ada koneksi internet"} title={isOnline?"Internet terhubung":"Tidak ada koneksi internet"}>{isOnline?<Cloud size={18} strokeWidth={2.1}/>:<CloudOff size={18} strokeWidth={2.1}/>}</span></div>}
 
         {active==="Dashboard"&&<>
           <div className="finance-mobile-dashboard">
