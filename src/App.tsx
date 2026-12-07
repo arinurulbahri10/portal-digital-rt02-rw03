@@ -147,7 +147,7 @@ function App() {
     try {
     const {data:roleData,error:roleError}=await supabase.rpc("get_my_role");
     if (!roleError && roleData) setRole(roleData as Role);
-    else { setDatabaseConnected(false); setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut({scope:"local"}); return; }
+    else { setDatabaseConnected(false); setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut({scope:"local"}); setSignedIn(false); setRole(null); setPassword(""); setAccountMenuOpen(false); return; }
     const baseQueries = await Promise.all([
       supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
       supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,target_penerima,status_periode").order("tanggal_mulai",{ascending:false}),
@@ -266,7 +266,7 @@ function App() {
     setAccountName(cleanName);
     setNotice({type:"success",text:"Nama profil berhasil diperbarui."});
   }
-  async function signOut() { if (!supabase) return; const {error}=await supabase.auth.signOut({scope:"local"}); if(error){setNotice({type:"error",text:"Gagal mengakhiri sesi pada perangkat ini: "+error.message});return;} setSignedIn(false); setRole(null); setPassword(""); setAccountName("Pengurus"); setProfileNameDraft(""); setAccountMenuOpen(false); setSidebarOpen(false); setActive("Dashboard"); setConfirmation(null); setNotice({type:"success",text:"Berhasil keluar dari akun pada perangkat ini."}); }
+  async function signOut() { if (!supabase) return; const {error}=await supabase.auth.signOut({scope:"local"}); const missingSession=Boolean(error&&(error.name==="AuthSessionMissingError"||error.message?.toLowerCase().includes("auth session missing"))); if(error&&!missingSession){setNotice({type:"error",text:"Gagal mengakhiri sesi lokal: "+error.message});return;} setSignedIn(false); setRole(null); setPassword(""); setAccountName("Pengurus"); setProfileNameDraft(""); setAccountMenuOpen(false); setSidebarOpen(false); setActive("Dashboard"); setConfirmation(null); setNotice({type:"success",text:missingSession?"Sesi lokal sudah tidak tersedia. Anda telah keluar dari portal pada perangkat ini.":"Berhasil keluar dari akun pada perangkat ini."}); }
   function requestSignOut() { requestConfirmation({title:"Keluar dari akun?",message:"Apakah kamu yakin ingin keluar dari Portal Digital RT 02 / RW 03?",confirmLabel:"Ya, keluar",tone:"danger",onConfirm:signOut}); }
   const paidByBill = useMemo(() => payments.filter(x=>x.status_pembayaran==="tercatat").reduce((a,x)=>({...a,[x.tagihan_iuran_id]:(a[x.tagihan_iuran_id]||0)+Number(x.nominal_bayar)}),{} as Record<number,number>),[payments]);
   const selectedPaymentBill=bills.find(x=>x.id===Number(paymentForm.billId))||null;
