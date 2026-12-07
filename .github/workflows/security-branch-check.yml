@@ -22,6 +22,8 @@ jobs:
         run: npm install --no-fund
       - name: Inspect vulnerable dependency paths
         run: npm ls glob minimatch workbox-build --all || true
+      - name: Preview safe dependency updates
+        run: npm audit fix --dry-run --no-fund || true
       - name: TypeScript and production build
         run: npm run build
         env:
