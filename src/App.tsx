@@ -646,13 +646,11 @@ function App() {
       const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
       const ws=wb.getWorksheet("Data Keluarga")||wb.worksheets[0];
       if(!ws){reject("Sheet Data Keluarga tidak ditemukan.");return;}
-      if(ws.rowCount>501){reject("Jumlah baris pada sheet melebihi batas 500 data keluarga + 1 header.");return;}
-      if(ws.columnCount>FAMILY_EXCEL_HEADERS.length){reject("Jumlah kolom melebihi 8 kolom yang diizinkan. Gunakan templat resmi.");return;}
       const headers=new Map<string,number>();
       let invalidHeader=false;
-      ws.getRow(1).eachCell((cell,col)=>{
+      ws.getRow(1).eachCell({includeEmpty:false},(cell,col)=>{
         const value=cell.value;
-        if(typeof value!=="string"){invalidHeader=true;return;}
+        if(col>FAMILY_EXCEL_HEADERS.length||typeof value!=="string"){invalidHeader=true;return;}
         const key=value.trim().toLowerCase();
         if(!FAMILY_EXCEL_HEADERS.includes(key as typeof FAMILY_EXCEL_HEADERS[number])||headers.has(key)){invalidHeader=true;return;}
         headers.set(key,col);
@@ -661,18 +659,28 @@ function App() {
       if(!headers.has("nama_kepala_keluarga")){reject("Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu.");return;}
       const errors:string[]=[];const rows:ImportRow[]=[];
       let inspectedCells=0;
-      for(let n=2;n<=ws.rowCount;n++){
-        const row=ws.getRow(n);
-        let unsafeCell=false;
-        row.eachCell({includeEmpty:false},cell=>{
-          inspectedCells++;
+      let tooManyRows=false;
+      let unsafeContent=false;
+      const populatedRows:{number:number;row:ExcelJS.Row}[]=[];
+      ws.eachRow({includeEmpty:false},(row,rowNumber)=>{
+        if(rowNumber===1||tooManyRows||unsafeContent)return;
+        let hasData=false;
+        row.eachCell({includeEmpty:false},(cell,col)=>{
           const value=cell.value;
-          if(inspectedCells>4008||typeof value==="object"&&value!==null||typeof value==="string"&&value.length>500){
-            unsafeCell=true;
-          }
+          if(value===null||value===undefined||String(value).trim()==="")return;
+          hasData=true;
+          inspectedCells++;
+          if(col>FAMILY_EXCEL_HEADERS.length||inspectedCells>4008||typeof value==="object"&&value!==null||typeof value==="string"&&value.length>500)unsafeContent=true;
         });
-        if(inspectedCells>4008){reject("Jumlah sel terisi melebihi batas aman. Maksimal 500 baris dengan 8 kolom.");return;}
-        if(unsafeCell){reject("Ditemukan isi sel yang tidak didukung, terlalu panjang, atau berupa formula/tautan. Gunakan nilai teks atau angka biasa.");return;}
+        if(hasData){
+          populatedRows.push({number:rowNumber,row});
+          if(populatedRows.length>500)tooManyRows=true;
+        }
+      });
+      if(tooManyRows){reject("Maksimal 500 baris data keluarga. Baris kosong dan format Excel tidak dihitung.");return;}
+      if(inspectedCells>4008){reject("Jumlah sel terisi melebihi batas aman. Maksimal 500 baris dengan 8 kolom.");return;}
+      if(unsafeContent){reject("Ditemukan isi sel yang tidak didukung, terlalu panjang, atau berupa formula/tautan. Gunakan nilai teks atau angka biasa.");return;}
+      for(const {number:n,row} of populatedRows){
         const val=(key:string)=>{const col=headers.get(key);return col?row.getCell(col).value:null;};
         const str=(v:any)=>v==null?"":String(v).trim();
         const name=str(val("nama_kepala_keluarga"));
