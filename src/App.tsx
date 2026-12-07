@@ -777,7 +777,7 @@ function App() {
   async function importFamilyRows() {
     if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length||importing)return;
     const db=supabase;
-    requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+rowsToImport.length+" data keluarga dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Data akan diproses bertahap; jika terjadi kegagalan, sebagian kelompok sebelumnya mungkin sudah tersimpan.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
+    requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+importRows.length+" data keluarga yang lolos pemeriksaan dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Data akan diproses bertahap; jika terjadi kegagalan, sebagian kelompok sebelumnya mungkin sudah tersimpan.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
       setImporting(true);
       const {data:currentFamilies,error:familyCheckError}=await db.from("keluarga").select("nama_kepala_keluarga,blok,no_rumah");
       if(familyCheckError){
