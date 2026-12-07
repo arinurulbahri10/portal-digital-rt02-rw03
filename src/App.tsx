@@ -610,20 +610,49 @@ function App() {
   }
   async function previewFamilyExcel(file:File) {
     setImportFileName(file.name);setImportRows([]);setImportErrors([]);
-    if(!file.name.toLowerCase().endsWith(".xlsx")){setImportErrors(["Gunakan file Excel .xlsx."]);return;}
-    if(file.size>5*1024*1024){setImportErrors(["Ukuran file maksimal 5 MB."]);return;}
+    const reject=(message:string)=>{setImportErrors([message]);};
+    if(!file.name.toLowerCase().endsWith(".xlsx")){reject("Gunakan file Excel .xlsx.");return;}
+    if(file.size===0){reject("File Excel kosong.");return;}
+    if(file.size>5*1024*1024){reject("Ukuran file maksimal 5 MB.");return;}
     try {
+      // Periksa tanda tangan ZIP sebelum menyerahkan file ke parser XLSX.
+      const signature=new Uint8Array(await file.slice(0,4).arrayBuffer());
+      if(signature.length!==4||signature[0]!==0x50||signature[1]!==0x4b||signature[2]!==0x03||signature[3]!==0x04){
+        reject("Isi file bukan arsip XLSX yang valid. Unduh templat resmi Portal RT.");
+        return;
+      }
       const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
       const ws=wb.getWorksheet("Data Keluarga")||wb.worksheets[0];
-      if(!ws){setImportErrors(["Sheet Data Keluarga tidak ditemukan."]);return;}
+      if(!ws){reject("Sheet Data Keluarga tidak ditemukan.");return;}
+      if(ws.rowCount>501){reject("Jumlah baris pada sheet melebihi batas 500 data keluarga + 1 header.");return;}
+      if(ws.columnCount>FAMILY_EXCEL_HEADERS.length){reject("Jumlah kolom melebihi 8 kolom yang diizinkan. Gunakan templat resmi.");return;}
       const headers=new Map<string,number>();
-      ws.getRow(1).eachCell((cell,col)=>headers.set(String(cell.value||"").trim().toLowerCase(),col));
-      if(!headers.has("nama_kepala_keluarga")){setImportErrors(["Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu."]);return;}
+      let invalidHeader=false;
+      ws.getRow(1).eachCell((cell,col)=>{
+        const value=cell.value;
+        if(typeof value!=="string"){invalidHeader=true;return;}
+        const key=value.trim().toLowerCase();
+        if(!FAMILY_EXCEL_HEADERS.includes(key as typeof FAMILY_EXCEL_HEADERS[number])||headers.has(key)){invalidHeader=true;return;}
+        headers.set(key,col);
+      });
+      if(invalidHeader){reject("Header tidak sesuai templat resmi atau terdapat nama kolom ganda.");return;}
+      if(!headers.has("nama_kepala_keluarga")){reject("Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu.");return;}
       const errors:string[]=[];const rows:ImportRow[]=[];
+      let inspectedCells=0;
       for(let n=2;n<=ws.rowCount;n++){
         const row=ws.getRow(n);
+        let unsafeCell=false;
+        row.eachCell({includeEmpty:false},cell=>{
+          inspectedCells++;
+          const value=cell.value;
+          if(inspectedCells>4008||typeof value==="object"&&value!==null||typeof value==="string"&&value.length>500){
+            unsafeCell=true;
+          }
+        });
+        if(inspectedCells>4008){reject("Jumlah sel terisi melebihi batas aman. Maksimal 500 baris dengan 8 kolom.");return;}
+        if(unsafeCell){reject("Ditemukan isi sel yang tidak didukung, terlalu panjang, atau berupa formula/tautan. Gunakan nilai teks atau angka biasa.");return;}
         const val=(key:string)=>{const col=headers.get(key);return col?row.getCell(col).value:null;};
-        const str=(v:any)=>v==null?"":String(typeof v==="object"&&"text" in v?v.text:v).trim();
+        const str=(v:any)=>v==null?"":String(v).trim();
         const name=str(val("nama_kepala_keluarga"));
         if(!name){let hasData=false;row.eachCell({includeEmpty:false},cell=>{if(cell.value!=null&&String(cell.value).trim()!=="")hasData=true;});if(hasData)errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
         const tenure=(str(val("jenis_hunian"))||"tetap").toLowerCase();
@@ -637,7 +666,7 @@ function App() {
       if(rows.length>500)errors.push("Maksimal 500 keluarga per proses impor.");
       setImportRows(rows);setImportErrors(errors);
       if(!rows.length&&!errors.length)setImportErrors(["Tidak ada baris data untuk diimpor."]);
-    } catch(e:any){setImportErrors(["File Excel tidak dapat dibaca: "+(e?.message||"format tidak valid")]);}
+    } catch(e:any){reject("File Excel tidak dapat dibaca: "+(e?.message||"format tidak valid"));}
   }
   async function importFamilyRows() {
     if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length)return;
