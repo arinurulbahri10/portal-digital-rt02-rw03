@@ -11799,3 +11799,22 @@ button { -webkit-tap-highlight-color: transparent; }
     animation:none !important;
   }
 }
+
+
+/* Dashboard — compact internet connectivity icon beside the welcome header */
+.network-status{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:30px;
+  height:30px;
+  margin-left:12px;
+  color:#16a34a;
+}
+.network-status.is-offline{color:#dc2626}
+.network-status svg{display:block;width:18px;height:18px}
+@media(max-width:760px){
+  .network-status{width:28px;height:28px;margin-left:8px}
+  .network-status svg{width:17px;height:17px}
+}
