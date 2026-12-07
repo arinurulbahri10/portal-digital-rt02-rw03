@@ -681,15 +681,18 @@ function App() {
     } catch(e:any){reject("File Excel tidak dapat dibaca: "+(e?.message||"format tidak valid"));}
   }
   async function importFamilyRows() {
-    if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length)return;
-    setImporting(true);
-    for(let i=0;i<importRows.length;i+=100){
-      const rows=importRows.slice(i,i+100).map(({kode_kk,...row})=>row);
-      const {error}=await supabase.from("keluarga").insert(rows);
-      if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Periksa kemungkinan sebagian kelompok sebelumnya sudah tersimpan."});setImporting(false);return;}
-    }
-    setNotice({type:"success",text:importRows.length+" data keluarga berhasil diimpor. Kode KK dibuat otomatis oleh sistem."});
-    setImportRows([]);setImportErrors([]);setImportFileName("");setImporting(false);loadData();
+    if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length||importing)return;
+    const db=supabase, rowsToImport=[...importRows];
+    requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+rowsToImport.length+" data keluarga dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Data akan diproses bertahap; jika terjadi kegagalan, sebagian kelompok sebelumnya mungkin sudah tersimpan.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
+      setImporting(true);
+      for(let i=0;i<rowsToImport.length;i+=100){
+        const rows=rowsToImport.slice(i,i+100).map(({kode_kk,...row})=>row);
+        const {error}=await db.from("keluarga").insert(rows);
+        if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Periksa kemungkinan sebagian kelompok sebelumnya sudah tersimpan."});setImporting(false);return;}
+      }
+      setNotice({type:"success",text:rowsToImport.length+" data keluarga berhasil diimpor. Kode KK dibuat otomatis oleh sistem."});
+      setImportRows([]);setImportErrors([]);setImportFileName("");setImporting(false);loadData();
+    }});
   }
 
   function reviewPayment(e: FormEvent) {
@@ -798,9 +801,12 @@ function App() {
     if(!Number.isFinite(Number(cashForm.amount))||Number(cashForm.amount)<=0){setNotice({type:"error",text:"Nominal wajib diisi dengan angka lebih dari 0."});return;}
     if(!cashForm.date){setNotice({type:"error",text:"Tanggal wajib diisi."});return;}
     if(!cashForm.note.trim()){setNotice({type:"error",text:"Keterangan wajib diisi."});return;}
-    const { error } = await supabase.rpc("catat_transaksi_kas", { p_kategori_id:cat.id, p_jenis_transaksi:cat.jenis_transaksi, p_nominal:Number(cashForm.amount), p_tanggal:cashForm.date, p_metode_pembayaran:cashForm.method, p_keterangan:cashForm.note||null });
-    if (error) setNotice({type:"error",text:error.message});
-    else { setNotice({type:"success",text:"Transaksi kas berhasil dicatat."}); setCashForm({...cashForm,amount:"",note:""}); setCashFormOpen(false); loadData(); }
+    const db=supabase, amount=Number(cashForm.amount), date=cashForm.date, method=cashForm.method, note=cashForm.note.trim();
+    requestConfirmation({title:"Konfirmasi Transaksi Kas",message:"Periksa kembali transaksi yang akan dicatat ke Buku Kas.",details:["Jenis: "+(cat.jenis_transaksi==="pemasukan"?"Pemasukan":"Pengeluaran"),"Kategori: "+cat.nama_kategori,"Nominal: "+money(amount),"Tanggal: "+date,"Metode: "+method,"Keterangan: "+note],confirmLabel:"Ya, Catat Transaksi",tone:"primary",onConfirm:async()=>{
+      const {error}=await db.rpc("catat_transaksi_kas",{p_kategori_id:cat.id,p_jenis_transaksi:cat.jenis_transaksi,p_nominal:amount,p_tanggal:date,p_metode_pembayaran:method,p_keterangan:note||null});
+      if(error)setNotice({type:"error",text:error.message});
+      else{setNotice({type:"success",text:"Transaksi kas berhasil dicatat."});setCashForm({...cashForm,amount:"",note:""});setCashFormOpen(false);loadData();}
+    }});
   }
   async function saveDuesType(e:FormEvent) {
     e.preventDefault();
@@ -816,11 +822,9 @@ function App() {
     loadData();
   }
   async function toggleDuesType(id:number,aktif:boolean) {
-    if(!supabase||role!=="super_admin")return;
-    const {error}=await supabase.from("jenis_iuran").update({aktif:!aktif}).eq("id",id);
-    if(error){setNotice({type:"error",text:error.message});return;}
-    setNotice({type:"success",text:aktif?"Jenis tagihan dinonaktifkan.":"Jenis tagihan diaktifkan kembali."});
-    loadData();
+    if(!supabase||role!=="super_admin")return;const db=supabase;
+    const item=duesTypes.find(x=>x.id===id);
+    requestConfirmation({title:aktif?"Nonaktifkan Jenis Tagihan?":"Aktifkan Jenis Tagihan?",message:"Jenis tagihan "+(item?.nama_iuran||"ini")+(aktif?" tidak akan tersedia untuk periode baru. Riwayat lama tetap dipertahankan.":" akan tersedia kembali untuk digunakan pada periode baru."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {error}=await db.from("jenis_iuran").update({aktif:!aktif}).eq("id",id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:aktif?"Jenis tagihan dinonaktifkan.":"Jenis tagihan diaktifkan kembali."});loadData();}});
   }
   async function deleteDuesType(id:number,nama:string) {
     if(!supabase||role!=="super_admin")return;
@@ -868,11 +872,8 @@ function App() {
     else{setNotice({type:"success",text:"Pengecualian iuran berhasil disimpan."});setExceptionForm({...exceptionForm,id_kk:"",nominal_khusus:"",alasan:""});loadData();}
   }
   async function toggleException(id:number,aktif:boolean) {
-    if(!supabase)return;
-    const {data:{user}}=await supabase.auth.getUser();
-    if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}
-    const {error}=await supabase.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);
-    if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}
+    if(!supabase)return;const db=supabase;const exception=exceptions.find(x=>x.id===id);
+    requestConfirmation({title:aktif?"Nonaktifkan Pengecualian Iuran?":"Aktifkan Pengecualian Iuran?",message:"Status pengecualian untuk "+(exception?.nama_kepala_keluarga||"keluarga ini")+(aktif?" akan dinonaktifkan.":" akan diaktifkan kembali."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {data:{user}}=await db.auth.getUser();if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}const {error}=await db.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}}});
   }
   async function addCategory(e:FormEvent) {
     e.preventDefault();if(!supabase||role!=="super_admin")return;
@@ -884,10 +885,8 @@ function App() {
     else{setNotice({type:"success",text:"Kategori kas berhasil ditambahkan."});setCategoryForm({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});loadData();}
   }
   async function toggleCategory(id:number,aktif:boolean) {
-    if(!supabase||role!=="super_admin")return;
-    const {error}=await supabase.from("kategori_kas").update({aktif:!aktif}).eq("id",id);
-    if(error)setNotice({type:"error",text:error.message});
-    else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}
+    if(!supabase||role!=="super_admin")return;const db=supabase;const category=categories.find(x=>x.id===id);
+    requestConfirmation({title:aktif?"Nonaktifkan Kategori Kas?":"Aktifkan Kategori Kas?",message:"Kategori "+(category?.nama_kategori||"ini")+(aktif?" tidak akan tersedia untuk transaksi baru. Riwayat transaksi tetap dipertahankan.":" akan tersedia kembali untuk transaksi baru."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {error}=await db.from("kategori_kas").update({aktif:!aktif}).eq("id",id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}}});
   }
   async function saveSettings(e:FormEvent) {
     e.preventDefault(); if(!supabase||role!=="super_admin")return;
@@ -896,9 +895,8 @@ function App() {
       {jabatan:"Bendahara",nama:officerForm.bendahara},
       {jabatan:"Sekretaris",nama:officerForm.sekretaris}
     ];
-    const {error}=await supabase.rpc("simpan_pengaturan_rt_dan_pengurus",{p_pengaturan:settingsForm,p_pengurus});
-    if(error)setNotice({type:"error",text:error.message});
-    else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}
+    const db=supabase, settings={...settingsForm}, officers=[...p_pengurus];
+    requestConfirmation({title:"Simpan Pengaturan RT?",message:"Identitas RT dan susunan pengurus akan diperbarui sesuai data yang ditampilkan.",details:["Periksa kembali nama dan informasi pengurus.","Perubahan akan tersimpan sebagai pengaturan portal."],confirmLabel:"Ya, Simpan Pengaturan",tone:"primary",onConfirm:async()=>{const {error}=await db.rpc("simpan_pengaturan_rt_dan_pengurus",{p_pengaturan:settings,p_pengurus:officers});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}}});
   }
 
   function downloadCSV(filename:string, rows:string[][]) {
