@@ -11799,3 +11799,104 @@ button { -webkit-tap-highlight-color: transparent; }
     animation:none !important;
   }
 }
+
+
+/* RESPONSIVE SYSTEM — tablet and desktop only.
+   Mobile phone layout is intentionally frozen: no max-width rules are added here. */
+@media screen and (min-width: 761px) and (max-width: 1100px) {
+  .content {
+    width: 100%;
+    max-width: none;
+    padding: 26px 24px 36px;
+  }
+
+  .topbar {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .finance-desktop-dashboard > .stats-grid,
+  .billing-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .finance-desktop-dashboard .desktop-finance-analytics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .finance-desktop-dashboard .desktop-category-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .data-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .data-form > * {
+    min-width: 0;
+  }
+
+  .report-document {
+    min-width: 0;
+    padding: 22px;
+  }
+
+  .table-wrap,
+  .billing-table-desktop,
+  .family-table-desktop,
+  .desktop-record-table {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .table-wrap table,
+  .billing-table-desktop table,
+  .family-table-desktop table,
+  .desktop-record-table table {
+    min-width: 680px;
+  }
+
+  .panel,
+  .stat-card,
+  .billing-summary-card,
+  .report-document {
+    min-width: 0;
+  }
+}
+
+@media screen and (min-width: 1101px) {
+  .content {
+    width: 100%;
+    max-width: 1600px;
+    padding-left: clamp(36px, 3vw, 52px);
+    padding-right: clamp(36px, 3vw, 52px);
+  }
+
+  .topbar {
+    padding-left: clamp(36px, 3vw, 52px);
+    padding-right: clamp(36px, 3vw, 52px);
+  }
+
+  .finance-desktop-dashboard > .stats-grid,
+  .billing-summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .finance-desktop-dashboard .desktop-finance-analytics {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, .95fr);
+  }
+
+  .data-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .panel,
+  .stat-card,
+  .billing-summary-card,
+  .report-document,
+  .table-wrap {
+    min-width: 0;
+  }
+}
