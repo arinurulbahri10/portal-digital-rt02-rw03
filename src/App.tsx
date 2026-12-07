@@ -580,7 +580,8 @@ function App() {
   }
   async function deleteFamily(id:string,name:string) {
     if(!supabase||role!=="super_admin")return;
-    requestConfirmation({title:"Hapus Data Keluarga?",message:"Data keluarga atas nama "+name+" akan dihapus. Penghapusan tidak dapat dilakukan jika data sudah terkait tagihan atau transaksi.",confirmLabel:"Ya, Hapus Data",tone:"danger",onConfirm:async()=>{const {error}=await supabase.rpc("hapus_keluarga",{p_id:id});if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();}});
+    const db=supabase;
+    requestConfirmation({title:"Hapus Data Keluarga?",message:"Data keluarga atas nama "+name+" akan dihapus. Penghapusan tidak dapat dilakukan jika data sudah terkait tagihan atau transaksi.",confirmLabel:"Ya, Hapus Data",tone:"danger",onConfirm:async()=>{const {error}=await db.rpc("hapus_keluarga",{p_id:id});if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();}});
   }
   async function addFamily(e: FormEvent) {
     e.preventDefault(); if (!supabase) return;
@@ -826,7 +827,8 @@ function App() {
     const {data:used,error:checkError}=await supabase.from("periode_iuran").select("id").eq("jenis_iuran_id",id).limit(1);
     if(checkError){setNotice({type:"error",text:"Tidak dapat memeriksa riwayat penggunaan: "+checkError.message});return;}
     if(used&&used.length>0){setNotice({type:"error",text:"Jenis tagihan ‘"+nama+"’ sudah digunakan pada periode. Nonaktifkan saja agar riwayat tetap aman."});return;}
-    requestConfirmation({title:"Hapus Jenis Tagihan?",message:"Jenis tagihan ‘"+nama+"’ akan dihapus. Tindakan ini hanya tersedia jika belum pernah digunakan.",confirmLabel:"Ya, Hapus",tone:"danger",onConfirm:async()=>{const {error}=await supabase.from("jenis_iuran").delete().eq("id",id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:"Jenis tagihan berhasil dihapus."});loadData();}});
+    const db=supabase;
+    requestConfirmation({title:"Hapus Jenis Tagihan?",message:"Jenis tagihan ‘"+nama+"’ akan dihapus. Tindakan ini hanya tersedia jika belum pernah digunakan.",confirmLabel:"Ya, Hapus",tone:"danger",onConfirm:async()=>{const {error}=await db.from("jenis_iuran").delete().eq("id",id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:"Jenis tagihan berhasil dihapus."});loadData();}});
   }
 
   async function createPeriod(e:FormEvent) {
@@ -918,12 +920,12 @@ function App() {
     ]);
   }
   async function closePeriod(id:number) {
-    if(!supabase)return;const period=periods.find(x=>x.id===id);
-    requestConfirmation({title:"Tutup Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan ditutup. Setelah ditutup, periode tidak dapat diproses kembali.",details:["Pastikan seluruh data tagihan sudah benar.","Pembayaran yang masih diperbolehkan mengikuti aturan sistem."],confirmLabel:"Ya, Tutup Periode",tone:"warning",onConfirm:async()=>{const {error}=await supabase.rpc("tutup_periode_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}}});
+    if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);
+    requestConfirmation({title:"Tutup Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan ditutup. Setelah ditutup, periode tidak dapat diproses kembali.",details:["Pastikan seluruh data tagihan sudah benar.","Pembayaran yang masih diperbolehkan mengikuti aturan sistem."],confirmLabel:"Ya, Tutup Periode",tone:"warning",onConfirm:async()=>{const {error}=await db.rpc("tutup_periode_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}}});
   }
   async function issuePeriod(id:number) {
-    if(!supabase)return;const period=periods.find(x=>x.id===id);const recipients=periodRecipients[id]||[];
-    requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await supabase.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
+    if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);const recipients=periodRecipients[id]||[];
+    requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await db.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
   }
 
   if (!sessionReady) return <main className="login-shell"><div className="login-card">Memeriksa sesi masuk…</div></main>;
