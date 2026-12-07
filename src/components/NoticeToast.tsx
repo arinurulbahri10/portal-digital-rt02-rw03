@@ -6,7 +6,6 @@ type NoticeToastProps = { notice: Notice; onDismiss: () => void };
 export function NoticeToast({ notice, onDismiss }: NoticeToastProps) {
   const isError = notice.type === "error";
   const isWarning = notice.type === "warning";
-  const isSuccess = notice.type === "success";
   return (
     <div className="notice-dialog-backdrop" role="presentation" onClick={onDismiss}>
       <section className={`notice-dialog ${isError ? "notice-dialog-error" : isWarning ? "notice-dialog-warning" : "notice-dialog-success"}`} role={isError ? "alertdialog" : "dialog"} aria-modal="true" aria-labelledby="notice-dialog-title" aria-describedby="notice-dialog-message" onClick={event => event.stopPropagation()}>
