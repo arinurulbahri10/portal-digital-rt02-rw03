@@ -1,9 +1,9 @@
-name: Deploy to GitHub Pages
-run-name: Deploy GitHub Pages (${{ github.sha }})
+name: Deploy GitHub Pages with Pull-to-Refresh Preview
+run-name: Build production + PWA preview (${{ github.sha }})
 
 on:
   push:
-    branches: ["main"]
+    branches: ["feature/pwa-pull-to-refresh"]
   workflow_dispatch:
 
 permissions:
@@ -13,32 +13,61 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout
+      - name: Checkout production source (main)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production-src
+
+      - name: Checkout Pull to Refresh preview source
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pwa-pull-to-refresh
+          path: preview-src
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies
+      - name: Install production dependencies
+        working-directory: production-src
         run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
 
-      - name: Build
+      - name: Build production site unchanged from main
+        working-directory: production-src
         run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Install preview dependencies
+        working-directory: preview-src
+        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+
+      - name: Build Pull to Refresh preview under /pwa-preview/
+        working-directory: preview-src
+        run: npm run build
+        env:
+          VITE_BASE_PATH: /portal-digital-rt02-rw03/pwa-preview/
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Assemble one Pages artifact (main at root + preview in subfolder)
+        run: |
+          mkdir -p site/pwa-preview
+          cp -a production-src/dist/. site/
+          cp -a preview-src/dist/. site/pwa-preview/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -46,13 +75,13 @@ jobs:
           token: ${{ github.token }}
           enablement: true
 
-      - name: Upload artifact
+      - name: Upload combined Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ./dist
+          path: ./site
 
-      - name: Deploy
+      - name: Deploy combined Pages artifact
         id: deployment
         uses: actions/deploy-pages@v4
         with:
