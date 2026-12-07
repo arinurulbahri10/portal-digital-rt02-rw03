@@ -11799,3 +11799,25 @@ button { -webkit-tap-highlight-color: transparent; }
     animation:none !important;
   }
 }
+
+
+/* Pull to Refresh — mobile PWA experience */
+.pull-refresh-indicator{
+  position:fixed;left:50%;z-index:30;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;border:1px solid #dbe7f7;border-radius:999px;
+  background:rgba(255,255,255,.97);color:#1759a8;
+  box-shadow:0 8px 24px rgba(18,52,98,.14);
+  font-size:11px;font-weight:750;white-space:nowrap;
+  opacity:0;pointer-events:none;transform:translateX(-50%);
+  transition:opacity .16s ease;
+}
+.pull-refresh-indicator.is-visible{opacity:1}
+.pull-refresh-indicator.ready{border-color:#9fc2f1;background:#f4f8ff}
+.pull-refresh-spinner{animation:pull-refresh-spin .75s linear infinite}
+@keyframes pull-refresh-spin{to{transform:rotate(360deg)}}
+@media(min-width:761px){.pull-refresh-indicator{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .pull-refresh-spinner{animation:none}
+  .pull-refresh-indicator{transition:none}
+}
