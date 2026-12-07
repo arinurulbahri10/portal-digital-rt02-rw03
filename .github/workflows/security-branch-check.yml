@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-fund
+      - name: Inspect vulnerable dependency paths
+        run: npm ls glob minimatch workbox-build --all || true
       - name: TypeScript and production build
         run: npm run build
         env:
