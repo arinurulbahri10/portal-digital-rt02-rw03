@@ -12268,3 +12268,18 @@ button { -webkit-tap-highlight-color: transparent; }
   .portal-loading-orbit{border-top-color:#2563eb;border-right-color:#dbeafe}
   .portal-loading-progress span{width:65%;transform:none}
 }
+
+
+/* Mobile dashboard actions — compact refresh beside internet status */
+.welcome-actions{display:none}
+@media(max-width:600px){
+  .welcome-row:has(.welcome-actions){align-items:flex-start;gap:10px}
+  .welcome-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-top:0}
+  .welcome-actions .network-status{width:25px;height:28px;margin:1px 0 0;flex:0 0 25px}
+  .welcome-actions .network-status svg{width:18px;height:18px}
+  .dashboard-refresh-action{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;padding:0;border:1px solid #d6e5f8;border-radius:50%;background:rgba(255,255,255,.88);color:#2563eb;box-shadow:0 2px 7px rgba(30,83,150,.08);cursor:pointer;transition:background .18s ease,color .18s ease,opacity .18s ease}
+  .dashboard-refresh-action:disabled{opacity:.65;cursor:wait}
+  .dashboard-refresh-action.is-loading svg{animation:refresh-spin .9s linear infinite}
+}
+@keyframes refresh-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dashboard-refresh-action.is-loading svg{animation:none}}
