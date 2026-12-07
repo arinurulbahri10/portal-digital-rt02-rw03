@@ -12152,3 +12152,35 @@ button { -webkit-tap-highlight-color: transparent; }
 @media(prefers-reduced-motion:reduce){
   .notice{animation:none}
 }
+
+
+/* Inline native form validation — suppress Safari bubbles and explain errors beside fields. */
+.app-shell form.validation-attempted label:has(:invalid)::after{
+  content:"Periksa kolom ini";
+  display:block;
+  margin-top:5px;
+  color:#c62828;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.35;
+}
+.app-shell form.validation-attempted input:invalid,
+.app-shell form.validation-attempted select:invalid,
+.app-shell form.validation-attempted textarea:invalid{
+  border-color:#dc2626!important;
+  background-color:#fffafa!important;
+  box-shadow:0 0 0 2px rgba(220,38,38,.09)!important;
+}
+.app-shell form.validation-attempted input:invalid:focus,
+.app-shell form.validation-attempted select:invalid:focus,
+.app-shell form.validation-attempted textarea:invalid:focus{
+  border-color:#dc2626!important;
+  box-shadow:0 0 0 3px rgba(220,38,38,.13)!important;
+}
+
+/* Bell status colors: scope above generic topbar/icon button rules. */
+.topbar-right .mobile-notification.notice-bell-idle{color:#fff!important}
+.topbar-right .mobile-notification.notice-bell-success{color:#4ade80!important}
+.topbar-right .mobile-notification.notice-bell-error{color:#f87171!important}
+.topbar-right .mobile-notification.notice-bell-warning{color:#fbbf24!important}
+.topbar-right .mobile-notification svg{color:currentColor!important;stroke:currentColor!important}
