@@ -1,0 +1,45 @@
+name: Security Branch Build Check
+
+on:
+  push:
+    branches: ["security/pwa-dependencies"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-fund
+      - name: Inspect vulnerable dependency paths
+        run: npm ls glob minimatch workbox-build --all || true
+      - name: Preview safe dependency updates
+        run: npm audit fix --dry-run --no-fund || true
+      - name: TypeScript and production build
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Full dependency audit report
+        if: always()
+        run: |
+          npm audit --json > npm-audit-full.json || true
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync('npm-audit-full.json', 'utf8'));
+          console.log('Full dependency tree:', JSON.stringify(report.metadata?.vulnerabilities ?? {}));
+          for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+            console.log(`${item.severity.toUpperCase()} ${name}: ${(item.via ?? []).map(v => typeof v === 'string' ? v : v.title).join('; ')}`);
+          }
+          NODE
