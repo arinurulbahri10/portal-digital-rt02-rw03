@@ -37,7 +37,7 @@ export default defineConfig(() => {
           navigateFallback: "index.html",
           // Let separately deployed previews under this path serve their own index.html.
           navigateFallbackDenylist: [
-            /^\\/portal-digital-rt02-rw03\\/kantong-kas-preview(?:\\/|$)/
+            /^\/portal-digital-rt02-rw03\/kantong-kas-preview(?:\/|$)/
           ],
           cleanupOutdatedCaches: true,
           clientsClaim: true,
