@@ -292,3 +292,23 @@ Migration tidak boleh diterapkan ketika frontend masih memakai RPC lama `catat_t
 - Transaksi lama tanpa kantong tetap perlu rekonsiliasi manual sebelum total empat kantong dapat dibandingkan dengan saldo historis.
 
 Tidak ada SQL yang dijalankan. Tidak ada perubahan Supabase, data, kategori, branch main, merge, atau deployment.
+
+
+## Hasil audit statis lanjutan — 8 Desember 2026
+
+Audit statis atas empat draft dan metadata live database telah selesai. Trigger pembayaran yang dirujuk draft cocok dengan trigger yang aktif. Pemeriksaan read-only juga menemukan nol referensi pembayaran kas duplikat, nol pembayaran tercatat tanpa transaksi kas, dan nol batch tercatat tanpa transaksi kas. Untuk memperkuat idempotensi, draft schema kini menambahkan unique partial indexes pada referensi pembayaran satuan dan batch. Draft transfer juga menulis audit log secara atomik.
+
+Laporan audit: `docs/sql/kantong-kas-final-static-review.md`.
+
+### Status tahapan
+- [x] Aturan dan desain empat kantong disepakati.
+- [x] Empat draft SQL disusun dan dikonsolidasikan.
+- [x] Audit statis definisi fungsi dan trigger live selesai.
+- [ ] Perbaiki urutan lock tagihan pada RPC pembayaran batch (urut ID menaik).
+- [ ] Putuskan batas tanggal konsisten antara UI Desember 2026 dan server Januari 2027.
+- [ ] Uji sintaks dan transaksi pada PostgreSQL disposable.
+- [ ] Uji konkurensi, rollback, RLS, dan audit.
+- [ ] Integrasi frontend dan QA preview.
+- [ ] Persetujuan eksplisit sebelum migration Supabase produksi.
+
+**Kesimpulan:** audit statis selesai, tetapi rancangan belum apply-ready. Tidak ada SQL yang dijalankan ke Supabase, tidak ada perubahan data/schema produksi, tidak ada perubahan branch main, merge, atau deployment.
