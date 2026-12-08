@@ -92,3 +92,7 @@ Status:
 - [ ] Uji seluruh SQL di database disposable.
 - [ ] Uji konkurensi, rollback, RLS, dan audit.
 - [ ] QA preview sebelum mempertimbangkan migration produksi.
+
+
+## Keputusan tampilan data uji — 8 Desember 2026
+Penanda `DATA UJI – Desember 2026` hanya ditampilkan pada keterangan/detail transaksi terkait. Tidak ada label, badge, atau banner DATA UJI pada Dashboard. Penyesuaian ini bersifat presentasi dan tidak boleh mengubah perhitungan keuangan.
