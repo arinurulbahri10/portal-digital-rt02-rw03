@@ -4,7 +4,9 @@ on:
   pull_request:
     branches: ["main"]
   push:
-    branches: ["work/portal-modules"]
+    branches:
+      - "work/portal-modules"
+      - "feature/kantong-kas"
 
 permissions:
   contents: read
@@ -19,7 +21,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Build application
         run: npm run build
