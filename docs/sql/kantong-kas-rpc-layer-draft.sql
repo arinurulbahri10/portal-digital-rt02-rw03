@@ -20,7 +20,7 @@ begin;
 create or replace function private.hitung_saldo_kantong_terkunci(p_kantong_id bigint)
 returns numeric
 language sql
-stable
+volatile
 security definer
 set search_path = ''
 as $function$
