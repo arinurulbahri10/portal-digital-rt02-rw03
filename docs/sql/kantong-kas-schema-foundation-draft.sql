@@ -78,7 +78,7 @@ create table if not exists public.transfer_kas (
   created_at timestamptz not null default now(),
   constraint transfer_kas_nominal_check check (nominal > 0),
   constraint transfer_kas_berbeda_check check (kantong_asal_id <> kantong_tujuan_id),
-  constraint transfer_kas_tanggal_check check (tanggal_transfer >= date '2027-01-01'),
+  constraint transfer_kas_tanggal_check check (tanggal_transfer >= date '2026-12-01'),
   constraint transfer_kas_status_check check (status_transfer in ('tercatat','dibatalkan')),
   constraint transfer_kas_keterangan_check check (length(trim(keterangan)) > 0)
 );
@@ -179,7 +179,7 @@ commit;
 -- D. Add cancellation reason fields/RPCs; current UI has no payment-cancellation action.
 -- E. Implement transfer RPC with deterministic row-lock order and source-balance validation.
 -- F. Audit SECURITY DEFINER function grants; keep only public wrappers needed by the client.
--- G. Align date checks to 2027-01-01 across payment and cash write paths.
+-- G. Allow Dec 2026 only for test records; operational reporting starts 2027-01-01.
 -- H. Add frontend pocket selector/cards/transfer history/report filters.
 -- I. Reconcile legacy transactions manually before any NOT NULL constraint or balance claim.
 -- J. Run regression tests in a disposable local/test database before production approval.
