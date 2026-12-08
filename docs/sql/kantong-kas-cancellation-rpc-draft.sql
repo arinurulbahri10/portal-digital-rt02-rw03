@@ -299,9 +299,10 @@ commit;
 -- 3. Confirm trigger names still point to the replaced functions.
 -- 4. Confirm payment insertion triggers lock IURAN_WARGA before inserting the
 --    linked cash row, using the same pocket lock as expenses/transfers.
--- 5. Confirm all cash writes are protected from direct client DML. Current live
---    grants show authenticated INSERT/UPDATE/DELETE on transaksi_kas; this is
---    a security concern requiring a separate policy/grant audit before launch.
+-- 5. Current live grants show authenticated INSERT/UPDATE/DELETE on transaksi_kas,
+--    but RLS is enabled and the only discovered policy is SELECT for staff; no
+--    authenticated mutation policy was found. Re-verify grants and policies in
+--    the final migration and do not add a direct client mutation policy.
 -- 6. Test single and batch cancellation, repeated cancellation, blank reason,
 --    missing payment, audit rollback, negative balance, concurrent cancellation
 --    and concurrent payment/expense behavior in a disposable database.
