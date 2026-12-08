@@ -191,8 +191,10 @@ declare
   v_saldo numeric;
   v_lock_id bigint;
   v_aktif boolean;
+  v_user uuid;
 begin
-  if auth.uid() is null or not private.is_staff() then
+  v_user := auth.uid();
+  if v_user is null or not private.is_staff() then
     raise exception 'Akses ditolak.';
   end if;
   if p_kantong_asal_id is null or p_kantong_tujuan_id is null
@@ -237,8 +239,25 @@ begin
     kantong_asal_id,kantong_tujuan_id,tanggal_transfer,nominal,keterangan,created_by
   ) values (
     p_kantong_asal_id,p_kantong_tujuan_id,p_tanggal,p_nominal,
-    trim(p_keterangan),auth.uid()
+    trim(p_keterangan),v_user
   ) returning id into v_id;
+
+  -- Financial transfers are auditable events, not income/expense rows.
+  insert into public.audit_logs(
+    user_id,aktivitas,nama_tabel,data_id,keterangan
+  ) values (
+    v_user,
+    'Transfer antar kantong kas',
+    'transfer_kas',
+    v_id::text,
+    jsonb_build_object(
+      'kantong_asal_id',p_kantong_asal_id,
+      'kantong_tujuan_id',p_kantong_tujuan_id,
+      'nominal',p_nominal,
+      'tanggal',p_tanggal,
+      'keterangan',trim(p_keterangan)
+    )::text
+  );
 
   return v_id;
 end;
