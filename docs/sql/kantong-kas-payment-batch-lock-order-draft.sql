@@ -186,8 +186,8 @@ BEGIN
     RAISE EXCEPTION 'Akses ditolak. Hanya petugas/admin terdaftar yang dapat mencatat pembayaran.';
   END IF;
 
-  IF p_tanggal_bayar IS NULL OR p_tanggal_bayar < DATE '2027-01-01' THEN
-    RAISE EXCEPTION 'Tanggal pembayaran minimal 1 Januari 2027.';
+  IF p_tanggal_bayar IS NULL OR p_tanggal_bayar < DATE '2026-12-01' THEN
+    RAISE EXCEPTION 'Tanggal pembayaran uji minimal 1 Desember 2026; pembayaran operasional dimulai 1 Januari 2027.';
   END IF;
 
   IF p_metode_pembayaran NOT IN ('tunai','transfer','qris') THEN
