@@ -1,25 +1,14 @@
 -- DRAFT ONLY — CONSOLIDATED REVIEW ARTIFACT / NOT APPLY-READY
 -- DO NOT RUN IN PRODUCTION OR AGAINST THE LIVE SUPABASE PROJECT.
---
 -- Consolidated in dependency order on 2026-12-08:
--- 1. Schema foundation
--- 2. Pocket-aware transaction and transfer RPCs
--- 3. Automatic payment-to-IURAN_WARGA synchronization
--- 4. Payment cancellation and audit RPCs
+-- 1. Schema foundation  2. Pocket RPCs/transfers
+-- 3. Payment sync       4. Payment cancellation/audit
+-- This is a review artifact only; it has not been executed in PostgreSQL.
+-- Keep the old six-argument catat_transaksi_kas RPC until frontend cutover
+-- has been completed, verified on preview, and explicitly approved.
 --
--- This file is for cross-review only. It has not been syntax-tested in a
--- disposable PostgreSQL instance and has not been executed against Supabase.
--- Before application, resolve the review checklist at the end of this file.
---
--- IMPORTANT CUTOVER RULE:
--- Keep the existing six-argument catat_transaksi_kas RPC available until the
--- frontend has been migrated and verified to call the pocket-aware RPC.
--- Revoke/retire old entry points only in a coordinated, approved cutover.
---
-
 
 -- >>> BEGIN SECTION 1: docs/sql/kantong-kas-schema-foundation-draft.sql
-
 -- DRAFT ONLY — NOT A PRODUCTION MIGRATION
 -- Four cash pockets: schema foundation proposal.
 -- Reviewed against the live schema on 2026-12-08.
@@ -76,6 +65,16 @@ end $$;
 
 create index if not exists idx_transaksi_kas_kantong_tanggal
   on public.transaksi_kas (kantong_kas_id,tanggal_transaksi desc,id desc);
+
+-- One cash ledger row per source payment/receipt. Existing live data was
+-- checked read-only on 2026-12-08: no duplicate source references were found.
+-- Recheck immediately before applying these indexes in the final migration.
+create unique index if not exists uq_transaksi_kas_pembayaran_iuran
+  on public.transaksi_kas (pembayaran_iuran_id)
+  where pembayaran_iuran_id is not null;
+create unique index if not exists uq_transaksi_kas_pembayaran_batch
+  on public.transaksi_kas (pembayaran_iuran_batch_id)
+  where pembayaran_iuran_batch_id is not null;
 
 -- 3) Transfers are separate from income/expense categories and totals.
 create table if not exists public.transfer_kas (
@@ -196,12 +195,9 @@ commit;
 -- I. Reconcile legacy transactions manually before any NOT NULL constraint or balance claim.
 -- J. Run regression tests in a disposable local/test database before production approval.
 
-
 -- <<< END SECTION 1
 
-
 -- >>> BEGIN SECTION 2: docs/sql/kantong-kas-rpc-layer-draft.sql
-
 -- DRAFT ONLY — NOT APPLY-READY / DO NOT RUN IN PRODUCTION
 -- RPC layer proposal for the four-pocket cash system.
 -- Depends on docs/sql/kantong-kas-schema-foundation-draft.sql.
@@ -395,8 +391,10 @@ declare
   v_saldo numeric;
   v_lock_id bigint;
   v_aktif boolean;
+  v_user uuid;
 begin
-  if auth.uid() is null or not private.is_staff() then
+  v_user := auth.uid();
+  if v_user is null or not private.is_staff() then
     raise exception 'Akses ditolak.';
   end if;
   if p_kantong_asal_id is null or p_kantong_tujuan_id is null
@@ -441,8 +439,25 @@ begin
     kantong_asal_id,kantong_tujuan_id,tanggal_transfer,nominal,keterangan,created_by
   ) values (
     p_kantong_asal_id,p_kantong_tujuan_id,p_tanggal,p_nominal,
-    trim(p_keterangan),auth.uid()
+    trim(p_keterangan),v_user
   ) returning id into v_id;
+
+  -- Financial transfers are auditable events, not income/expense rows.
+  insert into public.audit_logs(
+    user_id,aktivitas,nama_tabel,data_id,keterangan
+  ) values (
+    v_user,
+    'Transfer antar kantong kas',
+    'transfer_kas',
+    v_id::text,
+    jsonb_build_object(
+      'kantong_asal_id',p_kantong_asal_id,
+      'kantong_tujuan_id',p_kantong_tujuan_id,
+      'nominal',p_nominal,
+      'tanggal',p_tanggal,
+      'keterangan',trim(p_keterangan)
+    )::text
+  );
 
   return v_id;
 end;
@@ -525,12 +540,9 @@ commit;
 --    isolated disposable database, including rollback and negative-balance cases.
 -- 10. Frontend must call the new public RPCs; no direct table writes.
 
-
 -- <<< END SECTION 2
 
-
 -- >>> BEGIN SECTION 3: docs/sql/kantong-kas-payment-sync-draft.sql
-
 -- DRAFT ONLY — NOT APPLY-READY / DO NOT RUN IN PRODUCTION
 -- Payment-to-cash synchronization with automatic Kas Iuran Warga allocation.
 -- Depends on the schema foundation and RPC locking helper drafts.
@@ -653,12 +665,9 @@ commit;
 --    disposable database; expected outcome is serialized balance visibility.
 -- 6. Verify payment date constraints and Jakarta date conversion at boundaries.
 
-
 -- <<< END SECTION 3
 
-
 -- >>> BEGIN SECTION 4: docs/sql/kantong-kas-cancellation-rpc-draft.sql
-
 -- DRAFT ONLY — NOT APPLY-READY / DO NOT RUN IN PRODUCTION
 -- Cancellation RPCs for single and batch iuran payments.
 -- Depends on:
@@ -979,47 +988,22 @@ commit;
 --    and concurrent payment/expense behavior in a disposable database.
 -- 7. Never use this draft as a standalone migration.
 
-
 -- <<< END SECTION 4
 
 
--- ===========================================================================
--- FINAL CONSOLIDATED REVIEW CHECKLIST — MUST PASS BEFORE ANY APPLICATION
--- ===========================================================================
--- [ ] Run the complete file in a disposable PostgreSQL/Supabase-compatible DB.
--- [ ] Confirm role/ownership changes to postgres are permitted in the target
---     migration context; verify every SECURITY DEFINER owner and search_path.
--- [ ] Confirm exact constraints, trigger names, trigger order, and function ACLs.
--- [ ] Review existing public/private catat_transaksi_kas entry points. Do not
---     retire old RPC until frontend cutover is ready and approved.
--- [ ] Confirm every payment write path invokes exactly one AFTER INSERT sync
---     trigger and that single/batch records map to IURAN_WARGA.
--- [ ] Confirm payment insertion, manual expense, transfer, and cancellation
---     acquire the same pocket row lock before balance-dependent writes.
--- [ ] Confirm lock order for cancellation and batch operations; test deadlocks.
--- [ ] Confirm helper saldo is VOLATILE and all balance reads happen after lock.
--- [ ] Confirm audit_logs schema and SECURITY DEFINER owner permit staff
---     cancellation while preserving audit RLS; test audit failure rollback.
--- [ ] Confirm direct client writes remain blocked by RLS/grants.
--- [ ] Confirm public wrapper grants are least-privilege; private helpers are
---     not executable by anon/authenticated.
--- [ ] Resolve the existing UI/server date mismatch: UI currently allows
---     2026-12-01 while batch RPC rejects before 2027-01-01. Preserve approved
---     December test workflow or explicitly close it before enforcing dates.
--- [ ] Preserve legacy transactions with kantong_kas_id NULL; do not auto-assign.
--- [ ] Reconcile legacy rows with authorized human confirmation before claiming
---     the four pocket balances equal the historical total cash balance.
--- [ ] Confirm combined cash views/reporting compatibility; foundation currently
---     adds per-pocket view and extends buku_kas but intentionally leaves legacy
---     aggregate summary views unchanged.
--- [ ] Add uniqueness/defensive handling if trigger replay or duplicate sync is
---     possible through any trusted write path.
--- [ ] Test payment partial/full, unpaid period, cancellation negative balance,
---     expense overdraw, transfer rollback, transfer neutral total, and audit.
--- [ ] Test concurrent payment-vs-expense, payment-vs-transfer, two expenses,
---     opposite-direction transfers, and cancellation-vs-payment.
--- [ ] Complete frontend integration and preview QA on feature branch.
--- [ ] Obtain explicit user approval before production migration, merge, or deploy.
---
--- No production schema, data, category, or deployment changes are authorized
--- by this review artifact.
+-- FINAL REVIEW CHECKLIST — ALL ITEMS REQUIRED BEFORE APPLY
+-- [ ] Run against disposable PostgreSQL/Supabase-compatible DB; verify syntax.
+-- [ ] Confirm postgres ownership assignments and SECURITY DEFINER ACLs.
+-- [ ] Confirm audit_logs column types/defaults and staff audit behavior.
+-- [ ] Recheck duplicate payment references before unique indexes are applied.
+-- [ ] Confirm every payment insert path uses exactly one sync trigger.
+-- [ ] Sort batch tagihan row-lock acquisition by tagihan ID to avoid
+--      deadlocks when concurrent batches contain overlapping tags in
+--      different JSON item orders.
+-- [ ] Verify payment/cancellation lock order and all related tagihan triggers.
+-- [ ] Test concurrent expense/payment/transfer/cancellation workloads.
+-- [ ] Verify the 2026-12 UI date vs 2027-01 server date policy.
+-- [ ] Verify combined report views and historical NULL pocket allocations.
+-- [ ] Confirm transfer audit log insertion and rollback behavior.
+-- [ ] Verify frontend uses pocket-aware RPC and no direct table writes.
+-- [ ] Obtain explicit approval before production migration, merge, or deploy.
