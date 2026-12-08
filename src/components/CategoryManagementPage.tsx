@@ -32,8 +32,8 @@ export function CategoryManagementPage({
       <details className="panel settings-accordion category-management-panel" open>
         <summary className="settings-accordion-head"><span className="settings-accordion-icon"><Coins size={18}/></span><div><h3>Pengaturan Kategori Kas</h3><p>Tambah kategori dan atur status penggunaannya di Buku Kas.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
         <form className="data-form" onSubmit={onAddCategory}>
-          <label>Kode Kategori<input required value={categoryForm.kode_kategori} onChange={e=>setCategoryForm({...categoryForm,kode_kategori:e.target.value.toUpperCase().replace(/\\s+/g,"-")})} placeholder="PEMASUKAN-DONASI"/></label>
-          <label>Nama Kategori<input required value={categoryForm.nama_kategori} onChange={e=>setCategoryForm({...categoryForm,nama_kategori:e.target.value})} placeholder="Donasi Warga"/></label>
+          <label><span>Kode Kategori <i className="required-indicator">*</i></span><input required value={categoryForm.kode_kategori} onChange={e=>setCategoryForm({...categoryForm,kode_kategori:e.target.value.toUpperCase().replace(/\\s+/g,"-")})} placeholder="PEMASUKAN-DONASI"/></label>
+          <label><span>Nama Kategori <i className="required-indicator">*</i></span><input required value={categoryForm.nama_kategori} onChange={e=>setCategoryForm({...categoryForm,nama_kategori:e.target.value})} placeholder="Donasi Warga"/></label>
           <label>Jenis Transaksi<select value={categoryForm.jenis_transaksi} onChange={e=>setCategoryForm({...categoryForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select></label>
           <div className="form-actions"><button className="primary-small">Tambah Kategori</button></div>
         </form>

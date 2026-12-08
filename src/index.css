@@ -11799,3 +11799,683 @@ button { -webkit-tap-highlight-color: transparent; }
     animation:none !important;
   }
 }
+
+
+/* Dashboard — compact internet connectivity icon beside the welcome header */
+.network-status{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:30px;
+  height:30px;
+  margin-left:12px;
+  color:#16a34a;
+}
+.network-status.is-offline{color:#dc2626}
+.network-status svg{display:block;width:18px;height:18px}
+@media(max-width:760px){
+  .network-status{width:28px;height:28px;margin-left:8px}
+  .network-status svg{width:17px;height:17px}
+}
+
+
+/* PWA mobile dashboard — keep network indicator aligned with the welcome text */
+@media (max-width: 760px) {
+  .welcome-row:has(.network-status) {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .welcome-row:has(.network-status) > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .welcome-row:has(.network-status) .network-status {
+    flex: 0 0 28px;
+    margin: 2px 0 0 8px;
+    align-self: flex-start;
+  }
+}
+
+
+/* PWA navigation refinement — flat active state, no selection tile */
+@media (max-width: 600px) {
+  .mobile-bottom-nav button,
+  .mobile-bottom-nav button:hover,
+  .mobile-bottom-nav button:active {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: rgba(255,255,255,.72) !important;
+    border-radius: 0 !important;
+    transition: color .18s ease, opacity .18s ease !important;
+  }
+  .mobile-bottom-nav button.active,
+  .mobile-bottom-nav button.active:hover,
+  .mobile-bottom-nav button.active:active {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    border-radius: 0 !important;
+  }
+  .mobile-bottom-nav button svg {
+    color: currentColor !important;
+    stroke: currentColor !important;
+  }
+}
+
+/* ==========================================================
+   Unified Form Controls 1.0
+   Visual-only consistency for data-entry forms.
+   Keeps existing form layout, field order, and behavior.
+   ========================================================== */
+.data-form label {
+  gap: 7px;
+  color: #405a7b;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.data-form input:not([type="checkbox"]):not([type="radio"]),
+.data-form select,
+.data-form textarea,
+.login-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #cbd8e9;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  color: #203b60;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.data-form textarea {
+  min-height: 88px;
+  padding: 11px 12px;
+  resize: vertical;
+}
+.data-form input:not([type="checkbox"]):not([type="radio"]):focus,
+.data-form select:focus,
+.data-form textarea:focus,
+.login-form input:focus {
+  border-color: #2878e5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.12);
+}
+.data-form input::placeholder,
+.data-form textarea::placeholder,
+.login-form input::placeholder {
+  color: #91a1b6;
+  opacity: 1;
+}
+.data-form input[type="checkbox"],
+.data-form input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  accent-color: #2563eb;
+}
+.data-form .form-actions button {
+  min-height: 44px;
+  border-radius: 10px;
+}
+.payment-form .payment-field > span {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.payment-form .payment-field input,
+.payment-form .payment-field select {
+  min-height: 44px;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.login-form input {
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .data-form label {
+    font-size: 13px;
+  }
+  .data-form input:not([type="checkbox"]):not([type="radio"]),
+  .data-form select,
+  .data-form textarea,
+  .login-form input,
+  .payment-form .payment-field input,
+  .payment-form .payment-field select {
+    min-height: 48px;
+    height: 48px;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 16px !important;
+  }
+  .data-form textarea {
+    height: auto;
+    min-height: 88px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+  }
+  .data-form .form-actions button {
+    min-height: 48px;
+  }
+}
+
+/* ==========================================================
+   Form Controls 1.1 — compact mobile sizing and readable typing
+   Visual-only overrides. Preserve form structure and behavior.
+   ========================================================== */
+@media (max-width: 760px) {
+  /* Standard data-entry fields: compact 44px controls, readable 16px text. */
+  .data-form input:not([type="checkbox"]):not([type="radio"]),
+  .data-form select,
+  .data-form textarea,
+  .login-form input,
+  .content > section.panel:has(.family-page-heading) .family-form input,
+  .content > section.panel:has(.family-page-heading) .family-form select,
+  .payment-form .payment-field input,
+  .payment-form .payment-field select {
+    min-height: 44px !important;
+    height: 44px !important;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.35;
+  }
+
+  .data-form textarea {
+    height: auto !important;
+    min-height: 88px !important;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* Search inputs keep their focus and typing behavior; only prevent iOS auto-zoom. */
+  .search-box input,
+  .cash-search-row .search-box input,
+  .billing-filter-toolbar .search-box input,
+  .payment-history-heading .billing-filter-toolbar input,
+  .payment-family-picker-search input {
+    min-height: 0 !important;
+    height: auto !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.35;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .payment-family-picker-search {
+    min-height: 44px !important;
+  }
+
+  .payment-family-picker-search input {
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+
+  /* Keep the compact search/filter controls compact; don't resize their containers. */
+  .cash-search-row .search-box {
+    min-height: 40px;
+    height: 40px;
+  }
+
+  /* Family form had a separate 48px rule; align it with the shared 44px standard. */
+  .content > section.panel:has(.family-page-heading) .family-form .form-actions button {
+    min-height: 46px;
+  }
+}
+
+
+
+/* Required-field indicators: consistent across login and all portal forms */
+.required-indicator {
+  display: inline;
+  color: #dc2626;
+  font-style: normal;
+  font-weight: 800;
+  margin-left: 2px;
+}
+.login-form .required-label::after {
+  content: " *";
+  color: #dc2626;
+  font-weight: 800;
+}
+.data-form:has(.required-indicator)::after,
+.login-form:has(.required-label)::after {
+  content: "* Wajib diisi";
+  display: block;
+  grid-column: 1 / -1;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 1px;
+}
+
+
+/* Notification toast — clearer hierarchy and balanced icon/text proportions */
+.notice{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:min(100%,680px);
+  min-height:76px;
+  padding:15px 17px;
+  border-radius:16px;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.5;
+  box-shadow:0 12px 30px rgba(19,43,76,.12);
+  animation:notice-enter .2s ease-out;
+}
+.notice-success{
+  background:#f0faf3;
+  border:1px solid #ccebd6;
+  color:#176b3a;
+}
+.notice-error{
+  background:#fff5f4;
+  border:1px solid #f2d0cc;
+  color:#a52f2a;
+}
+.notice-icon{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  border-radius:14px;
+}
+.notice-success .notice-icon{background:#d9f4e2;color:#168044}
+.notice-error .notice-icon{background:#fee2df;color:#d12f2f}
+.notice-message{
+  flex:1 1 auto;
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.5;
+}
+.notice-dismiss{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  margin-left:2px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:inherit;
+  opacity:.72;
+}
+.notice-dismiss:hover{background:rgba(20,50,35,.07);opacity:1}
+.mobile-notification{
+  transition:color .18s ease;
+}
+.mobile-notification.notice-bell-idle{color:#fff!important}
+.mobile-notification.notice-bell-success{color:#4ade80!important}
+.mobile-notification.notice-bell-error{color:#f87171!important}
+.mobile-notification.notice-bell-warning{color:#fbbf24!important}
+@keyframes notice-enter{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:600px){
+  .notice{
+    gap:11px;
+    min-height:72px;
+    padding:13px 14px;
+    border-radius:15px;
+    font-size:13px;
+  }
+  .notice-icon{
+    width:42px;height:42px;flex-basis:42px;border-radius:13px;
+  }
+  .notice-message{font-size:13px;line-height:1.45}
+  .notice-dismiss{width:32px;height:32px;flex-basis:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .notice{animation:none}
+}
+
+
+/* Inline native form validation — suppress Safari bubbles and explain errors beside fields. */
+.app-shell form.validation-attempted label:has(:invalid)::after{
+  content:"Periksa kolom ini";
+  display:block;
+  margin-top:5px;
+  color:#c62828;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.35;
+}
+.app-shell form.validation-attempted input:invalid,
+.app-shell form.validation-attempted select:invalid,
+.app-shell form.validation-attempted textarea:invalid{
+  border-color:#dc2626!important;
+  background-color:#fffafa!important;
+  box-shadow:0 0 0 2px rgba(220,38,38,.09)!important;
+}
+.app-shell form.validation-attempted input:invalid:focus,
+.app-shell form.validation-attempted select:invalid:focus,
+.app-shell form.validation-attempted textarea:invalid:focus{
+  border-color:#dc2626!important;
+  box-shadow:0 0 0 3px rgba(220,38,38,.13)!important;
+}
+
+/* Bell status colors: scope above generic topbar/icon button rules. */
+.topbar-right .mobile-notification.notice-bell-idle{color:#fff!important}
+.topbar-right .mobile-notification.notice-bell-success{color:#4ade80!important}
+.topbar-right .mobile-notification.notice-bell-error{color:#f87171!important}
+.topbar-right .mobile-notification.notice-bell-warning{color:#fbbf24!important}
+.topbar-right .mobile-notification svg{color:currentColor!important;stroke:currentColor!important}
+
+
+.login-form.validation-attempted label:has(+ input:invalid)::after{
+  content:"Wajib diisi atau periksa format";
+  display:block;
+  margin-top:4px;
+  color:#c62828;
+  font-size:11px;
+  font-weight:700;
+}
+.login-form.validation-attempted input:invalid{
+  border-color:#dc2626!important;
+  background:#fffafa!important;
+  box-shadow:0 0 0 2px rgba(220,38,38,.09)!important;
+}
+
+
+/* UX Improvement 1.0 — Data Keluarga empty state */
+.family-empty-state{min-height:250px;padding:28px 20px;border:1px dashed #dbe5ef;border-radius:16px;background:linear-gradient(180deg,#fbfdff 0%,#f7faff 100%);gap:10px}
+.family-empty-state .family-empty-icon{width:64px;height:64px;border-radius:20px;background:#eaf1ff;color:#2563eb;display:grid;place-items:center;margin-bottom:3px}
+.family-empty-state b{font:700 14px 'Plus Jakarta Sans',sans-serif;color:#172554}
+.family-empty-state>span:not(.family-empty-icon){font:400 11px/1.65 'Plus Jakarta Sans',sans-serif;color:#64748b;max-width:340px}
+.family-empty-state .primary-small,.family-empty-state .secondary-button{margin-top:5px;min-height:40px}
+@media(max-width:600px){.family-empty-state{min-height:230px;padding:24px 18px;margin-top:6px;border-radius:14px}.family-empty-state .family-empty-icon{width:58px;height:58px;border-radius:18px}.family-empty-state b{font-size:13px}.family-empty-state>span:not(.family-empty-icon){font-size:10px;max-width:280px}.family-empty-state .primary-small,.family-empty-state .secondary-button{width:100%;max-width:230px;justify-content:center}}
+
+
+/* UX Improvement 1.0 — Empty states Iuran & Tagihan */
+.billing-empty-state{min-height:220px;padding:26px 20px;margin:12px 0;border:1px dashed #dbe5ef;border-radius:16px;background:linear-gradient(180deg,#fbfdff 0%,#f7faff 100%);gap:10px}
+.billing-empty-state .billing-empty-icon{width:60px;height:60px;border-radius:19px;background:#eaf1ff;color:#2563eb;display:grid;place-items:center;margin-bottom:3px}
+.billing-empty-state b{font:700 13px 'Plus Jakarta Sans',sans-serif;color:#172554}
+.billing-empty-state>span:not(.billing-empty-icon){font:400 11px/1.65 'Plus Jakarta Sans',sans-serif;color:#64748b;max-width:340px}
+.billing-empty-state .primary-small,.billing-empty-state .secondary-button{margin-top:5px;min-height:40px}
+@media(max-width:600px){.billing-empty-state{min-height:210px;padding:22px 16px;margin:6px 0;border-radius:14px}.billing-empty-state .billing-empty-icon{width:54px;height:54px;border-radius:17px}.billing-empty-state b{font-size:12px}.billing-empty-state>span:not(.billing-empty-icon){font-size:10px;max-width:275px}.billing-empty-state .primary-small,.billing-empty-state .secondary-button{width:100%;max-width:230px;justify-content:center}}
+
+
+/* UX Improvement 1.0 — centered adaptive feedback and action confirmation dialogs */
+.notice-dialog-backdrop,.action-confirm-backdrop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:rgba(18,38,66,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:dialog-fade-in .18s ease-out}
+.notice-dialog,.action-confirm-dialog{position:relative;width:min(100%,560px);max-height:min(86dvh,760px);overflow:auto;padding:34px 32px 30px;border:1px solid #e3ebf5;border-radius:26px;background:#fff;box-shadow:0 24px 70px rgba(10,35,70,.24);text-align:center;font-family:'Plus Jakarta Sans',sans-serif;animation:dialog-pop-in .2s ease-out}
+.notice-dialog-icon,.action-confirm-icon{display:grid;place-items:center;width:82px;height:82px;margin:0 auto 24px;border-radius:24px}
+.notice-dialog-success .notice-dialog-icon{background:#e5f7eb;color:#168044}.notice-dialog-error .notice-dialog-icon{background:#ffebea;color:#d92d35}.notice-dialog-warning .notice-dialog-icon{background:#fff4d6;color:#a15c00}
+.notice-dialog h2,.action-confirm-dialog h2{margin:0 0 12px;color:#17365f;font-size:25px;font-weight:800;letter-spacing:-.7px;line-height:1.25}
+.notice-dialog p,.action-confirm-dialog>p{margin:0 auto 25px;max-width:450px;color:#647b99;font-size:15px;font-weight:500;line-height:1.7;overflow-wrap:anywhere}
+.notice-dialog-button{width:100%;min-height:54px;border:0;border-radius:15px;background:linear-gradient(100deg,#0878e8,#123f86);color:#fff;font:750 16px 'Plus Jakarta Sans',sans-serif}
+.notice-dialog-close{position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:11px;background:#f1f5f9;color:#64748b}
+.action-confirm-icon.is-danger{background:#ffeded;color:#dc3838}.action-confirm-icon.is-warning{background:#fff3d8;color:#d18a00}.action-confirm-icon.is-primary{background:#e8f2ff;color:#1769c2}
+.action-confirm-dialog ul{margin:0 0 25px;padding:15px 18px 15px 35px;border-radius:14px;background:#f3f7fc;color:#435a78;text-align:left;font-size:13px;line-height:1.75}
+.action-confirm-actions{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}.action-confirm-actions button{min-height:52px;padding:10px 14px;border:0;border-radius:13px;font:750 14px 'Plus Jakarta Sans',sans-serif}.action-confirm-cancel{background:#edf2f8;color:#304762}.action-confirm-submit{background:linear-gradient(100deg,#0878e8,#123f86);color:#fff}.action-confirm-submit.is-danger{background:#dc3545}.action-confirm-submit.is-warning{background:#d99000}
+@keyframes dialog-fade-in{from{opacity:0}to{opacity:1}}@keyframes dialog-pop-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.notice-dialog,.action-confirm-dialog{width:100%;padding:30px 22px 23px;border-radius:24px}.notice-dialog-icon,.action-confirm-icon{width:72px;height:72px;margin-bottom:20px;border-radius:21px}.notice-dialog h2,.action-confirm-dialog h2{font-size:22px}.notice-dialog p,.action-confirm-dialog>p{font-size:14px;line-height:1.65}.notice-dialog-button{min-height:52px}.action-confirm-actions{gap:9px}.action-confirm-actions button{min-height:49px;padding:9px 8px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.notice-dialog-backdrop,.action-confirm-backdrop,.notice-dialog,.action-confirm-dialog{animation:none}}
+
+
+/* UX Improvement #4 — branded loading experience for Portal Digital RT 02/RW 03 */
+.portal-loading-screen{
+  position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  min-height:100dvh;padding:28px 22px;
+  background:radial-gradient(circle at 50% 42%,#eff6ff 0%,#f8fafc 48%,#fff 100%);
+  font-family:'Plus Jakarta Sans',sans-serif;color:#172554;
+}
+.portal-loading-brand{display:flex;flex-direction:column;align-items:center;width:min(100%,390px);text-align:center}
+.portal-loading-emblem{position:relative;display:grid;place-items:center;width:116px;height:116px;margin-bottom:30px}
+.portal-loading-orbit{position:absolute;inset:3px;border:3px solid #dbeafe;border-top-color:#2563eb;border-right-color:#60a5fa;border-radius:50%;animation:portal-orbit-spin 1.35s linear infinite}
+.portal-loading-house{display:grid;place-items:center;width:82px;height:82px;border:1px solid #dbeafe;border-radius:27px;background:linear-gradient(145deg,#fff 8%,#eff6ff 100%);color:#1e3a8a;box-shadow:0 10px 28px rgba(37,99,235,.12)}
+.portal-loading-eyebrow{margin:0 0 8px;color:#647b9a;font-size:11px;font-weight:800;letter-spacing:1.7px}
+.portal-loading-brand h1{margin:0;color:#1e3a8a;font-size:27px;font-weight:850;letter-spacing:.3px;line-height:1.25}
+.portal-loading-location{margin:9px 0 0;color:#64748b;font-size:12px;font-weight:500;line-height:1.6}
+.portal-loading-progress{position:relative;overflow:hidden;width:min(220px,72%);height:4px;margin-top:30px;border-radius:99px;background:#dbeafe}
+.portal-loading-progress span{position:absolute;inset:0 auto 0 0;width:42%;border-radius:inherit;background:linear-gradient(90deg,#2563eb,#60a5fa);animation:portal-progress-slide 1.55s ease-in-out infinite}
+.portal-loading-message{margin:13px 0 0;color:#64748b;font-size:12px;font-weight:600;letter-spacing:.05px}
+.refresh-action.is-loading svg{animation:portal-orbit-spin .9s linear infinite}
+.refresh-action:disabled{cursor:wait;opacity:.75}
+@keyframes portal-orbit-spin{to{transform:rotate(360deg)}}
+@keyframes portal-progress-slide{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
+@media(max-width:600px){
+  .portal-loading-emblem{width:108px;height:108px;margin-bottom:26px}
+  .portal-loading-house{width:76px;height:76px;border-radius:24px}
+  .portal-loading-brand h1{font-size:25px}
+  .portal-loading-location{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal-loading-orbit,.portal-loading-progress span,.refresh-action.is-loading svg{animation:none!important}
+  .portal-loading-orbit{border-top-color:#2563eb;border-right-color:#dbeafe}
+  .portal-loading-progress span{width:65%;transform:none}
+}
+
+
+/* Mobile dashboard actions — compact refresh beside internet status */
+.welcome-actions{display:none}
+@media(max-width:600px){
+  .welcome-row:has(.welcome-actions){align-items:flex-start;gap:10px}
+  .welcome-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin-top:0}
+  .welcome-actions .network-status{width:25px;height:28px;margin:1px 0 0;flex:0 0 25px}
+  .welcome-actions .network-status svg{width:18px;height:18px}
+  .dashboard-refresh-action{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;padding:0;border:1px solid #d6e5f8;border-radius:50%;background:rgba(255,255,255,.88);color:#2563eb;box-shadow:0 2px 7px rgba(30,83,150,.08);cursor:pointer;transition:background .18s ease,color .18s ease,opacity .18s ease}
+  .dashboard-refresh-action:disabled{opacity:.65;cursor:wait}
+  .dashboard-refresh-action.is-loading svg{animation:refresh-spin .9s linear infinite}
+}
+@keyframes refresh-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dashboard-refresh-action.is-loading svg{animation:none}}
+
+
+/* Header account menu — profile shortcut, role information, and sign-out */
+.account-menu-wrap{position:relative;display:flex;align-items:center;flex:0 0 auto}
+.account-menu-wrap .user-chip{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font:inherit;text-align:left}
+.account-menu-wrap .user-chip:focus-visible{outline:3px solid rgba(59,130,246,.35);outline-offset:4px;border-radius:12px}
+.account-menu-wrap .user-chip.is-open>svg{transform:rotate(180deg)}
+.account-menu-wrap .user-chip>svg{transition:transform .18s ease}
+.account-dropdown{position:absolute;top:calc(100% + 12px);right:0;z-index:1500;width:292px;padding:9px;border:1px solid #e4ebf5;border-radius:16px;background:#fff;box-shadow:0 16px 42px rgba(17,42,78,.18);color:#263b59;font-family:'Plus Jakarta Sans',sans-serif}
+.account-dropdown-heading{display:flex;flex-direction:column;gap:4px;padding:12px 12px 13px;border-bottom:1px solid #edf1f7}
+.account-dropdown-heading b{font-size:13px;font-weight:800;color:#1e3558;overflow-wrap:anywhere}
+.account-dropdown-heading span{font-size:11px;color:#7c8da5}
+.account-dropdown>button,.account-role-info{display:flex;align-items:center;gap:11px;width:100%;min-height:49px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#536984;text-align:left}
+.account-dropdown>button{cursor:pointer}
+.account-dropdown>button:hover{background:#f3f7fd}
+.account-dropdown>button>svg,.account-role-info>svg{flex:0 0 17px;color:#3478d8}
+.account-dropdown>button span,.account-role-info span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.account-dropdown>button b,.account-role-info b{font-size:11px;font-weight:750;color:#2e4565}
+.account-dropdown small{font-size:10px;font-weight:500;line-height:1.45;color:#8797ad}
+.account-role-info{align-items:flex-start;border-top:1px solid #f0f3f8;border-bottom:1px solid #f0f3f8;border-radius:0}
+.account-role-info>svg{margin-top:2px}
+.account-dropdown>button.account-dropdown-logout{margin-top:5px;color:#bd4545}
+.account-dropdown>button.account-dropdown-logout>svg{color:#d34c4c}
+.account-dropdown>button.account-dropdown-logout span{font-size:11px;font-weight:750}
+@media(max-width:600px){
+  .account-menu-wrap{position:relative}
+  .account-menu-wrap .user-chip{width:40px;height:40px;min-width:40px;max-width:40px;justify-content:center;overflow:visible;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.16)}
+  .account-menu-wrap .user-chip .avatar{width:34px;height:34px;border-radius:50%;background:#e8f4ff;color:#1254a5;font-size:12px;font-weight:900}
+  .account-menu-wrap .user-chip>div:not(.avatar),.account-menu-wrap .user-chip>svg{display:none!important}
+  .account-dropdown{top:calc(100% + 10px);right:-4px;width:min(292px,calc(100vw - 28px));padding:8px;border-radius:15px}
+  .account-dropdown-heading{padding:11px 10px 12px}
+  .account-dropdown>button,.account-role-info{min-height:47px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){.account-menu-wrap .user-chip>svg{transition:none}}
+
+
+/* Compact account popover and dedicated account information pages */
+.account-dropdown{width:258px;padding:7px;border-radius:14px;top:calc(100% + 9px)}
+.account-dropdown-heading{display:flex;flex-direction:row;align-items:center;gap:10px;padding:9px 9px 11px}
+.account-dropdown-avatar,.account-profile-avatar{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#e8f2ff;color:#1856a5;font-size:12px;font-weight:900}
+.account-dropdown-identity{display:flex;flex-direction:column;gap:3px;min-width:0}
+.account-dropdown-identity b{font-size:12px;font-weight:800;color:#1e3558;overflow-wrap:anywhere}
+.account-dropdown-identity span{font-size:10px;color:#7c8da5}
+.account-dropdown>button{min-height:43px;padding:8px 9px;gap:9px}
+.account-dropdown>button span{flex:1}
+.account-dropdown>button b{font-size:11px}
+.account-dropdown small{font-size:9px}
+.account-dropdown-divider{height:1px;margin:4px 5px;background:#edf1f7}
+.account-dropdown>button.account-dropdown-logout{min-height:40px;margin-top:1px}
+.account-page{display:grid;gap:14px;max-width:760px}
+.account-profile-panel,.account-access-panel{padding:18px}
+.account-profile-summary{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.account-profile-summary h3{margin:0;color:#172554;font-size:15px;font-weight:800}
+.account-profile-summary p{margin:4px 0 0;color:#71829b;font-size:12px}
+.account-profile-avatar{width:48px;height:48px;flex-basis:48px;font-size:14px}
+.account-active-pill{margin-left:auto;padding:5px 9px;border-radius:20px;background:#e8f8ef;color:#16834b;font-size:10px;font-weight:750}
+.account-access-note{padding:14px;border:1px solid #e4edf9;border-radius:12px;background:#f7faff}
+.account-access-note b{font-size:12px;color:#1e3a8a}
+.account-access-note p{margin:6px 0 0;color:#52657f;font-size:12px;line-height:1.65}
+.account-access-footnote{display:flex;align-items:flex-start;gap:8px;margin-top:14px;color:#71829b;font-size:11px;line-height:1.55}
+.account-access-footnote svg{flex:0 0 16px;color:#3478d8}
+@media(max-width:600px){
+ .account-dropdown{position:fixed;top:86px;right:14px;width:min(258px,calc(100vw - 28px));z-index:3000;box-shadow:0 14px 38px rgba(15,35,70,.24)}
+ .account-dropdown-heading{padding:8px 8px 10px}
+ .account-dropdown>button{min-height:44px}
+ .account-profile-panel,.account-access-panel{padding:15px}
+}
+
+
+/* Fix: keep the mobile account popover anchored to the avatar inside the sticky blurred header */
+@media(max-width:600px){
+  .topbar{overflow:visible}
+  .topbar-right{overflow:visible}
+  .account-menu-wrap{position:relative;z-index:2}
+  .account-dropdown{position:absolute;top:calc(100% + 9px);right:0;left:auto;z-index:1600;width:min(258px,calc(100vw - 28px));max-height:calc(100dvh - 112px);overflow-y:auto}
+}
+
+
+/* Mobile header decoration containment + full-width viewport guard */
+@media screen and (max-width: 600px) {
+  /* Keep the dashboard canvas fitted to the handset viewport. */
+  html,
+  body,
+  #root,
+  .app-shell,
+  .main-area {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root,
+  .app-shell,
+  .main-area {
+    overflow-x: clip;
+  }
+  .content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* The popover must be allowed to extend below the header. Keep its
+     decorative rings inside the header instead of clipping the menu. */
+  .topbar {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: visible;
+  }
+  .topbar::before {
+    width: min(230px, 60vw);
+    height: 54px;
+    right: 8px;
+    bottom: 2px;
+  }
+  .topbar::after {
+    width: min(132px, 36vw);
+    height: 34px;
+    right: 24px;
+    bottom: 5px;
+  }
+  .topbar-right,
+  .account-menu-wrap {
+    overflow: visible;
+  }
+}
+
+
+
+/* Refine mobile header ornament: subtle, contained, and clear of page content */
+@media screen and (max-width: 600px) {
+  .topbar {
+    position: sticky;
+    isolation: isolate;
+    overflow: visible; /* keep the avatar dropdown usable */
+  }
+  .topbar::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: -22px;
+    bottom: auto;
+    width: min(218px, 56vw);
+    height: 58px;
+    border: 1.5px solid rgba(105, 211, 255, .30);
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    box-shadow: none;
+    clip-path: inset(0 round 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .topbar::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    bottom: auto;
+    width: min(118px, 31vw);
+    height: 29px;
+    border-radius: 50%;
+    background: rgba(105, 211, 255, .075);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .topbar-left,
+  .topbar-right,
+  .mobile-brand,
+  .topbar-title {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+
+
+/* Clean mobile surfaces: remove decorative rings from header and balance card */
+@media screen and (max-width: 600px) {
+  /* Keep the approved blue header gradient and all header controls unchanged. */
+  .topbar::before,
+  .topbar::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Keep the balance card gradient, amount, sync badge, and wallet icon.
+     Remove only the large decorative curved ring. */
+  .finance-mobile-dashboard .finance-balance-card::after {
+    content: none !important;
+    display: none !important;
+  }
+}

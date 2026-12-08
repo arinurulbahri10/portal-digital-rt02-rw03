@@ -1,0 +1,51 @@
+name: Audit PWA Dependencies
+
+on:
+  push:
+    branches: ["security/pwa-dependencies"]
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dependency-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --ignore-scripts --no-fund
+      - name: Enforce dependency security audit
+        run: |
+          npm audit --json > npm-audit-report.json || audit_status=$?
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync('npm-audit-report.json', 'utf8'));
+          const counts = report.metadata?.vulnerabilities ?? {};
+          console.log('Vulnerability summary:', JSON.stringify(counts));
+          for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              fixAvailable: item.fixAvailable ?? false,
+              via: (item.via ?? []).map(v => typeof v === 'string' ? v : v.title)
+            }));
+          }
+          NODE
+          if [ "${audit_status:-0}" -ne 0 ]; then
+            echo "::error::npm audit found vulnerabilities at moderate severity or higher."
+            exit "$audit_status"
+          fi
