@@ -6,6 +6,10 @@
 -- Date policy: 2026-12-01 through 2026-12-31 is test data only.
 -- Operational financial records begin 2027-01-01.
 -- The artifact has not been executed in any PostgreSQL instance.
+
+-- UI decision: Do not show a DATA UJI badge/label on Dashboard summary cards.
+-- Show the DATA UJI – Desember 2026 marker only in the relevant transaction detail/description.
+-- Keep main dashboard visually unchanged; do not add test-data banners there.
 -- Keep the old six-argument cash RPC until frontend cutover is verified
 -- and explicitly approved.
 --
