@@ -1,15 +1,22 @@
 -- DRAFT ONLY — CONSOLIDATED REVIEW ARTIFACT / NOT APPLY-READY
 -- DO NOT RUN IN PRODUCTION OR AGAINST THE LIVE SUPABASE PROJECT.
 -- Dependency order:
--- 1. Schema foundation 2. Pocket RPCs/transfers 3. Payment sync
--- 4. Deterministic batch invoice locking 5. Payment cancellation/audit
--- Date policy: 2026-12-01 through 2026-12-31 is test data only.
--- Operational financial records begin 2027-01-01.
--- The artifact has not been executed in any PostgreSQL instance.
-
--- UI decision: Do not show a DATA UJI badge/label on Dashboard summary cards.
--- Show the DATA UJI – Desember 2026 marker only in the relevant transaction detail/description.
--- Keep main dashboard visually unchanged; do not add test-data banners there.
+-- 1. Schema foundation
+-- 2. Pocket RPCs and transfer
+-- 3. Payment synchronization triggers
+-- 4. Deterministic batch payment row-lock order
+-- 5. Payment cancellation and audit
+--
+-- Confirmed business decisions:
+-- * All four pockets start at Rp0. No estimated/opening balance is inserted.
+-- * December 1–31, 2026 is test data only; real operations start Jan 1, 2027.
+-- * DATA UJI appears only in transaction detail, never on Dashboard cards.
+-- * Iuran warga payments automatically enter Kas Iuran Warga; no manual income there.
+-- * Cancellation is allowed to create a negative Kas Iuran Warga balance.
+-- * Historical cash transactions with NULL pocket stay unallocated until reconciled.
+--
+-- This artifact has NOT been executed in PostgreSQL. Runtime validation,
+-- RLS/ACL checks, concurrency tests and UI integration remain mandatory.
 -- Keep the old six-argument cash RPC until frontend cutover is verified
 -- and explicitly approved.
 --
@@ -95,7 +102,7 @@ create table if not exists public.transfer_kas (
   created_at timestamptz not null default now(),
   constraint transfer_kas_nominal_check check (nominal > 0),
   constraint transfer_kas_berbeda_check check (kantong_asal_id <> kantong_tujuan_id),
-  constraint transfer_kas_tanggal_check check (tanggal_transfer >= date '2027-01-01'),
+  constraint transfer_kas_tanggal_check check (tanggal_transfer >= date '2026-12-01'),
   constraint transfer_kas_status_check check (status_transfer in ('tercatat','dibatalkan')),
   constraint transfer_kas_keterangan_check check (length(trim(keterangan)) > 0)
 );
@@ -196,7 +203,7 @@ commit;
 -- D. Add cancellation reason fields/RPCs; current UI has no payment-cancellation action.
 -- E. Implement transfer RPC with deterministic row-lock order and source-balance validation.
 -- F. Audit SECURITY DEFINER function grants; keep only public wrappers needed by the client.
--- G. Align date checks to 2027-01-01 across payment and cash write paths.
+-- G. Allow Dec 2026 only for test records; operational reporting starts 2027-01-01.
 -- H. Add frontend pocket selector/cards/transfer history/report filters.
 -- I. Reconcile legacy transactions manually before any NOT NULL constraint or balance claim.
 -- J. Run regression tests in a disposable local/test database before production approval.
@@ -712,8 +719,19 @@ begin
     raise exception 'Metode pembayaran tidak valid.';
   end if;
 
-  if jsonb_typeof(p_items) <> 'array' or jsonb_array_length(p_items) = 0 then
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' then
+    raise exception 'Rincian pembayaran harus berupa daftar tagihan.';
+  end if;
+  if jsonb_array_length(p_items) = 0 then
     raise exception 'Pilih minimal satu tagihan untuk dibayar.';
+  end if;
+  if exists (
+    select 1 from jsonb_array_elements(p_items) e
+    where jsonb_typeof(e) is distinct from 'object'
+       or coalesce(e->>'tagihan_iuran_id','') !~ '^[1-9][0-9]*$'
+       or coalesce(e->>'nominal_bayar','') !~ '^[0-9]+(\.[0-9]{1,2})?$'
+  ) then
+    raise exception 'Setiap rincian wajib memiliki ID tagihan dan nominal angka yang valid.';
   end if;
 
   if jsonb_array_length(p_items) > 100 then
@@ -797,15 +815,6 @@ begin
         v_tagihan_id, (v_nominal_tagihan - v_terbayar);
     end if;
 
-    if exists (
-      select 1 from jsonb_array_elements(p_items) e
-      where (e->>'tagihan_iuran_id')::bigint = v_tagihan_id
-      group by (e->>'tagihan_iuran_id')::bigint
-      having count(*) > 1
-    ) then
-      raise exception 'Tagihan yang sama tidak boleh dimasukkan dua kali.';
-    end if;
-
     v_total := v_total + v_nominal;
     v_count := v_count + 1;
   end loop;
@@ -870,8 +879,19 @@ BEGIN
     RAISE EXCEPTION 'Metode pembayaran tidak valid.';
   END IF;
 
-  IF jsonb_typeof(p_items) <> 'array' OR jsonb_array_length(p_items) = 0 THEN
+  IF p_items IS NULL OR jsonb_typeof(p_items) IS DISTINCT FROM 'array' THEN
+    RAISE EXCEPTION 'Rincian pembayaran harus berupa daftar tagihan.';
+  END IF;
+  IF jsonb_array_length(p_items) = 0 THEN
     RAISE EXCEPTION 'Pilih minimal satu tagihan untuk dibayar.';
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM jsonb_array_elements(p_items) e
+    WHERE jsonb_typeof(e) IS DISTINCT FROM 'object'
+       OR coalesce(e->>'tagihan_iuran_id','') !~ '^[1-9][0-9]*$'
+       OR coalesce(e->>'nominal_bayar','') !~ '^[0-9]+(\.[0-9]{1,2})?$'
+  ) THEN
+    RAISE EXCEPTION 'Setiap rincian wajib memiliki ID tagihan dan nominal angka yang valid.';
   END IF;
 
   IF jsonb_array_length(p_items) > 100 THEN
@@ -951,15 +971,6 @@ BEGIN
     IF v_terbayar + v_nominal > v_nominal_tagihan THEN
       RAISE EXCEPTION 'Pembayaran untuk tagihan ID % melebihi sisa tagihan Rp %.',
         v_tagihan_id, (v_nominal_tagihan - v_terbayar);
-    END IF;
-
-    IF EXISTS (
-      SELECT 1 FROM jsonb_array_elements(p_items) e
-      WHERE (e->>'tagihan_iuran_id')::bigint = v_tagihan_id
-      GROUP BY (e->>'tagihan_iuran_id')::bigint
-      HAVING count(*) > 1
-    ) THEN
-      RAISE EXCEPTION 'Tagihan yang sama tidak boleh dimasukkan dua kali.';
     END IF;
 
     v_total := v_total + v_nominal;
@@ -1324,18 +1335,23 @@ commit;
 
 -- <<< END SECTION 5
 
-
--- FINAL REVIEW CHECKLIST — ALL REQUIRED BEFORE APPLY
--- [ ] Execute against disposable PostgreSQL/Supabase-compatible DB.
--- [ ] Validate syntax, ownership, SECURITY DEFINER ACLs and search_path.
--- [ ] Confirm audit_logs schema, RLS behavior, and audit rollback.
--- [ ] Recheck duplicate source refs before applying unique indexes.
--- [ ] Confirm both batch payment overloads lock tagihan by ascending ID.
--- [ ] Confirm every payment/expense/transfer/cancellation locks the pocket.
--- [ ] Test concurrent batch payments with reversed item order for deadlocks.
--- [ ] Test payment-vs-expense, payment-vs-transfer and cancellation races.
--- [ ] Ensure Dec 2026 test data is visibly distinguished from operations.
--- [ ] Ensure operational date begins 2027-01-01 in UI and server validations.
--- [ ] Confirm reports, legacy NULL allocations, transfer and audit behavior.
--- [ ] Complete frontend cutover and preview QA before retiring old RPC.
+-- FINAL APPLY GATE — DO NOT SKIP
+-- [ ] Run on a disposable PostgreSQL database without production data.
+-- [ ] Validate all SQL syntax and migration ordering.
+-- [ ] Verify function owners, SECURITY DEFINER, search_path, and EXECUTE ACLs.
+-- [ ] Verify RLS policies and table/view grants as authenticated staff/non-staff.
+-- [ ] Verify Data API exposure/grants for new public tables.
+-- [ ] Test both single and batch payment triggers and cancellation triggers.
+-- [ ] Test JSON malformed, duplicate IDs, invalid amounts, missing invoices.
+-- [ ] Test simultaneous batch payments with reversed item order.
+-- [ ] Test concurrent payment, expense, transfer and cancellation lock order.
+-- [ ] Test negative balance on cancellation and rollback/audit atomicity.
+-- [ ] Confirm four pocket balances start at zero and no opening rows are inserted.
+-- [ ] Confirm transfer does not affect combined income/expense totals.
+-- [ ] Confirm NULL legacy pocket rows remain visible as unallocated.
+-- [ ] Confirm Dec test marker only appears in transaction details, not Dashboard.
+-- [ ] Confirm reporting treatment and controlled Dec test-data cleanup procedure.
+-- [ ] Complete frontend build, mobile/desktop preview and regression QA.
 -- [ ] Obtain explicit approval before production migration, merge or deploy.
+--
+-- Test matrix: docs/sql/kantong-kas-test-matrix.md
