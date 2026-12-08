@@ -376,3 +376,10 @@ Tidak ada saldo awal yang diimpor atau diperkirakan. Saldo bertambah hanya dari 
 5. Ajukan rencana migration produksi terpisah untuk persetujuan eksplisit.
 
 Batasan: tidak menggunakan Supabase production sebagai lingkungan uji. Tidak membuat Supabase branch berbayar. Tidak mengubah main, merge, atau deploy tanpa persetujuan.
+
+
+## Hasil audit statis lanjutan — 8 Desember 2026
+- Constraint tanggal transfer diselaraskan dengan masa uji Desember 2026.
+- Validasi JSON dua overload pembayaran batch diperkuat sebelum casting dan row lock.
+- Matriks regresi 26 skenario dibuat di `docs/sql/kantong-kas-test-matrix.md`.
+- Runtime test belum bisa dijalankan karena lingkungan saat ini tidak memiliki PostgreSQL/psql/Docker. Langkah berikutnya adalah menyediakan lingkungan PostgreSQL disposable gratis tanpa data produksi, kemudian menjalankan seluruh matriks.
