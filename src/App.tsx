@@ -167,7 +167,7 @@ function App() {
   }, []);
 
   async function loadData() {
-    if (KANTONG_KAS_DEMO_MODE) { setDatabaseConnected(false); setInitialDataReady(true); setLoading(false); setNotice({type:"info",text:"Mode preview: data simulasi dan tidak terhubung ke database."}); return; }
+    if (KANTONG_KAS_DEMO_MODE) { setDatabaseConnected(false); setInitialDataReady(true); setLoading(false); setNotice({type:"warning",text:"Mode preview: data simulasi dan tidak terhubung ke database."}); return; }
     if (!supabase) { setDatabaseConnected(false); setInitialDataReady(true); return; }
     setLoading(true);
     setDatabaseConnected(false);
