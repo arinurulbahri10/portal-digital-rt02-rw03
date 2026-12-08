@@ -60,3 +60,18 @@ Perlu uji kompatibilitas view laporan gabungan. Transfer dicatat di tabel tersen
 
 ## Kesimpulan
 Rancangan sudah melewati pemeriksaan statis awal dan beberapa pengaman telah ditambahkan, tetapi **belum layak diterapkan ke Supabase produksi**. Tahap berikutnya adalah memperbaiki urutan lock batch dan menyepakati tanggal transaksi, lalu melakukan pengujian di lingkungan PostgreSQL terisolasi. Tidak ada perubahan pada Supabase, branch main, atau deployment.
+
+
+## Tindak lanjut setelah audit — 8 Desember 2026
+
+Draft tambahan dibuat: `docs/sql/kantong-kas-payment-batch-lock-order-draft.sql`. Kedua overload private `catat_pembayaran_iuran_batch` kini dirancang untuk:
+1. memvalidasi bahwa input berupa array dan tidak melebihi batas 100 item;
+2. menolak ID tagihan ganda sebelum mengambil lock;
+3. mengunci semua baris tagihan menurut ID menaik, terlepas dari urutan item JSON;
+4. melanjutkan validasi dan pencatatan sesuai alur yang sudah ada.
+
+File konsolidasi diperbarui untuk memasukkan draft tersebut. **Ini baru perubahan dokumen SQL di branch GitHub, belum dieksekusi atau diuji di PostgreSQL disposable.** Karena itu, deadlock belum dapat dinyatakan sudah teratasi secara teruji.
+
+### Keputusan tanggal masih diperlukan
+
+RPC batch empat parameter di server menolak tanggal sebelum 1 Januari 2027, sementara UI masih mengizinkan tanggal mulai Desember 2026. Aturan transaksi operasional yang sudah ditetapkan adalah mulai Januari 2027, tetapi Desember 2026 juga pernah disepakati sebagai data uji sementara. Jangan ubah batas server atau UI sebelum pilihan ini dikonfirmasi agar data uji dan aturan operasional tidak saling bertentangan.
