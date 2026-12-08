@@ -1,0 +1,136 @@
+# Rancangan Implementasi Empat Kantong Kas
+
+Status: rancangan teknis, belum diterapkan ke database atau UI produksi.
+Target branch: `feature/kantong-kas`.
+
+## Tujuan dan batasan
+
+Membagi saldo kas RT menjadi empat kantong yang independen, sambil mempertahankan riwayat transaksi, kategori yang sudah ada, sinkronisasi pembayaran iuran, RLS, dan seluruh aturan bisnis yang berjalan.
+
+Kantong:
+1. Kas Iuran Warga
+2. Kas Iuran Warung
+3. Kas Operasional
+4. Kas Sosial
+
+Total saldo = jumlah saldo keempat kantong. Saldo tiap kantong = saldo awal + pemasukan - pengeluaran + transfer masuk - transfer keluar.
+
+Transfer bukan pemasukan atau pengeluaran dan tidak mengubah total saldo gabungan.
+
+## Temuan skema aktual
+
+- `transaksi_kas` memiliki `id`, `kategori_id`, `jenis_transaksi`, `tanggal_transaksi`, `nominal`, `metode_pembayaran`, `keterangan`, `pembayaran_iuran_id`, `pembayaran_iuran_batch_id`, `status_transaksi`, `created_by`, `created_at`.
+- Belum ada kolom kantong kas.
+- Pembayaran tunggal dan batch membuat transaksi kas melalui trigger AFTER INSERT.
+- Pembatalan pembayaran tunggal dan batch membatalkan transaksi kas terkait melalui trigger AFTER UPDATE.
+- RPC manual `private.catat_transaksi_kas` memvalidasi staf, nominal, tanggal mulai operasional 2027-01-01, kategori aktif dan cocok dengan jenis transaksi, serta melarang pencatatan manual kategori `PEMASUKAN-IURAN`.
+- Tabel `transaksi_kas` saat ini memiliki kebijakan SELECT untuk staf; penulisan dilakukan melalui fungsi SECURITY DEFINER.
+- View saldo, bulanan, tahunan, kategori, dan buku kas masih menggabungkan seluruh transaksi.
+- Kategori yang ada tidak boleh dihapus, diganti nama, atau diubah.
+
+## Desain data yang diusulkan
+
+### 1. `kantong_kas`
+
+Kolom konseptual:
+- `id` bigint identity primary key
+- `kode_kantong` text unique, stabil
+- `nama_kantong` text
+- `aktif` boolean
+- `urutan` integer
+- `created_at` timestamptz
+
+Empat baris awal dibuat lewat migration dengan kode tetap:
+- `IURAN_WARGA`
+- `IURAN_WARUNG`
+- `OPERASIONAL`
+- `SOSIAL`
+
+Nama dan kode ini bukan kategori transaksi. Kategori kas yang sudah ada tetap terpisah.
+
+### 2. Relasi transaksi
+
+Tambahkan `kantong_kas_id` pada `transaksi_kas` sebagai FK ke `kantong_kas.id`.
+
+Untuk menjaga sejarah:
+- Jangan menebak kantong untuk transaksi lama.
+- Transaksi lama yang belum dapat dipastikan tetap tidak terpetakan dan ditampilkan sebagai transaksi historis belum dialokasikan.
+- Semua transaksi baru wajib memiliki kantong melalui RPC yang tervalidasi.
+- Sebelum kolom diwajibkan secara global, lakukan rekonsiliasi transaksi historis bersama pengurus. Jangan mengisi saldo kantong berdasarkan asumsi.
+
+Pembayaran tunggal dan batch selalu dipetakan otomatis ke `IURAN_WARGA`.
+
+### 3. Transfer antar-kantong
+
+Buat tabel `transfer_kas` terpisah, bukan kategori baru dan bukan pemasukan/pengeluaran:
+- `id`
+- `kantong_asal_id`
+- `kantong_tujuan_id`
+- `tanggal_transfer`
+- `nominal`
+- `keterangan`
+- `status_transfer`
+- `created_by`
+- `created_at`
+
+Aturan:
+- Kantong asal dan tujuan harus berbeda.
+- Nominal harus lebih dari nol.
+- Saldo sumber harus cukup.
+- Hanya staf yang berwenang dapat membuat transfer.
+- Transfer harus dicatat melalui satu RPC atomik.
+- Kunci baris kantong dalam urutan ID yang konsisten untuk menghindari deadlock; seluruh jalur transaksi yang mengubah saldo harus memakai mekanisme penguncian yang sama.
+- Saldo sumber dan tujuan dihitung dari transaksi kas tercatat dan transfer yang sah.
+- Transfer tidak masuk agregat pemasukan/pengeluaran.
+
+## Perubahan fungsi dan trigger
+
+1. Perbarui `private.catat_transaksi_kas` agar menerima kantong, memvalidasi kantong aktif, dan mengunci kantong sebelum memvalidasi saldo untuk pengeluaran.
+2. Perbarui trigger pembayaran tunggal dan batch agar menyetel `kantong_kas_id` ke Kas Iuran Warga secara otomatis.
+3. Perbarui alur pembatalan agar transaksi kas terkait dibatalkan seperti sekarang; pembatalan tidak boleh menghapus jejak atau mengubah kantong asal.
+4. Buat RPC transfer atomik dengan validasi saldo dan otorisasi.
+5. Pastikan tidak ada jalur insert lain yang dapat membuat transaksi baru tanpa kantong atau melewati pemeriksaan saldo.
+6. Pertahankan seluruh validasi tanggal mulai operasional dan larangan input manual untuk kategori iuran.
+
+## View dan laporan
+
+- Pertahankan view lama bila memungkinkan sebagai ringkasan gabungan kompatibel.
+- Tambahkan view saldo per kantong yang menghitung saldo awal, pemasukan, pengeluaran, transfer masuk, transfer keluar, dan saldo akhir.
+- Perbarui buku kas agar menampilkan nama kantong.
+- Tambahkan ringkasan bulanan/tahunan per kantong tanpa menggandakan transfer sebagai pendapatan.
+- Total gabungan harus sama dengan jumlah saldo empat kantong; transfer internal tidak boleh mengubah total.
+
+## RLS dan keamanan
+
+- Aktifkan RLS pada tabel baru.
+- SELECT dibatasi untuk staf sesuai pola kebijakan kas yang ada.
+- INSERT/UPDATE langsung dari klien tidak diberikan; mutasi dilakukan lewat RPC SECURITY DEFINER dengan `search_path` aman dan validasi `auth.uid()` serta `private.is_staff()`.
+- Jangan memakai Service Role Key di frontend.
+- Fungsi SECURITY DEFINER harus mereferensikan objek dengan schema-qualified names.
+- Jangan menurunkan atau menonaktifkan RLS yang sudah ada.
+
+## Rencana UI
+
+Halaman Buku Kas:
+- Kartu saldo gabungan.
+- Empat kartu kantong yang masing-masing menampilkan saldo, pemasukan, dan pengeluaran.
+- Tab/penyaring per kantong dan tampilan Semua Kantong.
+- Form transaksi manual wajib memilih kantong.
+- Form transfer memiliki pilihan asal, tujuan, nominal, tanggal, dan keterangan.
+- Riwayat transfer terpisah dari pemasukan/pengeluaran.
+- Riwayat transaksi menampilkan nama kantong.
+- Ekspor laporan menyertakan kantong dan menjaga transfer tetap sebagai transfer.
+
+## Tahapan validasi sebelum migrasi
+
+1. Cocokkan seluruh definisi RPC, trigger, policy, constraint, dan view pada database aktif.
+2. Buat migration yang idempotent dan dapat ditinjau; belum dijalankan.
+3. Uji dengan database lokal/simulasi: transaksi manual, pembayaran tunggal, pembayaran batch, pembatalan, pengeluaran melebihi saldo, transfer, transfer bersamaan, laporan, dan RLS.
+4. Cocokkan total saldo gabungan sebelum/sesudah serta pastikan transfer netral terhadap total.
+5. Rekonsiliasi transaksi lama yang belum dialokasikan dengan pengurus.
+6. Minta persetujuan eksplisit sebelum menjalankan migration pada Supabase produksi.
+7. Jangan mengubah atau menghapus data uji/riwayat sampai ada persetujuan dan rencana backup yang jelas.
+
+## Batas pelaksanaan saat ini
+
+Dokumen ini hanya rancangan. Tidak ada perubahan skema Supabase, data transaksi, kategori, kode aplikasi produksi, atau deployment yang dilakukan.
