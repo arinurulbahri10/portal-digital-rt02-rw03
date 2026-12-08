@@ -20,6 +20,8 @@ import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
+const KANTONG_KAS_DEMO_MODE = import.meta.env.VITE_KANTONG_KAS_DEMO === "true";
+
 const normalizeFamilyDuplicateValue = (value: unknown) =>
   String(value ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
 
@@ -132,6 +134,16 @@ function App() {
   const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
   useEffect(() => {
+    if (KANTONG_KAS_DEMO_MODE) {
+      setAccountName("Preview Pengurus");
+      setProfileNameDraft("Preview Pengurus");
+      setRole("super_admin");
+      setSignedIn(true);
+      setSessionReady(true);
+      setInitialDataReady(true);
+      setDatabaseConnected(false);
+      return;
+    }
     if (!supabase) { setSessionReady(true); return; }
     const resolveAccountName=(user:any)=>{
       const metadata=user?.user_metadata||{};
@@ -155,6 +167,7 @@ function App() {
   }, []);
 
   async function loadData() {
+    if (KANTONG_KAS_DEMO_MODE) { setDatabaseConnected(false); setInitialDataReady(true); setLoading(false); setNotice({type:"info",text:"Mode preview: data simulasi dan tidak terhubung ke database."}); return; }
     if (!supabase) { setDatabaseConnected(false); setInitialDataReady(true); return; }
     setLoading(true);
     setDatabaseConnected(false);
@@ -1108,7 +1121,7 @@ function App() {
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
   const renderTable = (headers:string[], rows:React.ReactNode) => <div className="table-wrap"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>;
 
-  return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
+  return <div className={`app-shell${KANTONG_KAS_DEMO_MODE?" kantong-kas-demo-mode":""}`} onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
     {sidebarOpen&&<button className="scrim" aria-label="Tutup menu" onClick={()=>setSidebarOpen(false)}/>}
     <aside className={`sidebar ${sidebarOpen?"sidebar-open":""}`}>
       <div className="side-brand"><div className="brand-mark small-mark"><ShieldCheck size={21}/></div><div><strong>Portal RT 02</strong><span>RW 03 · Pabuaran</span></div><button className="icon-button mobile-close" onClick={()=>setSidebarOpen(false)}><X size={19}/></button></div>
