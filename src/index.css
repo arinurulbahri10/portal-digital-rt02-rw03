@@ -12481,11 +12481,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Mobile header follows normal document flow and scrolls away with page content */
+/* Mobile header stays in normal scroll flow; raise its layer so the avatar menu is not covered by page cards */
 @media screen and (max-width: 600px) {
   .topbar {
     position: relative !important;
     top: auto !important;
-    z-index: auto !important;
+    z-index: 100 !important;
   }
 }
