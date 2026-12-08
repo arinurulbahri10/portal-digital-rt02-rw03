@@ -96,3 +96,26 @@ Status:
 
 ## Keputusan tampilan data uji — 8 Desember 2026
 Penanda `DATA UJI – Desember 2026` hanya ditampilkan pada keterangan/detail transaksi terkait. Tidak ada label, badge, atau banner DATA UJI pada Dashboard. Penyesuaian ini bersifat presentasi dan tidak boleh mengubah perhitungan keuangan.
+
+
+## Audit statis lanjutan dan koreksi — 8 Desember 2026
+
+Pemeriksaan menemukan dua ketidaksesuaian yang telah diperbaiki pada draft:
+1. Constraint tanggal `transfer_kas` sebelumnya masih mulai 2027-01-01, sehingga akan menolak transfer uji Desember meskipun RPC mengizinkannya. Constraint kini diselaraskan ke 2026-12-01.
+2. Validasi JSON pada dua overload RPC pembayaran batch sebelumnya menggabungkan pemeriksaan tipe array dan `jsonb_array_length` dalam satu kondisi OR. Validasi kini dipisah agar tipe diperiksa lebih dulu, lalu setiap elemen dipastikan objek dengan ID tagihan dan nominal berformat angka sebelum cast/lock dilakukan. Pemeriksaan duplikat tetap dilakukan sebelum lock.
+
+Verifikasi integritas file setelah koreksi:
+- Draft batch payment kembali berukuran ringkas dan memuat tepat dua overload yang dimaksud.
+- Kedua overload memiliki validasi tipe array yang terpisah.
+- Tidak ada lagi kondisi lama yang memanggil `jsonb_array_length` bersamaan dengan pemeriksaan tipe array.
+- Draft transfer kini menerima tanggal uji mulai 1 Desember 2026.
+
+Batas verifikasi:
+- Lingkungan eksekusi saat ini tidak memiliki `psql`, `postgres`, `pg_ctl`, atau `docker`.
+- Karena itu SQL belum dapat diuji sintaks/behavior di PostgreSQL disposable. Tidak boleh menyebut draft ini sudah lulus uji runtime.
+- Supabase production tidak disentuh. Tidak ada migration, DDL, atau perubahan data yang dijalankan.
+
+Lanjutan wajib:
+- Siapkan/akses PostgreSQL disposable tanpa biaya dan tanpa menyalin data produksi.
+- Jalankan matriks `docs/sql/kantong-kas-test-matrix.md`.
+- Audit kembali seluruh fungsi SECURITY DEFINER, grants, owner, search_path, RLS, dan kompatibilitas view sebelum migration final.
