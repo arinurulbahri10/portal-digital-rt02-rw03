@@ -355,3 +355,24 @@ Catatan penting: Desember tetap berstatus data uji berdasarkan kebijakan operasi
 - Penanda `DATA UJI – Desember 2026` ditampilkan pada keterangan/detail transaksi yang bersangkutan saja.
 - Tampilan utama Dashboard dipertahankan tanpa banner atau label tambahan.
 - Detail transaksi tetap perlu dapat dikenali saat pengguna membuka catatan transaksi; jangan mengubah nominal atau logika perhitungan hanya untuk menambahkan penanda.
+
+
+## Keputusan saldo awal dikonfirmasi — 8 Desember 2026
+
+Pengguna menyetujui saldo awal seluruh empat kantong dimulai dari **Rp0**:
+- Kas Iuran Warga: Rp0
+- Kas Iuran Warung: Rp0
+- Kas Operasional: Rp0
+- Kas Sosial: Rp0
+
+Tidak ada saldo awal yang diimpor atau diperkirakan. Saldo bertambah hanya dari transaksi sah yang tercatat setelah sistem kantong kas diaktifkan. Transaksi historis yang belum dipetakan tetap berstatus belum teralokasi sampai ada rekonsiliasi; tidak boleh otomatis dimasukkan ke salah satu kantong.
+
+## Tahap kerja berikutnya
+
+1. Selesaikan audit statis seluruh SQL draft: sintaks, urutan lock, validasi JSON, ACL, RLS, audit, dan kompatibilitas trigger.
+2. Siapkan skenario pengujian terisolasi untuk pembayaran tunggal/batch, pembayaran bersamaan, pengeluaran, transfer, pembatalan, saldo negatif, serta transaksi historis yang belum teralokasi.
+3. Implementasikan frontend hanya di branch `feature/kantong-kas`, tanpa mengubah schema/logic produksi.
+4. Jalankan build dan pemeriksaan kode, lalu uji preview mobile dan desktop.
+5. Ajukan rencana migration produksi terpisah untuk persetujuan eksplisit.
+
+Batasan: tidak menggunakan Supabase production sebagai lingkungan uji. Tidak membuat Supabase branch berbayar. Tidak mengubah main, merge, atau deploy tanpa persetujuan.
