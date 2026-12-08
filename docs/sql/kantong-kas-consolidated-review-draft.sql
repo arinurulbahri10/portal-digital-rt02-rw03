@@ -1,9 +1,10 @@
 -- DRAFT ONLY — CONSOLIDATED REVIEW ARTIFACT / NOT APPLY-READY
 -- DO NOT RUN IN PRODUCTION OR AGAINST THE LIVE SUPABASE PROJECT.
--- Consolidated in dependency order:
+-- Dependency order:
 -- 1. Schema foundation 2. Pocket RPCs/transfers 3. Payment sync
 -- 4. Deterministic batch invoice locking 5. Payment cancellation/audit
--- The batch lock-order section replaces two existing private overloads.
+-- Date policy: 2026-12-01 through 2026-12-31 is test data only.
+-- Operational financial records begin 2027-01-01.
 -- The artifact has not been executed in any PostgreSQL instance.
 -- Keep the old six-argument cash RPC until frontend cutover is verified
 -- and explicitly approved.
@@ -309,8 +310,8 @@ begin
   if p_nominal is null or p_nominal <= 0 then
     raise exception 'Nominal harus lebih dari nol.';
   end if;
-  if p_tanggal is null or p_tanggal < date '2027-01-01' then
-    raise exception 'Transaksi operasional RT dimulai 1 Januari 2027.';
+  if p_tanggal is null or p_tanggal < date '2026-12-01' then
+    raise exception 'Tanggal transaksi uji minimal 1 Desember 2026; transaksi operasional dimulai 1 Januari 2027.';
   end if;
   if p_jenis_transaksi not in ('pemasukan','pengeluaran','saldo_awal') then
     raise exception 'Jenis transaksi tidak valid.';
@@ -405,8 +406,8 @@ begin
   if p_nominal is null or p_nominal <= 0 then
     raise exception 'Nominal transfer harus lebih dari nol.';
   end if;
-  if p_tanggal is null or p_tanggal < date '2027-01-01' then
-    raise exception 'Tanggal transfer minimal 1 Januari 2027.';
+  if p_tanggal is null or p_tanggal < date '2026-12-01' then
+    raise exception 'Tanggal transfer uji minimal 1 Desember 2026; transfer operasional dimulai 1 Januari 2027.';
   end if;
   if nullif(trim(coalesce(p_keterangan,'')),'') is null then
     raise exception 'Keterangan transfer wajib diisi.';
@@ -857,8 +858,8 @@ BEGIN
     RAISE EXCEPTION 'Akses ditolak. Hanya petugas/admin terdaftar yang dapat mencatat pembayaran.';
   END IF;
 
-  IF p_tanggal_bayar IS NULL OR p_tanggal_bayar < DATE '2027-01-01' THEN
-    RAISE EXCEPTION 'Tanggal pembayaran minimal 1 Januari 2027.';
+  IF p_tanggal_bayar IS NULL OR p_tanggal_bayar < DATE '2026-12-01' THEN
+    RAISE EXCEPTION 'Tanggal pembayaran uji minimal 1 Desember 2026; pembayaran operasional dimulai 1 Januari 2027.';
   END IF;
 
   IF p_metode_pembayaran NOT IN ('tunai','transfer','qris') THEN
@@ -1325,13 +1326,12 @@ commit;
 -- [ ] Validate syntax, ownership, SECURITY DEFINER ACLs and search_path.
 -- [ ] Confirm audit_logs schema, RLS behavior, and audit rollback.
 -- [ ] Recheck duplicate source refs before applying unique indexes.
--- [ ] Confirm both batch payment overloads acquire all tagihan locks in
---      ascending ID order before processing JSON items.
--- [ ] Confirm payment trigger, manual expense, transfer and cancellation
---      acquire the same pocket row lock.
+-- [ ] Confirm both batch payment overloads lock tagihan by ascending ID.
+-- [ ] Confirm every payment/expense/transfer/cancellation locks the pocket.
 -- [ ] Test concurrent batch payments with reversed item order for deadlocks.
 -- [ ] Test payment-vs-expense, payment-vs-transfer and cancellation races.
--- [ ] Decide consistent UI/server date policy for Dec 2026 vs Jan 2027.
+-- [ ] Ensure Dec 2026 test data is visibly distinguished from operations.
+-- [ ] Ensure operational date begins 2027-01-01 in UI and server validations.
 -- [ ] Confirm reports, legacy NULL allocations, transfer and audit behavior.
 -- [ ] Complete frontend cutover and preview QA before retiring old RPC.
 -- [ ] Obtain explicit approval before production migration, merge or deploy.
