@@ -325,3 +325,26 @@ Status:
 - [ ] Lanjutkan integrasi frontend setelah keputusan tanggal dan uji SQL lulus.
 
 Belum ada SQL yang dijalankan pada Supabase. Tidak ada perubahan schema/data produksi, branch main, merge, atau deployment.
+
+
+## Keputusan batas tanggal dikonfirmasi — 8 Desember 2026
+
+Pengguna mengonfirmasi:
+- **1–31 Desember 2026 hanya untuk data uji coba.**
+- **Data operasional/keuangan yang benar-benar berlaku dimulai 1 Januari 2027.**
+
+Penyesuaian draft:
+- Validasi tanggal pada RPC transaksi kas manual dan transfer diselaraskan agar dapat menerima tanggal uji mulai 1 Desember 2026.
+- Validasi tanggal pada RPC pembayaran batch empat parameter diselaraskan ke 1 Desember 2026 agar pengujian Desember tidak ditolak server.
+- Jalur pembayaran satuan tetap menggunakan tanggal pembayaran saat ini dan harus diverifikasi terhadap constraint transaksi kas.
+- Konsolidasi SQL diperbarui dengan kebijakan tanggal ini.
+
+Catatan penting: Desember tetap berstatus data uji berdasarkan kebijakan operasional, bukan karena tanggal otomatis menjamin data tersebut tidak masuk laporan. Integrasi frontend dan laporan wajib memberi penanda/perlakuan khusus untuk transaksi bertanggal Desember 2026 agar tidak tercampur dengan laporan operasional mulai Januari 2027. Tidak boleh menghapus data uji secara otomatis tanpa persetujuan.
+
+### Status keputusan tanggal
+- [x] Batas tanggal disepakati.
+- [x] Draft validasi RPC diperbarui.
+- [ ] Implementasikan penanda/penyaringan data uji pada frontend dan laporan.
+- [ ] Uji SQL pada database disposable.
+- [ ] Uji alur pembayaran satuan/batch, transfer, pengeluaran, dan pembatalan.
+- [ ] QA preview dan persetujuan sebelum migration produksi.
