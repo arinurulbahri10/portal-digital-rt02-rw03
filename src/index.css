@@ -12481,11 +12481,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Mobile sticky header — keep the approved blue identity visible while scrolling */
+/* Mobile header follows normal document flow and scrolls away with page content */
 @media screen and (max-width: 600px) {
   .topbar {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 50 !important;
+    position: relative !important;
+    top: auto !important;
+    z-index: auto !important;
   }
 }
