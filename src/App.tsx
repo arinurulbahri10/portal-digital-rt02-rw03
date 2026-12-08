@@ -20,6 +20,19 @@ import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
+const normalizeFamilyDuplicateValue = (value: unknown) =>
+  String(value ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
+
+function isLikelyDuplicateFamily(candidate: { nama_kepala_keluarga?: unknown; blok?: unknown; no_rumah?: unknown }, existing: { nama_kepala_keluarga?: unknown; blok?: unknown; no_rumah?: unknown }) {
+  const name = normalizeFamilyDuplicateValue(candidate.nama_kepala_keluarga);
+  const block = normalizeFamilyDuplicateValue(candidate.blok);
+  const house = normalizeFamilyDuplicateValue(candidate.no_rumah);
+  return Boolean(name && block &&
+    name === normalizeFamilyDuplicateValue(existing.nama_kepala_keluarga) &&
+    block === normalizeFamilyDuplicateValue(existing.blok) &&
+    house === normalizeFamilyDuplicateValue(existing.no_rumah));
+}
+
 
 
 function App() {
@@ -103,6 +116,7 @@ function App() {
   const [editingFamilyId,setEditingFamilyId]=useState<string|null>(null);
   const [importRows, setImportRows] = useState<ImportRow[]>([]);
   const [importErrors, setImportErrors] = useState<string[]>([]);
+  const [importDuplicateRows, setImportDuplicateRows] = useState<string[]>([]);
   const [importFileName, setImportFileName] = useState("");
   const [importing, setImporting] = useState(false);
   const [paymentForm, setPaymentForm] = useState({ billId:"", amount:"", method:"tunai", date:"2027-01-01", note:"" });
@@ -594,13 +608,72 @@ function App() {
     requestConfirmation({title:"Hapus Data Keluarga?",message:"Data keluarga atas nama "+name+" akan dihapus. Penghapusan tidak dapat dilakukan jika data sudah terkait tagihan atau transaksi.",confirmLabel:"Ya, Hapus Data",tone:"danger",onConfirm:async()=>{const {error}=await db.rpc("hapus_keluarga",{p_id:id});if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();}});
   }
   async function addFamily(e: FormEvent) {
-    e.preventDefault(); if (!supabase) return;
-    const namaKepalaKeluarga=familyForm.nama_kepala_keluarga.trim();
-    if(!namaKepalaKeluarga){setNotice({type:"error",text:"Nama Kepala Keluarga wajib diisi."});return;}
-    const payload={nama_kepala_keluarga:namaKepalaKeluarga,blok:familyForm.blok||null,no_rumah:familyForm.no_rumah||null,no_hp:familyForm.no_hp||null,jenis_hunian:familyForm.jenis_hunian,jumlah_anggota:Number(familyForm.jumlah_anggota),catatan:familyForm.catatan||null};
-    const result=editingFamilyId?await supabase.from("keluarga").update(payload).eq("id",editingFamilyId):await supabase.from("keluarga").insert(payload);
-    if (result.error) setNotice({type:"error",text:result.error.message});
-    else { setNotice({type:"success",text:editingFamilyId?"Data keluarga berhasil diperbarui.":"Data keluarga berhasil ditambahkan."}); setShowFamilyForm(false);setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});loadData(); }
+    e.preventDefault();
+    if (!supabase) return;
+    const namaKepalaKeluarga = familyForm.nama_kepala_keluarga.trim();
+    if (!namaKepalaKeluarga) {
+      setNotice({type:"error",text:"Nama Kepala Keluarga wajib diisi."});
+      return;
+    }
+    const nomorRumah = familyForm.no_rumah.trim();
+    if (nomorRumah && (!/^[0-9]+$/.test(nomorRumah) || /^0/.test(nomorRumah))) {
+      setNotice({type:"error",text:"Nomor Rumah harus berupa angka dan tidak boleh diawali angka 0. Contoh: 5, 10, atau 25."});
+      return;
+    }
+    const payload = {
+      nama_kepala_keluarga: namaKepalaKeluarga,
+      blok: familyForm.blok.trim() || null,
+      no_rumah: nomorRumah || null,
+      no_hp: familyForm.no_hp.trim() || null,
+      jenis_hunian: familyForm.jenis_hunian,
+      jumlah_anggota: Number(familyForm.jumlah_anggota),
+      catatan: familyForm.catatan.trim() || null
+    };
+    // Ambil data terbaru agar pemeriksaan tidak bergantung pada daftar keluarga yang mungkin belum tersinkron.
+    const {data:latestFamilies,error:familyCheckError}=await supabase
+      .from("keluarga")
+      .select("id,nama_kepala_keluarga,blok,no_rumah");
+    if (familyCheckError) {
+      setNotice({type:"error",text:"Tidak dapat memeriksa kemungkinan data ganda. Silakan coba lagi: "+familyCheckError.message});
+      return;
+    }
+    const possibleDuplicate = (latestFamilies || []).find(family =>
+      family.id !== editingFamilyId && isLikelyDuplicateFamily(payload, family)
+    );
+    const saveFamily = async () => {
+      if (!supabase) {
+        setNotice({type:"error",text:"Koneksi database belum tersedia. Periksa konfigurasi dan koneksi, lalu coba kembali."});
+        return;
+      }
+      const result = editingFamilyId
+        ? await supabase.from("keluarga").update(payload).eq("id", editingFamilyId)
+        : await supabase.from("keluarga").insert(payload);
+      if (result.error) {
+        setNotice({type:"error",text:"Data keluarga gagal disimpan: "+result.error.message});
+        return;
+      }
+      setNotice({type:"success",text:editingFamilyId?"Data keluarga berhasil diperbarui.":"Data keluarga berhasil ditambahkan."});
+      setShowFamilyForm(false);
+      setEditingFamilyId(null);
+      setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});
+      loadData();
+    };
+    if (possibleDuplicate) {
+      requestConfirmation({
+        title:"Periksa Kemungkinan Data Keluarga Ganda",
+        message:"Nama kepala keluarga, blok, dan nomor rumah cocok dengan data yang sudah terdaftar.",
+        details:[
+          "Data terdaftar: "+possibleDuplicate.nama_kepala_keluarga+" · Blok "+(possibleDuplicate.blok||"—")+" · Rumah "+(possibleDuplicate.no_rumah||"—"),
+          "Periksa apakah ini keluarga yang sama sebelum menyimpan.",
+          "Jika memang keluarga berbeda yang tinggal di alamat tersebut, Anda dapat melanjutkan."
+        ],
+        confirmLabel:"Tetap Simpan",
+        tone:"warning",
+        onConfirm:saveFamily
+      });
+      return;
+    }
+    await saveFamily();
   }
   const familyExcelHeaders = FAMILY_EXCEL_HEADERS;
   async function downloadFamilyTemplate() {
@@ -631,7 +704,7 @@ function App() {
     const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="template-data-keluarga-rt-02-rw-03.xlsx";a.click();URL.revokeObjectURL(url);
   }
   async function previewFamilyExcel(file:File) {
-    setImportFileName(file.name);setImportRows([]);setImportErrors([]);
+    setImportFileName(file.name);setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);
     const reject=(message:string)=>{setImportErrors([message]);};
     if(!file.name.toLowerCase().endsWith(".xlsx")){reject("Gunakan file Excel .xlsx.");return;}
     if(file.size===0){reject("File Excel kosong.");return;}
@@ -657,7 +730,7 @@ function App() {
       });
       if(invalidHeader){reject("Header tidak sesuai templat resmi atau terdapat nama kolom ganda.");return;}
       if(!headers.has("nama_kepala_keluarga")){reject("Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu.");return;}
-      const errors:string[]=[];const rows:ImportRow[]=[];
+      const errors:string[]=[];const rows:ImportRow[]=[];const rowNumbers:number[]=[];
       let inspectedCells=0;
       let tooManyRows=false;
       let unsafeContent=false;
@@ -692,24 +765,67 @@ function App() {
         if(!["aktif","tidak_aktif"].includes(status))errors.push("Baris "+n+": status_hunian harus aktif atau tidak_aktif.");
         if(!Number.isInteger(count)||count<1)errors.push("Baris "+n+": jumlah_anggota harus angka minimal 1.");
         rows.push({kode_kk:null,nama_kepala_keluarga:name,blok:str(val("blok"))||null,no_rumah:str(val("no_rumah"))||null,no_hp:str(val("no_hp"))||null,jenis_hunian:tenure==="kontrak"?"kontrak":"tetap",jumlah_anggota:Number.isInteger(count)&&count>0?count:1,status_hunian:status==="tidak_aktif"?"tidak_aktif":"aktif",catatan:str(val("catatan"))||null});
+        rowNumbers.push(n);
       }
       if(rows.length>500)errors.push("Maksimal 500 keluarga per proses impor.");
-      setImportRows(rows);setImportErrors(errors);
-      if(!rows.length&&!errors.length)setImportErrors(["Tidak ada baris data untuk diimpor."]);
+      const acceptedRows: ImportRow[] = [];
+      const duplicateMessages: string[] = [];
+      rows.forEach((candidate, index) => {
+        const existingFamily = families.find(family => isLikelyDuplicateFamily(candidate, family));
+        const earlierRow = acceptedRows.find(previous => isLikelyDuplicateFamily(candidate, previous));
+        if (existingFamily || earlierRow) {
+          const excelRow = rowNumbers[index] ?? index + 2;
+          const matchedLabel = existingFamily
+            ? "sudah ada di portal"
+            : "berulang di dalam file Excel";
+          duplicateMessages.push(
+            "Baris "+excelRow+": "+candidate.nama_kepala_keluarga+" · Blok "+(candidate.blok||"—")+" · Rumah "+(candidate.no_rumah||"—")+" ("+matchedLabel+"), dilewati."
+          );
+          return;
+        }
+        acceptedRows.push(candidate);
+      });
+      setImportRows(acceptedRows);
+      setImportErrors(errors);
+      setImportDuplicateRows(duplicateMessages);
+      if(!acceptedRows.length&&!errors.length&&!duplicateMessages.length)setImportErrors(["Tidak ada baris data untuk diimpor."]);
     } catch(e:any){reject("File Excel tidak dapat dibaca: "+(e?.message||"format tidak valid"));}
   }
   async function importFamilyRows() {
     if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length||importing)return;
-    const db=supabase, rowsToImport=[...importRows];
-    requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+rowsToImport.length+" data keluarga dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Data akan diproses bertahap; jika terjadi kegagalan, sebagian kelompok sebelumnya mungkin sudah tersimpan.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
+    const db=supabase;
+    requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+importRows.length+" data keluarga yang lolos pemeriksaan dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Data akan diproses bertahap; jika terjadi kegagalan, sebagian kelompok sebelumnya mungkin sudah tersimpan.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
       setImporting(true);
+      const {data:currentFamilies,error:familyCheckError}=await db.from("keluarga").select("nama_kepala_keluarga,blok,no_rumah");
+      if(familyCheckError){
+        setNotice({type:"error",text:"Tidak dapat memeriksa data keluarga terbaru sebelum impor: "+familyCheckError.message});
+        setImporting(false);
+        return;
+      }
+      const rowsToImport: ImportRow[] = [];
+      let newlyDetectedDuplicates = 0;
+      for (const candidate of importRows) {
+        const existsInDatabase = (currentFamilies||[]).some((family:any)=>isLikelyDuplicateFamily(candidate,family));
+        const existsInBatch = rowsToImport.some(previous=>isLikelyDuplicateFamily(candidate,previous));
+        if (existsInDatabase || existsInBatch) {
+          newlyDetectedDuplicates++;
+          continue;
+        }
+        rowsToImport.push(candidate);
+      }
+      if (!rowsToImport.length) {
+        setNotice({type:"warning",text:"Tidak ada data baru untuk diimpor. "+newlyDetectedDuplicates+" baris terdeteksi sebagai kemungkinan duplikat dan dilewati."});
+        setImporting(false);
+        await loadData();
+        return;
+      }
       for(let i=0;i<rowsToImport.length;i+=100){
         const rows=rowsToImport.slice(i,i+100).map(({kode_kk,...row})=>row);
         const {error}=await db.from("keluarga").insert(rows);
-        if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Periksa kemungkinan sebagian kelompok sebelumnya sudah tersimpan."});setImporting(false);return;}
+        if(error){setNotice({type:"error",text:"Impor berhenti pada kelompok data "+(Math.floor(i/100)+1)+": "+error.message+". Data yang sudah berhasil disimpan akan diperiksa ulang pada percobaan berikutnya."});setImporting(false);await loadData();return;}
       }
-      setNotice({type:"success",text:rowsToImport.length+" data keluarga berhasil diimpor. Kode KK dibuat otomatis oleh sistem."});
-      setImportRows([]);setImportErrors([]);setImportFileName("");setImporting(false);loadData();
+      setNotice({type:"success",text:rowsToImport.length+" data keluarga berhasil diimpor. "+(newlyDetectedDuplicates?newlyDetectedDuplicates+" baris duplikat dilewati. ":"")+"Kode KK dibuat otomatis oleh sistem."});
+      setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);setImportFileName("");setImporting(false);loadData();
     }});
   }
 
@@ -1069,8 +1185,8 @@ function App() {
             {cash.slice(0,6).length===0?<div className="empty-state"><Activity size={25}/><b>Belum ada transaksi</b><span>Transaksi kas akan tampil di sini.</span></div>:<div className="desktop-activity-list">{cash.slice(0,6).map(x=>{const isIncome=x.jenis_transaksi==="pemasukan";return <div className="desktop-activity-item" key={x.id}><span className={"desktop-activity-icon "+(isIncome?"is-income":"is-expense")}>{isIncome?<ArrowDownLeft size={16}/>:<ArrowUpRight size={16}/>}</span><div className="desktop-activity-description"><b>{x.keterangan|| (isIncome?"Pemasukan":"Pengeluaran")}</b><span>{dateID(x.tanggal_transaksi)} <i>·</i> {isIncome?"Pemasukan":"Pengeluaran"}</span></div><strong className={isIncome?"amount-income":"amount-expense"}>{isIncome?"+":"−"}{money(x.nominal)}</strong></div>})}</div>}</article>
             <article className="panel"><div className="panel-heading"><div><h3>Akses Cepat</h3><p>Operasional pengurus</p></div></div><div className="quick-links">{[["Data Keluarga","Data Keluarga"],["Pembayaran","Pembayaran"],["Buat Tagihan","Iuran & Tagihan"],["Lihat Laporan","Laporan"]].map(([label,target])=><button key={label} onClick={()=>setActive(target)}><span>{label}</span><span>↗</span></button>)}</div></article></section></div></>}
 
-        {active==="Data Keluarga"&&<section className="panel"><div className="panel-heading family-page-heading"><div className="family-heading-copy"><div className="family-heading-icon"><UsersRound size={25}/></div><div><h3>Data Keluarga</h3><p>Kelola data keluarga RT</p></div></div><div className="toolbar family-toolbar"><div className="search-box"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari nama kepala keluarga"/></div><div className="family-filter-row"><div className="family-filter-tabs"><button type="button" className={familyFilter==="semua"?"active":""} onClick={()=>setFamilyFilter("semua")}><LayoutDashboard size={14}/> Semua</button><button type="button" className={familyFilter==="aktif"?"active":""} onClick={()=>setFamilyFilter("aktif")}><CheckCircle2 size={14}/> Aktif</button>{role==="super_admin"&&<button type="button" className={familyFilter==="pengecualian"?"active":""} onClick={()=>setFamilyFilter("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}</div><button type="button" className={`family-filter-toggle ${familyAdvancedOpen?"active":""}`} aria-label="Filter lanjutan" onClick={()=>setFamilyAdvancedOpen(v=>!v)}><Filter size={18}/></button></div>{familyAdvancedOpen&&<div className="family-advanced-filter"><label>Jenis hunian<select value={familyHousingFilter} onChange={e=>setFamilyHousingFilter(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label></div>}{role==="super_admin"&&<div className="family-admin-tools"><button className="secondary-button" onClick={downloadFamilyTemplate}>Template Excel</button><label className="secondary-button upload-button">Impor Excel<input type="file" accept=".xlsx" hidden onChange={e=>{const file=e.target.files?.[0];if(file)previewFamilyExcel(file);e.currentTarget.value="";}}/></label><button className="secondary-button" onClick={exportFamilyCSV}>Ekspor CSV</button></div>}{role==="super_admin"&&<button className="primary-small family-add-button" onClick={()=>{setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});setShowFamilyForm(!showFamilyForm);}}><Plus size={18}/> Tambah Keluarga</button>}</div></div>         {role==="super_admin"&&importFileName&&<section className="import-preview"><div className="panel-heading"><div><h3>Pratinjau Impor Excel</h3><p>{importFileName} · {importRows.length} baris terbaca</p></div><button type="button" className="text-button" onClick={()=>{setImportRows([]);setImportErrors([]);setImportFileName("");}}>Tutup</button></div>{importErrors.length>0&&<ul className="import-errors">{importErrors.map((x,i)=><li key={i}>{x}</li>)}</ul>}{importRows.length>0&&<><div className="import-summary">{importRows.length} keluarga siap diimpor. Data lama tidak akan ditimpa.</div>{renderTable(["Kode KK","Kepala Keluarga","Blok","Rumah","Anggota","Status"],importRows.slice(0,8).map((x,i)=><tr key={i}><td>{x.kode_kk||"—"}</td><td>{x.nama_kepala_keluarga}</td><td>{x.blok||"—"}</td><td>{x.no_rumah||"—"}</td><td>{x.jumlah_anggota}</td><td>{x.status_hunian}</td></tr>))}{importRows.length>8&&<p className="muted small">Menampilkan 8 baris pertama dari {importRows.length} data.</p>}<button type="button" className="primary-small" disabled={importing||importErrors.length>0} onClick={importFamilyRows}>{importing?"Mengimpor…":"Impor "+importRows.length+" Keluarga"}</button></>}</section>}
-          {showFamilyForm&&<form className="data-form family-form" onSubmit={addFamily} aria-label={editingFamilyId?"Edit data keluarga":"Tambah data keluarga"}><div className="family-form-heading wide"><span className="family-form-eyebrow">{editingFamilyId?"PEMBARUAN DATA":"DATA KELUARGA BARU"}</span><h3>{editingFamilyId?"Edit Data Keluarga":"Tambah Data Keluarga"}</h3><p>Lengkapi informasi keluarga pada kolom berikut.</p></div><label className="wide"><span>Nama Kepala Keluarga <i className="required-indicator">*</i></span><input required autoComplete="name" value={familyForm.nama_kepala_keluarga} onChange={e=>setFamilyForm({...familyForm,nama_kepala_keluarga:e.target.value})}/></label><label>Blok<input value={familyForm.blok} onChange={e=>setFamilyForm({...familyForm,blok:e.target.value})}/></label><label>No. Rumah<input value={familyForm.no_rumah} onChange={e=>setFamilyForm({...familyForm,no_rumah:e.target.value})}/></label><label className="wide">Nomor HP<input type="tel" inputMode="tel" autoComplete="tel" value={familyForm.no_hp} onChange={e=>setFamilyForm({...familyForm,no_hp:e.target.value})}/></label><label>Jenis Hunian<select value={familyForm.jenis_hunian} onChange={e=>setFamilyForm({...familyForm,jenis_hunian:e.target.value})}><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label><label>Jumlah Anggota<input type="number" inputMode="numeric" min="1" step="1" value={familyForm.jumlah_anggota} onChange={e=>setFamilyForm({...familyForm,jumlah_anggota:e.target.value})}/></label><label className="wide">Catatan<input value={familyForm.catatan} onChange={e=>setFamilyForm({...familyForm,catatan:e.target.value})}/></label><div className="form-actions wide"><button type="submit" className="primary-small">{editingFamilyId?"Simpan Perubahan":"Simpan Keluarga"}</button><button type="button" className="secondary-button" onClick={()=>{setShowFamilyForm(false);setEditingFamilyId(null);}}>Batal</button></div></form>}
+        {active==="Data Keluarga"&&<section className="panel"><div className="panel-heading family-page-heading"><div className="family-heading-copy"><div className="family-heading-icon"><UsersRound size={25}/></div><div><h3>Data Keluarga</h3><p>Kelola data keluarga RT</p></div></div><div className="toolbar family-toolbar"><div className="search-box"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari nama kepala keluarga"/></div><div className="family-filter-row"><div className="family-filter-tabs"><button type="button" className={familyFilter==="semua"?"active":""} onClick={()=>setFamilyFilter("semua")}><LayoutDashboard size={14}/> Semua</button><button type="button" className={familyFilter==="aktif"?"active":""} onClick={()=>setFamilyFilter("aktif")}><CheckCircle2 size={14}/> Aktif</button>{role==="super_admin"&&<button type="button" className={familyFilter==="pengecualian"?"active":""} onClick={()=>setFamilyFilter("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}</div><button type="button" className={`family-filter-toggle ${familyAdvancedOpen?"active":""}`} aria-label="Filter lanjutan" onClick={()=>setFamilyAdvancedOpen(v=>!v)}><Filter size={18}/></button></div>{familyAdvancedOpen&&<div className="family-advanced-filter"><label>Jenis hunian<select value={familyHousingFilter} onChange={e=>setFamilyHousingFilter(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label></div>}{role==="super_admin"&&<div className="family-admin-tools"><button className="secondary-button" onClick={downloadFamilyTemplate}>Template Excel</button><label className="secondary-button upload-button">Impor Excel<input type="file" accept=".xlsx" hidden onChange={e=>{const file=e.target.files?.[0];if(file)previewFamilyExcel(file);e.currentTarget.value="";}}/></label><button className="secondary-button" onClick={exportFamilyCSV}>Ekspor CSV</button></div>}{role==="super_admin"&&<button className="primary-small family-add-button" onClick={()=>{setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});setShowFamilyForm(!showFamilyForm);}}><Plus size={18}/> Tambah Keluarga</button>}</div></div>         {role==="super_admin"&&importFileName&&<section className="import-preview"><div className="panel-heading"><div><h3>Pratinjau Impor Excel</h3><p>{importFileName} · {importRows.length} data lolos pemeriksaan</p></div><button type="button" className="text-button" onClick={()=>{setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);setImportFileName("");}}>Tutup</button></div>{importErrors.length>0&&<ul className="import-errors">{importErrors.map((x,i)=><li key={i}>{x}</li>)}</ul>}{importDuplicateRows.length>0&&<div className="import-errors"><b>{importDuplicateRows.length} baris diduga duplikat dan akan dilewati:</b><ul>{importDuplicateRows.map((x,i)=><li key={i}>{x}</li>)}</ul></div>}{importRows.length>0&&<><div className="import-summary">{importRows.length} keluarga siap diimpor. {importDuplicateRows.length>0?importDuplicateRows.length+" baris duplikat dilewati. ":""}Data lama tidak akan ditimpa.</div>{renderTable(["Kode KK","Kepala Keluarga","Blok","Rumah","Anggota","Status"],importRows.slice(0,8).map((x,i)=><tr key={i}><td>{x.kode_kk||"—"}</td><td>{x.nama_kepala_keluarga}</td><td>{x.blok||"—"}</td><td>{x.no_rumah||"—"}</td><td>{x.jumlah_anggota}</td><td>{x.status_hunian}</td></tr>))}{importRows.length>8&&<p className="muted small">Menampilkan 8 baris pertama dari {importRows.length} data.</p>}<button type="button" className="primary-small" disabled={importing||importErrors.length>0} onClick={importFamilyRows}>{importing?"Mengimpor…":"Impor "+importRows.length+" Keluarga"}</button></>}</section>}
+          {showFamilyForm&&<form className="data-form family-form" onSubmit={addFamily} aria-label={editingFamilyId?"Edit data keluarga":"Tambah data keluarga"}><div className="family-form-heading wide"><span className="family-form-eyebrow">{editingFamilyId?"PEMBARUAN DATA":"DATA KELUARGA BARU"}</span><h3>{editingFamilyId?"Edit Data Keluarga":"Tambah Data Keluarga"}</h3><p>Lengkapi informasi keluarga pada kolom berikut.</p></div><label className="wide"><span>Nama Kepala Keluarga <i className="required-indicator">*</i></span><input required autoComplete="name" value={familyForm.nama_kepala_keluarga} onChange={e=>setFamilyForm({...familyForm,nama_kepala_keluarga:e.target.value})}/></label><label>Blok<input value={familyForm.blok} onChange={e=>setFamilyForm({...familyForm,blok:e.target.value})}/></label><label>No. Rumah<input type="text" inputMode="numeric" pattern="[1-9][0-9]*" value={familyForm.no_rumah} onChange={e=>setFamilyForm({...familyForm,no_rumah:e.target.value.replace(/[^0-9]/g,"")})} aria-describedby="family-house-number-help"/><small id="family-house-number-help" className="muted">Gunakan angka tanpa nol di depan, misalnya 5 atau 10.</small></label><label className="wide">Nomor HP<input type="tel" inputMode="tel" autoComplete="tel" value={familyForm.no_hp} onChange={e=>setFamilyForm({...familyForm,no_hp:e.target.value})}/></label><label>Jenis Hunian<select value={familyForm.jenis_hunian} onChange={e=>setFamilyForm({...familyForm,jenis_hunian:e.target.value})}><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label><label>Jumlah Anggota<input type="number" inputMode="numeric" min="1" step="1" value={familyForm.jumlah_anggota} onChange={e=>setFamilyForm({...familyForm,jumlah_anggota:e.target.value})}/></label><label className="wide">Catatan<input value={familyForm.catatan} onChange={e=>setFamilyForm({...familyForm,catatan:e.target.value})}/></label><div className="form-actions wide"><button type="submit" className="primary-small">{editingFamilyId?"Simpan Perubahan":"Simpan Keluarga"}</button><button type="button" className="secondary-button" onClick={()=>{setShowFamilyForm(false);setEditingFamilyId(null);}}>Batal</button></div></form>}
           {selectedFamily&&<div className="family-detail-overlay" onClick={()=>setSelectedFamilyId(null)}><section className="family-detail-panel" onClick={e=>e.stopPropagation()}><div className="panel-heading"><div><span className="family-code">{selectedFamily.kode_kk}</span><h3>{selectedFamily.nama_kepala_keluarga}</h3><p>Detail administrasi keluarga</p></div><button className="icon-button" onClick={()=>setSelectedFamilyId(null)} aria-label="Tutup detail"><X size={19}/></button></div><div className="family-detail-grid"><div><small>Blok / Rumah</small><b>{[selectedFamily.blok,selectedFamily.no_rumah].filter(Boolean).join(" / ")||"—"}</b></div><div><small>Nomor HP</small><b>{selectedFamily.no_hp||"—"}</b></div><div><small>Jumlah Anggota</small><b>{selectedFamily.jumlah_anggota} orang</b></div><div><small>Jenis Hunian</small><b>{selectedFamily.jenis_hunian==="kontrak"?"Kontrak":"Tetap"}</b></div><div><small>Status Hunian</small><b>{selectedFamily.status_hunian==="aktif"?"Aktif":"Tidak aktif"}</b></div><div><small>Catatan</small><b>{selectedFamily.catatan||"—"}</b></div></div><div className="family-detail-finance"><div><small>Total Tagihan</small><b>{money(selectedFamilyBilled)}</b></div><div><small>Total Dibayar</small><b>{money(selectedFamilyPaid)}</b></div><div><small>Sisa Kewajiban</small><b>{money(selectedFamilyRemaining)}</b></div></div><div className="family-detail-history"><h4>Riwayat Tagihan</h4>{selectedFamilyBills.length===0?<p className="muted small">Belum ada tagihan untuk keluarga ini.</p>:selectedFamilyBills.slice(0,8).map(b=><div className="family-detail-row" key={b.id}><div><b>{periodName(b.periode_iuran_id)}</b><small>Jatuh tempo {dateID(b.tanggal_jatuh_tempo)}</small></div><div><b>{money(b.nominal_tagihan)}</b><small>Sisa {money(remainingForBill(b))}</small></div><span className="status-pill">{remainingForBill(b)===0?"Lunas":(paidByBill[b.id]||0)>0?"Sebagian":"Belum bayar"}</span></div>)}</div><div className="family-detail-history"><h4>Pembayaran Terakhir</h4>{selectedFamilyPayments.length===0?<p className="muted small">Belum ada pembayaran tercatat.</p>:selectedFamilyPayments.slice(0,5).map(p=><div className="family-detail-row" key={p.id}><div><b>{dateID(p.tanggal_bayar)}</b><small>{p.metode_pembayaran}</small></div><div><b>{money(p.nominal_bayar)}</b><small>{p.nomor_bukti||"Tanpa nomor bukti"}</small></div></div>)}</div></section></div>}<div className="family-table-desktop">{filteredFamilies.length===0?<div className="empty-state family-empty-state"><span className="family-empty-icon"><UsersRound size={30}/></span><b>{families.length===0?"Belum Ada Data Keluarga":"Data Keluarga Tidak Ditemukan"}</b><span>{families.length===0?"Data keluarga RT 02/RW 03 belum tersedia. Mulai dengan menambahkan data kepala keluarga.":"Tidak ada keluarga yang cocok dengan pencarian atau filter saat ini."}</span>{families.length===0&&role==="super_admin"?<button type="button" className="primary-small" onClick={()=>{setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});setShowFamilyForm(true);}}><Plus size={16}/> Tambah Keluarga</button>:families.length>0?<button type="button" className="secondary-button" onClick={()=>{setSearch("");setFamilyFilter("semua");setFamilyHousingFilter("semua");}}>Reset Pencarian & Filter</button>:null}</div>:renderTable(role==="super_admin"?["Kode KK","Kepala Keluarga","Blok / Rumah","Anggota","Hunian","Status","Aksi"]:["Kode KK","Kepala Keluarga","Blok / Rumah","Anggota","Hunian","Status"],filteredFamilies.map(x=><tr key={x.id}><td><b>{x.kode_kk}</b></td><td><button className="family-detail-link" onClick={()=>setSelectedFamilyId(x.id_kk)}>{x.nama_kepala_keluarga}</button></td><td>{[x.blok,x.no_rumah].filter(Boolean).join(" / ")||"—"}</td><td>{x.jumlah_anggota}</td><td>{x.jenis_hunian==="kontrak"?"Kontrak":"Tetap"}</td><td><span className="status-pill">{x.status_hunian}</span></td>{role==="super_admin"&&<td><button className="text-button" onClick={()=>startEditFamily(x)}>Edit</button><button className="text-button danger-text" onClick={()=>deleteFamily(x.id,x.nama_kepala_keluarga)}>Hapus</button></td>}</tr>))}</div><div className="family-mobile-summary"><div><Users size={19}/><span>Total Keluarga</span><b>{families.length} KK</b></div><div><CheckCircle2 size={19}/><span>KK Aktif</span><b>{activeFamilyCount} KK</b></div>{role==="super_admin"&&<div><UsersRound size={19}/><span>Pengecualian</span><b>{exceptionFamilyCount} KK</b></div>}</div><div className="family-cards-mobile">{filteredFamilies.length===0?<div className="empty-state family-empty-state"><span className="family-empty-icon"><UsersRound size={30}/></span><b>{families.length===0?"Belum Ada Data Keluarga":"Data Keluarga Tidak Ditemukan"}</b><span>{families.length===0?"Data keluarga RT 02/RW 03 belum tersedia. Mulai dengan menambahkan data kepala keluarga.":"Coba ubah kata kunci pencarian atau filter yang digunakan."}</span>{families.length===0&&role==="super_admin"?<button type="button" className="primary-small" onClick={()=>{setEditingFamilyId(null);setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});setShowFamilyForm(true);}}><Plus size={16}/> Tambah Keluarga</button>:families.length>0?<button type="button" className="secondary-button" onClick={()=>{setSearch("");setFamilyFilter("semua");setFamilyHousingFilter("semua");}}>Reset Pencarian & Filter</button>:null}</div>:filteredFamilies.map(x=><article className="family-card" key={x.id}><div className="family-card-main"><span className="family-home-icon"><Home size={25}/></span><div className="family-card-identity"><h4>{x.nama_kepala_keluarga}</h4></div><span className={`status-pill ${activeExceptionIds.has(x.id_kk)?"family-status-exception":x.status_hunian==="aktif"?"family-status-active status-active":"family-status-inactive"}` }>{activeExceptionIds.has(x.id_kk)?"Pengecualian":x.status_hunian==="aktif"?"Aktif":"Tidak aktif"}</span><button type="button" className="family-open-detail" aria-label={`Detail ${x.nama_kepala_keluarga}`} onClick={()=>setSelectedFamilyId(x.id_kk)}><ChevronRight size={21}/></button><button type="button" className={`family-actions-toggle ${expandedFamilyActions===String(x.id_kk)?"active":""}`} aria-label={`Tampilkan tindakan ${x.nama_kepala_keluarga}`} aria-expanded={expandedFamilyActions===String(x.id_kk)} onClick={()=>setExpandedFamilyActions(current=>current===String(x.id_kk)?null:String(x.id_kk))}><ChevronDown size={17}/></button></div><div className="family-card-details">{(x.blok||x.no_rumah)&&<div title="Blok / No. Rumah"><Home size={14}/><b>{[x.blok?`Blok ${x.blok}`:"",x.no_rumah?`No. ${x.no_rumah}`:""].filter(Boolean).join(" / ")}</b></div>}<div title="Jumlah Anggota"><Users size={14}/><b>{x.jumlah_anggota} orang</b></div><div title="Jenis Hunian"><Building2 size={14}/><b>{x.jenis_hunian==="kontrak"?"Kontrak":"Tetap"}</b></div></div><div className={`family-card-actions ${expandedFamilyActions===String(x.id_kk)?"is-expanded":""}`}><button className="text-button" onClick={()=>setSelectedFamilyId(x.id_kk)}><Eye size={15}/>Detail</button>{role==="super_admin"&&<><button className="text-button" onClick={()=>startEditFamily(x)}><Pencil size={14}/>Edit</button><button className="text-button danger-text" onClick={()=>deleteFamily(x.id,x.nama_kepala_keluarga)}><Trash2 size={14}/>Hapus</button></>}</div></article>)}</div></section>}
 
         {active==="Iuran & Tagihan"&&<><header className="billing-page-heading page-standard-heading"><div className="billing-page-heading-icon"><ReceiptText size={22}/></div><div className="billing-page-heading-copy"><h2>Iuran &amp; Tagihan</h2><p>Kelola tagihan iuran warga</p></div></header><nav className="billing-mobile-tabs" aria-label="Navigasi iuran">

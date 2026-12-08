@@ -1,0 +1,96 @@
+name: Publish family duplicate guard preview on GitHub Pages
+
+on:
+  push:
+    branches: ["feature/pwa-family-duplicate-guard"]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout duplicate guard branch
+        uses: actions/checkout@v4
+
+      - name: Checkout current production source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-source
+
+      - name: Checkout current PWA preview source
+        uses: actions/checkout@v4
+        with:
+          ref: feature/pwa-portal-rt
+          path: pwa-source
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build current production site
+        working-directory: main-source
+        run: |
+          npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Build current PWA preview
+        working-directory: pwa-source
+        run: |
+          npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm run build
+        env:
+          VITE_BASE_PATH: /portal-digital-rt02-rw03/pwa-preview/
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Build family duplicate guard preview
+        run: |
+          npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm run build
+        env:
+          VITE_BASE_PATH: /portal-digital-rt02-rw03/pwa-family-duplicate-preview/
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Assemble production and preview sites
+        run: |
+          mkdir -p publish/pwa-preview publish/pwa-family-duplicate-preview
+          cp -a main-source/dist/. publish/
+          cp -a pwa-source/dist/. publish/pwa-preview/
+          cp -a dist/. publish/pwa-family-duplicate-preview/
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          token: ${{ github.token }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./publish
+          name: github-pages
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
