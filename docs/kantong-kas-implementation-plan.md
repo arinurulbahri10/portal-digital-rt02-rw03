@@ -271,3 +271,24 @@ Dengan demikian:
 ### Catatan review teknis
 
 Helper kalkulasi saldo kantong pada RPC draft diubah dari `STABLE` menjadi `VOLATILE`, agar pembacaan saldo untuk rangkaian operasi tulis tidak menggunakan karakteristik snapshot fungsi yang lebih ketat. Seluruh pemanggil tetap wajib mengunci baris kantong terlebih dahulu.
+
+
+## Konsolidasi rancangan SQL — 8 Desember 2026
+
+File review gabungan dibuat: `docs/sql/kantong-kas-consolidated-review-draft.sql`.
+
+File tersebut menyusun empat draft dalam urutan dependensi: schema foundation, RPC transaksi/transfer, sinkronisasi pembayaran, lalu pembatalan/audit. File gabungan diberi label **NOT APPLY-READY** dan berisi checklist review sebelum migration dapat dipertimbangkan.
+
+### Pengaman cutover frontend
+
+Migration tidak boleh diterapkan ketika frontend masih memakai RPC lama `catat_transaksi_kas` enam parameter, karena jalur lama belum meminta kantong dan dapat membuat transaksi tanpa alokasi kantong. RPC lama hanya boleh dinonaktifkan/dicabut setelah frontend berpindah ke RPC pocket-aware, diuji di preview, dan cutover disetujui.
+
+### Temuan yang masih terbuka
+
+- Perlu uji sintaks dan perilaku di database disposable; belum ada hasil uji eksekusi SQL.
+- Perlu menguji urutan lock untuk pembayaran, pengeluaran, transfer, dan pembatalan secara bersamaan.
+- UI tanggal pembayaran saat ini mengizinkan tanggal mulai 1 Desember 2026, sedangkan RPC batch empat parameter menolak tanggal sebelum 1 Januari 2027. Aturan tanggal ini harus diputuskan sebelum cutover tanpa menghapus data uji Desember.
+- View ringkasan gabungan lama belum diganti; kompatibilitas laporan perlu diuji.
+- Transaksi lama tanpa kantong tetap perlu rekonsiliasi manual sebelum total empat kantong dapat dibandingkan dengan saldo historis.
+
+Tidak ada SQL yang dijalankan. Tidak ada perubahan Supabase, data, kategori, branch main, merge, atau deployment.
