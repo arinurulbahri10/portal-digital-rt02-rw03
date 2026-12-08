@@ -288,6 +288,16 @@ grant execute on function public.batalkan_pembayaran_iuran_batch(bigint,text) to
 revoke all on function private.batalkan_pembayaran_iuran(bigint,text) from public,anon,authenticated;
 revoke all on function private.batalkan_pembayaran_iuran_batch(bigint,text) from public,anon,authenticated;
 
+-- SECURITY DEFINER ownership is material: audit_logs INSERT is admin-only
+-- under RLS, while the cancellation action is available to authorized staff.
+-- postgres owns the existing trusted trigger functions and has BYPASSRLS.
+alter function private.sinkron_pembatalan_pembayaran_kas() owner to postgres;
+alter function private.sinkron_pembatalan_pembayaran_batch_ke_kas() owner to postgres;
+alter function private.batalkan_pembayaran_iuran(bigint,text) owner to postgres;
+alter function private.batalkan_pembayaran_iuran_batch(bigint,text) owner to postgres;
+alter function public.batalkan_pembayaran_iuran(bigint,text) owner to postgres;
+alter function public.batalkan_pembayaran_iuran_batch(bigint,text) owner to postgres;
+
 commit;
 
 -- REQUIRED REVIEW / TESTS BEFORE APPLY:
