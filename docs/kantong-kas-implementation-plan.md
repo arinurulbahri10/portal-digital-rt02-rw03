@@ -28,6 +28,18 @@ Transfer bukan pemasukan atau pengeluaran dan tidak mengubah total saldo gabunga
 - View saldo, bulanan, tahunan, kategori, dan buku kas masih menggabungkan seluruh transaksi.
 - Kategori yang ada tidak boleh dihapus, diganti nama, atau diubah.
 
+## Temuan pemeriksaan lanjutan (8 Desember 2026)
+
+- Definisi kedua trigger pembayaran sudah diperiksa: pembayaran satuan dan batch memasukkan satu baris pemasukan ke `transaksi_kas`, masing-masing dengan foreign key pembayaran yang sesuai. Keduanya harus ditambah pengisian kantong `IURAN_WARGA`.
+- Trigger pembatalan satuan dan batch hanya mengubah status transaksi kas terkait menjadi `dibatalkan`. Perilaku ini wajib dipertahankan.
+- RPC pembayaran tunggal belum memvalidasi tanggal minimal 2027-01-01 pada badan fungsi yang diperiksa.
+- RPC batch dengan parameter tanggal memiliki validasi minimal 2027-01-01. Overload batch tanpa parameter tanggal tidak memiliki validasi tersebut dan ACL-nya hanya memberi EXECUTE ke postgres; wrapper publik untuk overload tersebut tetap ada, sehingga wrapper dan hak aksesnya perlu ditinjau dalam migrasi.
+- Constraint `transaksi_kas_tanggal_operasional_check` yang aktif saat ini masih mengizinkan tanggal mulai 2026-12-01. Rancangan migrasi perlu menyelaraskan constraint ini dengan tanggal operasional 2027-01-01, setelah mempertimbangkan data uji Desember 2026.
+- View `ringkasan_saldo_kas`, `ringkasan_bulanan_kas`, `ringkasan_tahunan_kas`, `ringkasan_kategori_kas`, dan `buku_kas` saat ini seluruhnya membaca transaksi gabungan dan belum menampilkan kantong.
+- ACL fungsi yang diperiksa menunjukkan RPC publik dapat dieksekusi authenticated. Fungsi privat tertentu juga memiliki EXECUTE authenticated; migrasi harus meninjau dan membatasi hak EXECUTE yang tidak diperlukan, bukan sekadar menambah fungsi baru.
+- Constraint transaksi saat ini menjaga nominal positif, tipe transaksi valid, relasi kategori/pembayaran, serta status tercatat/dibatalkan. Semua constraint tersebut harus tetap terjaga.
+- Tidak ada perubahan database yang dilakukan selama pemeriksaan ini; seluruh query hanya membaca metadata dan definisi fungsi.
+
 ## Desain data yang diusulkan
 
 ### 1. `kantong_kas`
@@ -91,6 +103,8 @@ Aturan:
 4. Buat RPC transfer atomik dengan validasi saldo dan otorisasi.
 5. Pastikan tidak ada jalur insert lain yang dapat membuat transaksi baru tanpa kantong atau melewati pemeriksaan saldo.
 6. Pertahankan seluruh validasi tanggal mulai operasional dan larangan input manual untuk kategori iuran.
+7. Selaraskan validasi tanggal pada seluruh overload RPC pembayaran dan wrapper publik; jangan menyisakan jalur pembayaran yang dapat melewati batas tanggal.
+8. Tinjau EXECUTE grants fungsi SECURITY DEFINER agar klien hanya dapat memanggil wrapper publik yang memang diperlukan.
 
 ## View dan laporan
 
