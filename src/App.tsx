@@ -1129,6 +1129,7 @@ function App() {
       <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><div><b>Portal Pengurus</b><span>Administrasi dan keuangan RT.</span></div></div><button className="nav-item logout" onClick={requestSignOut}><LogOut size={18}/> Keluar</button></div>
     </aside>
     <main className="main-area">
+      {KANTONG_KAS_DEMO_MODE&&<div className="demo-preview-banner" role="status"><strong>MODE PREVIEW</strong><span>Data simulasi · hanya untuk melihat tampilan · tidak tersambung ke database produksi</span></div>}
       <header className="topbar">
         <div className="mobile-brand"><span className="mobile-brand-mark"><Home size={31}/></span><span className="mobile-brand-copy"><b>Portal Digital<br/>RT 02 / RW 03</b><small>Kel. Pabuaran Kec. Cibinong</small></span></div>
         <div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
