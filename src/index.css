@@ -12481,11 +12481,11 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Mobile sticky header fix — keep the approved blue header visible while scrolling */
+/* Mobile header scroll behavior — let the blue header move with page content */
 @media screen and (max-width: 600px) {
   .topbar {
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 50 !important;
+    position: relative !important;
+    top: auto !important;
+    z-index: auto !important;
   }
 }
