@@ -12620,3 +12620,59 @@ button { -webkit-tap-highlight-color: transparent; }
   .finance-mobile-dashboard .finance-wallet-ornament{opacity:.07}
   .finance-mobile-dashboard .finance-mini-stats{display:none}
 }
+
+
+/* Typography refinement for the mobile cash balance and four pocket cards. */
+@media(max-width:600px){
+  .finance-mobile-dashboard .finance-balance-content{min-width:0}
+  .finance-mobile-dashboard .finance-balance-top>span:first-child{
+    font-size:15px;
+    line-height:1.25;
+  }
+  .finance-mobile-dashboard .finance-balance-content>strong{
+    display:block;
+    margin:5px 0 2px;
+    font-size:clamp(27px,7vw,32px);
+    line-height:1.12;
+    letter-spacing:-.9px;
+    white-space:nowrap;
+  }
+  .finance-mobile-dashboard .finance-balance-content>small{
+    display:block;
+    color:#dbeafe;
+    font-size:10px;
+    line-height:1.4;
+    letter-spacing:0;
+  }
+  .finance-mobile-dashboard .finance-summary-label{
+    font-size:12px;
+    line-height:1.25;
+  }
+  .finance-mobile-dashboard .finance-balance-bottom b{
+    font-size:20px;
+    line-height:1.15;
+  }
+  .finance-mobile-dashboard .pocket-card{
+    gap:9px;
+  }
+  .finance-mobile-dashboard .pocket-copy{
+    gap:6px;
+  }
+  .finance-mobile-dashboard .pocket-copy b{
+    font-size:12.5px;
+    line-height:1.22;
+    letter-spacing:-.15px;
+    overflow-wrap:normal;
+    word-break:normal;
+  }
+  .finance-mobile-dashboard .pocket-copy strong{
+    font-size:19px;
+    line-height:1.12;
+    letter-spacing:-.35px;
+    white-space:nowrap;
+  }
+}
+@media(max-width:380px){
+  .finance-mobile-dashboard .pocket-copy b{font-size:11.5px}
+  .finance-mobile-dashboard .pocket-copy strong{font-size:17px}
+}
