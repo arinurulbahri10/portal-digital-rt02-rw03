@@ -312,3 +312,16 @@ Laporan audit: `docs/sql/kantong-kas-final-static-review.md`.
 - [ ] Persetujuan eksplisit sebelum migration Supabase produksi.
 
 **Kesimpulan:** audit statis selesai, tetapi rancangan belum apply-ready. Tidak ada SQL yang dijalankan ke Supabase, tidak ada perubahan data/schema produksi, tidak ada perubahan branch main, merge, atau deployment.
+
+
+## Tindak lanjut: urutan lock pembayaran batch — 8 Desember 2026
+
+Draft tambahan `docs/sql/kantong-kas-payment-batch-lock-order-draft.sql` dibuat untuk kedua overload private RPC pembayaran batch. Semua baris tagihan dikunci berdasarkan ID menaik sebelum validasi item, sehingga urutan JSON yang berbeda tidak membuat transaksi saling mengunci tagihan dalam urutan terbalik. Draft konsolidasi juga diperbarui.
+
+Status:
+- [x] Rancangan perbaikan deterministic lock ditulis untuk dua overload.
+- [ ] Uji sintaks dan deadlock di database disposable.
+- [ ] Putuskan kebijakan tanggal Desember 2026 vs Januari 2027.
+- [ ] Lanjutkan integrasi frontend setelah keputusan tanggal dan uji SQL lulus.
+
+Belum ada SQL yang dijalankan pada Supabase. Tidak ada perubahan schema/data produksi, branch main, merge, atau deployment.
