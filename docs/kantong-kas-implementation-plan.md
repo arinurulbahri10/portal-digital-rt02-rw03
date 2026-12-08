@@ -32,9 +32,10 @@ Transfer bukan pemasukan atau pengeluaran dan tidak mengubah total saldo gabunga
 
 - Definisi kedua trigger pembayaran sudah diperiksa: pembayaran satuan dan batch memasukkan satu baris pemasukan ke `transaksi_kas`, masing-masing dengan foreign key pembayaran yang sesuai. Keduanya harus ditambah pengisian kantong `IURAN_WARGA`.
 - Trigger pembatalan satuan dan batch hanya mengubah status transaksi kas terkait menjadi `dibatalkan`. Perilaku ini wajib dipertahankan.
-- RPC pembayaran tunggal belum memvalidasi tanggal minimal 2027-01-01 pada badan fungsi yang diperiksa.
-- RPC batch dengan parameter tanggal memiliki validasi minimal 2027-01-01. Overload batch tanpa parameter tanggal tidak memiliki validasi tersebut dan ACL-nya hanya memberi EXECUTE ke postgres; wrapper publik untuk overload tersebut tetap ada, sehingga wrapper dan hak aksesnya perlu ditinjau dalam migrasi.
-- Constraint `transaksi_kas_tanggal_operasional_check` yang aktif saat ini masih mengizinkan tanggal mulai 2026-12-01. Rancangan migrasi perlu menyelaraskan constraint ini dengan tanggal operasional 2027-01-01, setelah mempertimbangkan data uji Desember 2026.
+- RPC pembayaran tunggal tidak menerima tanggal manual; trigger mengambil tanggal dari `tanggal_bayar` dan mengubahnya ke tanggal Asia/Jakarta sebelum membuat transaksi kas.
+- RPC batch dengan parameter tanggal memvalidasi tanggal minimal 2027-01-01. Overload batch tanpa parameter tanggal memakai default waktu database pada kolom `tanggal_bayar`; tanggal akhirnya tetap melewati trigger sinkronisasi dan constraint tabel transaksi kas.
+- Karena constraint `transaksi_kas_tanggal_operasional_check` saat ini masih mengizinkan tanggal mulai 2026-12-01, seluruh jalur pembayaran otomatis masih dapat menghasilkan transaksi kas pada Desember 2026. Rancangan migrasi harus menyelaraskan constraint dan validasi tanggal pada jalur yang tepat, setelah mempertimbangkan data uji Desember 2026.
+- Overload batch tanpa parameter tanggal memiliki wrapper publik; hak EXECUTE wrapper dan fungsi privat terkait harus ditinjau berdasarkan pemanggilan frontend aktual. Jangan menyimpulkan jalur dapat diakses hanya dari ACL fungsi privat secara terpisah.
 - View `ringkasan_saldo_kas`, `ringkasan_bulanan_kas`, `ringkasan_tahunan_kas`, `ringkasan_kategori_kas`, dan `buku_kas` saat ini seluruhnya membaca transaksi gabungan dan belum menampilkan kantong.
 - ACL fungsi yang diperiksa menunjukkan RPC publik dapat dieksekusi authenticated. Fungsi privat tertentu juga memiliki EXECUTE authenticated; migrasi harus meninjau dan membatasi hak EXECUTE yang tidak diperlukan, bukan sekadar menambah fungsi baru.
 - Constraint transaksi saat ini menjaga nominal positif, tipe transaksi valid, relasi kategori/pembayaran, serta status tercatat/dibatalkan. Semua constraint tersebut harus tetap terjaga.
@@ -95,6 +96,10 @@ Aturan:
 - Saldo sumber dan tujuan dihitung dari transaksi kas tercatat dan transfer yang sah.
 - Transfer tidak masuk agregat pemasukan/pengeluaran.
 
+### Aturan pembatalan pembayaran yang perlu dipastikan
+
+Jika pembayaran iuran dibatalkan setelah sebagian saldo Kas Iuran Warga sudah dipakai, pembatalan akan mengurangi saldo kantong. Kebijakan perlu ditentukan: apakah pembatalan harus ditolak jika menyebabkan saldo negatif, atau boleh membuat saldo negatif dengan jejak audit. Jangan menetapkan perilaku ini hanya dari asumsi teknis.
+
 ## Perubahan fungsi dan trigger
 
 1. Perbarui `private.catat_transaksi_kas` agar menerima kantong, memvalidasi kantong aktif, dan mengunci kantong sebelum memvalidasi saldo untuk pengeluaran.
@@ -102,8 +107,8 @@ Aturan:
 3. Perbarui alur pembatalan agar transaksi kas terkait dibatalkan seperti sekarang; pembatalan tidak boleh menghapus jejak atau mengubah kantong asal.
 4. Buat RPC transfer atomik dengan validasi saldo dan otorisasi.
 5. Pastikan tidak ada jalur insert lain yang dapat membuat transaksi baru tanpa kantong atau melewati pemeriksaan saldo.
-6. Pertahankan seluruh validasi tanggal mulai operasional dan larangan input manual untuk kategori iuran.
-7. Selaraskan validasi tanggal pada seluruh overload RPC pembayaran dan wrapper publik; jangan menyisakan jalur pembayaran yang dapat melewati batas tanggal.
+6. Pertahankan larangan input manual untuk kategori iuran.
+7. Terapkan batas tanggal operasional 2027-01-01 secara konsisten pada RPC transaksi manual, jalur pembayaran tunggal dan batch, trigger sinkronisasi, serta constraint transaksi kas.
 8. Tinjau EXECUTE grants fungsi SECURITY DEFINER agar klien hanya dapat memanggil wrapper publik yang memang diperlukan.
 
 ## View dan laporan
