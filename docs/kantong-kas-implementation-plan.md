@@ -39,6 +39,7 @@ Transfer bukan pemasukan atau pengeluaran dan tidak mengubah total saldo gabunga
 - View `ringkasan_saldo_kas`, `ringkasan_bulanan_kas`, `ringkasan_tahunan_kas`, `ringkasan_kategori_kas`, dan `buku_kas` saat ini seluruhnya membaca transaksi gabungan dan belum menampilkan kantong.
 - ACL fungsi yang diperiksa menunjukkan RPC publik dapat dieksekusi authenticated. Fungsi privat tertentu juga memiliki EXECUTE authenticated; migrasi harus meninjau dan membatasi hak EXECUTE yang tidak diperlukan, bukan sekadar menambah fungsi baru.
 - Constraint transaksi saat ini menjaga nominal positif, tipe transaksi valid, relasi kategori/pembayaran, serta status tercatat/dibatalkan. Semua constraint tersebut harus tetap terjaga.
+- Pemeriksaan trigger menunjukkan belum ada trigger audit pada tabel pembayaran dan transaksi kas. Tabel `audit_logs` memiliki kolom `user_id`, `aktivitas`, `nama_tabel`, `data_id`, `keterangan`, dan `created_at`. Karena itu, pencatatan audit pembatalan harus dibuat eksplisit di jalur pembatalan; jangan menganggapnya sudah otomatis tercatat.
 - Tidak ada perubahan database yang dilakukan selama pemeriksaan ini; seluruh query hanya membaca metadata dan definisi fungsi.
 
 ## Desain data yang diusulkan
@@ -96,15 +97,24 @@ Aturan:
 - Saldo sumber dan tujuan dihitung dari transaksi kas tercatat dan transfer yang sah.
 - Transfer tidak masuk agregat pemasukan/pengeluaran.
 
-### Aturan pembatalan pembayaran yang perlu dipastikan
+### Kebijakan pembatalan pembayaran — diputuskan
 
-Jika pembayaran iuran dibatalkan setelah sebagian saldo Kas Iuran Warga sudah dipakai, pembatalan akan mengurangi saldo kantong. Kebijakan perlu ditentukan: apakah pembatalan harus ditolak jika menyebabkan saldo negatif, atau boleh membuat saldo negatif dengan jejak audit. Jangan menetapkan perilaku ini hanya dari asumsi teknis.
+Pengurus memilih **opsi B: pembatalan tetap diperbolehkan walaupun saldo Kas Iuran Warga menjadi negatif**.
+
+Ketentuan implementasi:
+- Pembatalan pembayaran tunggal maupun batch tetap diproses.
+- Transaksi pemasukan iuran terkait diubah menjadi `dibatalkan` seperti perilaku yang berjalan saat ini; jejak transaksi tidak dihapus.
+- Jika dana pembayaran sudah digunakan, saldo Kas Iuran Warga boleh menjadi negatif. Sistem tidak boleh menolak pembatalan hanya karena saldo tidak mencukupi.
+- Saldo negatif harus terlihat jelas pada ringkasan kantong dan laporan agar menjadi informasi kekurangan dana yang perlu ditindaklanjuti.
+- Setiap pembatalan wajib menghasilkan catatan audit yang dapat ditelusuri: pengguna, waktu, tabel/ID pembayaran, nominal yang dibatalkan, alasan/keterangan pembatalan, dan dampak saldo kantong jika dapat dihitung.
+- Karena saat pemeriksaan belum ditemukan trigger audit pada tabel pembayaran/transaksi, migration harus menambahkan pencatatan audit eksplisit di jalur pembatalan atau mekanisme audit setara. Jangan mengklaim audit sudah berjalan sebelum diuji.
+- Koreksi saldo dilakukan melalui transaksi kas yang sah dan tercatat, bukan dengan mengubah atau menghapus riwayat pembatalan.
 
 ## Perubahan fungsi dan trigger
 
 1. Perbarui `private.catat_transaksi_kas` agar menerima kantong, memvalidasi kantong aktif, dan mengunci kantong sebelum memvalidasi saldo untuk pengeluaran.
 2. Perbarui trigger pembayaran tunggal dan batch agar menyetel `kantong_kas_id` ke Kas Iuran Warga secara otomatis.
-3. Perbarui alur pembatalan agar transaksi kas terkait dibatalkan seperti sekarang; pembatalan tidak boleh menghapus jejak atau mengubah kantong asal.
+3. Perbarui alur pembatalan agar transaksi kas terkait dibatalkan seperti sekarang; pembatalan boleh menghasilkan saldo kantong negatif, tidak boleh menghapus jejak, dan wajib menulis audit log dengan identitas pembayaran serta alasan pembatalan.
 4. Buat RPC transfer atomik dengan validasi saldo dan otorisasi.
 5. Pastikan tidak ada jalur insert lain yang dapat membuat transaksi baru tanpa kantong atau melewati pemeriksaan saldo.
 6. Pertahankan larangan input manual untuk kategori iuran.
@@ -144,7 +154,7 @@ Halaman Buku Kas:
 
 1. Cocokkan seluruh definisi RPC, trigger, policy, constraint, dan view pada database aktif.
 2. Buat migration yang idempotent dan dapat ditinjau; belum dijalankan.
-3. Uji dengan database lokal/simulasi: transaksi manual, pembayaran tunggal, pembayaran batch, pembatalan, pengeluaran melebihi saldo, transfer, transfer bersamaan, laporan, dan RLS.
+3. Uji dengan database lokal/simulasi: transaksi manual, pembayaran tunggal, pembayaran batch, pembatalan saat saldo cukup, pembatalan yang membuat saldo negatif, audit log pembatalan, pengeluaran melebihi saldo, transfer, transfer bersamaan, laporan, dan RLS.
 4. Cocokkan total saldo gabungan sebelum/sesudah serta pastikan transfer netral terhadap total.
 5. Rekonsiliasi transaksi lama yang belum dialokasikan dengan pengurus.
 6. Minta persetujuan eksplisit sebelum menjalankan migration pada Supabase produksi.
