@@ -616,7 +616,7 @@ function App() {
       return;
     }
     const nomorRumah = familyForm.no_rumah.trim();
-    if (nomorRumah && (!/^\\d+$/.test(nomorRumah) || /^0/.test(nomorRumah))) {
+    if (nomorRumah && (!/^[0-9]+$/.test(nomorRumah) || /^0/.test(nomorRumah))) {
       setNotice({type:"error",text:"Nomor Rumah harus berupa angka dan tidak boleh diawali angka 0. Contoh: 5, 10, atau 25."});
       return;
     }
