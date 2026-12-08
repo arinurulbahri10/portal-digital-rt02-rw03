@@ -131,7 +131,8 @@ left join lateral (
   from public.transfer_kas
   where (kantong_asal_id=k.id or kantong_tujuan_id=k.id)
 ) x on true
-where k.aktif=true;
+-- Keep inactive pockets visible so historical balances never disappear.
+;
 
 grant select on public.ringkasan_kas_per_kantong to authenticated;
 
