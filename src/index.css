@@ -12738,3 +12738,38 @@ button { -webkit-tap-highlight-color: transparent; }
     height:17px !important;
   }
 }
+
+
+/* Final typography balance for the four dashboard pocket cards on mobile. */
+@media(max-width:600px){
+  .pocket-section.dashboard-pocket-section .pocket-copy{
+    gap:7px;
+    align-self:center;
+  }
+  .pocket-section.dashboard-pocket-section .pocket-copy b{
+    display:block;
+    min-height:36px;
+    font-size:13px !important;
+    line-height:1.25 !important;
+    font-weight:700 !important;
+    letter-spacing:-.15px;
+  }
+  .pocket-section.dashboard-pocket-section .pocket-copy strong{
+    display:block;
+    margin:0;
+    font-size:18px !important;
+    line-height:1.15 !important;
+    font-weight:800 !important;
+    letter-spacing:-.3px;
+    white-space:nowrap;
+  }
+}
+@media(max-width:380px){
+  .pocket-section.dashboard-pocket-section .pocket-copy b{
+    min-height:34px;
+    font-size:12px !important;
+  }
+  .pocket-section.dashboard-pocket-section .pocket-copy strong{
+    font-size:17px !important;
+  }
+}
