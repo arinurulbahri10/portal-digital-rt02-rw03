@@ -133,6 +133,8 @@ left join lateral (
 ) x on true
 where k.aktif=true;
 
+grant select on public.ringkasan_kas_per_kantong to authenticated;
+
 -- 6) Expose the pocket on the existing ledger view while preserving old columns.
 create or replace view public.buku_kas
 with (security_invoker = true) as
