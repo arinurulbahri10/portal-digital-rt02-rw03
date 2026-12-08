@@ -383,3 +383,27 @@ Batasan: tidak menggunakan Supabase production sebagai lingkungan uji. Tidak mem
 - Validasi JSON dua overload pembayaran batch diperkuat sebelum casting dan row lock.
 - Matriks regresi 26 skenario dibuat di `docs/sql/kantong-kas-test-matrix.md`.
 - Runtime test belum bisa dijalankan karena lingkungan saat ini tidak memiliki PostgreSQL/psql/Docker. Langkah berikutnya adalah menyediakan lingkungan PostgreSQL disposable gratis tanpa data produksi, kemudian menjalankan seluruh matriks.
+
+
+## Audit integrasi frontend saat ini — 8 Desember 2026
+
+Pemeriksaan `src/App.tsx` dan `src/types/index.ts` menunjukkan:
+- Tipe `Cash` belum memiliki `kantong_kas_id` atau `nama_kantong`.
+- `loadData()` membaca `transaksi_kas` langsung dan belum memuat master kantong, ringkasan per kantong, atau riwayat transfer.
+- Form Buku Kas belum meminta pilihan kantong.
+- `recordCash()` masih memanggil RPC lama `catat_transaksi_kas` enam parameter.
+- Kartu Saldo Akhir/Pemasukan/Pengeluaran dan laporan masih dihitung dari seluruh transaksi yang dimuat frontend.
+- Detail transaksi kas saat ini menampilkan kategori, tanggal, metode, jenis, dan keterangan. Ini lokasi yang tepat untuk menampilkan penanda `DATA UJI – Desember 2026` berdasarkan tanggal tanpa mengubah isi data transaksi.
+- Dashboard memiliki ringkasan keuangan sendiri; jangan menambahkan badge/banner DATA UJI ke kartu Dashboard.
+
+Rencana integrasi frontend setelah backend tervalidasi:
+1. Tambahkan tipe `CashPocket`, `CashTransfer`, dan properti kantong pada `Cash`.
+2. Muat `kantong_kas`, `ringkasan_kas_per_kantong`, serta transfer melalui query yang sesuai RLS.
+3. Tampilkan empat kartu saldo di halaman Buku Kas; total saldo dihitung dari empat saldo kantong.
+4. Tambahkan pilihan kantong pada form transaksi manual. Sembunyikan/larang pemasukan manual untuk Kas Iuran Warga.
+5. Tambahkan alur transfer antar-kantong dan riwayat transfer yang terpisah dari pemasukan/pengeluaran.
+6. Tambahkan filter kantong di Buku Kas dan kolom/label kantong pada daftar serta detail transaksi.
+7. Pada detail transaksi bertanggal 1–31 Desember 2026, tampilkan penanda DATA UJI; jangan menulis ulang keterangan asli di database.
+8. Pertahankan Dashboard tanpa label data uji dan jangan mengubah modul lain.
+9. Ubah laporan agar menyediakan rekap per kantong dan total gabungan yang tidak menghitung transfer sebagai pemasukan/pengeluaran.
+10. Jangan mengganti pemanggilan RPC lama atau menghapus kompatibilitas sebelum backend baru aktif dan seluruh tes lulus.
