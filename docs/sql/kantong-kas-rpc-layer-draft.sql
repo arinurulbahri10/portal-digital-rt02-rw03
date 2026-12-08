@@ -108,8 +108,8 @@ begin
   if p_nominal is null or p_nominal <= 0 then
     raise exception 'Nominal harus lebih dari nol.';
   end if;
-  if p_tanggal is null or p_tanggal < date '2027-01-01' then
-    raise exception 'Transaksi operasional RT dimulai 1 Januari 2027.';
+  if p_tanggal is null or p_tanggal < date '2026-12-01' then
+    raise exception 'Tanggal transaksi uji minimal 1 Desember 2026; transaksi operasional dimulai 1 Januari 2027.';
   end if;
   if p_jenis_transaksi not in ('pemasukan','pengeluaran','saldo_awal') then
     raise exception 'Jenis transaksi tidak valid.';
@@ -204,8 +204,8 @@ begin
   if p_nominal is null or p_nominal <= 0 then
     raise exception 'Nominal transfer harus lebih dari nol.';
   end if;
-  if p_tanggal is null or p_tanggal < date '2027-01-01' then
-    raise exception 'Tanggal transfer minimal 1 Januari 2027.';
+  if p_tanggal is null or p_tanggal < date '2026-12-01' then
+    raise exception 'Tanggal transfer uji minimal 1 Desember 2026; transfer operasional dimulai 1 Januari 2027.';
   end if;
   if nullif(trim(coalesce(p_keterangan,'')),'') is null then
     raise exception 'Keterangan transfer wajib diisi.';
