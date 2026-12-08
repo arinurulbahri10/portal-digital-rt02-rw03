@@ -75,3 +75,20 @@ File konsolidasi diperbarui untuk memasukkan draft tersebut. **Ini baru perubaha
 ### Keputusan tanggal masih diperlukan
 
 RPC batch empat parameter di server menolak tanggal sebelum 1 Januari 2027, sementara UI masih mengizinkan tanggal mulai Desember 2026. Aturan transaksi operasional yang sudah ditetapkan adalah mulai Januari 2027, tetapi Desember 2026 juga pernah disepakati sebagai data uji sementara. Jangan ubah batas server atau UI sebelum pilihan ini dikonfirmasi agar data uji dan aturan operasional tidak saling bertentangan.
+
+
+## Keputusan tanggal dan penyesuaian draft — 8 Desember 2026
+
+Pengguna mengonfirmasi bahwa **Desember 2026 hanya untuk data uji coba**, sedangkan **data operasional sesungguhnya dimulai 1 Januari 2027**.
+
+Draft RPC transaksi manual, transfer, dan pembayaran batch empat parameter diselaraskan agar menerima tanggal uji mulai 1 Desember 2026. Batas tanggal minimum operasional tetap 1 Januari 2027 sebagai aturan pelaporan dan penggunaan nyata.
+
+Penting: izin tanggal Desember tidak dengan sendirinya memberi penanda bahwa baris tersebut data uji. Frontend dan laporan masih harus membedakan data uji Desember dari transaksi operasional Januari dan seterusnya. Jangan menghapus data uji otomatis.
+
+Status:
+- [x] Keputusan tanggal dikonfirmasi.
+- [x] Draft validasi tanggal diperbarui dan file konsolidasi disegarkan.
+- [ ] Tambahkan perlakuan visual/filter data uji pada frontend dan laporan.
+- [ ] Uji seluruh SQL di database disposable.
+- [ ] Uji konkurensi, rollback, RLS, dan audit.
+- [ ] QA preview sebelum mempertimbangkan migration produksi.
