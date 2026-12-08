@@ -249,3 +249,25 @@ View saldo per kantong hanya menghitung transaksi yang sudah memiliki `kantong_k
 - Pembatalan saat saldo cukup dan saat saldo menjadi negatif.
 - Audit gagal harus membatalkan seluruh transaksi pembatalan (rollback).
 - Pastikan transaksi transfer tidak menambah total pemasukan/pengeluaran.
+
+
+## Penegasan alur pemasukan iuran warga — keputusan 8 Desember 2026
+
+Alur iuran warga **bukan pemasukan manual Buku Kas**. Iuran tetap dikelola melalui modul Iuran & Tagihan berdasarkan periode:
+1. Pengurus membuat periode dan menentukan KK penerima.
+2. Sistem menerbitkan tagihan untuk periode tersebut.
+3. Pengurus mencatat pembayaran yang benar-benar diterima.
+4. Tagihan yang belum dibayar tetap menjadi piutang/tunggakan periode terkait; tidak membuat transaksi pemasukan kas.
+5. Pembayaran sebagian hanya menambah kas sebesar nominal yang benar-benar diterima.
+6. Pembayaran tercatat otomatis membuat satu transaksi pemasukan pada **Kas Iuran Warga** melalui trigger pembayaran.
+
+Dengan demikian:
+- Form pemasukan manual Buku Kas tidak menawarkan Kas Iuran Warga sebagai tujuan.
+- Kas Iuran Warga menerima pemasukan hanya dari jalur pembayaran iuran periode.
+- Kas Iuran Warung, Kas Operasional, dan Kas Sosial tetap dapat menerima pemasukan manual.
+- Tidak boleh membuat transaksi kas hanya karena tagihan diterbitkan, periode berjalan, atau status tagihan masih belum lunas.
+- Pembatalan pembayaran membatalkan transaksi kas terkait dan membuat audit; saldo negatif tetap diizinkan sesuai keputusan opsi B.
+
+### Catatan review teknis
+
+Helper kalkulasi saldo kantong pada RPC draft diubah dari `STABLE` menjadi `VOLATILE`, agar pembacaan saldo untuk rangkaian operasi tulis tidak menggunakan karakteristik snapshot fungsi yang lebih ketat. Seluruh pemanggil tetap wajib mengunci baris kantong terlebih dahulu.
