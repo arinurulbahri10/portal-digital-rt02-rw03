@@ -212,3 +212,40 @@ Status: draft untuk review, belum diterapkan. Seluruh helper saldo dan master ka
 
 
 - Verifikasi tambahan: kedua fungsi trigger pembatalan yang berjalan saat ini adalah SECURITY DEFINER dan dimiliki role `postgres`; role tersebut memiliki `BYPASSRLS`. Dengan demikian trigger saat ini dapat menjalankan sinkronisasi meskipun policy audit_logs dibatasi untuk admin. Fungsi RPC baru yang menulis audit harus dipastikan memiliki ownership/atribut keamanan yang setara dan tetap memakai `search_path = ''`; jangan hanya mengandalkan GRANT EXECUTE.
+
+
+## Sinkronisasi pembayaran dan penguncian saldo — 8 Desember 2026
+
+File baru: `docs/sql/kantong-kas-payment-sync-draft.sql`.
+
+Dua fungsi sinkronisasi pembayaran yang ada di database telah diperiksa. Keduanya sekarang membuat transaksi kas tanpa `kantong_kas_id`. Draft baru mempertahankan nama fungsi dan trigger yang ada, tetapi:
+- Mengunci baris `IURAN_WARGA` sebelum mencatat pemasukan.
+- Mengisi `transaksi_kas.kantong_kas_id` otomatis.
+- Tetap memakai kategori `PEMASUKAN-IURAN` yang sudah ada.
+- Menggunakan tanggal Jakarta seperti alur lama.
+- Menetapkan owner fungsi SECURITY DEFINER ke `postgres` agar konsisten dengan jalur tepercaya saat ini.
+
+RPC transaksi manual juga diperketat: pemasukan manual ke Kas Iuran Warga ditolak karena pemasukan kantong tersebut berasal otomatis dari pembayaran iuran. Tiga kantong manual tetap dapat menerima pemasukan. Pengeluaran tetap harus memilih kantong dan memeriksa saldo setelah mengunci baris kantong.
+
+### Urutan review SQL
+
+1. `kantong-kas-schema-foundation-draft.sql` — tabel master, FK nullable, transfer, RLS, dan view per kantong.
+2. `kantong-kas-rpc-layer-draft.sql` — helper saldo/lock, transaksi manual, transfer.
+3. `kantong-kas-payment-sync-draft.sql` — pembayaran satuan dan batch masuk otomatis ke IURAN_WARGA.
+4. `kantong-kas-cancellation-rpc-draft.sql` — pembatalan dengan alasan dan audit atomik.
+
+Keempat file masih draft terpisah, bukan satu migration final. Sebelum digabung, perlu pemeriksaan sintaks PostgreSQL, urutan ownership/GRANT, definisi constraint, dan seluruh trigger/RPC yang masih menjadi jalur tulis.
+
+### Catatan saldo gabungan dan data lama
+
+View saldo per kantong hanya menghitung transaksi yang sudah memiliki `kantong_kas_id`. Transaksi lama yang masih NULL sengaja tidak dipaksakan masuk ke kantong tertentu. Karena itu, total empat kantong belum boleh dianggap sebagai saldo kas historis lengkap sampai transaksi lama direkonsiliasi. Tidak ada alokasi otomatis atau perubahan data lama.
+
+### Syarat uji konkurensi
+
+- Pembayaran tunggal vs pengeluaran Kas Iuran Warga.
+- Pembayaran batch vs transfer keluar dari Kas Iuran Warga.
+- Dua pengeluaran bersamaan dari kantong yang sama.
+- Dua transfer berlawanan arah.
+- Pembatalan saat saldo cukup dan saat saldo menjadi negatif.
+- Audit gagal harus membatalkan seluruh transaksi pembatalan (rollback).
+- Pastikan transaksi transfer tidak menambah total pemasukan/pengeluaran.
