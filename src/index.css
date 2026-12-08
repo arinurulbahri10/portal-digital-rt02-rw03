@@ -12479,3 +12479,13 @@ button { -webkit-tap-highlight-color: transparent; }
     display: none !important;
   }
 }
+
+
+/* Mobile sticky header fix — preserve the approved blue header design */
+@media screen and (max-width: 600px) {
+  .topbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
+  }
+}
