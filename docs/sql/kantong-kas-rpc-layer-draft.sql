@@ -98,6 +98,7 @@ declare
   v_kode_kategori text;
   v_kategori_aktif boolean;
   v_saldo numeric;
+  v_kode_kantong text;
   v_transaksi_id bigint;
 begin
   if auth.uid() is null or not private.is_staff() then
@@ -123,6 +124,13 @@ begin
 
   -- Lock the pocket first; all other write paths must use this same lock.
   perform private.kunci_kantong_kas(p_kantong_kas_id);
+
+  select kode_kantong into v_kode_kantong
+  from public.kantong_kas where id=p_kantong_kas_id;
+
+  if p_jenis_transaksi='pemasukan' and v_kode_kantong='IURAN_WARGA' then
+    raise exception 'Pemasukan Kas Iuran Warga berasal otomatis dari pembayaran iuran.';
+  end if;
 
   select jenis_transaksi,kode_kategori,aktif
     into v_jenis_kategori,v_kode_kategori,v_kategori_aktif
@@ -216,8 +224,7 @@ begin
   end loop;
 
   if (select count(*) from public.kantong_kas
-      where id in (p_kantong_asal_id,p_kantong_tujuan_id) and aktif)=2
-     is not true then
+      where id in (p_kantong_asal_id,p_kantong_tujuan_id) and aktif) <> 2 then
     raise exception 'Kantong asal/tujuan tidak valid.';
   end if;
 
@@ -281,6 +288,15 @@ grant execute on function public.catat_transaksi_kas_ke_kantong(bigint,bigint,te
 grant execute on function public.transfer_kas_antar_kantong(bigint,bigint,numeric,date,text) to authenticated;
 revoke all on function private.catat_transaksi_kas_ke_kantong(bigint,bigint,text,numeric,date,text,text) from public,anon,authenticated;
 revoke all on function private.transfer_kas_antar_kantong(bigint,bigint,numeric,date,text) from public,anon,authenticated;
+
+-- SECURITY DEFINER owners must bypass RLS for controlled writes; verify the
+-- migration runner is permitted to assign ownership to postgres.
+alter function private.hitung_saldo_kantong_terkunci(bigint) owner to postgres;
+alter function private.kunci_kantong_kas(bigint) owner to postgres;
+alter function private.catat_transaksi_kas_ke_kantong(bigint,bigint,text,numeric,date,text,text) owner to postgres;
+alter function private.transfer_kas_antar_kantong(bigint,bigint,numeric,date,text) owner to postgres;
+alter function public.catat_transaksi_kas_ke_kantong(bigint,bigint,text,numeric,date,text,text) owner to postgres;
+alter function public.transfer_kas_antar_kantong(bigint,bigint,numeric,date,text) owner to postgres;
 
 commit;
 
