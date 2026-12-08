@@ -186,3 +186,26 @@ Rancangan ini memuat helper penguncian baris kantong aktif, kalkulasi saldo per 
 Status: **draft untuk review, bukan migration siap pakai**. Jalur pembayaran tunggal/batch dan pembatalannya belum dimodifikasi di file tersebut. RPC baru tidak boleh diaktifkan sebelum trigger pembayaran memakai penguncian kantong yang sama; tanpa itu, pemeriksaan saldo belum aman terhadap transaksi bersamaan.
 
 Pemeriksaan berikutnya harus menyelesaikan desain RPC pembatalan dengan alasan wajib, audit atomik, dan pengujian opsi B (saldo Kas Iuran Warga boleh negatif setelah pembatalan). Setelah itu baru dilakukan review keseluruhan migration dan integrasi frontend.
+
+
+## Rancangan pembatalan dan audit — 8 Desember 2026
+
+File tambahan: `docs/sql/kantong-kas-cancellation-rpc-draft.sql`.
+
+Rancangan tersebut menyiapkan:
+- Kolom `alasan_pembatalan` pada pembayaran satuan dan batch (nullable agar data pembatalan lama tetap kompatibel).
+- RPC pembatalan khusus untuk pembayaran satuan dan batch; keduanya mewajibkan alasan dan menolak pembatalan berulang.
+- Penguncian baris pembayaran lalu baris Kas Iuran Warga sebelum perubahan status.
+- Trigger sinkronisasi yang tetap membatalkan transaksi kas terkait, tanpa menghapus riwayat.
+- Audit log dalam transaksi database yang sama, mencakup pengguna, ID pembayaran/kwitansi, nominal, alasan, saldo sebelum/sesudah, dan dampak saldo.
+- Tidak ada pemeriksaan saldo minimum pada pembatalan; saldo negatif tetap diperbolehkan sesuai keputusan opsi B.
+
+### Pemeriksaan keamanan tambahan
+
+- RLS aktif pada `pembayaran_iuran`, `pembayaran_iuran_batch`, `transaksi_kas`, dan `audit_logs`.
+- Pembayaran satuan dan batch hanya memiliki policy SELECT untuk staf. Hak tabel `authenticated` yang terlihat juga hanya SELECT pada kedua tabel pembayaran, sehingga jalur pembatalan harus melalui RPC.
+- `transaksi_kas` memiliki grant INSERT/UPDATE/DELETE untuk role `authenticated`, tetapi policy RLS yang ditemukan hanya SELECT untuk staf dan tidak ada policy mutasi. Dengan RLS aktif, grant tersebut saja tidak membuka akses tulis langsung. Tetap perlu memastikan migration tidak menambahkan policy mutasi yang tidak diperlukan.
+- `audit_logs` memiliki policy INSERT khusus admin. Karena pembatalan dapat dilakukan staf yang bukan admin, RPC SECURITY DEFINER harus dimiliki role database yang dapat melewati RLS (tanpa FORCE ROW LEVEL SECURITY) agar pencatatan audit tetap atomik. Ini wajib diverifikasi pada review migration.
+- Tidak ada policy UPDATE untuk tabel pembayaran. Draft tetap menggunakan RPC SECURITY DEFINER sebagai satu-satunya jalur pembatalan yang ditujukan bagi aplikasi.
+
+Status: draft untuk review, belum diterapkan. Seluruh helper saldo dan master kantong yang dirujuk harus hadir dalam urutan migration yang benar. Pengujian konkurensi dan verifikasi owner/ACL masih wajib.
