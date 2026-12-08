@@ -130,9 +130,8 @@ left join lateral (
     sum(nominal) filter (where kantong_asal_id=k.id and status_transfer='tercatat') as transfer_keluar
   from public.transfer_kas
   where (kantong_asal_id=k.id or kantong_tujuan_id=k.id)
-) x on true
+) x on true;
 -- Keep inactive pockets visible so historical balances never disappear.
-;
 
 grant select on public.ringkasan_kas_per_kantong to authenticated;
 
