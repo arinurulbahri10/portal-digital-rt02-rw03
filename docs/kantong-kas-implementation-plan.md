@@ -42,6 +42,18 @@ Transfer bukan pemasukan atau pengeluaran dan tidak mengubah total saldo gabunga
 - Pemeriksaan trigger menunjukkan belum ada trigger audit pada tabel pembayaran dan transaksi kas. Tabel `audit_logs` memiliki kolom `user_id`, `aktivitas`, `nama_tabel`, `data_id`, `keterangan`, dan `created_at`. Karena itu, pencatatan audit pembatalan harus dibuat eksplisit di jalur pembatalan; jangan menganggapnya sudah otomatis tercatat.
 - Tidak ada perubahan database yang dilakukan selama pemeriksaan ini; seluruh query hanya membaca metadata dan definisi fungsi.
 
+ 
+### Audit integrasi frontend dan akses RPC (8 Desember 2026)
+
+- `src/App.tsx` memuat transaksi langsung dari `transaksi_kas` dan menghitung saldo, pemasukan, pengeluaran, serta laporan di sisi frontend dari seluruh transaksi berstatus `tercatat`.
+- Form Buku Kas saat ini belum memiliki pilihan kantong dan memanggil RPC `catat_transaksi_kas` dengan parameter kategori, jenis, nominal, tanggal, metode, dan keterangan saja. Integrasi kantong harus menambah pilihan kantong dan memanggil wrapper RPC versi baru yang mewajibkan kantong.
+- Pembayaran dari frontend menggunakan overload empat parameter `catat_pembayaran_iuran_batch(jsonb,text,text,date)`, termasuk tanggal eksplisit. Hak EXECUTE untuk role `authenticated` telah terverifikasi. Overload tiga parameter tidak dipakai oleh alur pembayaran frontend yang diperiksa dan saat ini tidak dapat dieksekusi oleh `authenticated`; jangan membuka grant overload tersebut tanpa kebutuhan nyata.
+- Form pembayaran di frontend mengizinkan tanggal mulai 1 Desember 2026, tetapi overload batch empat parameter menolak tanggal sebelum 1 Januari 2027. Ini mismatch validasi UI/server yang harus dibereskan secara terencana, dengan tetap memperhitungkan data uji Desember 2026 dan batas operasional 2027.
+- Ringkasan Buku Kas dan laporan saat ini dihitung dari array transaksi gabungan di `src/App.tsx`, bukan membaca view saldo per kantong. Implementasi UI harus memuat saldo per kantong dan transfer, serta menjaga laporan gabungan tetap konsisten.
+- Pemeriksaan `src/App.tsx` tidak menemukan kontrol pembatalan pembayaran. Trigger pembatalan ada di database, tetapi jalur tindakan pembatalan belum terlihat di UI utama yang diperiksa. Jika fitur pembatalan akan ditambahkan, perlu dibuat alur konfirmasi alasan dan RPC khusus, bukan mengubah status pembayaran langsung dari browser.
+- View `buku_kas` dan ringkasan saldo/bulanan/tahunan/kategori semuanya sudah menggunakan `security_invoker=true`. View baru harus mempertahankan pola ini.
+- Draft schema foundation telah dibuat di `docs/sql/kantong-kas-schema-foundation-draft.sql`. Isinya hanya rancangan tabel master kantong, FK nullable, tabel transfer, RLS baca staf, dan view saldo per kantong. File bukan migration produksi dan belum siap dijalankan karena RPC, trigger, audit, lock saldo, serta integrasi UI belum selesai.
+
 ## Desain data yang diusulkan
 
 ### 1. `kantong_kas`
