@@ -209,3 +209,6 @@ Rancangan tersebut menyiapkan:
 - Tidak ada policy UPDATE untuk tabel pembayaran. Draft tetap menggunakan RPC SECURITY DEFINER sebagai satu-satunya jalur pembatalan yang ditujukan bagi aplikasi.
 
 Status: draft untuk review, belum diterapkan. Seluruh helper saldo dan master kantong yang dirujuk harus hadir dalam urutan migration yang benar. Pengujian konkurensi dan verifikasi owner/ACL masih wajib.
+
+
+- Verifikasi tambahan: kedua fungsi trigger pembatalan yang berjalan saat ini adalah SECURITY DEFINER dan dimiliki role `postgres`; role tersebut memiliki `BYPASSRLS`. Dengan demikian trigger saat ini dapat menjalankan sinkronisasi meskipun policy audit_logs dibatasi untuk admin. Fungsi RPC baru yang menulis audit harus dipastikan memiliki ownership/atribut keamanan yang setara dan tetap memakai `search_path = ''`; jangan hanya mengandalkan GRANT EXECUTE.
