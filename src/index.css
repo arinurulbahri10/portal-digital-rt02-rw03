@@ -12676,3 +12676,35 @@ button { -webkit-tap-highlight-color: transparent; }
   .finance-mobile-dashboard .pocket-copy b{font-size:11.5px}
   .finance-mobile-dashboard .pocket-copy strong{font-size:17px}
 }
+
+
+/* Slightly smaller pocket icon tiles on mobile, keeping all four cards balanced. */
+@media(max-width:600px){
+  .finance-mobile-dashboard .pocket-card>.pocket-icon{
+    width:44px;
+    height:44px;
+    flex:0 0 44px;
+    border-radius:14px;
+  }
+  .finance-mobile-dashboard .pocket-card>.pocket-icon svg{
+    width:18px;
+    height:18px;
+    stroke-width:2.2;
+  }
+  .finance-mobile-dashboard .pocket-card>svg{
+    width:16px;
+    height:16px;
+  }
+}
+@media(max-width:380px){
+  .finance-mobile-dashboard .pocket-card>.pocket-icon{
+    width:40px;
+    height:40px;
+    flex-basis:40px;
+    border-radius:12px;
+  }
+  .finance-mobile-dashboard .pocket-card>.pocket-icon svg{
+    width:17px;
+    height:17px;
+  }
+}
