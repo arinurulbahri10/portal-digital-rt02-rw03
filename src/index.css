@@ -12481,7 +12481,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Mobile sticky header fix — preserve the approved blue header design */
+/* Mobile sticky header fix — keep the approved blue header visible while scrolling */
 @media screen and (max-width: 600px) {
   .topbar {
     position: sticky !important;
