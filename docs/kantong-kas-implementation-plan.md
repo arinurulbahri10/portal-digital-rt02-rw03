@@ -348,3 +348,10 @@ Catatan penting: Desember tetap berstatus data uji berdasarkan kebijakan operasi
 - [ ] Uji SQL pada database disposable.
 - [ ] Uji alur pembayaran satuan/batch, transfer, pengeluaran, dan pembatalan.
 - [ ] QA preview dan persetujuan sebelum migration produksi.
+
+
+## Keputusan tampilan data uji — 8 Desember 2026
+- Penanda DATA UJI tidak ditampilkan pada kartu/ringkasan Dashboard.
+- Penanda `DATA UJI – Desember 2026` ditampilkan pada keterangan/detail transaksi yang bersangkutan saja.
+- Tampilan utama Dashboard dipertahankan tanpa banner atau label tambahan.
+- Detail transaksi tetap perlu dapat dikenali saat pengguna membuka catatan transaksi; jangan mengubah nominal atau logika perhitungan hanya untuk menambahkan penanda.
