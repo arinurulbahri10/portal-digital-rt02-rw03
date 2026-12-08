@@ -12489,3 +12489,26 @@ button { -webkit-tap-highlight-color: transparent; }
     z-index: 100 !important;
   }
 }
+
+
+/* Kantong Kas — visual foundation, intentionally presentation-only until backend integration */
+.pocket-section{margin:18px 0 20px}
+.pocket-section-heading{display:flex;align-items:center;gap:12px;margin:0 0 14px;color:#123c78}
+.pocket-section-heading>svg{flex:0 0 auto;color:#174b91}
+.pocket-section-heading h3{margin:0;font-size:clamp(18px,2.4vw,23px);line-height:1.15;font-weight:850;color:#102f60}
+.pocket-section-heading p{margin:4px 0 0;font-size:13px;line-height:1.35;color:#405775}
+.pocket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pocket-card{position:relative;display:flex;align-items:center;gap:11px;min-width:0;min-height:104px;padding:13px 12px;border:1px solid transparent;border-radius:22px;overflow:hidden;isolation:isolate;box-shadow:0 5px 14px rgba(31,75,130,.055)}
+.pocket-card:before{content:"";position:absolute;z-index:-1;right:-20px;top:-30px;width:115px;height:75px;border-radius:50%;transform:rotate(32deg);background:rgba(255,255,255,.42)}
+.pocket-card>.pocket-icon{display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;border-radius:16px;color:white;box-shadow:0 4px 10px rgba(20,50,90,.1)}
+.pocket-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.pocket-copy b{font-size:14px;line-height:1.16;font-weight:850;color:#102b59}
+.pocket-copy strong{font-size:19px;line-height:1.1;font-weight:900;letter-spacing:-.35px}
+.pocket-card>svg{flex:0 0 auto;color:#123b72}
+.pocket-citizen{background:#e6faee;border-color:#c6efd5}.pocket-citizen .pocket-icon{background:#28c96b}.pocket-citizen .pocket-copy strong{color:#15934a}
+.pocket-shop{background:#e7f3ff;border-color:#c7e2fb}.pocket-shop .pocket-icon{background:#0788e9}.pocket-shop .pocket-copy strong{color:#0871cc}
+.pocket-ops{background:#fff1df;border-color:#f7dfba}.pocket-ops .pocket-icon{background:#f59b12}.pocket-ops .pocket-copy strong{color:#d85a0b}
+.pocket-social{background:#f3eaff;border-color:#e2cff9}.pocket-social .pocket-icon{background:#963be5}.pocket-social .pocket-copy strong{color:#7624c7}
+.cash-page-layout>.pocket-section{margin:16px 0 20px}
+@media(min-width:760px){.pocket-card{min-height:112px;padding:16px}.pocket-copy b{font-size:15px}.pocket-copy strong{font-size:21px}.pocket-card>.pocket-icon{width:56px;height:56px;flex-basis:56px}}
+@media(max-width:380px){.pocket-grid{gap:9px}.pocket-card{min-height:94px;padding:10px 9px;gap:8px;border-radius:18px}.pocket-card>.pocket-icon{width:43px;height:43px;flex-basis:43px;border-radius:13px}.pocket-copy b{font-size:12px}.pocket-copy strong{font-size:17px}.pocket-card>svg{width:16px}}
