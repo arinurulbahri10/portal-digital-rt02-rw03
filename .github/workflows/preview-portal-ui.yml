@@ -16,12 +16,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages-preview
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
       - name: Checkout Buku Kas UI branch
         uses: actions/checkout@v4
@@ -47,7 +43,7 @@ jobs:
           p = Path("vite.config.ts")
           s = p.read_text()
           old = '/^\\/portal-digital-rt02-rw03\\/kantong-kas-preview(?:\\/|$)/'
-          new = old + ',\n            /^\\/portal-digital-rt02-rw03\\/ui-preview(?:\\/|$)/'
+          new = old + ',\\n            /^\\/portal-digital-rt02-rw03\\/ui-preview(?:\\/|$)/'
           if old not in s:
               raise SystemExit("Expected existing PWA preview denylist entry was not found; stopping safely.")
           if "ui-preview" not in s:
@@ -90,11 +86,17 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./publish
-          name: github-pages-${{ github.run_attempt }}
+          name: github-pages
 
+  deploy:
+    environment:
+      name: github-pages-preview
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: github-pages-${{ github.run_attempt }}
-
+          artifact_name: github-pages
