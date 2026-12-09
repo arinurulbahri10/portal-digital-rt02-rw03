@@ -1062,6 +1062,16 @@ function App() {
     if(!supabase||role!=="super_admin")return;const db=supabase;const category=categories.find(x=>x.id===id);
     requestConfirmation({title:aktif?"Nonaktifkan Kategori Kas?":"Aktifkan Kategori Kas?",message:"Kategori "+(category?.nama_kategori||"ini")+(aktif?" tidak akan tersedia untuk transaksi baru. Riwayat transaksi tetap dipertahankan.":" akan tersedia kembali untuk transaksi baru."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {error}=await db.from("kategori_kas").update({aktif:!aktif}).eq("id",id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}}});
   }
+  async function updateCategory(id:number,payload:{kode_kategori:string;nama_kategori:string;jenis_transaksi:string}) {
+    if(!supabase||role!=="super_admin")return;
+    const {error}=await supabase.from("kategori_kas").update({kode_kategori:payload.kode_kategori.trim().toUpperCase(),nama_kategori:payload.nama_kategori.trim(),jenis_transaksi:payload.jenis_transaksi}).eq("id",id);
+    if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Kategori kas berhasil diperbarui."});loadData();}
+  }
+  function deleteCategory(id:number,nama:string) {
+    if(!supabase||role!=="super_admin")return;const db=supabase;
+    requestConfirmation({title:"Hapus Kategori Kas?",message:"Kategori "+nama+" akan dihapus. Hanya kategori yang belum digunakan transaksi yang dapat dihapus.",confirmLabel:"Ya, Hapus",tone:"danger",onConfirm:async()=>{const {error}=await db.from("kategori_kas").delete().eq("id",id);if(error)setNotice({type:"error",text:"Kategori tidak dapat dihapus karena mungkin sudah digunakan transaksi."});else{setNotice({type:"success",text:"Kategori kas berhasil dihapus."});loadData();}}});
+  }
+
   async function saveSettings(e:FormEvent) {
     e.preventDefault(); if(!supabase||role!=="super_admin")return;
     const p_pengurus=[
@@ -1193,7 +1203,7 @@ function App() {
           <button type="button" className="mobile-more-logout" onClick={requestSignOut}><LogOut size={17}/> Keluar dari akun</button>
           {comingSoonMenu&&<div className="mobile-more-modal-backdrop" role="presentation" onClick={()=>setComingSoonMenu(null)}><section className="mobile-more-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title" onClick={e=>e.stopPropagation()}><span className="mobile-more-modal-icon"><Clock3 size={25}/></span><h3 id="coming-soon-title">{comingSoonMenu}</h3><b>Masih dalam proses pengembangan</b><p>Fitur ini sedang kami persiapkan dan akan tersedia pada pembaruan portal berikutnya.</p><button type="button" onClick={()=>setComingSoonMenu(null)}>Mengerti</button></section></div>}
         </section>}
-        {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} renderTable={renderTable} />}
+        {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
         {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div><div className="welcome-actions"><span className={`network-status ${isOnline?"is-online":"is-offline"}`} role="img" aria-label={isOnline?"Internet terhubung":"Tidak ada koneksi internet"} title={isOnline?"Internet terhubung":"Tidak ada koneksi internet"}>{isOnline?<Cloud size={18} strokeWidth={2.1}/>:<CloudOff size={18} strokeWidth={2.1}/>}</span><button type="button" className={`dashboard-refresh-action ${loading?"is-loading":""}`} onClick={loadData} title={loading?"Sedang memuat data":"Muat ulang data"} aria-label={loading?"Sedang memuat data":"Muat ulang data"} disabled={loading}><RefreshCw size={18}/></button></div></div>}
 
         {active==="Dashboard"&&<>
