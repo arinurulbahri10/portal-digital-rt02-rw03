@@ -20,6 +20,46 @@ import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
+
+function CashCategoryBreakdown({cash,categories}:{cash:Cash[];categories:Category[]}) {
+  const [incomeOpen,setIncomeOpen]=useState(false);
+  const [expenseOpen,setExpenseOpen]=useState(false);
+  const getRows=(type:"pemasukan"|"pengeluaran")=>categories
+    .filter(category=>category.jenis_transaksi===type)
+    .map(category=>({
+      id:category.id,
+      name:category.nama_kategori,
+      total:cash.filter(item=>item.status_transaksi==="tercatat"&&item.jenis_transaksi===type&&item.kategori_id===category.id)
+        .reduce((sum,item)=>sum+Number(item.nominal||0),0)
+    }))
+    .filter(category=>category.total>0)
+    .sort((a,b)=>b.total-a.total);
+  const incomeRows=getRows("pemasukan");
+  const expenseRows=getRows("pengeluaran");
+  const incomeTotal=incomeRows.reduce((sum,item)=>sum+item.total,0);
+  const expenseTotal=expenseRows.reduce((sum,item)=>sum+item.total,0);
+  const renderPanel=(type:"pemasukan"|"pengeluaran",open:boolean,setOpen:(value:boolean)=>void,rows:{id:number;name:string;total:number}[],total:number)=>(
+    <section className={`cash-category-accordion ${type}`}>
+      <button type="button" className="cash-category-trigger" aria-expanded={open} onClick={()=>setOpen(!open)}>
+        <span className="cash-category-heading">
+          <span className="cash-category-symbol">{type==="pemasukan"?<TrendingUp size={19}/>:<TrendingDown size={19}/>}</span>
+          <span className="cash-category-title">{type==="pemasukan"?"Pemasukan":"Pengeluaran"}<small>{rows.length} kategori memiliki transaksi</small></span>
+        </span>
+        <span className="cash-category-total">{money(total)}</span>
+        {open?<ChevronDown size={18}/>:<ChevronRight size={18}/>}
+      </button>
+      {open&&<div className="cash-category-details">
+        {rows.length===0?<p className="muted small">Belum ada transaksi tercatat pada jenis ini.</p>:rows.map(row=><div className="cash-category-row" key={row.id}><span>{row.name}</span><strong>{money(row.total)}</strong></div>)}
+      </div>}
+    </section>
+  );
+  return <section className="cash-category-breakdown">
+    <div className="cash-category-section-heading"><h3>Rincian Kas per Kategori</h3><p>Akumulasi transaksi yang sudah tercatat.</p></div>
+    {renderPanel("pemasukan",incomeOpen,setIncomeOpen,incomeRows,incomeTotal)}
+    {renderPanel("pengeluaran",expenseOpen,setExpenseOpen,expenseRows,expenseTotal)}
+  </section>;
+}
+
 const normalizeFamilyDuplicateValue = (value: unknown) =>
   String(value ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
 
@@ -1270,6 +1310,7 @@ function App() {
             {cashFormOpen?<X size={19}/>:<Plus size={20}/>} {cashFormOpen?"Tutup Form":"Catat Transaksi"}
           </button>
           {cashFormOpen&&<section className="panel cash-entry-panel"><div className="panel-heading"><div><h3>Catat Transaksi Kas</h3><p>Gunakan kategori yang sudah ditetapkan Super Admin.</p></div></div><form className="data-form" onSubmit={recordCash}><label><span>Kategori <i className="required-indicator">*</i></span><select required value={cashForm.categoryId} onChange={e=>setCashForm({...cashForm,categoryId:e.target.value})}><option value="">Pilih kategori</option>{categories.filter(c=>c.aktif&&(c.jenis_transaksi!=="saldo_awal"||role==="super_admin")).map(c=><option key={c.id} value={c.id}>{c.nama_kategori}</option>)}</select></label><label><span>Nominal <i className="required-indicator">*</i></span><input required type="number" min="1" value={cashForm.amount} onChange={e=>setCashForm({...cashForm,amount:e.target.value})}/></label><label><span>Tanggal <i className="required-indicator">*</i></span><input required type="date" value={cashForm.date} onChange={e=>setCashForm({...cashForm,date:e.target.value})}/></label><label>Metode<select value={cashForm.method} onChange={e=>setCashForm({...cashForm,method:e.target.value})}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></label><label className="wide"><span>Keterangan <i className="required-indicator">*</i></span><input required value={cashForm.note} onChange={e=>setCashForm({...cashForm,note:e.target.value})}/></label><div className="form-actions"><button className="primary-small"><CheckCircle2 size={15}/> Simpan Transaksi</button></div></form></section>}
+          <CashCategoryBreakdown cash={cash} categories={categories}/>
           <section className="panel cash-ledger-panel"><div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Menampilkan {filteredCash.length} dari {cash.length} transaksi.</p></div><button className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={14}/> Ekspor CSV</button></div><div className="cash-filter-toolbar"><div className="cash-search-row"><div className="search-box"><Search size={16}/><input value={cashSearch} onChange={e=>setCashSearch(e.target.value)} placeholder="Cari transaksi..."/></div><button type="button" className={`cash-filter-toggle ${cashFiltersOpen?"is-active":""}`} aria-label="Tampilkan filter transaksi" aria-expanded={cashFiltersOpen} onClick={()=>setCashFiltersOpen(!cashFiltersOpen)}><Filter size={17}/></button></div>{cashFiltersOpen&&<div className="cash-filter-fields"><select aria-label="Filter jenis transaksi" value={cashTypeFilter} onChange={e=>setCashTypeFilter(e.target.value)}><option value="semua">Semua jenis</option><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select><select aria-label="Filter kategori transaksi" value={cashCategoryFilter} onChange={e=>setCashCategoryFilter(e.target.value)}><option value="semua">Semua kategori</option>{categories.map(cat=><option key={cat.id} value={String(cat.id)}>{cat.nama_kategori}</option>)}</select></div>}</div><div className="desktop-record-table">{renderTable(["Tanggal","Kategori","Jenis","Keterangan","Nominal","Status"],filteredCash.map(x=><tr key={x.id}><td>{dateID(x.tanggal_transaksi)}</td><td>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"—"}</td><td><span className={x.jenis_transaksi==="pengeluaran"?"finance-expense":"finance-income"}>{x.jenis_transaksi==="pengeluaran"?"Pengeluaran":"Pemasukan"}</span></td><td>{x.keterangan||"—"}</td><td className={x.jenis_transaksi==="pengeluaran"?"finance-expense":"finance-income"}>{x.jenis_transaksi==="pengeluaran"?"− ":"+ "}{money(x.nominal)}</td><td><span className={`status-pill ${/belum|batal|gagal/i.test(x.status_transaksi)?"payment-unpaid":/lunas|selesai|tercatat/i.test(x.status_transaksi)?"payment-paid":""}`}>{x.status_transaksi}</span></td></tr>))}</div><div className="mobile-record-list cash-mobile-list">{filteredCash.length===0?<p className="muted small">Tidak ada transaksi yang cocok dengan pencarian atau filter.</p>:filteredCash.map(x=><article className="mobile-record-card cash-mobile-card" key={x.id} role="button" tabIndex={0} aria-label={`Lihat detail transaksi ${categories.find(c=>c.id===x.kategori_id)?.nama_kategori||x.jenis_transaksi}, ${money(x.nominal)}`} onClick={()=>setSelectedCashId(x.id)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSelectedCashId(x.id);}}}><div className={`cash-record-icon ${x.jenis_transaksi==="pengeluaran"?"is-expense":"is-income"}`}>{x.jenis_transaksi==="pengeluaran"?<TrendingDown size={19}/>:<TrendingUp size={19}/>}</div><div className="cash-record-content"><div className="mobile-record-head"><b>{categories.find(c=>c.id===x.kategori_id)?.nama_kategori||x.jenis_transaksi}</b><span className={`status-pill ${/belum|batal|gagal/i.test(x.status_transaksi)?"payment-unpaid":/lunas|selesai|tercatat/i.test(x.status_transaksi)?"payment-paid":""}`}>{x.status_transaksi}</span></div><small>{dateID(x.tanggal_transaksi)} · {x.metode_pembayaran||"—"}</small><p className="mobile-record-description">{x.keterangan||"Tanpa keterangan"}</p></div><b className={`cash-record-amount ${x.jenis_transaksi==="pengeluaran"?"finance-expense":"finance-income"}`}>{x.jenis_transaksi==="pengeluaran"?"− ":"+ "}{money(x.nominal)}</b><span className="cash-card-open-hint"><ChevronRight size={15}/></span></article>)}</div></section>
         </div>}
         
