@@ -38,10 +38,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: |
-            main-source/package-lock.json
-            buku-kas-source/package-lock.json
 
       - name: Keep production service worker away from preview path
         working-directory: main-source
@@ -61,7 +57,7 @@ jobs:
       - name: Build current production site
         working-directory: main-source
         run: |
-          npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm install --package-lock=false --registry=https://registry.npmjs.org --no-audit --no-fund
           npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
