@@ -19,7 +19,7 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
+      name: github-pages-preview
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
@@ -74,6 +74,7 @@ jobs:
           npm run build
         env:
           VITE_BASE_PATH: /portal-digital-rt02-rw03/buku-kas-preview/
+          VITE_KANTONG_KAS_DEMO: "true"
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
@@ -101,4 +102,3 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
 
-# Preview-only workflow; production source is checked out from main and assembled at the site root.
