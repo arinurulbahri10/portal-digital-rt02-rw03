@@ -43,7 +43,7 @@ jobs:
           p = Path("vite.config.ts")
           s = p.read_text()
           old = '/^\\/portal-digital-rt02-rw03\\/kantong-kas-preview(?:\\/|$)/'
-          new = old + ',\\n            /^\\/portal-digital-rt02-rw03\\/ui-preview(?:\\/|$)/'
+          new = old + ',\n            /^\\/portal-digital-rt02-rw03\\/ui-preview(?:\\/|$)/'
           if old not in s:
               raise SystemExit("Expected existing PWA preview denylist entry was not found; stopping safely.")
           if "ui-preview" not in s:
@@ -56,8 +56,8 @@ jobs:
           npm install --package-lock=false --registry=https://registry.npmjs.org --no-audit --no-fund
           npm run build
         env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: \${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: \${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Build combined Portal UI preview
         working-directory: preview-source
@@ -67,8 +67,8 @@ jobs:
         env:
           VITE_BASE_PATH: /portal-digital-rt02-rw03/ui-preview/
           VITE_KANTONG_KAS_DEMO: "true"
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: \${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: \${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
       - name: Assemble production and combined UI preview
         run: |
@@ -79,7 +79,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
-          token: ${{ github.token }}
+          token: \${{ github.token }}
           enablement: true
 
       - name: Upload Pages artifact
@@ -91,7 +91,7 @@ jobs:
   deploy:
     environment:
       name: github-pages-preview
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     steps:
