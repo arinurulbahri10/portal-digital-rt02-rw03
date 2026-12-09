@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Dispatch, FormEvent, ReactNode, SetStateAction } from "react";
-import { Coins, Plus, Search, ChevronDown, TrendingUp, TrendingDown, Landmark } from "lucide-react";
+import { Coins, Plus, Search, ChevronDown, TrendingUp, TrendingDown, Landmark, Pencil, Trash2 } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import type { Category } from "../types";
 
@@ -16,6 +16,8 @@ type CategoryManagementPageProps = {
   setCategoryForm: Dispatch<SetStateAction<CategoryForm>>;
   onAddCategory: (event: FormEvent) => void;
   onToggleCategory: (id: number, aktif: boolean) => void;
+  onUpdateCategory: (id: number, payload: CategoryForm) => void;
+  onDeleteCategory: (id: number, nama: string) => void;
   renderTable: (headers: string[], rows: ReactNode) => ReactNode;
 };
 
@@ -27,11 +29,15 @@ export function CategoryManagementPage({
   setCategoryForm,
   onAddCategory,
   onToggleCategory,
+  onUpdateCategory,
+  onDeleteCategory,
   renderTable
 }: CategoryManagementPageProps) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<CategoryFilter>("semua");
   const [formOpen, setFormOpen] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editForm, setEditForm] = useState<CategoryForm>({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
   const counts = useMemo(() => ({
     pemasukan: categories.filter(c => c.jenis_transaksi === "pemasukan" && c.aktif).length,
@@ -109,7 +115,7 @@ export function CategoryManagementPage({
                 <div className="category-item-copy"><strong>{c.nama_kategori}</strong><small>{c.kode_kategori} · {typeLabel(c.jenis_transaksi)}</small></div>
                 <span className={`status-pill settings-status-pill ${c.aktif?"settings-status-active status-active":"settings-status-inactive"}`}>{c.aktif?"Aktif":"Nonaktif"}</span>
               </div>
-              <div className="category-item-actions"><button type="button" className="text-button" onClick={()=>onToggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></div>
+              {editingId===c.id ? <form className="category-edit-form" onSubmit={e=>{e.preventDefault();onUpdateCategory(c.id,editForm);setEditingId(null);}}><input aria-label="Kode kategori" required value={editForm.kode_kategori} onChange={e=>setEditForm({...editForm,kode_kategori:e.target.value.toUpperCase()})}/><input aria-label="Nama kategori" required value={editForm.nama_kategori} onChange={e=>setEditForm({...editForm,nama_kategori:e.target.value})}/><select value={editForm.jenis_transaksi} onChange={e=>setEditForm({...editForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select><button type="submit">Simpan</button><button type="button" onClick={()=>setEditingId(null)}>Batal</button></form> : <div className="category-item-actions"><button type="button" onClick={()=>{setEditingId(c.id);setEditForm({kode_kategori:c.kode_kategori,nama_kategori:c.nama_kategori,jenis_transaksi:c.jenis_transaksi});}}><Pencil size={13}/> Edit</button><button type="button" onClick={()=>onDeleteCategory(c.id,c.nama_kategori)}><Trash2 size={13}/> Hapus</button><button type="button" onClick={()=>onToggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></div>}
             </article>
           ))}
         </div>
