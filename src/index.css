@@ -12681,3 +12681,26 @@ button { -webkit-tap-highlight-color: transparent; }
 .category-edit-form button{min-height:32px;padding:0 10px;border:0;border-radius:8px;background:#edf4ff;color:#1d5fc1;font:700 10px 'Plus Jakarta Sans',sans-serif}
 .category-edit-form button[type=submit]{background:#2563eb;color:#fff}
 @media(max-width:600px){.category-compact-item{padding:8px 9px}.category-item-icon{width:30px;height:30px;flex-basis:30px}.category-item-copy strong{font-size:11px}.category-item-copy small{font-size:8px}.category-item-main .status-pill{font-size:8px;padding:3px 7px}.category-item-actions{margin-top:5px;padding-top:5px;gap:12px}.category-item-actions button{font-size:9px}}
+
+
+/* Kategori Kas: remove outer white panel while retaining compact category cards */
+.category-compact-panel{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.category-item-actions .category-action-edit{color:#2563EB}
+.category-item-actions .category-action-delete{color:#DC2626}
+.category-item-actions .category-action-toggle{color:#D97706}
+.category-item-actions .category-action-edit,
+.category-item-actions .category-action-delete,
+.category-item-actions .category-action-toggle{
+  display:inline-flex;align-items:center;gap:4px;
+  font-weight:750;
+}
+.category-item-actions .category-action-edit svg,
+.category-item-actions .category-action-delete svg,
+.category-item-actions .category-action-toggle svg{flex:0 0 auto}
+.category-compact-list{gap:7px}
+.category-compact-item{background:#fff;border-color:#dce7f5}
