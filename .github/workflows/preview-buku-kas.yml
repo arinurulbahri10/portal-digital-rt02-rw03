@@ -66,7 +66,7 @@ jobs:
       - name: Build Buku Kas preview
         working-directory: buku-kas-source
         run: |
-          npm ci --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm install --package-lock=false --registry=https://registry.npmjs.org --no-audit --no-fund
           npm run build
         env:
           VITE_BASE_PATH: /portal-digital-rt02-rw03/buku-kas-preview/
