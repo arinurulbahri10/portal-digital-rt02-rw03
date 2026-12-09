@@ -12610,3 +12610,60 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-category-row{font-size:11px;padding:9px 0}
   .cash-category-row strong{font-size:11px}
 }
+
+
+/* Kategori Kas — compact mobile-first management layout */
+.category-compact-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.category-summary-card{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid #d9e5f4;border-radius:14px;background:#fff}
+.category-summary-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:11px}
+.category-summary-card>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.category-summary-card small{color:#71839d;font-size:10px;font-weight:650}
+.category-summary-card strong{color:#17365f;font-size:18px;font-weight:850;line-height:1.1}
+.category-summary-card.income .category-summary-icon{background:#e8f7ee;color:#16834b}
+.category-summary-card.expense .category-summary-icon{background:#fff0ef;color:#d94841}
+.category-compact-panel{display:flex;flex-direction:column;gap:12px;padding:15px;border:1px solid #d8e4f2;border-radius:18px;background:#fff;box-shadow:0 5px 16px rgba(24,75,140,.04)}
+.category-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.category-list-heading h3{margin:0;color:#17365f;font-size:17px;font-weight:850;letter-spacing:-.3px}
+.category-list-heading p{margin:3px 0 0;color:#7a8da7;font-size:11px}
+.category-add-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 12px;white-space:nowrap}
+.category-compact-form{display:grid;gap:10px;padding:13px;border:1px solid #dce7f4;border-radius:14px;background:#f7faff}
+.category-compact-form label{display:grid;gap:5px;color:#385575;font-size:12px;font-weight:700}
+.category-compact-form input,.category-compact-form select{min-height:42px;padding:9px 11px;border:1px solid #cad9ec;border-radius:10px;background:#fff;color:#17365f;font:500 13px 'Plus Jakarta Sans',sans-serif}
+.category-compact-form .form-actions{margin-top:2px}
+.category-search-box{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 11px;border:1px solid #d8e4f2;border-radius:11px;background:#f9fbfe;color:#7890ad}
+.category-search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#17365f;font:500 12px 'Plus Jakarta Sans',sans-serif}
+.category-search-box input::placeholder{color:#91a1b7}
+.category-search-box button{border:0;background:transparent;color:#71839d;font-size:20px}
+.category-filter-tabs{display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none}
+.category-filter-tabs::-webkit-scrollbar{display:none}
+.category-filter-tabs button{flex:0 0 auto;min-height:32px;padding:0 11px;border:1px solid #dce6f2;border-radius:99px;background:#fff;color:#60758f;font:650 10px 'Plus Jakarta Sans',sans-serif}
+.category-filter-tabs button.active{border-color:#2563eb;background:#eaf2ff;color:#1d5fc1}
+.category-compact-list{display:flex;flex-direction:column;gap:8px}
+.category-compact-item{padding:11px 12px;border:1px solid #e0e9f4;border-radius:13px;background:#fff}
+.category-item-main{display:flex;align-items:center;gap:9px;min-width:0}
+.category-item-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#eef4ff;color:#2563eb}
+.category-item-icon.pemasukan{background:#e8f7ee;color:#16834b}
+.category-item-icon.pengeluaran{background:#fff0ef;color:#d94841}
+.category-item-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.category-item-copy strong{overflow:hidden;color:#1c385f;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.category-item-copy small{overflow:hidden;color:#7a8da7;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
+.category-item-main .status-pill{flex:0 0 auto;font-size:9px;padding:4px 8px}
+.category-item-actions{display:flex;justify-content:flex-end;margin-top:5px;padding-top:6px;border-top:1px solid #f0f3f8}
+.category-item-actions .text-button{font-size:10px}
+.category-empty-state{padding:20px 12px;border:1px dashed #dce6f2;border-radius:12px;color:#8293a9;text-align:center;font-size:11px}
+@media(min-width:601px){.category-compact-summary{max-width:520px}.category-compact-panel{padding:19px}.category-compact-list{display:none}}
+@media(max-width:600px){
+ .category-compact-summary{gap:8px;margin-bottom:10px}
+ .category-summary-card{gap:8px;padding:10px;border-radius:12px}
+ .category-summary-icon{width:31px;height:31px;flex-basis:31px}
+ .category-summary-card small{font-size:9px}
+ .category-summary-card strong{font-size:16px}
+ .category-compact-panel{gap:10px;padding:12px;border-radius:16px}
+ .category-list-heading h3{font-size:15px}
+ .category-list-heading p{font-size:10px}
+ .category-add-trigger{min-height:35px;padding:0 10px;font-size:11px}
+ .category-compact-form{padding:11px}
+ .category-compact-form input,.category-compact-form select{min-height:40px;font-size:12px}
+ .category-search-box{min-height:39px}
+ .category-filter-tabs button{min-height:30px;font-size:9px}
+}
