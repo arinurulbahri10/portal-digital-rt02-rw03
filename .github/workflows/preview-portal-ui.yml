@@ -1,4 +1,4 @@
-name: Publish combined Portal UI preview
+name: Publish combined Portal UI preview # refresh after category actions and compact layout
 
 on:
   push:
