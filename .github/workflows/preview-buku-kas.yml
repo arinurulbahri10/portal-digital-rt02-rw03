@@ -100,3 +100,5 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+
+# Preview-only workflow; production source is checked out from main and assembled at the site root.
