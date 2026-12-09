@@ -19,9 +19,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Buku Kas UI branch
+      - name: Checkout combined Buku Kas and Kategori Kas UI branch
         uses: actions/checkout@v4
         with:
+          ref: uiux/kategori-kas-compact
           path: preview-source
 
       - name: Checkout current production source
