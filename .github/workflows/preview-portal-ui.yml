@@ -1,0 +1,97 @@
+name: Publish combined Portal UI preview # category panel and action color refinement
+
+on:
+  push:
+    branches: ["uiux/portal-ui-preview"]
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout combined Buku Kas and Kategori Kas UI branch
+        uses: actions/checkout@v4
+        with:
+          ref: uiux/kategori-kas-compact
+          path: preview-source
+
+      - name: Checkout current production source
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-source
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Keep production service worker away from preview path
+        working-directory: main-source
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("vite.config.ts")
+          s = p.read_text()
+          old = '/^\\/portal-digital-rt02-rw03\\/kantong-kas-preview(?:\\/|$)/'
+          new = old + ',\n            /^\\/portal-digital-rt02-rw03\\/ui-preview(?:\\/|$)/'
+          if old not in s:
+              raise SystemExit("Expected existing PWA preview denylist entry was not found; stopping safely.")
+          if "ui-preview" not in s:
+              p.write_text(s.replace(old, new, 1))
+          PY
+
+      - name: Build current production site
+        working-directory: main-source
+        run: |
+          npm install --package-lock=false --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Build combined Portal UI preview
+        working-directory: preview-source
+        run: |
+          npm install --package-lock=false --registry=https://registry.npmjs.org --no-audit --no-fund
+          npm run build
+        env:
+          VITE_BASE_PATH: /portal-digital-rt02-rw03/ui-preview/
+          VITE_KANTONG_KAS_DEMO: "true"
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Assemble production and combined UI preview
+        run: |
+          mkdir -p publish/ui-preview
+          cp -a main-source/dist/. publish/
+          cp -a preview-source/dist/. publish/ui-preview/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./publish
+          name: github-pages
+
+  deploy:
+    environment:
+      name: github-pages-preview
+      url: \${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
