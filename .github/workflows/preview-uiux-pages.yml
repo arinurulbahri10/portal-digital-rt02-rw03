@@ -2,7 +2,7 @@ name: Publish UI/UX preview on GitHub Pages
 
 on:
   push:
-    branches: ["uiux-app-shell-refresh"]
+    branches: ["audit/uiux-master-design"]
   workflow_dispatch:
 
 permissions:
