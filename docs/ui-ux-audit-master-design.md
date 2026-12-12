@@ -175,3 +175,14 @@ A further targeted scan of the full current `App.tsx` checked browser-generated 
 - The current App source uses `window.open` for WhatsApp links and `document.createElement('a')` for file downloads. No dynamic HTML injection path was found in this scan. The notice dialog component is still the current `notice-dialog-*` implementation.
 
 **Revised decision:** no CSS has been moved or deleted. The scan found live receipt and heading hooks among the previously suspected legacy families, which demonstrates why a name-only cleanup would be unsafe. Continue with complete-rule ownership checks and a working visual/build preview before separating any legacy stylesheet.
+
+
+### Isolated legacy CSS extraction — 12 December 2026
+
+A concrete cleanup pass checked the current app source and component files (App.tsx, NoticeToast, PageHeading, CategoryManagementPage, index.html, and Tailwind config) against ten legacy class families: receipt-panel, receipt-paid, notice-error, notice-success, notice-dismiss, notice-icon, notice-message, notice-dot, crumb, and period-pill. None of these class hooks appears in the checked runtime sources. The current notice UI uses notice-dialog-*; the current receipt rendering does not use the old panel/paid badge hooks.
+
+- Extracted 38 isolated CSS rule blocks (approximately 3 KB) into src/styles/legacy-archive.css.
+- Removed only those matching isolated rules from src/index.css; no mixed comma-selector blocks were moved.
+- The archive is deliberately not imported, so it does not affect runtime styling. It is retained for recovery rather than deleted.
+- Active receipt markup and styles such as receipt-paper were not touched.
+- Build/device visual verification is still unavailable in this environment; this extraction is limited to selector families absent from all checked source files. Do not treat this as full CSS cleanup.
