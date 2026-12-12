@@ -1,0 +1,51 @@
+/* Shared typography system. Loaded after legacy CSS to normalize every page. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html,
+body,
+#root,
+body * {
+  font-family: var(--portal-font-family) !important;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.finance-mobile-dashboard .finance-balance-card > strong {
+  font-size: clamp(27px, 7.5vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.9px;
+  font-weight: 800;
+}
+
+.finance-mobile-dashboard .finance-mini-stats b,
+.finance-desktop-dashboard .stat-card strong {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.finance-mobile-dashboard .finance-mini-stats b {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.finance-mobile-dashboard .finance-section-head h3,
+.finance-desktop-dashboard .finance-section-head h3 {
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.finance-mobile-dashboard .finance-activity-row,
+.finance-desktop-dashboard .desktop-activity-item {
+  font-size: 12px;
+}
+
+.finance-mobile-dashboard .finance-activity-row small,
+.finance-desktop-dashboard .desktop-activity-item small {
+  font-size: 10px;
+}
+
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-balance-card > strong {
+    font-size: clamp(25px, 7.2vw, 30px);
+  }
+}

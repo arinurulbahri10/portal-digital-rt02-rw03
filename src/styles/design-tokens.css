@@ -1,0 +1,23 @@
+/* Portal RT shared design tokens — visual system only. */
+:root {
+  --portal-font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --portal-font-page-title: 20px;
+  --portal-font-section-title: 16px;
+  --portal-font-body: 13px;
+  --portal-font-caption: 11px;
+  --portal-font-micro: 10px;
+
+  --portal-icon-nav: 20px;
+  --portal-icon-heading: 22px;
+  --portal-icon-card: 19px;
+  --portal-icon-action: 16px;
+  --portal-icon-table: 15px;
+
+  --portal-navy: #172554;
+  --portal-blue: #2563eb;
+  --portal-income: #16a34a;
+  --portal-expense: #dc2626;
+  --portal-warning: #d97706;
+  --portal-text: #0f172a;
+  --portal-muted: #64748b;
+}
