@@ -109,3 +109,25 @@ For each page, review:
 - Authentication or role/permission changes.
 - Financial calculations, billing, payment, cashbook, reporting, or import/export logic.
 - Main-branch changes, merge, production deployment, or hosting changes.
+
+
+## CSS cascade review — 12 December 2026
+
+### Inventory
+- `src/index.css` currently contains approximately 486 KB of CSS and roughly 4,296 parsed rule blocks.
+- A selector-frequency scan shows repeated selectors across the file. High-frequency examples include `.content`, `.mobile-bottom-nav`, `.topbar`, `.billing-summary-card`, `.cash-mini-stat`, and `.payment-overview-card`.
+- Repetition alone is not evidence of dead CSS. Several repeated blocks are scoped to distinct breakpoints (including narrow iPhone widths) and deliberately override layout, spacing, and card density.
+
+### Examples reviewed
+- `.payment-overview-card`: base desktop presentation plus multiple mobile and narrow-screen overrides. Some later rules use `!important` to preserve compact three-column cards. Do not consolidate until cascade order and screenshots at each breakpoint are verified.
+- `.billing-summary-card`: distinct desktop, two-column mobile, and compact four-column mobile treatments. The visual structures are not interchangeable.
+- `.cash-mini-stat`: changes grid structure at smaller widths; later rules refine icon/text columns. Preserve until tested on actual narrow devices.
+- `.content`: multiple breakpoint-specific padding and safe-area adjustments. These are not duplicate declarations in the functional sense.
+- `:root`: several historical theme/token blocks exist. The final active cascade must be evaluated before removing any earlier declarations.
+
+### Safe conclusion
+- No CSS selectors were deleted or consolidated in this pass.
+- No component markup, data flow, event handlers, database, or Supabase configuration was changed.
+- A selector-frequency scan cannot establish whether a selector is unused because React can compose class names dynamically and some styles may target third-party or state-generated markup.
+- Next safe step: build a selector inventory against JSX/TSX usage, account for dynamically composed class names, inspect media-query context and final winning declarations, then propose a small candidate list for visual verification before any deletion.
+- Build and device-level visual regression remain pending; do not describe the CSS as fully cleaned or verified.
