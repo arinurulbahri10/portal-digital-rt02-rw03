@@ -1,0 +1,90 @@
+# Audit UI/UX — Master Design A
+
+Status: audit and preparation only  
+Base: `main` at `444a2d65d4c0c4373d533f4c094b4a463e9901b3`  
+Branch: `audit/uiux-master-design`
+
+## Guardrails
+
+- Frontend presentation only.
+- Do not modify database schema, data, migrations, Supabase policies, RLS, authentication, or transaction/business logic.
+- Do not commit to `main`, merge pull requests, or deploy.
+- Keep this work isolated from the existing draft PR #59 (`chore/global-typography-icon-system`).
+- Any future code changes must be reviewed as a diff and validated before the user approves merge/deploy.
+
+## User-approved visual direction
+
+Use the existing Data Keluarga page heading as the master reference:
+- compact horizontal heading;
+- 42px soft-blue icon container with centered blue Lucide icon;
+- consistent title and description hierarchy;
+- no gradients added to page headers;
+- retain the existing blue accent and established brand colors;
+- preserve page content, interactions, permissions, and responsive behavior.
+
+## Audit findings
+
+### 1. Page heading implementations are fragmented
+
+The current `src/App.tsx` uses several heading patterns:
+- Data Keluarga: custom `family-page-heading` markup.
+- Iuran & Tagihan: custom `billing-page-heading` markup.
+- Laporan: custom `report-page-heading` markup.
+- Pembayaran, Buku Kas, Pengecualian Iuran, Profil Akun, Peran & Akses, and Pengaturan: shared `PageHeading` component.
+- Dashboard: separate welcome/summary composition.
+
+This fragmentation makes small changes drift across pages. The next implementation step should converge eligible page headings on one shared component while retaining Dashboard's distinct welcome content and any page-specific actions/toolbar slots.
+
+### 2. Shared heading dimensions are not fully centralized
+
+The current heading styles repeat title, description, icon-box, spacing, and mobile overrides across several selectors. Some JSX icon sizes differ (20px, 22px, and 25px), while CSS also applies shared SVG sizing. Define one source of truth for heading icon size, container dimensions, title typography, description typography, and spacing.
+
+### 3. Global typography and icon work is already in draft PR #59
+
+PR #59 (`chore/global-typography-icon-system`) is open as a draft and targets `main`. It introduces design tokens and shared typography/icon CSS. It has not been merged. This audit branch intentionally starts from `main` and does not depend on or alter PR #59. Before implementation, compare the two diffs and avoid duplicating or conflicting token definitions.
+
+### 4. CSS maintenance risk
+
+`src/index.css` is approximately 12,700 lines and contains multiple appended page-specific and responsive overrides. Static selector searches cannot safely establish that legacy rules are unused because of dynamic class composition and responsive states. Do not delete or archive selectors based only on text search. First map ownership, confirm references in JSX, inspect cascade order, and run visual/build checks.
+
+## Page-by-page review checklist
+
+- [ ] Dashboard
+- [ ] Data Keluarga
+- [ ] Iuran & Tagihan
+- [ ] Pembayaran
+- [ ] Buku Kas
+- [ ] Laporan
+- [ ] Pengecualian Iuran
+- [ ] Kategori Kas
+- [ ] Profil Akun
+- [ ] Peran & Akses
+- [ ] Pengaturan
+- [ ] Mobile navigation and Lainnya
+
+For each page, review:
+1. Heading/icon/title/description alignment.
+2. Page top spacing and content width.
+3. Card radius, border, shadow, and internal padding.
+4. Search, filter, tabs, and action button dimensions.
+5. Table typography, row density, and mobile card equivalent.
+6. Form labels, input heights, validation, and action placement.
+7. Empty, loading, error, and success states.
+8. Mobile overflow, touch targets, and sticky/fixed navigation.
+
+## Proposed implementation sequence
+
+1. Capture the current baseline and record any existing visual regressions.
+2. Establish shared design tokens for typography, icon scale, spacing, radius, borders, and semantic colors without changing the brand palette.
+3. Extend the shared `PageHeading` API only as needed for optional actions/toolbar content; keep the simple default compact heading.
+4. Migrate page-specific headings to the shared component in small groups, preserving all content and event handlers.
+5. Standardize cards, tables, forms, filters, and buttons using scoped styles; avoid broad global selectors with unintended side effects.
+6. Inventory CSS selectors and cascade ownership; move only verified active rules into focused files and archive only proven-unused rules.
+7. Run build/lint/tests available in the repository and review mobile/desktop screenshots before proposing a PR for approval.
+
+## Not in scope
+
+- Database, SQL, schema, migrations, RLS, policies, triggers, RPCs, or Supabase configuration.
+- Authentication or role/permission changes.
+- Financial calculations, billing, payment, cashbook, reporting, or import/export logic.
+- Main-branch changes, merge, production deployment, or hosting changes.
