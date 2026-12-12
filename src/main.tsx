@@ -2,6 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
+import "./styles/design-tokens.css";
+import "./styles/typography.css";
+import "./styles/icons.css";
+import "./styles/dashboard.css";
 
 type BoundaryState = { error: Error | null };
 class AppErrorBoundary extends React.Component<React.PropsWithChildren, BoundaryState> {
