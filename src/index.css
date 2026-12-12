@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -3133,7 +3133,7 @@ td small.cell-sub{font-size:11px}
 html, body, #root {
   background: var(--ui-bg);
   color: var(--ui-text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -4126,7 +4126,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* FAMILY FORM — align Add/Edit with the approved Family List visual system */
 .data-form {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
   color: #0F172A;
   background: #FFFFFF;
   border: 1px solid #CBD5E1;
@@ -4199,7 +4199,7 @@ button { -webkit-tap-highlight-color: transparent; }
     padding: 16px 14px 14px;
     border-radius: 15px;
     scroll-margin-top: 145px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+    font-family:'Plus Jakarta Sans',sans-serif;
   }
   .data-form > h3,
   .data-form .wide {
@@ -4487,7 +4487,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* IURAN & TAGIHAN — final typography and color alignment with approved Data Keluarga UI */
 .dues-type-panel,.billing-section-heading,.billing-period-card,.billing-list-panel,.billing-invoice-card,.billing-summary-grid,.billing-summary-card {
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
   color:#0F172A;
 }
 .dues-type-panel,.billing-section-heading,.billing-period-card,.billing-list-panel,.billing-invoice-card,.billing-summary-card {
@@ -4542,7 +4542,7 @@ button { -webkit-tap-highlight-color: transparent; }
   background:#FFFFFF;
   box-shadow:0 4px 16px rgba(23,37,84,.05);
   color:#0F172A;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
 }
 .payment-overview-card small { color:#475569; font-size:12px; font-weight:700; }
 .payment-overview-card b { color:#172554; font-size:22px; font-weight:850; letter-spacing:-.35px; }
@@ -4557,7 +4557,7 @@ button { -webkit-tap-highlight-color: transparent; }
   background:#FFFFFF;
   box-shadow:0 4px 18px rgba(23,37,84,.05);
   color:#0F172A;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
 }
 .payment-entry-heading { margin-bottom:12px; }
 .payment-entry-title h3 { color:#172554; font-size:21px; font-weight:850; letter-spacing:-.45px; }
@@ -4786,7 +4786,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* BUKU KAS — align financial overview and ledger with approved master UI */
 .cash-page-layout {
   gap:14px;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
 }
 .cash-balance-feature {
   border-color:#1D4ED8;
@@ -4810,7 +4810,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border-color:#1D4ED8;
   background:#2563EB;
   box-shadow:0 5px 13px rgba(37,99,235,.15);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
   font-size:14px;
   font-weight:850;
 }
@@ -4941,7 +4941,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-ledger-panel .desktop-record-table td { color:#334155; }
 .cash-detail-sheet {
   border:1px solid #CBD5E1;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
 }
 .cash-detail-heading h3 { color:#172554; font-weight:850; }
 .cash-detail-rows span { color:#64748B; }
@@ -4993,7 +4993,7 @@ button { -webkit-tap-highlight-color: transparent; }
   padding:11px 16px max(14px,env(safe-area-inset-bottom));
   border-color:#CBD5E1;
   border-radius:20px 20px 16px 16px;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:'Plus Jakarta Sans',sans-serif;
 }
 .cash-detail-handle { width:34px; height:4px; margin-bottom:11px; }
 .cash-detail-heading { gap:10px; }
@@ -5091,7 +5091,7 @@ button { -webkit-tap-highlight-color: transparent; }
     background:#FFFFFF;
     box-shadow:0 4px 16px rgba(23,37,84,.045);
     color:#0F172A;
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+    font-family:'Plus Jakarta Sans',sans-serif;
   }
   .report-document .panel-heading { gap:12px; margin-bottom:12px; }
   .report-document .panel-heading h3 {
@@ -5113,7 +5113,7 @@ button { -webkit-tap-highlight-color: transparent; }
     border-radius:10px;
     background:#F8FAFC;
     color:#0F172A;
-    font:600 13px -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+    font:600 13px 'Plus Jakarta Sans',sans-serif;
   }
   .report-document .report-actions select:focus {
     border-color:#2563EB;
@@ -5127,7 +5127,7 @@ button { -webkit-tap-highlight-color: transparent; }
     border-radius:10px;
     background:#2563EB;
     color:#FFFFFF;
-    font:750 12px -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+    font:750 12px 'Plus Jakarta Sans',sans-serif;
     box-shadow:0 4px 10px rgba(37,99,235,.13);
   }
   .report-document .official-letterhead {
@@ -5623,7 +5623,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* FINAL GLOBAL TYPOGRAPHY — native San Francisco on Apple devices */
 @media screen {
   html, body, #root, #root * {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Roboto, Arial, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
   }
 
   /* Login: preserve the approved layout while improving text clarity */
@@ -6618,10 +6618,10 @@ button { -webkit-tap-highlight-color: transparent; }
     --ui-muted: #647895;
     --ui-green: #16834f;
     --ui-red: #cf4545;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:'Plus Jakarta Sans',sans-serif;
   }
   *, *::before, *::after {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    font-family:'Plus Jakarta Sans',sans-serif !important;
   }
   body { background: var(--ui-bg); color: var(--ui-ink); }
   .app-shell { min-height: 100vh; background: #f3f7fd; }
@@ -7104,7 +7104,7 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .mobile-more-heading h2 {
     color: #172e50;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:'Plus Jakarta Sans',sans-serif;
     font-size: 21px;
     font-weight: 850;
   }
@@ -8657,7 +8657,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .content:has(.billing-page-heading) *,
   .content:has(.billing-page-heading) *::before,
   .content:has(.billing-page-heading) *::after {
-    font-family: Inter, sans-serif !important;
+    font-family:'Plus Jakarta Sans',sans-serif !important;
   }
 }
 
