@@ -191,3 +191,12 @@ A concrete cleanup pass checked the current app source and component files (App.
 ### Final font-cascade correction — 12 December 2026
 
 The cascade review found that the earlier root-level Plus Jakarta Sans declaration was being overridden by later screen-wide SF Pro and Inter rules, including an `!important` mobile rule and a mobile Iuran-specific rule. Corrected the font import to load Plus Jakarta Sans weights 400–900 and replaced all remaining SF Pro/Inter font-family declarations and font shorthand stacks with Plus Jakarta Sans. Existing font sizes, weights, spacing, and layout declarations were left unchanged. A source scan of all CSS font-family/font shorthand declarations found no remaining SF Pro or Inter declarations. Browser rendering and build verification remain pending.
+
+
+### Build validation completed — 12 December 2026
+
+- Ran the audit branch through GitHub Actions using Node.js 22, `npm install`, and `npm run build` (`tsc -b && vite build`).
+- Result: **success**. Dependency installation, TypeScript build check, and Vite production build all completed successfully on commit `e89ae8be855f1cd0bc3ba5a0cd11773c68751c8b` (run [48965561433](https://github.com/arinurulbahri10/portal-digital-rt02-rw03/actions/runs/48965561433)).
+- The validation workflow was temporary and branch-scoped; it was removed immediately after the successful run in cleanup commit `a12647941520c3d2cae0a10e7751f241901cd9da`. No permanent workflow or deployment configuration was changed.
+- The legacy archive remains unimported. The ten extracted class families were checked against current TSX source and none is referenced by the active markup.
+- Remaining limitation: no browser/device visual regression has been performed. The user should review the audit preview on iPhone before any merge or deployment decision.
