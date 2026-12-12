@@ -11472,7 +11472,8 @@ button { -webkit-tap-highlight-color: transparent; }
   display:grid;place-items:center;
   border-radius:13px;background:#e6f2ff;color:#0875df;
 }
-.page-standard-heading>.page-standard-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.page-standard-main{min-width:0;display:flex;align-items:center;gap:12px}
+.page-standard-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
 .page-standard-heading h2,
 .billing-page-heading-copy h2,
 .mobile-more-heading-copy h2{
