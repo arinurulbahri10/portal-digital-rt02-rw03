@@ -140,3 +140,12 @@ For each page, review:
 - False negatives are possible when classes are supplied by external markup, third-party libraries, Tailwind/configuration, runtime-generated strings, or source files outside the scanned set. Some styles may also be intentionally reserved for print or conditional UI.
 - No unmatched selector was removed. No CSS or React behavior was changed during this cross-check.
 - Follow-up needed: inspect each candidate's complete selector block, identify any HTML/print/runtime producer, and verify on the relevant route and viewport before proposing deletion.
+
+
+### Follow-up review of unmatched selectors
+- Rechecked candidate selectors against the current complete `src/App.tsx`, `index.html`, `tailwind.config.js`, and the current component files (`CategoryManagementPage.tsx`, `NoticeToast.tsx`, `PageHeading.tsx`).
+- The following legacy-looking class names were not found in those current markup sources: `crumb`, `period-pill`, `notice-dot`, `notice-error`, `notice-success`, `notice-dismiss`, `receipt-panel`, `receipt-paid`, `family-card-top`, `finance-balance-bottom`, `payment-history-filters`, `exception-list-card`, `desktop-category-list`, `mobile-more-copy`, `family-heading-copy`, `family-heading-icon`, `billing-create-period-cta`, `billing-page-heading`, `billing-page-heading-icon`, `billing-page-heading-copy`, `billing-active-period-name-row`, `report-heading-title`, `report-heading-icon`, `notice-icon`, `notice-message`, and `account-role-info`.
+- These are stronger stale-style candidates because they are absent from current app and component markup, but this is still not a runtime proof: externally injected HTML, browser extensions, old cached markup, and CSS-only print output have not been exhaustively ruled out.
+- The current notice component uses the newer `notice-dialog-*` class family; the older `notice-*` family above does not appear in its markup.
+- No selectors were moved, removed, or disabled. Keeping them in place is safer until the app can be built and exercised on the relevant routes and print/receipt workflows.
+- Proposed cleanup sequence: create a separately named legacy stylesheet only for fully isolated, confirmed-unused rule blocks; keep it unimported and retain it as an archive until final visual regression is approved. Do not move mixed selector groups or any rules that include active selectors.
