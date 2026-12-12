@@ -186,3 +186,8 @@ A concrete cleanup pass checked the current app source and component files (App.
 - The archive is deliberately not imported, so it does not affect runtime styling. It is retained for recovery rather than deleted.
 - Active receipt markup and styles such as receipt-paper were not touched.
 - Build/device visual verification is still unavailable in this environment; this extraction is limited to selector families absent from all checked source files. Do not treat this as full CSS cleanup.
+
+
+### Final font-cascade correction — 12 December 2026
+
+The cascade review found that the earlier root-level Plus Jakarta Sans declaration was being overridden by later screen-wide SF Pro and Inter rules, including an `!important` mobile rule and a mobile Iuran-specific rule. Corrected the font import to load Plus Jakarta Sans weights 400–900 and replaced all remaining SF Pro/Inter font-family declarations and font shorthand stacks with Plus Jakarta Sans. Existing font sizes, weights, spacing, and layout declarations were left unchanged. A source scan of all CSS font-family/font shorthand declarations found no remaining SF Pro or Inter declarations. Browser rendering and build verification remain pending.
