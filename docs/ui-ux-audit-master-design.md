@@ -1,6 +1,6 @@
 # Audit UI/UX — Master Design A
 
-Status: audit and preparation only  
+Status: UI implementation in progress — isolated branch  
 Base: `main` at `444a2d65d4c0c4373d533f4c094b4a463e9901b3`  
 Branch: `audit/uiux-master-design`
 
@@ -46,6 +46,15 @@ PR #59 (`chore/global-typography-icon-system`) is open as a draft and targets `m
 ### 4. CSS maintenance risk
 
 `src/index.css` is approximately 12,700 lines and contains multiple appended page-specific and responsive overrides. Static selector searches cannot safely establish that legacy rules are unused because of dynamic class composition and responsive states. Do not delete or archive selectors based only on text search. First map ownership, confirm references in JSX, inspect cascade order, and run visual/build checks.
+
+## Implementation progress
+
+- Extended the shared `PageHeading` component with optional icon sizing, CSS class hooks, and an actions slot.
+- Migrated Data Keluarga, Iuran & Tagihan, and Laporan to the shared heading while retaining their existing toolbar controls and event handlers.
+- Pembayaran, Buku Kas, Pengecualian Iuran, Profil Akun, Peran & Akses, and Pengaturan already use the shared component.
+- Dashboard remains a separate welcome/summary composition by design.
+- Legacy heading CSS has not been broadly deleted or archived; cleanup remains pending reference and responsive-state verification.
+- Build and visual regression checks are still pending. The current CI workflow does not run on this isolated branch push.
 
 ## Page-by-page review checklist
 
