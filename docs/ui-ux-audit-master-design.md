@@ -131,3 +131,12 @@ For each page, review:
 - A selector-frequency scan cannot establish whether a selector is unused because React can compose class names dynamically and some styles may target third-party or state-generated markup.
 - Next safe step: build a selector inventory against JSX/TSX usage, account for dynamically composed class names, inspect media-query context and final winning declarations, then propose a small candidate list for visual verification before any deletion.
 - Build and device-level visual regression remain pending; do not describe the CSS as fully cleaned or verified.
+
+
+### JSX/CSS selector cross-check
+- Scanned the current `src/App.tsx`, `src/components/CategoryManagementPage.tsx`, `src/components/NoticeToast.tsx`, and `src/components/PageHeading.tsx` against class selectors in `src/index.css`.
+- Initial lexical scan: 576 unique CSS class names; 520 names appeared in the scanned React source text; 56 did not appear in those files.
+- The 56 unmatched names are only **review candidates**, not confirmed dead CSS. Examples include legacy-looking names (`.crumb`, `.period-pill`, `.receipt-panel`), module-specific names (`.family-card-top`, `.payment-history-filters`), and utility/state names (`.summary-value`, `.status-paid`, `.notice-bell-success`).
+- False negatives are possible when classes are supplied by external markup, third-party libraries, Tailwind/configuration, runtime-generated strings, or source files outside the scanned set. Some styles may also be intentionally reserved for print or conditional UI.
+- No unmatched selector was removed. No CSS or React behavior was changed during this cross-check.
+- Follow-up needed: inspect each candidate's complete selector block, identify any HTML/print/runtime producer, and verify on the relevant route and viewport before proposing deletion.
