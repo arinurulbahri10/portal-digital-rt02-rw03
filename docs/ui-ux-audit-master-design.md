@@ -55,8 +55,17 @@ PR #59 (`chore/global-typography-icon-system`) is open as a draft and targets `m
 - Dashboard remains a separate welcome/summary composition by design.
 - Legacy heading CSS has not been broadly deleted or archived; cleanup remains pending reference and responsive-state verification.
 - Corrected the report heading's mobile selector to target the new `page-standard-main` wrapper; action-bearing shared headings now stack cleanly on narrow screens while retaining their controls.
+- Unified the app root and form/control font family to the approved Plus Jakarta Sans. Existing per-module font sizes, weights, control heights, spacing, and responsive sizing were deliberately preserved.
 - Static source review confirms the shared heading is used by the expected modules; the Data Keluarga toolbar, report period selector, and PDF action remain wired to their existing handlers.
 - Build validation was attempted, but the execution environment could not resolve `github.com`, so the repository could not be cloned and `npm run build` was not run. Visual regression checks still require a browser/device review. The current CI workflow does not run on this isolated branch push.
+
+## Component consistency audit
+
+- Typography: one app-wide font family is now enforced (Plus Jakarta Sans); module-specific size and weight scales remain unchanged pending visual review.
+- Cards: summary-card implementations have different component-specific dimensions and compact mobile overrides. Do not force a single card height or padding before reviewing each module in-browser.
+- Tables: shared `renderTable` wrapper exists, but table cell sizing and mobile equivalents are still specialized by module. Keep horizontal scrolling and mobile record cards intact.
+- Buttons and forms: button variants and form fields have several scoped height/size rules, including iOS 16px input text to prevent Safari zoom. Do not globally change these dimensions without device validation.
+- CSS cascade: repeated selectors and late overrides remain a maintenance risk; cleanup is deferred until active references and visual regressions are verified.
 
 ## Page-by-page review checklist
 
