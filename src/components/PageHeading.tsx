@@ -1,20 +1,30 @@
-import type { LucideIcon } from "lucide-react";
+import type { LucideIcon, ReactNode } from "lucide-react";
 
 type PageHeadingProps = {
   icon: LucideIcon;
   title: string;
   description: string;
   iconSize?: number;
+  className?: string;
+  actions?: ReactNode;
 };
 
-export function PageHeading({ icon: Icon, title, description, iconSize = 25 }: PageHeadingProps) {
+export function PageHeading({
+  icon: Icon,
+  title,
+  description,
+  iconSize = 25,
+  className = "",
+  actions,
+}: PageHeadingProps) {
   return (
-    <header className="page-standard-heading">
+    <header className={`page-standard-heading ${className}`.trim()}>
       <span className="page-standard-icon"><Icon size={iconSize} /></span>
-      <div>
+      <div className="page-standard-copy">
         <h2>{title}</h2>
         <p>{description}</p>
       </div>
+      {actions && <div className="page-standard-actions">{actions}</div>}
     </header>
   );
 }
