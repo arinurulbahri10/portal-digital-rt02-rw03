@@ -65,7 +65,8 @@ PR #59 (`chore/global-typography-icon-system`) is open as a draft and targets `m
 - Cards: summary-card implementations have different component-specific dimensions and compact mobile overrides. Do not force a single card height or padding before reviewing each module in-browser.
 - Tables: shared `renderTable` wrapper exists, but table cell sizing and mobile equivalents are still specialized by module. Keep horizontal scrolling and mobile record cards intact.
 - Buttons and forms: button variants and form fields have several scoped height/size rules, including iOS 16px input text to prevent Safari zoom. Do not globally change these dimensions without device validation.
-- CSS cascade: repeated selectors and late overrides remain a maintenance risk; cleanup is deferred until active references and visual regressions are verified.
+- Icons: sizes are intentionally contextual rather than forced to one global value (dashboard stat icons, payment summary icons, and the Buku Kas balance icon serve different visual roles). Preserve their existing module-specific sizes until the mobile and desktop screenshots are reviewed together.
+- CSS cascade: repeated selectors and late overrides remain a maintenance risk; cleanup is deferred until active references and visual regressions are verified. The latest typography override is deliberately scoped to `#root` and form controls so it supersedes the older SF Pro declaration without changing dimensions.
 
 ## Page-by-page review checklist
 
