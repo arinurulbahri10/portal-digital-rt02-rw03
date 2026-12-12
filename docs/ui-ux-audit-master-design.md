@@ -149,3 +149,16 @@ For each page, review:
 - The current notice component uses the newer `notice-dialog-*` class family; the older `notice-*` family above does not appear in its markup.
 - No selectors were moved, removed, or disabled. Keeping them in place is safer until the app can be built and exercised on the relevant routes and print/receipt workflows.
 - Proposed cleanup sequence: create a separately named legacy stylesheet only for fully isolated, confirmed-unused rule blocks; keep it unimported and retain it as an archive until final visual regression is approved. Do not move mixed selector groups or any rules that include active selectors.
+
+
+### Re-audit selector ownership and legacy candidates — 12 December 2026
+
+A second pass fetched the current full `src/App.tsx` (190 KB), `src/index.css` (486 KB / 12,754 lines), `index.html`, and the current component directory. This pass confirms that the earlier unmatched-selector list must remain a *candidate list*, not a dead-code list:
+
+- Current `App.tsx` no longer contains the old `crumb`, `period-pill`, `receipt-panel`, `receipt-paid`, `family-card-top`, `finance-balance-bottom`, `payment-history-filters`, `exception-list-card`, `desktop-category-list`, `mobile-more-copy`, `billing-active-period-name-row`, `report-heading-title`, or `account-role-info` class strings.
+- The current receipt UI is rendered with the `receipt-modal-*` class family; the older `receipt-paper` / `receipt-panel` presentation remains in the stylesheet but is not present in current App markup.
+- The current notification component uses `notice-dialog-*`, while the stylesheet still contains the older `notice-error`, `notice-success`, `notice-dismiss`, `notice-icon`, and `notice-message` family.
+- The old `family-page-heading`, `billing-page-heading`, and `report-page-heading` style families remain in CSS after those pages were migrated to `PageHeading`. Their current JSX replacements use `page-standard-heading`.
+- Several candidates have many dependent or breakpoint-specific rules (notably `finance-balance-bottom`, `payment-history-filters`, `desktop-category-list`, and the heading families). They must not be moved as isolated single selectors without checking their full rule groups and related child selectors.
+
+**Decision:** no stylesheet was changed in this pass. No CSS was removed, disabled, or moved to an unimported archive because build and browser/print regression checks remain unavailable. This is the safer result: the inventory is now more specific, but absence from the scanned JSX alone is not enough to prove a rule can be safely detached. Next cleanup should target only a complete, self-contained legacy component style family after checking every current source file, any generated receipt/print markup, and a working preview.
