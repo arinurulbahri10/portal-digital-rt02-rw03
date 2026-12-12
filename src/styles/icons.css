@@ -1,0 +1,56 @@
+/* Shared Lucide icon scale. SVG chart illustrations are intentionally untouched. */
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  stroke-width: 1.9;
+}
+
+.sidebar .nav-item svg,
+.mobile-bottom-nav svg,
+.mobile-more-item svg {
+  width: var(--portal-icon-nav);
+  height: var(--portal-icon-nav);
+}
+
+.page-standard-heading .page-standard-icon svg,
+.page-standard-icon svg {
+  width: var(--portal-icon-heading);
+  height: var(--portal-icon-heading);
+}
+
+.primary-small svg,
+.secondary-button svg,
+.text-button svg,
+.icon-button svg,
+.toolbar svg,
+.search-box svg,
+.report-actions svg {
+  width: var(--portal-icon-action);
+  height: var(--portal-icon-action);
+}
+
+.stat-icon svg,
+.finance-mini-stats svg,
+.finance-activity-icon svg,
+.desktop-activity-icon svg,
+.cash-record-icon svg,
+.category-item-icon svg {
+  width: var(--portal-icon-card);
+  height: var(--portal-icon-card);
+}
+
+.table-wrap svg,
+.desktop-record-table svg,
+.mobile-record-meta svg,
+.mobile-record-compact-meta svg {
+  width: var(--portal-icon-table);
+  height: var(--portal-icon-table);
+}
+
+.mobile-record-card svg,
+.billing-detail-rows svg,
+.cash-detail-rows svg {
+  width: 16px;
+  height: 16px;
+}
