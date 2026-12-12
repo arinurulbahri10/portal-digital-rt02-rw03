@@ -162,3 +162,16 @@ A second pass fetched the current full `src/App.tsx` (190 KB), `src/index.css` (
 - Several candidates have many dependent or breakpoint-specific rules (notably `finance-balance-bottom`, `payment-history-filters`, `desktop-category-list`, and the heading families). They must not be moved as isolated single selectors without checking their full rule groups and related child selectors.
 
 **Decision:** no stylesheet was changed in this pass. No CSS was removed, disabled, or moved to an unimported archive because build and browser/print regression checks remain unavailable. This is the safer result: the inventory is now more specific, but absence from the scanned JSX alone is not enough to prove a rule can be safely detached. Next cleanup should target only a complete, self-contained legacy component style family after checking every current source file, any generated receipt/print markup, and a working preview.
+
+
+### Generated markup and component-class correction — 12 December 2026
+
+A further targeted scan of the full current `App.tsx` checked browser-generated output and actual JSX class strings. This corrects several overly broad assumptions in the previous candidate list:
+
+- Receipt rendering is **not** entirely legacy: current JSX still renders `.receipt-paper`, `.receipt-head`, `.receipt-meta`, and related receipt layout classes inside the current `.receipt-modal-*` dialog. The canvas-based PNG export is also generated directly with Canvas API drawing commands; there is no `document.write` or `innerHTML` receipt template. Therefore, preserve the active `.receipt-paper` family.
+- `.receipt-panel` and `.receipt-paid` are not used by current JSX. The stylesheet contains old panel/paid-badge declarations and responsive overrides, while current receipt status uses `.receipt-recorded`. These are plausible isolated legacy candidates, but some declarations share CSS blocks with still-active `.receipt-paper` rules and must be split only after reviewing complete declarations.
+- The earlier note that all page-specific heading classes were replaced was too broad. `family-page-heading` and `report-page-heading` are still passed as `PageHeading` class hooks and are active outer classes. Their old inner markup classes such as `.family-heading-copy`, `.family-heading-icon`, `.report-heading-title`, and `.report-heading-icon` are not present in the current rendered JSX structure and are stronger stale-style candidates. `billing-page-heading` is no longer used.
+- `receipt-paper` is active despite its original old-style appearance; do not classify by nearby class names or component age alone.
+- The current App source uses `window.open` for WhatsApp links and `document.createElement('a')` for file downloads. No dynamic HTML injection path was found in this scan. The notice dialog component is still the current `notice-dialog-*` implementation.
+
+**Revised decision:** no CSS has been moved or deleted. The scan found live receipt and heading hooks among the previously suspected legacy families, which demonstrates why a name-only cleanup would be unsafe. Continue with complete-rule ownership checks and a working visual/build preview before separating any legacy stylesheet.
