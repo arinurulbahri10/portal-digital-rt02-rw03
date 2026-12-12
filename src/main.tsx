@@ -16,7 +16,7 @@ class AppErrorBoundary extends React.Component<React.PropsWithChildren, Boundary
   }
 }
 function Failure({title,detail}:{title:string;detail:string}) {
-  return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#f4f7fc",fontFamily:"Arial,sans-serif",color:"#172b4d"}}>
+  return <main style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#f4f7fc",fontFamily:"'Plus Jakarta Sans',sans-serif",color:"#172b4d"}}>
     <section style={{maxWidth:480,width:"100%",background:"#fff",padding:28,borderRadius:18,boxShadow:"0 12px 40px #10264a18"}}>
       <h1 style={{fontSize:22,marginTop:0}}>{title}</h1>
       <p style={{lineHeight:1.6,color:"#52627a"}}>Aplikasi mengalami kendala saat ditampilkan. Pesan berikut membantu menemukan penyebabnya.</p>
