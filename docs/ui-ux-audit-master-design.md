@@ -209,3 +209,13 @@ The cascade review found that the earlier root-level Plus Jakarta Sans declarati
 - Build output reports one existing performance warning: the main minified JavaScript chunk is approximately 1.42 MB (429.58 kB gzip), above Vite's 500 kB advisory threshold. The build succeeds; code splitting was not introduced because that requires a separate runtime/regression review.
 - The temporary branch-only validation workflow was removed after the successful run (cleanup commit `8be5fe6413cfe68abf7badd04323385f7ffe1ba7`). No permanent workflow, hosting, deployment, main branch, database, or business logic changes were made.
 - Visual review in a real browser/iPhone is still outstanding; successful compilation does not establish visual correctness.
+
+
+### Mobile navigation accessibility — 12 December 2026
+
+- Added explicit accessible names to the mobile navigation open/close icon buttons: “Buka navigasi” and “Tutup navigasi”.
+- Added `aria-expanded` to the navigation open control, bound to the existing `sidebarOpen` state.
+- Set both controls to `type="button"` so they cannot accidentally submit a form if the layout is later composed inside one.
+- Existing click handlers and sidebar state transitions are unchanged. No navigation behavior, permissions, data flow, or business logic was changed.
+- Static review of the current `App.tsx` found 11 forms; buttons without explicit `type` inside those forms are the expected submit actions. The wider set of buttons outside forms retains its existing behavior.
+- This is a source-level accessibility improvement only; browser/VoiceOver verification and a post-change build are still outstanding.
