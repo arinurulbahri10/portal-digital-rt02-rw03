@@ -200,3 +200,12 @@ The cascade review found that the earlier root-level Plus Jakarta Sans declarati
 - The validation workflow was temporary and branch-scoped; it was removed immediately after the successful run in cleanup commit `a12647941520c3d2cae0a10e7751f241901cd9da`. No permanent workflow or deployment configuration was changed.
 - The legacy archive remains unimported. The ten extracted class families were checked against current TSX source and none is referenced by the active markup.
 - Remaining limitation: no browser/device visual regression has been performed. The user should review the audit preview on iPhone before any merge or deployment decision.
+
+
+### Final typography fallback and rebuild — 12 December 2026
+
+- The React error-boundary fallback in `src/main.tsx` still used Arial even though the main application uses Plus Jakarta Sans. Updated only its inline font family to Plus Jakarta Sans; fallback layout and recovery behavior are unchanged.
+- Re-ran `npm run build` on the updated audit branch using Node.js 22. GitHub Actions completed successfully: TypeScript check passed and Vite production build generated the app and PWA service worker. [Run 48966104332](https://github.com/arinurulbahri10/portal-digital-rt02-rw03/actions/runs/48966104332).
+- Build output reports one existing performance warning: the main minified JavaScript chunk is approximately 1.42 MB (429.58 kB gzip), above Vite's 500 kB advisory threshold. The build succeeds; code splitting was not introduced because that requires a separate runtime/regression review.
+- The temporary branch-only validation workflow was removed after the successful run (cleanup commit `8be5fe6413cfe68abf7badd04323385f7ffe1ba7`). No permanent workflow, hosting, deployment, main branch, database, or business logic changes were made.
+- Visual review in a real browser/iPhone is still outstanding; successful compilation does not establish visual correctness.
