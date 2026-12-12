@@ -12741,3 +12741,13 @@ button { -webkit-tap-highlight-color: transparent; }
     width: 100%;
   }
 }
+
+
+/* UI consistency audit — use the approved Plus Jakarta Sans family throughout the app.
+   Keep each module's existing font sizes, weights, spacing, and responsive sizing intact. */
+#root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+#root :where(button, input, select, textarea, .data-form, .data-form label) {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
