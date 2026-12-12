@@ -12716,12 +12716,17 @@ button { -webkit-tap-highlight-color: transparent; }
   gap: 8px;
 }
 @media (max-width: 760px) {
-  .report-page-heading > .page-standard-copy {
+  .page-standard-heading:has(> .page-standard-actions) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .report-page-heading > .page-standard-main {
     width: 100%;
   }
   .report-page-heading > .page-standard-actions {
     width: 100%;
-    justify-content: stretch;
+    justify-content: flex-start;
+    align-items: stretch;
   }
 }
 
