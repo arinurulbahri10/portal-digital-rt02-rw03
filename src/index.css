@@ -12724,3 +12724,15 @@ button { -webkit-tap-highlight-color: transparent; }
     justify-content: stretch;
   }
 }
+
+
+/* Family heading uses the shared title/icon group and retains its rich toolbar. */
+.family-page-heading > .page-standard-actions {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .family-page-heading > .page-standard-actions {
+    width: 100%;
+  }
+}
