@@ -1,0 +1,23 @@
+name: Temporary UIUX Audit Build Validation
+
+on:
+  push:
+    branches: ["audit/uiux-master-design"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+      - name: Type-check and build
+        run: npm run build
