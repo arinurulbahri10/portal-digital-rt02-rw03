@@ -20,10 +20,12 @@ export function PageHeading({
 }: PageHeadingProps) {
   return (
     <header className={`page-standard-heading ${className}`.trim()}>
-      <span className="page-standard-icon"><Icon size={iconSize} /></span>
-      <div className="page-standard-copy">
-        <h2>{title}</h2>
-        <p>{description}</p>
+      <div className="page-standard-main">
+        <span className="page-standard-icon"><Icon size={iconSize} /></span>
+        <div className="page-standard-copy">
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </div>
       </div>
       {actions && <div className="page-standard-actions">{actions}</div>}
     </header>
