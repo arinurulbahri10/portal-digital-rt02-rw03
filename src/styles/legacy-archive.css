@@ -1,0 +1,185 @@
+/*
+ * LEGACY CSS ARCHIVE — intentionally not imported by the application.
+ * Extracted from src/index.css on 12 December 2026 after checking current
+ * app/components, index.html and Tailwind config on audit/uiux-master-design.
+ * None of these class hooks were referenced by those current sources.
+ * Retained for recovery; do not import unless a verified legacy screen needs it.
+ */
+
+.crumb {
+font-size:10px;color:#9aa4b0;margin:0 0 3px
+}
+
+.period-pill {
+border:1px solid #e5eaf0;border-radius:8px;padding:9px 12px;font-size:11px;color:#647488;background:#fff
+}
+
+.notice-dot {
+width:7px;height:7px;border-radius:50%;background:#7296ae;flex:none
+}
+
+.period-pill {
+font-size:10px
+}
+
+.notice-dot {
+margin-top:4px
+}
+
+/* Portal modules */
+.notice-error {
+background:#fff3f1;border-color:#f2d8d3;color:#a64d43
+}
+
+.notice-success {
+background:#eff7f2;border-color:#d9ebdf;color:#397354
+}
+
+.notice-dismiss {
+margin-left:auto;border:0;background:transparent;color:inherit;font-size:18px
+}
+
+.receipt-panel {
+background:#fbfcfd
+}
+
+.receipt-paid {
+display:inline-flex;align-items:center;justify-content:center;background:#eaf5ee;color:#287447;border-radius:7px;padding:9px 16px;font-size:12px;font-weight:800;letter-spacing:1px
+}
+
+.receipt-panel>.form-actions {
+justify-content:center;margin-top:14px
+}
+
+.period-pill {
+align-self:flex-start
+}
+
+.receipt-panel>.form-actions {
+flex-direction:column;align-items:stretch
+}
+
+.receipt-panel>.form-actions>* {
+width:100%
+}
+
+.period-pill {
+border:1px solid #dce8f7;background:#f7faff;color:#3975bd;border-radius:999px;padding:9px 14px;font-weight:650
+}
+
+.period-pill {
+font-size:10px
+}
+
+.crumb {
+color:#9aa9bd;font-size:10px
+}
+
+.period-pill {
+border:1px solid #e6edf7;background:#fff;border-radius:999px;padding:9px 14px;color:#6f819b
+}
+
+.period-pill {
+font-size:9px;padding:7px 10px
+}
+
+.receipt-panel {
+border-radius:17px
+}
+
+.receipt-panel .panel-heading {
+flex-direction:row;align-items:center
+}
+
+.receipt-paid {
+padding:8px 11px;font-size:10px;white-space:nowrap
+}
+
+.receipt-panel>.form-actions {
+gap:8px
+}
+
+.receipt-panel>.form-actions>* {
+min-height:44px;border-radius:10px
+}
+
+.period-pill {
+border-color:#cbdcf3;color:#245fae;background:#f7faff
+}
+
+.receipt-modal-status .receipt-paid {
+font-size:10px;padding:7px 9px;letter-spacing:.2px;white-space:nowrap
+}
+
+.receipt-modal-status .receipt-paid {
+font-size:9px;padding:6px 7px
+}
+
+.notice-success {
+background:#f0faf3;
+  border:1px solid #ccebd6;
+  color:#176b3a;
+}
+
+.notice-error {
+background:#fff5f4;
+  border:1px solid #f2d0cc;
+  color:#a52f2a;
+}
+
+.notice-icon {
+display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  flex:0 0 46px;
+  border-radius:14px;
+}
+
+.notice-success .notice-icon {
+background:#d9f4e2;color:#168044
+}
+
+.notice-error .notice-icon {
+background:#fee2df;color:#d12f2f
+}
+
+.notice-message {
+flex:1 1 auto;
+  min-width:0;
+  overflow-wrap:anywhere;
+  font-size:14px;
+  font-weight:650;
+  line-height:1.5;
+}
+
+.notice-dismiss {
+display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  margin-left:2px;
+  padding:0;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:inherit;
+  opacity:.72;
+}
+
+.notice-dismiss:hover {
+background:rgba(20,50,35,.07);opacity:1
+}
+
+.notice-icon {
+width:42px;height:42px;flex-basis:42px;border-radius:13px;
+}
+
+.notice-message {
+font-size:13px;line-height:1.45
+}
+
+.notice-dismiss {
+width:32px;height:32px;flex-basis:32px
+}
