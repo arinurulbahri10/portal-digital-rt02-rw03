@@ -54,7 +54,9 @@ PR #59 (`chore/global-typography-icon-system`) is open as a draft and targets `m
 - Pembayaran, Buku Kas, Pengecualian Iuran, Profil Akun, Peran & Akses, and Pengaturan already use the shared component.
 - Dashboard remains a separate welcome/summary composition by design.
 - Legacy heading CSS has not been broadly deleted or archived; cleanup remains pending reference and responsive-state verification.
-- Build and visual regression checks are still pending. The current CI workflow does not run on this isolated branch push.
+- Corrected the report heading's mobile selector to target the new `page-standard-main` wrapper; action-bearing shared headings now stack cleanly on narrow screens while retaining their controls.
+- Static source review confirms the shared heading is used by the expected modules; the Data Keluarga toolbar, report period selector, and PDF action remain wired to their existing handlers.
+- Build validation was attempted, but the execution environment could not resolve `github.com`, so the repository could not be cloned and `npm run build` was not run. Visual regression checks still require a browser/device review. The current CI workflow does not run on this isolated branch push.
 
 ## Page-by-page review checklist
 
