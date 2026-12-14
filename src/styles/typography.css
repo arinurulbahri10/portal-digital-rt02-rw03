@@ -1,13 +1,24 @@
-/* Shared typography system. Loaded after legacy CSS to normalize every page. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
+/* Portal RT typography foundation.
+ * The font is loaded from the document head to avoid CSS @import ordering issues.
+ * All shared type sizes are sourced from design-tokens.css.
+ */
 html,
 body,
-#root,
-body * {
-  font-family: var(--portal-font-family) !important;
+#root {
+  font-family: var(--portal-font-family);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+body {
+  color: var(--portal-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 .finance-mobile-dashboard .finance-balance-card > strong {
