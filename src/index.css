@@ -12686,6 +12686,15 @@ button { -webkit-tap-highlight-color: transparent; }
    Page-specific exceptions remain local to their respective components. */
 
 
+/* SPACING DESIGN TOKENS — shared rhythm for consistent page layouts */
+:root {
+  --space-tight: 6px;
+  --space-component: 9px;
+  --space-group: 14px;
+  --space-section: 18px;
+  --space-heading-content: 24px;
+}
+
 /* DATA KELUARGA — approved compact mobile composition
    Scoped to this page's toolbar, summary and resident cards.
    The shared page heading, app header and bottom navigation are untouched. */
@@ -12912,7 +12921,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .family-cards-mobile {
     display: flex !important;
     flex-direction: column !important;
-    gap: 9px !important;
+    gap: var(--space-component) !important;
   }
   .family-card {
     padding: 11px 12px !important;
