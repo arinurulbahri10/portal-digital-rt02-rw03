@@ -14,7 +14,12 @@ svg.lucide {
 }
 
 .page-standard-heading .page-standard-icon svg,
-.page-standard-icon svg {
+.page-standard-icon svg,
+.billing-page-heading-icon svg,
+.family-heading-icon svg,
+.report-heading-icon svg,
+.payment-entry-title svg,
+.settings-accordion-icon svg {
   width: var(--portal-icon-heading);
   height: var(--portal-icon-heading);
 }
