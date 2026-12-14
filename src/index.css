@@ -12796,3 +12796,53 @@ button { -webkit-tap-highlight-color: transparent; }
   stroke: #0875df !important;
   stroke-width: 2 !important;
 }
+
+
+/* FINAL MOBILE PAGE SPACING — shared rhythm based on Data Keluarga */
+@media screen and (max-width: 600px) {
+  /* Consistent distance from the mobile header to page content. */
+  .content {
+    padding-top: 16px !important;
+  }
+
+  /* One shared title/subtitle rhythm across bottom-navigation pages. */
+  .page-standard-heading,
+  .billing-page-heading,
+  .family-page-heading,
+  .report-page-heading,
+  .mobile-more-heading {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .page-standard-heading,
+  .billing-page-heading,
+  .family-page-heading,
+  .report-page-heading,
+  .mobile-more-heading {
+    gap: 12px !important;
+  }
+
+  .page-standard-heading h2,
+  .billing-page-heading-copy h2,
+  .family-page-heading .family-heading-copy h3,
+  .report-page-heading .report-heading-title h3,
+  .mobile-more-heading-copy h2 {
+    margin: 0 !important;
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+    font-weight: 750 !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  .page-standard-heading p,
+  .billing-page-heading-copy p,
+  .family-page-heading .family-heading-copy p,
+  .report-page-heading .report-heading-title p,
+  .mobile-more-heading-copy p {
+    margin: 3px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    font-weight: 500 !important;
+  }
+}
