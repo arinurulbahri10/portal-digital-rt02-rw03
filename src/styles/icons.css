@@ -59,3 +59,47 @@ svg.lucide {
   width: 16px;
   height: 16px;
 }
+
+
+/*
+ * PAGE TITLE ICON MASTER
+ * One borderless treatment for every page-level heading icon.
+ * The icon glyph, color, and container must not vary by page.
+ */
+.page-standard-icon,
+.billing-page-heading-icon,
+.family-page-heading .family-heading-icon,
+.report-page-heading .report-heading-icon {
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: var(--portal-icon-heading-box) !important;
+  height: var(--portal-icon-heading-box) !important;
+  min-width: var(--portal-icon-heading-box) !important;
+  min-height: var(--portal-icon-heading-box) !important;
+  flex: 0 0 var(--portal-icon-heading-box) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 13px !important;
+  background: var(--portal-icon-heading-bg) !important;
+  color: var(--portal-icon-heading-color) !important;
+}
+
+.page-standard-icon > svg,
+.billing-page-heading-icon > svg,
+.family-page-heading .family-heading-icon > svg,
+.report-page-heading .report-heading-icon > svg {
+  display: block !important;
+  width: var(--portal-icon-heading-glyph) !important;
+  height: var(--portal-icon-heading-glyph) !important;
+  min-width: var(--portal-icon-heading-glyph) !important;
+  min-height: var(--portal-icon-heading-glyph) !important;
+  margin: 0 !important;
+  flex: none !important;
+  color: var(--portal-icon-heading-color) !important;
+  stroke: currentColor !important;
+  stroke-width: var(--portal-icon-heading-stroke) !important;
+}
