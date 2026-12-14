@@ -12955,3 +12955,11 @@ button { -webkit-tap-highlight-color: transparent; }
     gap: 16px !important;
   }
 }
+
+
+/* Menu Lainnya uses the shared PageHeading component; flex gap supplies the 16px content offset. */
+@media screen and (max-width: 600px) {
+  .content .mobile-more-page > .page-standard-heading {
+    margin: 0 !important;
+  }
+}
