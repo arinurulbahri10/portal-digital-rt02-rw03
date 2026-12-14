@@ -1,13 +1,21 @@
 # Portal RT styles
 
-Style entry points are imported from `src/main.tsx` after the existing `src/index.css`.
+Style entry points are imported from `src/main.tsx` after the legacy `src/index.css`.
 
 - `design-tokens.css`: shared typography, icon, and color tokens.
-- `typography.css`: one font family and compact dashboard typography.
+- `typography.css`: base font and dashboard typography.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
 - `archive/`: only confirmed retired CSS may be moved here.
 
+## Font loading
+
+Plus Jakarta Sans is loaded from the document head in `index.html` with a system-font fallback. Avoid CSS `@import` for web fonts; it can delay loading and makes the cascade harder to inspect.
+
 ## Legacy CSS safety
 
-The existing `src/index.css` remains active and unchanged during this first pass because it contains responsive rules and many cascade overrides. Candidate selectors must be checked against all JSX/TSX markup, dynamic class construction, pseudo states, and mobile/desktop variants before their rules are removed or archived. Do not delete rules based only on a static text search.
+The existing `src/index.css` remains active because it contains responsive rules and many cascade overrides. Candidate selectors must be checked against all JSX/TSX markup, dynamic class construction, pseudo states, and mobile/desktop variants before their rules are removed or archived. Do not delete rules based only on a static text search.
+
+## Heading and spacing reference
+
+`PageHeading` is the shared heading component used by Payment, Cash, Reports and Settings-related pages. Data Keluarga and Iuran & Tagihan currently have specialized markup. Keep their internal toolbar/tab spacing local; do not apply a generic flex gap to the family heading because its toolbar is a child of the same heading container.
