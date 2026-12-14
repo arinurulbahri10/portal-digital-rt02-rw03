@@ -39,6 +39,24 @@ jobs:
         with:
           node-version: 22
 
+      - name: Exclude preview route from production service worker
+        working-directory: main-source
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          config = Path("vite.config.ts")
+          source = config.read_text()
+          marker = "navigateFallbackDenylist: [\\n"
+          rule = "            /^\\\\/portal-digital-rt02-rw03\\\\/preview(?:\\\\/|$)/,\\n"
+          if marker not in source:
+              raise SystemExit("navigateFallbackDenylist marker not found")
+          if "/preview(?:" not in source:
+              source = source.replace(marker, marker + rule, 1)
+              config.write_text(source)
+          print("Production service worker will bypass /preview/")
+          PY
+
       - name: Build current production site
         working-directory: main-source
         run: |
