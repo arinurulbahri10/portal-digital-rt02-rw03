@@ -12704,3 +12704,79 @@ button { -webkit-tap-highlight-color: transparent; }
 .category-item-actions .category-action-toggle svg{flex:0 0 auto}
 .category-compact-list{gap:7px}
 .category-compact-item{background:#fff;border-color:#dce7f5}
+
+/* MASTER PAGE HEADING — approved shared scale for desktop and mobile */
+.page-standard-heading,
+.billing-page-heading,
+.report-page-heading,
+.mobile-more-heading {
+  gap:12px !important;
+  margin-bottom:16px !important;
+}
+.page-standard-icon,
+.billing-page-heading-icon,
+.family-page-heading .family-heading-icon,
+.report-page-heading .report-heading-icon,
+.mobile-more-heading-icon {
+  width:44px !important;
+  height:44px !important;
+  flex:0 0 44px !important;
+  border-radius:13px !important;
+}
+.page-standard-icon > svg,
+.billing-page-heading-icon > svg,
+.family-page-heading .family-heading-icon > svg,
+.report-page-heading .report-heading-icon > svg,
+.mobile-more-heading-icon > svg {
+  width:22px !important;
+  height:22px !important;
+}
+.page-standard-heading h2,
+.billing-page-heading-copy h2,
+.family-page-heading .family-heading-copy h3,
+.report-page-heading .report-heading-title h3,
+.mobile-more-heading-copy h2 {
+  font-size:20px !important;
+  line-height:1.25 !important;
+  font-weight:750 !important;
+  letter-spacing:-0.3px !important;
+}
+.page-standard-heading p,
+.billing-page-heading-copy p,
+.family-page-heading .family-heading-copy p,
+.report-page-heading .report-heading-title p,
+.mobile-more-heading-copy p {
+  margin-top:3px !important;
+  font-size:12px !important;
+  line-height:1.35 !important;
+  font-weight:500 !important;
+}
+.family-page-heading .family-heading-copy {
+  gap:12px !important;
+}
+@media (max-width:760px) {
+  .page-standard-heading,
+  .billing-page-heading,
+  .report-page-heading,
+  .mobile-more-heading {
+    gap:12px !important;
+    margin-bottom:16px !important;
+  }
+  .page-standard-icon,
+  .billing-page-heading-icon,
+  .family-page-heading .family-heading-icon,
+  .report-page-heading .report-heading-icon,
+  .mobile-more-heading-icon {
+    width:44px !important;
+    height:44px !important;
+    flex-basis:44px !important;
+  }
+  .page-standard-heading h2,
+  .billing-page-heading-copy h2,
+  .family-page-heading .family-heading-copy h3,
+  .report-page-heading .report-heading-title h3,
+  .mobile-more-heading-copy h2 {
+    font-size:20px !important;
+    font-weight:750 !important;
+  }
+}
