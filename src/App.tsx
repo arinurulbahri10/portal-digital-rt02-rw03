@@ -1179,7 +1179,7 @@ function App() {
           <section className="mobile-more-group">
             <h3><Wallet size={18}/>Pengelolaan Keuangan</h3>
             <div className="mobile-more-grid">
-              <button type="button" className="mobile-more-item" onClick={()=>{setActive("Buku Kas");setSearch("");}}><span className="mobile-more-icon"><BookOpen size={25}/></span><b>Buku Kas</b><small>Catatan pemasukan dan pengeluaran</small></button>
+              <button type="button" className="mobile-more-item" onClick={()=>{setActive("Buku Kas");setSearch("");}}><span className="mobile-more-icon"><Wallet size={25}/></span><b>Buku Kas</b><small>Catatan pemasukan dan pengeluaran</small></button>
               <button type="button" className="mobile-more-item mobile-more-icon-income" onClick={()=>{setActive("Laporan");setSearch("");}}><span className="mobile-more-icon"><Activity size={25}/></span><b>Laporan</b><small>Ringkasan dan laporan keuangan</small></button>
               {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>{setActive("Pengecualian Iuran");setSearch("");}}><span className="mobile-more-icon"><ShieldCheck size={25}/></span><b>Pengecualian Iuran</b><small>Kelola pengecualian tagihan iuran</small></button>}
             </div>
