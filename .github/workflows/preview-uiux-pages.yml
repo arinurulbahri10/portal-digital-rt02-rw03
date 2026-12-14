@@ -48,7 +48,8 @@ jobs:
           config = Path("vite.config.ts")
           source = config.read_text()
           marker = "navigateFallbackDenylist: [" + chr(10)
-          rule = r"            /^\\/portal-digital-rt02-rw03\\/preview(?:\\/|$)/," + chr(10)
+          slash = chr(92)
+          rule = "            /^" + slash + "/portal-digital-rt02-rw03" + slash + "/preview(?:" + slash + "/|$)/," + chr(10)
           if marker not in source:
               raise SystemExit("navigateFallbackDenylist marker not found")
           if "/preview(?:" not in source:
