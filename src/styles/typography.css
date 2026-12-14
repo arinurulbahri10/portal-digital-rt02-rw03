@@ -157,3 +157,28 @@ textarea {
   }
 }
 
+
+
+/*
+ * MASTER FIRST-CONTENT SURFACES
+ * Unifies only the first visible content surface after each page heading.
+ * Internal cards, controls, and dashboard-specific surfaces remain unchanged.
+ */
+.content > section.panel:has(.family-page-heading),
+.content > details.settings-accordion:first-of-type,
+.content > .mobile-more-page > .mobile-more-group:first-of-type,
+.content:has(.billing-page-heading) .billing-active-period,
+.content:has(.page-standard-heading) .payment-overview-grid > .payment-overview-card {
+  border-radius: var(--portal-radius-content) !important;
+  border-color: var(--portal-border-content);
+}
+
+@media screen and (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading),
+  .content > details.settings-accordion:first-of-type,
+  .content > .mobile-more-page > .mobile-more-group:first-of-type,
+  .content:has(.billing-page-heading) .billing-active-period,
+  .content:has(.page-standard-heading) .payment-overview-grid > .payment-overview-card {
+    border-radius: var(--portal-radius-content-mobile) !important;
+  }
+}
