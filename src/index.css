@@ -12902,3 +12902,56 @@ button { -webkit-tap-highlight-color: transparent; }
     gap: 8px !important;
   }
 }
+
+
+/* APPROVED MASTER PAGE SPACING — Payment page is the reference */
+@media screen and (max-width: 600px) {
+  /* Keep every page heading at the same starting position and content offset. */
+  .content {
+    padding-top: 16px !important;
+  }
+
+  .content .page-standard-heading,
+  .content .billing-page-heading,
+  .content .family-page-heading,
+  .content .report-page-heading,
+  .content .mobile-more-heading {
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* Normalize title-to-subtitle rhythm: 6px, matching the Payment heading. */
+  .page-standard-heading > div,
+  .billing-page-heading-copy,
+  .family-heading-copy > div:last-child,
+  .report-heading-title > div:last-child,
+  .mobile-more-heading-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    min-width: 0;
+  }
+
+  .page-standard-heading > div > p,
+  .billing-page-heading-copy > p,
+  .family-heading-copy > div:last-child > p,
+  .report-heading-title > div:last-child > p,
+  .mobile-more-heading-copy > p {
+    margin: 0 !important;
+  }
+
+  /* Data Keluarga keeps its toolbar inside the heading; preserve the same
+     16px subtitle-to-first-content spacing without changing toolbar layout. */
+  .content > section.panel:has(.family-page-heading) > .family-page-heading {
+    gap: 16px !important;
+  }
+
+  /* Pages with tabs place the first content 16px after the tab row. */
+  .content:has(.billing-page-heading) .billing-mobile-tabs {
+    margin-bottom: 16px !important;
+  }
+
+  .content .mobile-more-page {
+    gap: 16px !important;
+  }
+}
