@@ -13015,3 +13015,59 @@ button { -webkit-tap-highlight-color: transparent; }
     box-sizing: border-box !important;
   }
 }
+
+/* DATA KELUARGA — balanced three-way status filter on mobile */
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    justify-content: initial !important;
+    gap: 7px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 5px !important;
+    border-radius: 13px !important;
+    box-sizing: border-box !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    letter-spacing: -.15px !important;
+    white-space: nowrap !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs > button svg {
+    width: 14px !important;
+    height: 14px !important;
+    flex: 0 0 14px !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs > button span {
+    flex: 0 0 auto !important;
+  }
+}
+@media (max-width: 380px) {
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs {
+    gap: 5px !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs > button {
+    gap: 3px !important;
+    padding: 0 3px !important;
+    font-size: 10px !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs > button svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex-basis: 13px !important;
+  }
+}
