@@ -13071,3 +13071,11 @@ button { -webkit-tap-highlight-color: transparent; }
     flex-basis: 13px !important;
   }
 }
+
+/* DATA KELUARGA — filter button typography standard */
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs > button {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+  }
+}
