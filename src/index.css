@@ -12846,3 +12846,31 @@ button { -webkit-tap-highlight-color: transparent; }
     font-weight: 500 !important;
   }
 }
+
+/* Data Keluarga — align mobile heading and first content spacing with Iuran */
+@media screen and (max-width: 600px) {
+  .content > .panel:has(.family-cards-mobile) > .family-page-heading {
+    gap: 16px !important;
+    padding: 0 !important;
+  }
+
+  .family-page-heading .family-heading-copy {
+    gap: 12px !important;
+    align-items: center !important;
+  }
+
+  .family-page-heading .family-heading-icon {
+    width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
+  }
+
+  .family-page-heading .family-heading-icon > svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+
+  .family-page-heading .family-toolbar {
+    margin-top: 0 !important;
+  }
+}
