@@ -12690,10 +12690,6 @@ button { -webkit-tap-highlight-color: transparent; }
    Scoped to the family toolbar, summary and resident cards.
    Page heading styles and spacing are deliberately excluded. */
 @media (max-width: 600px) {
-  .content > section.panel:has(.family-cards-mobile) {
-    gap: 10px !important;
-  }
-
   .family-toolbar {
     gap: 8px !important;
   }
