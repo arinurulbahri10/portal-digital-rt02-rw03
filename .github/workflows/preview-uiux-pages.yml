@@ -2,7 +2,9 @@ name: Publish UI/UX preview on GitHub Pages
 
 on:
   push:
-    branches: ["uiux-app-shell-refresh"]
+    branches:
+      - "uiux-app-shell-refresh"
+      - "chore/global-typography-icon-system"
   workflow_dispatch:
 
 permissions:
