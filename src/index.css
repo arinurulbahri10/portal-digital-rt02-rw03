@@ -12780,3 +12780,19 @@ button { -webkit-tap-highlight-color: transparent; }
     font-weight:750 !important;
   }
 }
+
+/* Iuran & Tagihan heading icon — match the clean Data Keluarga master */
+.billing-page-heading > .billing-page-heading-icon {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #e6f2ff !important;
+  color: #0875df !important;
+}
+.billing-page-heading > .billing-page-heading-icon > svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: #0875df !important;
+  stroke: #0875df !important;
+  stroke-width: 2 !important;
+}
