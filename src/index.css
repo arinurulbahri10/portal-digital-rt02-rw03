@@ -12880,3 +12880,25 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 16px !important;
   }
 }
+
+/* DATA KELUARGA — compact search toolbar aligned with the global page rhythm */
+@media screen and (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) > .family-page-heading {
+    gap: 16px !important;
+  }
+
+  .content > section.panel:has(.family-page-heading) .family-toolbar {
+    gap: 10px !important;
+  }
+
+  .content > section.panel:has(.family-page-heading) .family-toolbar .search-box {
+    min-height: 44px !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-row {
+    gap: 8px !important;
+  }
+}
