@@ -12847,3 +12847,36 @@ button { -webkit-tap-highlight-color: transparent; }
     font-weight: 500 !important;
   }
 }
+
+
+/* GLOBAL MOBILE CONTENT RHYTHM — 16px from subtitle/heading to first content */
+@media screen and (max-width: 600px) {
+  /* Standard heading pages: Payment, Cash, Reports and other PageHeading users. */
+  .content .page-standard-heading {
+    margin-bottom: 16px !important;
+  }
+
+  /* Data Keluarga: toolbar is the first content row inside its heading wrapper. */
+  .content > section.panel:has(.family-page-heading) > .family-page-heading {
+    gap: 16px !important;
+  }
+
+  /* Iuran: keep 16px after the tab navigation before the first content block. */
+  .content:has(.billing-page-heading) .billing-mobile-tabs {
+    margin-bottom: 16px !important;
+  }
+
+  /* Menu Lainnya: use the same 16px vertical rhythm between heading and first group. */
+  .content .mobile-more-page {
+    gap: 16px !important;
+  }
+
+  .content .mobile-more-page > .mobile-more-heading {
+    margin: 0 !important;
+  }
+
+  /* Reports: the official letterhead is the first content after its page heading. */
+  .content .report-page-heading {
+    margin-bottom: 16px !important;
+  }
+}
