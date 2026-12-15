@@ -13464,3 +13464,41 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-top: 0 !important;
   }
 }
+
+
+/* FINAL MOBILE IURAN NAV ALIGNMENT — match Data Keluarga search control */
+@media (max-width: 768px) {
+  .content > section.panel:has(.billing-page-heading) .billing-mobile-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    margin: 0 0 10px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+
+  .content > section.panel:has(.billing-page-heading) .billing-mobile-tabs > button,
+  .content > section.panel:has(.billing-page-heading) .billing-mobile-tabs > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    line-height: 1 !important;
+  }
+
+  .content > section.panel:has(.billing-page-heading) .billing-mobile-tabs + .billing-active-period {
+    margin-top: 0 !important;
+  }
+}
