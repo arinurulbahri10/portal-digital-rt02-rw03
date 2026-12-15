@@ -1246,7 +1246,7 @@ function App() {
         {billingTab==="periode"&&<>
 <section className="billing-period-workspace" aria-label="Pengelolaan periode tagihan">
   <div className="billing-period-workspace-heading">
-    <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Periode Tagihan</h3><p>Pantau status dan tagihan setiap periode</p></div></div>
+    <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Periode Tagihan</h3><p>Pantau periode dan status tagihan warga</p></div></div>
     {role&&<button type="button" className="primary-small billing-create-period" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={16}/> Buat Periode</button>}
   </div>
   {showPeriodForm&&<form className="data-form billing-period-form" onSubmit={createPeriod}>
