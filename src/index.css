@@ -13391,6 +13391,7 @@ button { -webkit-tap-highlight-color: transparent; }
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 8px !important;
     padding: 2px 1px 9px !important;
+    margin-bottom: -34px !important; /* reduce tab-to-content spacing to the approved 16px */
   }
   .billing-mobile-tabs button,
   .billing-mobile-tabs a {
