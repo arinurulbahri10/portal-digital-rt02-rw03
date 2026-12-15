@@ -10977,7 +10977,7 @@ button { -webkit-tap-highlight-color: transparent; }
     justify-content:center!important;
     gap:5px!important;
     padding:5px 6px!important;
-    border-radius:10px!important;
+    border-radius:var(--portal-radius-control)!important;
   }
   .payment-method-options button svg{
     width:16px!important;height:16px!important;
