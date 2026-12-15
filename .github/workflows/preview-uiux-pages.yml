@@ -74,6 +74,18 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
+      - name: Replace stale preview service worker
+        run: |
+          cat > dist/sw.js <<'EOF'
+          self.addEventListener("install", event => self.skipWaiting());
+          self.addEventListener("activate", event => event.waitUntil((async () => {
+            for (const key of await caches.keys()) await caches.delete(key);
+            await self.registration.unregister();
+            const clients = await self.clients.matchAll({ type: "window" });
+            for (const client of clients) client.navigate(client.url);
+          })()));
+          EOF
+
       - name: Assemble production and preview site
         run: |
           mkdir -p publish/preview
