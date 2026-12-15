@@ -14077,3 +14077,85 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-selected-period-details small svg{width:13px !important;height:13px !important}
   .billing-selected-period-details strong{font-size:11px !important}
 }
+
+
+/* Selected billing period — consistent inner margins and aligned recipient/action row */
+.billing-selected-period-card{
+  box-sizing:border-box !important;
+}
+.billing-selected-period-dates,
+.billing-selected-period-details{
+  box-sizing:border-box !important;
+  width:100% !important;
+  min-width:0 !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+.billing-selected-period-details{
+  padding-left:2px !important;
+  padding-right:2px !important;
+}
+.billing-selected-period-details>div{
+  min-width:0 !important;
+}
+.billing-selected-period-details small{
+  display:flex !important;
+  align-items:center !important;
+  gap:4px !important;
+}
+.billing-selected-period-details strong{
+  display:block !important;
+  overflow-wrap:anywhere !important;
+}
+.billing-selected-period-recipient{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px !important;
+  min-width:0 !important;
+}
+.billing-selected-period-recipient-copy{
+  display:flex !important;
+  flex:1 1 auto !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  gap:4px !important;
+  min-width:0 !important;
+}
+.billing-selected-period-actions{
+  display:contents !important;
+}
+.billing-selected-period-card .billing-close-period{
+  flex:0 0 auto !important;
+  min-height:36px !important;
+  height:36px !important;
+  padding:0 12px !important;
+  border:1px solid #FECACA !important;
+  border-radius:10px !important;
+  background:#FEF2F2 !important;
+  color:#B91C1C !important;
+  box-shadow:none !important;
+  font-family:'Plus Jakarta Sans',sans-serif !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  white-space:nowrap !important;
+}
+.billing-selected-period-card .billing-close-period svg{
+  width:14px !important;
+  height:14px !important;
+  color:#DC2626 !important;
+  stroke:#DC2626 !important;
+}
+@media screen and (max-width:600px){
+  .billing-selected-period-details{
+    padding-left:1px !important;
+    padding-right:1px !important;
+  }
+  .billing-selected-period-recipient{gap:8px !important}
+  .billing-selected-period-card .billing-close-period{
+    min-height:34px !important;
+    height:34px !important;
+    padding:0 9px !important;
+    font-size:10px !important;
+  }
+}
