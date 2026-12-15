@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5638,10 +5637,10 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* FINAL GLOBAL TYPOGRAPHY — native San Francisco on Apple devices */
+/* FINAL GLOBAL TYPOGRAPHY — shared Plus Jakarta Sans system */
 @media screen {
   html, body, #root, #root * {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Roboto, Arial, sans-serif !important;
+    font-family: var(--portal-font-family) !important;
   }
 
   /* Login: preserve the approved layout while improving text clarity */
