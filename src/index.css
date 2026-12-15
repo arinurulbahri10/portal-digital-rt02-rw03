@@ -13972,3 +13972,28 @@ button { -webkit-tap-highlight-color: transparent; }
     text-align: center !important;
   }
 }
+
+/* Jenis Iuran edit form: match Batal button height to primary action */
+#billing-types-anchor .dues-type-form .dues-type-cancel {
+  box-sizing: border-box !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  font: 700 12px/1.2 'Plus Jakarta Sans', sans-serif !important;
+}
+#billing-types-anchor .dues-type-form .dues-type-cancel svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+}
+@media screen and (max-width: 600px) {
+  #billing-types-anchor .dues-type-form .dues-type-cancel {
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+}
