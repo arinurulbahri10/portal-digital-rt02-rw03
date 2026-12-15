@@ -13940,3 +13940,13 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* Jenis Iuran: primary form action spans the full input width */
+@media screen and (max-width: 600px) {
+  #billing-types-anchor .dues-type-form .form-actions > .primary-small {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
