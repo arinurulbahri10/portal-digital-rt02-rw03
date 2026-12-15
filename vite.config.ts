@@ -4,12 +4,13 @@ import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig(() => {
   const isKantongKasDemo = process.env.VITE_KANTONG_KAS_DEMO === "true";
+  const isUiuxPreview = process.env.VITE_UIUX_PREVIEW === "true";
 
   return {
     plugins: [
       react(),
-      // The isolated Kantong Kas preview must not register its own service worker.
-      ...(!isKantongKasDemo ? [VitePWA({
+      // Isolated previews must not register service workers or serve stale preview assets.
+      ...(!isKantongKasDemo && !isUiuxPreview ? [VitePWA({
         registerType: "autoUpdate",
         injectRegister: "auto",
         includeAssets: ["favicon.svg", "apple-touch-icon.png"],
