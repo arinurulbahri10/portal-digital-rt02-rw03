@@ -12958,15 +12958,24 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size: 10px !important;
     line-height: 1.1 !important;
   }
-  .family-open-detail {
+  .family-open-detail { display: none !important; }
+  .family-actions-toggle {
     display: grid !important;
     place-items: center !important;
-    width: 22px !important;
+    width: 32px !important;
     height: 32px !important;
-    flex: 0 0 22px !important;
+    flex: 0 0 32px !important;
     padding: 0 !important;
+    border: 1px solid #dbe7f5 !important;
+    border-radius: 9px !important;
+    background: #f7faff !important;
+    color: #245b9e !important;
   }
-  .family-actions-toggle { display: none !important; }
+  .family-actions-toggle.active {
+    background: #eaf3ff !important;
+    border-color: #b9d5f6 !important;
+    color: #0868ca !important;
+  }
 
   .family-card-details {
     display: flex !important;
