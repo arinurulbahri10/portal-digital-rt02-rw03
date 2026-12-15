@@ -13088,3 +13088,15 @@ button { -webkit-tap-highlight-color: transparent; }
     font-weight: 400 !important;
   }
 }
+
+/* DATA KELUARGA — apply spacing scale to content transitions */
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-mobile-summary {
+    margin-top: var(--space-group) !important;
+    margin-bottom: var(--space-group) !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-cards-mobile {
+    margin-top: 0 !important;
+    gap: var(--space-component) !important;
+  }
+}
