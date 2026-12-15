@@ -58,6 +58,7 @@ jobs:
       - name: Build current production site
         working-directory: main-source
         run: |
+          npm pkg set 'overrides.@babel/helpers=7.29.15'
           npm install --registry=https://registry.npmjs.org --no-audit --no-fund
           npm run build
         env:
