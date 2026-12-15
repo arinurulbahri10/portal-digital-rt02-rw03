@@ -94,10 +94,10 @@ svg.lucide {
 .family-page-heading .family-heading-icon > svg,
 .report-page-heading .report-heading-icon > svg {
   display: block !important;
-  width: var(--portal-icon-heading-glyph) !important;
-  height: var(--portal-icon-heading-glyph) !important;
-  min-width: var(--portal-icon-heading-glyph) !important;
-  min-height: var(--portal-icon-heading-glyph) !important;
+  width: var(--portal-icon-heading) !important;
+  height: var(--portal-icon-heading) !important;
+  min-width: var(--portal-icon-heading) !important;
+  min-height: var(--portal-icon-heading) !important;
   margin: 0 !important;
   flex: none !important;
   color: var(--portal-icon-heading-color) !important;
