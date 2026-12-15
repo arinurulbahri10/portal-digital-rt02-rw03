@@ -139,8 +139,35 @@ textarea {
     gap: 16px !important;
   }
 
+  /* Iuran controls are normalized here because typography.css loads after index.css. */
   .content:has(.billing-page-heading) .billing-mobile-tabs {
-    margin-bottom: 16px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 10px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  .content:has(.billing-page-heading) .billing-mobile-tabs > button,
+  .content:has(.billing-page-heading) .billing-mobile-tabs > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    line-height: 1 !important;
   }
 
   /* Menu Lainnya uses PageHeading now; preserve its approved 16px rhythm. */
