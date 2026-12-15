@@ -13385,13 +13385,16 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* IURAN — compact three-tab navigation, aligned inline with Data Keluarga controls */
+/* IURAN — compact three-tab navigation, aligned to Data Keluarga spacing */
 @media (max-width: 600px) {
   .billing-mobile-tabs {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 8px !important;
     padding: 2px 1px 0 !important;
-    margin: 0 0 16px !important;
+    margin: 0 0 12px !important;
+  }
+  .billing-mobile-tabs + .billing-active-period {
+    margin-block-start: 0 !important;
   }
   .billing-mobile-tabs button,
   .billing-mobile-tabs a {
