@@ -987,9 +987,22 @@ function App() {
     if(!supabase||role!=="super_admin")return;
     const nama_iuran=typeForm.nama_iuran.trim();
     if(!nama_iuran){setNotice({type:"error",text:"Nama jenis tagihan wajib diisi."});return;}
-    const query=typeForm.editingId
-      ? await supabase.from("jenis_iuran").update({nama_iuran}).eq("id",typeForm.editingId)
-      : await supabase.from("jenis_iuran").insert({nama_iuran,aktif:true});
+    // kode_iuran wajib di database. Buat kode stabil dari nama agar insert selalu lengkap.
+    // Saat edit, kode yang sudah tersimpan tidak diubah.
+    const kode_iuran=nama_iuran
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g,"")
+      .toUpperCase()
+      .replace(/[^A-Z0-9]+/g,"_")
+      .replace(/^_+|_+$/g,"")
+      .slice(0,40);
+    if(!kode_iuran){setNotice({type:"error",text:"Nama jenis iuran harus mengandung huruf atau angka."});return;}
+    let query;
+    if(typeForm.editingId){
+      query=await supabase.from("jenis_iuran").update({nama_iuran}).eq("id",typeForm.editingId);
+    }else{
+      query=await supabase.from("jenis_iuran").insert({kode_iuran,nama_iuran,aktif:true});
+    }
     if(query.error){setNotice({type:"error",text:query.error.message});return;}
     setNotice({type:"success",text:typeForm.editingId?"Jenis tagihan berhasil diperbarui.":"Jenis tagihan berhasil ditambahkan."});
     setTypeForm({nama_iuran:"",editingId:null});
