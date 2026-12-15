@@ -1,0 +1,100 @@
+/* Compact form layout for the new billing period — scoped, UI only. */
+.billing-period-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+  padding: 16px !important;
+  border-radius: 16px !important;
+}
+.billing-period-form > label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  color: #405a7b !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+.billing-period-form > label:nth-of-type(1),
+.billing-period-form > label:nth-of-type(7) {
+  grid-column: 1 / -1 !important;
+}
+.billing-period-form > label:nth-of-type(2) { grid-column: 1 !important; }
+.billing-period-form > label:nth-of-type(3) { grid-column: 2 !important; }
+.billing-period-form > label:nth-of-type(4) { grid-column: 1 !important; }
+.billing-period-form > label:nth-of-type(8) { grid-column: 2 !important; }
+.billing-period-form > label:nth-of-type(5) { grid-column: 1 !important; }
+.billing-period-form > label:nth-of-type(6) { grid-column: 2 !important; }
+.billing-period-form > label input,
+.billing-period-form > label select {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 11px !important;
+  border: 1px solid #d5e0ee !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #203b60 !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+.billing-period-form > label input:focus,
+.billing-period-form > label select:focus {
+  border-color: #4b83d5 !important;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10) !important;
+  outline: none !important;
+}
+.billing-period-form .recipient-picker,
+.billing-period-form .billing-period-form-actions {
+  grid-column: 1 / -1 !important;
+  min-width: 0 !important;
+}
+.billing-period-form .billing-period-form-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.6fr) minmax(104px, .8fr) !important;
+  gap: 9px !important;
+  align-items: stretch !important;
+  margin-top: 2px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid #e4ebf4 !important;
+}
+.billing-period-form .billing-period-form-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+.billing-period-form .billing-period-save {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+.billing-period-form .billing-period-cancel {
+  border: 1px solid #c8d8ee !important;
+  background: #fff !important;
+  color: #315b91 !important;
+}
+.billing-period-form .billing-period-form-actions svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+}
+@media (max-width: 360px) {
+  .billing-period-form { gap: 10px !important; padding: 12px !important; }
+  .billing-period-form > label input,
+  .billing-period-form > label select { padding: 0 8px !important; font-size: 12px !important; }
+  .billing-period-form .billing-period-form-actions { grid-template-columns: minmax(0,1fr) minmax(88px,.75fr) !important; gap: 7px !important; }
+  .billing-period-form .billing-period-form-actions button { padding: 0 8px !important; font-size: 12px !important; }
+}
