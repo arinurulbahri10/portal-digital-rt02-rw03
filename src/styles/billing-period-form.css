@@ -17,20 +17,21 @@
   font-weight: 700 !important;
   line-height: 1.35 !important;
 }
-.billing-period-form > label:nth-of-type(1),
-.billing-period-form > label:nth-of-type(7) {
-  grid-column: 1 / -1 !important;
-}
-.billing-period-form > label:nth-of-type(2) { grid-column: 1 !important; }
-.billing-period-form > label:nth-of-type(3) { grid-column: 2 !important; }
-.billing-period-form > label:nth-of-type(4) { grid-column: 1 !important; }
-.billing-period-form > label:nth-of-type(8) { grid-column: 2 !important; }
-.billing-period-form > label:nth-of-type(5) { grid-column: 1 !important; }
-.billing-period-form > label:nth-of-type(6) { grid-column: 2 !important; }
+/* Explicit rows prevent the recipient selector from drifting below the amount. */
+.billing-period-form > label:nth-of-type(1) { grid-column: 1 / -1 !important; grid-row: 1 !important; }
+.billing-period-form > label:nth-of-type(2) { grid-column: 1 !important; grid-row: 2 !important; }
+.billing-period-form > label:nth-of-type(3) { grid-column: 2 !important; grid-row: 2 !important; }
+.billing-period-form > label:nth-of-type(4) { grid-column: 1 !important; grid-row: 3 !important; }
+.billing-period-form > label:nth-of-type(8) { grid-column: 2 !important; grid-row: 3 !important; }
+.billing-period-form > label:nth-of-type(5) { grid-column: 1 !important; grid-row: 4 !important; }
+.billing-period-form > label:nth-of-type(6) { grid-column: 2 !important; grid-row: 4 !important; }
+.billing-period-form > label:nth-of-type(7) { grid-column: 1 / -1 !important; grid-row: 5 !important; }
 .billing-period-form > label input,
 .billing-period-form > label select {
   width: 100% !important;
   min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
   height: 46px !important;
   min-height: 46px !important;
   padding: 0 11px !important;
@@ -53,6 +54,8 @@
 .billing-period-form .billing-period-form-actions {
   grid-column: 1 / -1 !important;
   min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
 }
 .billing-period-form .billing-period-form-actions {
   display: grid !important;
@@ -97,4 +100,28 @@
   .billing-period-form > label select { padding: 0 8px !important; font-size: 12px !important; }
   .billing-period-form .billing-period-form-actions { grid-template-columns: minmax(0,1fr) minmax(88px,.75fr) !important; gap: 7px !important; }
   .billing-period-form .billing-period-form-actions button { padding: 0 8px !important; font-size: 12px !important; }
+}
+
+/* Keep paired controls aligned and prevent iOS date inputs from overflowing. */
+.billing-period-form > label input[type="date"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  -webkit-appearance: none;
+}
+.billing-period-form > label:nth-of-type(4),
+.billing-period-form > label:nth-of-type(8),
+.billing-period-form > label:nth-of-type(5),
+.billing-period-form > label:nth-of-type(6) {
+  align-self: start !important;
+}
+.billing-period-form .billing-period-form-actions {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 390px) {
+  .billing-period-form { column-gap: 10px !important; row-gap: 12px !important; }
+  .billing-period-form > label input,
+  .billing-period-form > label select { font-size: 12px !important; }
 }
