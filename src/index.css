@@ -13364,8 +13364,8 @@ button { -webkit-tap-highlight-color: transparent; }
     height: 15px !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(1) {
-    background: #2563EB !important;
-    border-color: #2563EB !important;
+    background: #0284C7 !important;
+    border-color: #0284C7 !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(2) {
     background: #16A34A !important;
