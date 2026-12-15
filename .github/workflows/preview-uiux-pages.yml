@@ -69,6 +69,7 @@ jobs:
           npm install --registry=https://registry.npmjs.org --no-audit --no-fund
           npm run build
         env:
+          VITE_UIUX_PREVIEW: "true"
           VITE_BASE_PATH: /portal-digital-rt02-rw03/preview/
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
