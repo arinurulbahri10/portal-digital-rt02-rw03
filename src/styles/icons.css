@@ -3,7 +3,7 @@ svg.lucide {
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
-  stroke-width: 1.9;
+  stroke-width: var(--portal-icon-stroke);
 }
 
 .sidebar .nav-item svg,
@@ -56,8 +56,8 @@ svg.lucide {
 .mobile-record-card svg,
 .billing-detail-rows svg,
 .cash-detail-rows svg {
-  width: 16px;
-  height: 16px;
+  width: var(--portal-icon-detail);
+  height: var(--portal-icon-detail);
 }
 
 
