@@ -6632,10 +6632,10 @@ button { -webkit-tap-highlight-color: transparent; }
     --ui-muted: #647895;
     --ui-green: #16834f;
     --ui-red: #cf4545;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--portal-font-family);
   }
   *, *::before, *::after {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    font-family: var(--portal-font-family) !important;
   }
   body { background: var(--ui-bg); color: var(--ui-ink); }
   .app-shell { min-height: 100vh; background: #f3f7fd; }
@@ -8660,16 +8660,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Iuran & Tagihan — use the agreed Inter typography on mobile only */
-@media (max-width: 600px) {
-  .content:has(.billing-page-heading) *,
-  .content:has(.billing-page-heading) *::before,
-  .content:has(.billing-page-heading) *::after {
-    font-family: Inter, sans-serif !important;
-  }
-}
-
-
+/* Iuran & Tagihan mengikuti font global Plus Jakarta Sans. */
 /* Iuran mobile tabs — fit the three navigation panels in one row */
 @media (max-width: 600px) {
   .billing-mobile-tabs {
