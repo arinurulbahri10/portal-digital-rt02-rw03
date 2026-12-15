@@ -13391,7 +13391,7 @@ button { -webkit-tap-highlight-color: transparent; }
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 8px !important;
     padding: 2px 1px 0 !important;
-    margin: 0 0 12px !important;
+    margin: 0 0 11px !important;
   }
   .billing-mobile-tabs + .billing-active-period {
     margin-block-start: 0 !important;
