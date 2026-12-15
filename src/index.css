@@ -13332,3 +13332,12 @@ button { -webkit-tap-highlight-color: transparent; }
     text-align: left !important;
   }
 }
+
+/* MASTER FAMILY FORM — match Data Keluarga page heading typography.
+   Scoped only to Add/Edit Data Keluarga form headings. */
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy {
+  gap: 3px !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy p {
+  font-size: 12px !important;
+}
