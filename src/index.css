@@ -13666,3 +13666,49 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* Definitive equal-width Iuran tabs: each tab occupies exactly half the row */
+@media screen and (max-width:600px){
+  .billing-mobile-tabs{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:stretch !important;
+    justify-content:stretch !important;
+    width:100% !important;
+    min-width:100% !important;
+    max-width:100% !important;
+    flex:0 0 100% !important;
+    align-self:stretch !important;
+    gap:10px !important;
+    margin:14px 0 !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+  .billing-mobile-tabs>button{
+    display:flex !important;
+    flex:1 1 0 !important;
+    width:0 !important;
+    min-width:0 !important;
+    max-width:none !important;
+    height:46px !important;
+    min-height:46px !important;
+    margin:0 !important;
+    padding:0 6px !important;
+    box-sizing:border-box !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:6px !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    font-size:12px !important;
+    line-height:1.15 !important;
+    text-align:center !important;
+  }
+  .billing-mobile-tabs>button svg{
+    flex:0 0 17px !important;
+    width:17px !important;
+    height:17px !important;
+    margin:0 !important;
+  }
+}
+
