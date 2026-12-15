@@ -11094,7 +11094,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-balance-feature{
   min-height:112px;
   padding:18px 20px;
-  border-radius:17px;
+  border-radius:var(--portal-radius-cash-feature);
   background:linear-gradient(118deg,#1769df 0%,#1747b5 100%);
   box-shadow:0 8px 20px rgba(29,83,180,.16);
 }
@@ -11109,7 +11109,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-ledger-panel .panel-heading{gap:10px;margin-bottom:13px}
 .cash-ledger-panel .panel-heading h3{font-size:18px;font-weight:850;letter-spacing:-.45px;color:#17365f}
 .cash-ledger-panel .panel-heading p{margin-top:4px;font-size:11px;color:#71839d}
-.cash-export-button{min-height:38px;padding:8px 11px;border:1px solid #d9d7fb;border-radius:10px;background:#f6f4ff;color:#6736d8;font-size:11px;font-weight:800}
+.cash-export-button{min-height:38px;padding:8px 11px;border:1px solid #d9d7fb;border-radius:var(--portal-radius-action);background:#f6f4ff;color:#6736d8;font-size:11px;font-weight:800}
 .cash-filter-toolbar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
 .cash-search-row{gap:8px}
 .cash-search-row .search-box{min-height:42px;height:42px;padding:0 11px;border:1px solid #cbd8e8;border-radius:11px;background:#fff}
@@ -11322,7 +11322,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .report-pdf-button{
   min-height:38px;padding:9px 13px!important;
   display:inline-flex;align-items:center;justify-content:center;gap:var(--portal-gap-action-icon);
-  border:0!important;border-radius:10px!important;
+  border:0!important;border-radius:var(--portal-radius-action)!important;
   background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%)!important;
   color:#fff!important;font-size:11px;font-weight:800;
   box-shadow:0 4px 11px rgba(7,88,191,.16);
