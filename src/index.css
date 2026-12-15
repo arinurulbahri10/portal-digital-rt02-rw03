@@ -13712,3 +13712,48 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* Isolated final layout for the two Iuran navigation tabs.
+   Dedicated class avoids legacy .billing-mobile-tabs rules overriding sizing. */
+@media screen and (max-width: 600px) {
+  .content > nav.billing-mobile-tabs-equal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 14px 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  .content > nav.billing-mobile-tabs-equal > button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+  .content > nav.billing-mobile-tabs-equal > button svg {
+    display: block !important;
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 !important;
+  }
+}
+
