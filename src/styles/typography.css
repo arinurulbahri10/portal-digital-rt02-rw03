@@ -209,3 +209,168 @@ textarea {
     border-radius: var(--portal-radius-content-mobile) !important;
   }
 }
+
+
+/* Master family-form sizing reused for Jenis Iuran. Scope stays inside the dues panel. */
+#billing-types-anchor .dues-type-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+  padding: 15px !important;
+  border-radius: 15px !important;
+}
+#billing-types-anchor .dues-type-form > label {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+#billing-types-anchor .dues-type-form > label.wide,
+#billing-types-anchor .dues-type-form > .wide {
+  grid-column: 1 / -1 !important;
+}
+#billing-types-anchor .dues-type-form .family-field-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: #405a7b !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+#billing-types-anchor .dues-type-form .family-field-label > svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  color: #2878d7 !important;
+}
+#billing-types-anchor .dues-type-form .family-field-control {
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 12px !important;
+  gap: 9px !important;
+  border: 1px solid #cbd8e9 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #2878d7 !important;
+}
+#billing-types-anchor .dues-type-form .family-field-control:focus-within {
+  border-color: #2878e5 !important;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10) !important;
+}
+#billing-types-anchor .dues-type-form .family-field-control > svg {
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+}
+#billing-types-anchor .dues-type-form .family-field-control input,
+#billing-types-anchor .dues-type-form .family-field-control select {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: #203b60 !important;
+  font: 500 14px 'Plus Jakarta Sans', sans-serif !important;
+  box-shadow: none !important;
+}
+#billing-types-anchor .dues-type-form .family-field-control input[readonly] {
+  color: #71839b !important;
+}
+#billing-types-anchor .dues-type-form .dues-code-control {
+  background: #f1f5fb !important;
+}
+#billing-types-anchor .dues-type-form .dues-type-help {
+  margin-top: 1px !important;
+  color: #64748b !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
+#billing-types-anchor .dues-type-status-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 48px !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  background: #f1f5fb !important;
+  color: #64748b !important;
+  font-size: 12px !important;
+}
+#billing-types-anchor .dues-type-status-row > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+#billing-types-anchor .dues-type-form .form-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .55fr) !important;
+  gap: 9px !important;
+  margin-top: 2px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid #e4ebf4 !important;
+}
+#billing-types-anchor .dues-type-form .form-actions > button:only-child {
+  grid-column: 1 / -1 !important;
+}
+#billing-types-anchor .dues-type-form .form-actions > button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  width: 100% !important;
+  gap: 8px !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  font: 700 13px 'Plus Jakarta Sans', sans-serif !important;
+  white-space: normal !important;
+}
+#billing-types-anchor .dues-type-form .form-actions svg {
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+#billing-types-anchor .dues-type-card-code {
+  display: block;
+  margin-top: -4px;
+  color: #8292a8;
+  font-size: 10px;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  #billing-types-anchor .dues-type-form {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px !important;
+    padding: 14px !important;
+  }
+  #billing-types-anchor .dues-type-form > label:not(.wide) {
+    grid-column: 1 / -1 !important;
+  }
+  #billing-types-anchor .dues-type-form .family-field-control {
+    height: 46px !important;
+    min-height: 46px !important;
+  }
+  #billing-types-anchor .dues-type-form .family-field-control input,
+  #billing-types-anchor .dues-type-form .family-field-control select {
+    font-size: 16px !important;
+  }
+  #billing-types-anchor .dues-type-form .form-actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .55fr) !important;
+    gap: 8px !important;
+  }
+  #billing-types-anchor .dues-type-form .form-actions > button {
+    min-height: 48px !important;
+    padding-inline: 8px !important;
+    font-size: 12px !important;
+  }
+}
