@@ -13950,3 +13950,25 @@ button { -webkit-tap-highlight-color: transparent; }
     text-align: center !important;
   }
 }
+
+/* Strong mobile layout fix: make the Jenis Iuran submit action fill its row */
+@media screen and (max-width: 600px) {
+  #billing-types-anchor .dues-type-form .form-actions {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #billing-types-anchor .dues-type-form .form-actions > button.primary-small {
+    display: flex !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 1 1 100% !important;
+    justify-content: center !important;
+    justify-self: stretch !important;
+    text-align: center !important;
+  }
+}
