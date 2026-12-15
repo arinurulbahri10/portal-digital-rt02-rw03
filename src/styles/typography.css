@@ -68,7 +68,7 @@ textarea {
 .page-standard-heading,
 .billing-page-heading,
 .report-page-heading {
-  gap: 12px !important;
+  gap: var(--portal-gap-heading) !important;
   margin-bottom: var(--portal-space-heading-content) !important;
 }
 
@@ -106,7 +106,7 @@ textarea {
 .report-heading-title > div:last-child {
   display: flex !important;
   flex-direction: column !important;
-  gap: 6px !important;
+  gap: var(--portal-gap-heading-copy) !important;
   min-width: 0;
 }
 
@@ -131,12 +131,12 @@ textarea {
   .content .family-page-heading,
   .content .report-page-heading {
     margin-top: 0 !important;
-    margin-bottom: 16px !important;
+    margin-bottom: var(--portal-space-heading-mobile-bottom) !important;
   }
 
   /* The family toolbar lives inside its heading; keep its layout intact. */
   .content > section.panel:has(.family-page-heading) > .family-page-heading {
-    gap: 16px !important;
+    gap: var(--portal-space-heading-content) !important;
   }
 
   /* Iuran controls are normalized here because typography.css loads after index.css. */
@@ -180,7 +180,7 @@ textarea {
   }
 
   .content .report-page-heading {
-    margin-bottom: 16px !important;
+    margin-bottom: var(--portal-space-heading-mobile-bottom) !important;
   }
 }
 
