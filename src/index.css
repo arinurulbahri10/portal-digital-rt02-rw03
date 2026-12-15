@@ -13377,3 +13377,14 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 
+
+
+/* Shared action-button alignment — preserve page-specific dimensions. */
+.primary-small,
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--portal-gap-action-icon);
+}
