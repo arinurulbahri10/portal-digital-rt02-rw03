@@ -86,8 +86,8 @@ textarea {
 .billing-page-heading-icon > svg,
 .family-page-heading .family-heading-icon > svg,
 .report-page-heading .report-heading-icon > svg {
-  width: var(--portal-icon-heading-glyph) !important;
-  height: var(--portal-icon-heading-glyph) !important;
+  width: var(--portal-icon-heading) !important;
+  height: var(--portal-icon-heading) !important;
 }
 
 .page-standard-heading h2,
