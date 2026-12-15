@@ -1285,7 +1285,7 @@ td small.cell-sub{font-size:11px}
 .payment-confirm-group>div>b{max-width:58%;font-size:11px;color:#29476c;text-align:right;overflow-wrap:anywhere}
 .payment-confirm-group>div>b.payment-confirm-amount{font-size:15px;color:#16834f}
 .payment-confirm-actions{display:grid;grid-template-columns:.8fr 1.2fr;gap:9px;margin-top:14px}
-.payment-confirm-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:10px;border-radius:11px;font-size:12px;font-weight:800}
+.payment-confirm-actions button{display:flex;align-items:center;justify-content:center;gap:var(--portal-gap-action-icon);min-height:46px;padding:10px;border-radius:11px;font-size:12px;font-weight:800}
 .payment-confirm-edit{border:1px solid #bfd4f4;background:#f0f6ff;color:#1e63c3}
 .payment-confirm-save{border:1px solid #1558bd;background:linear-gradient(120deg,#2879ed,#1558bd);color:#fff;box-shadow:0 5px 13px rgba(29,99,202,.16)}
 .payment-confirm-actions button:disabled{opacity:.65;cursor:wait}
@@ -11322,7 +11322,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .report-pdf-button{
   min-height:38px;padding:9px 13px!important;
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--portal-gap-action-icon);
   border:0!important;border-radius:10px!important;
   background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%)!important;
   color:#fff!important;font-size:11px;font-weight:800;
