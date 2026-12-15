@@ -149,3 +149,41 @@
 .billing-period-form > label > .billing-period-field-label .required-indicator {
   margin-left: -3px !important;
 }
+
+/* Equal-width actions for the Create Billing Period form. */
+.billing-period-form .billing-period-form-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin-inline: 0 !important;
+  padding: 13px 12px 0 !important;
+  box-sizing: border-box !important;
+  align-items: stretch !important;
+}
+.billing-period-form .billing-period-form-actions > button {
+  display: inline-flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 390px) {
+  .billing-period-form .billing-period-form-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding-inline: 8px !important;
+  }
+  .billing-period-form .billing-period-form-actions button {
+    gap: 6px !important;
+    padding-inline: 6px !important;
+    font-size: 11px !important;
+  }
+  .billing-period-form .billing-period-form-actions svg {
+    width: 15px !important;
+    height: 15px !important;
+    flex-basis: 15px !important;
+  }
+}
