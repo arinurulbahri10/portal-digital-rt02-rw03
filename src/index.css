@@ -12990,7 +12990,26 @@ button { -webkit-tap-highlight-color: transparent; }
   .family-card-details > div:nth-child(2) svg { color: #16834b !important; }
   .family-card-details > div:nth-child(3) svg { color: #8b4bd6 !important; }
   .family-card-details > div b { color: #52647e !important; font-size: 11px !important; line-height: 1.2 !important; font-weight: 650 !important; }
-  .family-card-actions { margin: 7px 0 0 51px !important; padding-top: 6px !important; }
+  .family-card-actions {
+    margin: 6px 0 0 51px !important;
+    padding-top: 5px !important;
+    gap: 6px !important;
+  }
+  .family-card-actions .text-button {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 7px !important;
+    gap: 6px !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    font-weight: 650 !important;
+  }
+  .family-card-actions .text-button svg {
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
+  }
 }
 
 @media (max-width: 380px) {
