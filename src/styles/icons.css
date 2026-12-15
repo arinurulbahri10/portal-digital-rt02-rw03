@@ -83,7 +83,7 @@ svg.lucide {
   border: 0 !important;
   outline: 0 !important;
   box-shadow: none !important;
-  border-radius: 13px !important;
+  border-radius: var(--portal-radius-heading-icon) !important;
   background: var(--portal-icon-heading-bg) !important;
   color: var(--portal-icon-heading-color) !important;
 }
