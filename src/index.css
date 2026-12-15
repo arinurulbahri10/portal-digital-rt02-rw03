@@ -13877,3 +13877,66 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+/* Iuran card heading + border alignment — shared final mobile standard */
+@media screen and (max-width: 600px) {
+  .billing-period-workspace,
+  #billing-types-anchor .dues-type-panel {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 13px !important;
+    border: 1px solid var(--ui-line, #dce7f5) !important;
+    border-radius: 16px !important;
+  }
+
+  .billing-period-workspace-heading .billing-section-title,
+  #billing-types-anchor .dues-type-panel .billing-section-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+  }
+
+  .billing-period-workspace-heading .billing-section-icon,
+  #billing-types-anchor .dues-type-panel .billing-section-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    flex: 0 0 40px !important;
+    border-radius: 11px !important;
+    background: color-mix(in srgb, var(--ui-blue, #2563eb) 10%, white) !important;
+    color: var(--ui-blue, #2563eb) !important;
+  }
+
+  .billing-period-workspace-heading .billing-section-icon svg,
+  #billing-types-anchor .dues-type-panel .billing-section-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: currentColor !important;
+  }
+
+  .billing-period-workspace-heading .billing-section-title h3,
+  #billing-types-anchor .dues-type-panel .billing-section-title h3 {
+    margin: 0 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -.3px !important;
+  }
+
+  .billing-period-workspace-heading .billing-section-title p,
+  #billing-types-anchor .dues-type-panel .billing-section-title p {
+    margin: 3px 0 0 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+}
+
