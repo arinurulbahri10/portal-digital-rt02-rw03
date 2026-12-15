@@ -13387,3 +13387,64 @@ button { -webkit-tap-highlight-color: transparent; }
   justify-content: center;
   gap: var(--portal-gap-action-icon);
 }
+
+/* Billing period workspace — unified selected-period layout */
+.billing-mobile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:18px 0 16px}
+.billing-mobile-tabs>button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:48px;padding:0 16px;border:1px solid var(--border,#dbe5f2);border-radius:14px;background:#fff;color:var(--text-primary,#172b4d);font:600 15px/1.2 "Plus Jakarta Sans",sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(23,43,77,.05)}
+.billing-mobile-tabs>button.active{border-color:#1676e8;background:linear-gradient(110deg,#1689f5,#0862d7);color:#fff;box-shadow:0 6px 14px rgba(22,118,232,.2)}
+.billing-period-workspace{display:flex;flex-direction:column;gap:18px;padding:20px;border:1px solid #d8e4f3;border-radius:24px;background:#fff;box-shadow:0 5px 18px rgba(27,57,96,.055)}
+.billing-period-workspace-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.billing-period-workspace-heading .billing-section-title{display:flex;align-items:center;gap:12px;min-width:0}
+.billing-period-workspace-heading .billing-section-title h3{margin:0;color:#172f57;font:700 21px/1.3 "Plus Jakarta Sans",sans-serif}
+.billing-period-workspace-heading .billing-section-title p{margin:3px 0 0;color:#657b9b;font:400 14px/1.45 "Plus Jakarta Sans",sans-serif}
+.billing-create-period{flex:0 0 auto;min-height:46px;padding:0 17px;border-radius:13px}
+.billing-selected-period-card{display:flex;flex-direction:column;gap:16px;padding:18px;border:1px solid #dce7f5;border-radius:19px;background:#fbfdff}
+.billing-selected-period-switcher{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;max-width:520px;width:100%;margin:0 auto}
+.billing-selected-period-switcher>button{display:grid;place-items:center;width:48px;height:48px;border:1px solid #dbe6f4;border-radius:14px;background:#fff;color:#245d9d}
+.billing-selected-period-switcher>button:disabled{opacity:.38;cursor:not-allowed}
+.billing-selected-period-name{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:12px 8px;border-radius:16px;background:#edf5ff;text-align:center}
+.billing-selected-period-name>small{color:#476181;font:500 13px/1.3 "Plus Jakarta Sans",sans-serif}
+.billing-selected-period-name h2{margin:0;color:#172f57;font:700 clamp(23px,4vw,29px)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.035em}
+.billing-selected-period-name .billing-active-period-status{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:3px 11px;border-radius:999px;font:600 12px/1.3 "Plus Jakarta Sans",sans-serif}
+.billing-selected-period-dates{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;color:#536d91;font:500 13px/1.5 "Plus Jakarta Sans",sans-serif}
+.billing-period-count{padding:5px 11px;border-radius:999px;background:#edf5ff;color:#36577f;font-size:12px}
+.billing-selected-period-details{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:14px;border-top:1px solid #e4ebf4}
+.billing-selected-period-details>div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.billing-selected-period-details small{display:flex;align-items:center;gap:6px;color:#7185a2;font:500 12px/1.35 "Plus Jakarta Sans",sans-serif}
+.billing-selected-period-details strong{color:#1c355b;font:700 14px/1.4 "Plus Jakarta Sans",sans-serif;overflow-wrap:anywhere}
+.billing-selected-period-recipient{grid-column:span 1}
+.billing-selected-period-actions{display:flex;justify-content:flex-start;padding-top:13px;border-top:1px solid #e4ebf4}
+.billing-selected-period-actions .primary-small,.billing-selected-period-actions .secondary-button{min-height:42px;padding:0 16px;border-radius:12px;font:600 13px/1.2 "Plus Jakarta Sans",sans-serif}
+.billing-close-period{color:#2164a8;background:#eef5ff;border:1px solid #cbdcf3}
+.billing-selected-period-empty{display:flex;flex-direction:column;align-items:center;gap:9px;padding:28px 16px;border:1px dashed #cbdcf0;border-radius:18px;background:#f8fbff;color:#6b809d;text-align:center}
+.billing-selected-period-empty strong{color:#1d365c;font:700 17px/1.3 "Plus Jakarta Sans",sans-serif}
+.billing-selected-period-empty span{font:400 13px/1.5 "Plus Jakarta Sans",sans-serif}
+.billing-period-form{margin-top:0;padding:16px;border:1px solid #e1eaf5;border-radius:16px;background:#f8fbff}
+.billing-period-workspace+.billing-summary-grid{margin-top:18px}
+@media(max-width:640px){
+  .billing-mobile-tabs{gap:8px;margin:16px 0 14px}
+  .billing-mobile-tabs>button{min-height:48px;padding:0 9px;gap:7px;border-radius:13px;font-size:14px}
+  .billing-period-workspace{gap:15px;padding:16px;border-radius:21px}
+  .billing-period-workspace-heading{align-items:center;gap:9px}
+  .billing-period-workspace-heading .billing-section-title{gap:10px}
+  .billing-period-workspace-heading .billing-section-title h3{font-size:19px}
+  .billing-period-workspace-heading .billing-section-title p{font-size:12px}
+  .billing-create-period{min-height:42px;padding:0 12px;font-size:12px;white-space:nowrap}
+  .billing-selected-period-card{gap:14px;padding:14px;border-radius:17px}
+  .billing-selected-period-switcher{grid-template-columns:42px minmax(0,1fr) 42px;gap:8px}
+  .billing-selected-period-switcher>button{width:42px;height:46px;border-radius:13px}
+  .billing-selected-period-name{padding:11px 5px}
+  .billing-selected-period-name h2{font-size:25px}
+  .billing-selected-period-dates{gap:7px;font-size:12px}
+  .billing-selected-period-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;padding-top:13px}
+  .billing-selected-period-details>div{gap:5px}
+  .billing-selected-period-details small{font-size:11px}
+  .billing-selected-period-details strong{font-size:13px}
+  .billing-selected-period-actions{padding-top:11px}
+  .billing-period-form{padding:13px}
+}
+@media(min-width:641px){
+  .billing-period-workspace{padding:22px}
+  .billing-selected-period-card{padding:20px}
+}
+
