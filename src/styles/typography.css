@@ -377,12 +377,37 @@ textarea {
 
 /* JENIS IURAN — match the approved Periode Tagihan form proportions on mobile.
    Keep full-width fields full-width; pair only Tipe Iuran and Frekuensi. */
+/* Match the outer card and inner form spacing used by Periode Tagihan. */
+#billing-types-anchor .dues-type-panel {
+  padding: 20px !important;
+  border: 1px solid #d8e4f3 !important;
+  border-radius: 24px !important;
+  background: #fff !important;
+  box-shadow: 0 5px 18px rgba(27,57,96,.055) !important;
+}
+#billing-types-anchor .dues-type-panel > .panel-heading {
+  margin-bottom: 0 !important;
+}
+#billing-types-anchor .dues-type-form {
+  padding: 16px !important;
+  border: 1px solid #e1eaf5 !important;
+  border-radius: 16px !important;
+  background: #f8fbff !important;
+  gap: 12px !important;
+}
+
 @media screen and (max-width: 600px) {
+  #billing-types-anchor .dues-type-panel {
+    padding: 20px !important;
+    border-radius: 24px !important;
+  }
+
   #billing-types-anchor .dues-type-form {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     column-gap: 12px !important;
-    row-gap: 11px !important;
-    padding: 14px !important;
+    row-gap: 12px !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
   }
 
   #billing-types-anchor .dues-type-form > label:not(.wide) {
