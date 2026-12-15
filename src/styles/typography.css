@@ -76,25 +76,25 @@ textarea {
 .billing-page-heading-icon,
 .family-page-heading .family-heading-icon,
 .report-page-heading .report-heading-icon {
-  width: 44px !important;
-  height: 44px !important;
-  flex: 0 0 44px !important;
-  border-radius: 13px !important;
+  width: var(--portal-icon-heading-box) !important;
+  height: var(--portal-icon-heading-box) !important;
+  flex: 0 0 var(--portal-icon-heading-box) !important;
+  border-radius: var(--portal-radius-heading-icon) !important;
 }
 
 .page-standard-icon > svg,
 .billing-page-heading-icon > svg,
 .family-page-heading .family-heading-icon > svg,
 .report-page-heading .report-heading-icon > svg {
-  width: 22px !important;
-  height: 22px !important;
+  width: var(--portal-icon-heading-glyph) !important;
+  height: var(--portal-icon-heading-glyph) !important;
 }
 
 .page-standard-heading h2,
 .billing-page-heading-copy h2,
 .family-page-heading .family-heading-copy h3,
 .report-page-heading .report-heading-title h3 {
-  font-size: 20px !important;
+  font-size: var(--portal-font-page-title) !important;
   line-height: 1.25 !important;
   font-weight: 750 !important;
   letter-spacing: -0.3px !important;
