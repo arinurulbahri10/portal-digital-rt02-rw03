@@ -4803,7 +4803,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* BUKU KAS — align financial overview and ledger with approved master UI */
 .cash-page-layout {
   gap:14px;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:var(--portal-font-family);
 }
 .cash-balance-feature {
   border-color:#1D4ED8;
@@ -4827,7 +4827,7 @@ button { -webkit-tap-highlight-color: transparent; }
   border-color:#1D4ED8;
   background:#2563EB;
   box-shadow:0 5px 13px rgba(37,99,235,.15);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:var(--portal-font-family);
   font-size:14px;
   font-weight:850;
 }
