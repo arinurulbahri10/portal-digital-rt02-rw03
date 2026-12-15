@@ -1981,7 +1981,7 @@ td small.cell-sub{font-size:11px}
 /* Desktop-only refinement: Iuran, Pembayaran, and Buku Kas */
 @media (min-width: 761px) {
   .billing-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 15px;
   }
@@ -8660,11 +8660,11 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 /* Iuran & Tagihan mengikuti font global Plus Jakarta Sans. */
-/* Iuran mobile tabs — fit the three navigation panels in one row */
+/* Iuran mobile tabs — fit the two navigation panels in one row */
 @media (max-width: 600px) {
   .billing-mobile-tabs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: 8px;
     width: 100%;
