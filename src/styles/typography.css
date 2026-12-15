@@ -205,8 +205,6 @@ textarea {
 @media screen and (max-width: 600px) {
   .content > section.panel:has(.family-page-heading),
   .content > details.settings-accordion:first-of-type,
-  .content > section.panel.report-document,
-  .content > .cash-page-layout > .cash-overview > .cash-balance-feature,
   .content > .mobile-more-page > .mobile-more-group:first-of-type,
   .content:has(.billing-page-heading) .billing-active-period,
   .content:has(.page-standard-heading) .payment-overview-grid > .payment-overview-card {
