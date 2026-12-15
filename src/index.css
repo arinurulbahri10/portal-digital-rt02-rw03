@@ -13341,3 +13341,45 @@ button { -webkit-tap-highlight-color: transparent; }
 .content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy p {
   font-size: 12px !important;
 }
+
+
+/* DATA KELUARGA — approved compact colored Excel actions and lighter summary dividers.
+   Keep existing toolbar order, grid position, and button dimensions unchanged. */
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 4px !important;
+    gap: 4px !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 1px 3px rgba(15, 42, 80, .08) !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button svg {
+    color: #fff !important;
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(1) {
+    background: #2563EB !important;
+    border-color: #2563EB !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(2) {
+    background: #16A34A !important;
+    border-color: #16A34A !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(3) {
+    background: #7C3AED !important;
+    border-color: #7C3AED !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-mobile-summary {
+    border-color: #e6edf5 !important;
+    box-shadow: 0 1px 4px rgba(15, 42, 80, .035) !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div {
+    border-right-color: #edf1f6 !important;
+  }
+}
