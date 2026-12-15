@@ -14159,3 +14159,53 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size:10px !important;
   }
 }
+
+/* Final correction — selected period arrows and recipient/action alignment */
+.billing-selected-period-switcher>button,
+.billing-selected-period-switcher>button:disabled{
+  background:#2563EB !important;
+  border-color:#2563EB !important;
+  color:#FFFFFF !important;
+  opacity:1 !important;
+}
+.billing-selected-period-switcher>button svg{
+  color:#FFFFFF !important;
+  stroke:#FFFFFF !important;
+}
+.billing-selected-period-details>.billing-selected-period-recipient{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  text-align:left !important;
+}
+.billing-selected-period-recipient-copy{
+  align-items:flex-start !important;
+  text-align:left !important;
+}
+.billing-selected-period-recipient-copy small,
+.billing-selected-period-recipient-copy strong{
+  text-align:left !important;
+}
+.billing-selected-period-details>.billing-selected-period-recipient>button{
+  display:inline-flex !important;
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+@media screen and (max-width:600px){
+  .billing-selected-period-details>.billing-selected-period-recipient{
+    flex-direction:row !important;
+    align-items:center !important;
+    gap:8px !important;
+  }
+  .billing-selected-period-details>.billing-selected-period-recipient>button{
+    width:auto !important;
+    padding-left:9px !important;
+    padding-right:9px !important;
+  }
+}
+
