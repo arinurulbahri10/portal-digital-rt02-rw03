@@ -4559,7 +4559,7 @@ button { -webkit-tap-highlight-color: transparent; }
   background:#FFFFFF;
   box-shadow:0 4px 16px rgba(23,37,84,.05);
   color:#0F172A;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:var(--portal-font-family);
 }
 .payment-overview-card small { color:#475569; font-size:12px; font-weight:700; }
 .payment-overview-card b { color:#172554; font-size:22px; font-weight:850; letter-spacing:-.35px; }
@@ -4574,7 +4574,7 @@ button { -webkit-tap-highlight-color: transparent; }
   background:#FFFFFF;
   box-shadow:0 4px 18px rgba(23,37,84,.05);
   color:#0F172A;
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",sans-serif;
+  font-family:var(--portal-font-family);
 }
 .payment-entry-heading { margin-bottom:12px; }
 .payment-entry-title h3 { color:#172554; font-size:21px; font-weight:850; letter-spacing:-.45px; }
