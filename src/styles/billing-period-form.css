@@ -125,3 +125,27 @@
   .billing-period-form > label input,
   .billing-period-form > label select { font-size: 12px !important; }
 }
+
+/* Small consistent icons beside billing-period field names. */
+.billing-period-form > label > .billing-period-field-label {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  min-height: 18px !important;
+  color: #405a7b !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+.billing-period-form > label > .billing-period-field-label > svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 14px !important;
+  color: #3978c8 !important;
+  stroke-width: 1.9 !important;
+}
+.billing-period-form > label > .billing-period-field-label .required-indicator {
+  margin-left: -3px !important;
+}
