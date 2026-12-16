@@ -231,3 +231,19 @@
     font-size: 12px !important;
   }
 }
+
+/* Final shared label standard for Periode Tagihan and Jenis Iuran.
+   This file is loaded after typography.css, so these rules win the cascade. */
+.billing-period-form > label > .billing-period-field-label,
+#billing-types-anchor .dues-type-form .family-field-label {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+}
+
+.billing-period-form > label > .billing-period-field-label > svg,
+#billing-types-anchor .dues-type-form .family-field-label > svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+}
