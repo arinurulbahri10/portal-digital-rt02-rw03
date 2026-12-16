@@ -15002,3 +15002,17 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-month-fee-options { grid-template-columns: minmax(0, 1fr); }
   .billing-month-fee-option { min-height: 54px; }
 }
+
+
+/* Aksi pembatalan pembayaran: aksen merah konsisten di desktop dan mobile. */
+.payment-history-panel .payment-receipt-actions .text-button.danger-text,
+.payment-history-panel .mobile-record-list .payment-receipt-actions .text-button.danger-text {
+  color: #b91c1c;
+  background: #fff5f5;
+  border: 1px solid #f3d4d4;
+}
+.payment-history-panel .payment-receipt-actions .text-button.danger-text:hover,
+.payment-history-panel .mobile-record-list .payment-receipt-actions .text-button.danger-text:hover {
+  color: #991b1b;
+  background: #feecec;
+}
