@@ -622,7 +622,7 @@ function App() {
   const paymentCategoryForBill=(bill:Bill|undefined)=>{const name=types.find(t=>t.id===periods.find(x=>x.id===bill?.periode_iuran_id)?.jenis_iuran_id)?.nama_iuran||"";return /kas rt|bulanan/i.test(name)?"kas":"kegiatan";};
   const openPaymentBills=bills.filter(b=>Number(b.nominal_tagihan)>(paidByBill[b.id]||0));
   const paymentStats={count:payments.length,income:payments.filter(p=>p.status_pembayaran==="tercatat").reduce((sum,p)=>sum+Number(p.nominal_bayar),0),paid:bills.filter(b=>Number(b.nominal_tagihan)>0&&(paidByBill[b.id]||0)>=Number(b.nominal_tagihan)).length};
-  const filteredPayments=payments.filter(p=>{
+  const filteredPaymentRows=payments.filter(p=>{
     const bill=bills.find(b=>b.id===p.tagihan_iuran_id);
     const family=families.find(f=>f.id_kk===bill?.id_kk);
     const query=paymentSearch.trim().toLowerCase();
@@ -633,6 +633,9 @@ function App() {
     const matchesType=paymentTypeFilter==="semua"||paymentCategoryForBill(bill)===paymentTypeFilter;
     return matchesSearch&&matchesMethod&&matchesPeriod&&matchesType;
   });
+  const paymentBatchGroups=new Map<string,Payment[]>();
+  filteredPaymentRows.forEach(p=>{const key=p.nomor_bukti||String(p.id);const group=paymentBatchGroups.get(key)||[];group.push(p);paymentBatchGroups.set(key,group);});
+  const filteredPayments=Array.from(paymentBatchGroups.values()).map(group=>({...group[0],nominal_bayar:group.reduce((sum,item)=>sum+Number(item.nominal_bayar),0)}));
   const filteredBills = selectedPeriodBills.filter(b=>{
     const paid=paidByBill[b.id]||0;
     const status=paid>=Number(b.nominal_tagihan)?"lunas":paid>0?"sebagian":"belum";
@@ -960,9 +963,12 @@ function App() {
     setNotice({type:"success",text:"WhatsApp dibuka dengan rincian pembayaran. Jika gambar tidak ikut terlampir, unduh PNG kwitansi lalu lampirkan di WhatsApp."});
   }
   function openPaymentReceipt(p:Payment) {
-    const bill=bills.find(x=>x.id===p.tagihan_iuran_id);if(!bill)return;
-    const fam=families.find(x=>x.id_kk===bill.id_kk);
-    const cumulative=payments.filter(x=>x.tagihan_iuran_id===bill.id&&(x.tanggal_bayar<p.tanggal_bayar||(x.tanggal_bayar===p.tanggal_bayar&&x.id<=p.id))).reduce((sum,x)=>sum+Number(x.nominal_bayar||0),0);const total=Number(bill.nominal_tagihan);setReceipt({batchId:Math.abs(p.id),number:p.nomor_bukti||("KWT-"+Math.abs(p.id)),date:p.tanggal_bayar,family:familyName(bill.id_kk),code:fam?.kode_kk||String(bill.id_kk),period:periodName(bill.periode_iuran_id),amount:Number(p.nominal_bayar),method:p.metode_pembayaran,status:"TERCATAT",billStatus:cumulative>=total?"LUNAS":cumulative>0?"PEMBAYARAN SEBAGIAN":"BELUM BAYAR",remaining:Math.max(0,total-cumulative),billTotal:total});
+    const batchRows=p.nomor_bukti?payments.filter(x=>x.nomor_bukti===p.nomor_bukti):[p];
+    const firstBill=bills.find(x=>x.id===batchRows[0]?.tagihan_iuran_id);if(!firstBill)return;
+    const fam=families.find(x=>x.id_kk===firstBill.id_kk);
+    const items=batchRows.map(row=>{const bill=bills.find(x=>x.id===row.tagihan_iuran_id);if(!bill)return null;const cumulative=payments.filter(x=>x.tagihan_iuran_id===bill.id&&(x.tanggal_bayar<row.tanggal_bayar||(x.tanggal_bayar===row.tanggal_bayar&&x.id<=row.id))).reduce((sum,x)=>sum+Number(x.nominal_bayar||0),0);const total=Number(bill.nominal_tagihan);return {name:periodName(bill.periode_iuran_id),amount:Number(row.nominal_bayar),billTotal:total,remaining:Math.max(0,total-cumulative),status:cumulative>=total?"LUNAS":cumulative>0?"PEMBAYARAN SEBAGIAN":"BELUM BAYAR"};}).filter(Boolean) as NonNullable<Receipt["items"]>;
+    const remaining=items.reduce((sum,item)=>sum+item.remaining,0),total=items.reduce((sum,item)=>sum+item.billTotal,0);
+    setReceipt({batchId:Math.abs(p.id),number:p.nomor_bukti||("KWT-"+Math.abs(p.id)),date:p.tanggal_bayar,family:familyName(firstBill.id_kk),code:fam?.kode_kk||String(firstBill.id_kk),period:items.map(item=>item.name).join(", "),items,amount:batchRows.reduce((sum,row)=>sum+Number(row.nominal_bayar),0),method:p.metode_pembayaran,status:"TERCATAT",billStatus:items.every(item=>item.remaining===0)?"LUNAS":"PEMBAYARAN SEBAGIAN",remaining,billTotal:total});
     setReceiptOpen(true);
   }
   async function recordCash(e: FormEvent) {
