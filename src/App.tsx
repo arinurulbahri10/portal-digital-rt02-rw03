@@ -90,6 +90,8 @@ function App() {
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState<Notice | null>(null);
   const [confirmation,setConfirmation]=useState<{title:string;message:string;details?:string[];confirmLabel:string;tone:"danger"|"warning"|"primary";onConfirm:()=>void}|null>(null);
+  const [cancelReasonPayment,setCancelReasonPayment]=useState<Payment|null>(null);
+  const [cancelReasonDraft,setCancelReasonDraft]=useState("");
   function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
   const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -962,18 +964,9 @@ function App() {
     window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
     setNotice({type:"success",text:"WhatsApp dibuka dengan rincian pembayaran. Jika gambar tidak ikut terlampir, unduh PNG kwitansi lalu lampirkan di WhatsApp."});
   }
-  function requestCancelPayment(p:Payment) {
-    if(role!=="super_admin"){setNotice({type:"error",text:"Hanya Super Admin yang dapat membatalkan pembayaran."});return;}
-    if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat"){setNotice({type:"error",text:"Pembayaran ini sudah dibatalkan atau tidak aktif."});return;}
+  function confirmCancelPayment(p:Payment,cleanReason="") {
     const batchId=(p as Payment & {batch_id?:number}).batch_id;
     const isBatch=Boolean(batchId);
-    let cleanReason="";
-    if(isBatch){
-      const reason=window.prompt("Masukkan alasan pembatalan (minimal 5 karakter):");
-      if(reason===null)return;
-      cleanReason=reason.trim();
-      if(cleanReason.length<5){setNotice({type:"error",text:"Alasan pembatalan wajib diisi minimal 5 karakter."});return;}
-    }
     requestConfirmation({
       title:"Batalkan Pembayaran?",
       message:isBatch
@@ -982,7 +975,7 @@ function App() {
       details:[
         "Kwitansi: "+(p.nomor_bukti||"—"),
         "Nominal: "+money(p.nominal_bayar),
-        ...(isBatch?["Alasan: "+cleanReason]:[])
+        ...(isBatch?[ "Alasan: "+cleanReason ]:[])
       ],
       confirmLabel:"Ya, Batalkan Pembayaran",
       tone:"danger",
@@ -998,6 +991,28 @@ function App() {
         await loadData();
       }
     });
+  }
+
+  function requestCancelPayment(p:Payment) {
+    if(role!=="super_admin"){setNotice({type:"error",text:"Hanya Super Admin yang dapat membatalkan pembayaran."});return;}
+    if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat"){setNotice({type:"error",text:"Pembayaran ini sudah dibatalkan atau tidak aktif."});return;}
+    const isBatch=Boolean((p as Payment & {batch_id?:number}).batch_id);
+    if(isBatch){
+      setCancelReasonPayment(p);
+      setCancelReasonDraft("");
+      return;
+    }
+    confirmCancelPayment(p);
+  }
+
+  function submitCancelReason() {
+    if(!cancelReasonPayment)return;
+    const reason=cancelReasonDraft.trim();
+    if(reason.length<5){setNotice({type:"error",text:"Alasan pembatalan wajib diisi minimal 5 karakter."});return;}
+    const payment=cancelReasonPayment;
+    setCancelReasonPayment(null);
+    setCancelReasonDraft("");
+    confirmCancelPayment(payment,reason);
   }
 
   function openPaymentReceipt(p:Payment) {
@@ -1273,7 +1288,7 @@ function App() {
       </header>
       <div className="content">
         {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
-        {confirmation&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>setConfirmation(null)}><section className="action-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="action-confirm-title" aria-describedby="action-confirm-message" onClick={e=>e.stopPropagation()}><span className={"action-confirm-icon "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"is-primary")}>{confirmation.tone==="danger"?<Trash2 size={29}/>:confirmation.tone==="warning"?<TriangleAlert size={29}/>:<CircleHelp size={29}/>}</span><h2 id="action-confirm-title">{confirmation.title}</h2><p id="action-confirm-message">{confirmation.message}</p>{confirmation.details?.length? <ul>{confirmation.details.map((detail,i)=><li key={i}>{detail}</li>)}</ul>:null}<div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>setConfirmation(null)}>Batal</button><button type="button" className={"action-confirm-submit "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"")} onClick={()=>{const action=confirmation.onConfirm;setConfirmation(null);void action();}}>{confirmation.confirmLabel}</button></div></section></div>}
+        {cancelReasonPayment&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}}><section className="action-confirm-dialog cancel-reason-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-reason-title" onClick={e=>e.stopPropagation()}><span className="action-confirm-icon is-danger"><Ban size={28}/></span><h2 id="cancel-reason-title">Alasan Pembatalan</h2><p>Masukkan alasan pembatalan pembayaran gabungan ini. Alasan wajib diisi minimal 5 karakter.</p><label className="cancel-reason-label" htmlFor="cancel-reason-input">Alasan pembatalan</label><textarea id="cancel-reason-input" className="cancel-reason-input" value={cancelReasonDraft} onChange={e=>setCancelReasonDraft(e.target.value)} placeholder="Tuliskan alasan pembatalan..." rows={3} maxLength={500}/><small className="cancel-reason-counter">{cancelReasonDraft.trim().length}/500 karakter</small><div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}}>Batal</button><button type="button" className="action-confirm-submit is-danger" disabled={cancelReasonDraft.trim().length<5} onClick={submitCancelReason}>Lanjutkan</button></div></section></div>}{confirmation&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>setConfirmation(null)}><section className="action-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="action-confirm-title" aria-describedby="action-confirm-message" onClick={e=>e.stopPropagation()}><span className={"action-confirm-icon "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"is-primary")}>{confirmation.tone==="danger"?<Trash2 size={29}/>:confirmation.tone==="warning"?<TriangleAlert size={29}/>:<CircleHelp size={29}/>}</span><h2 id="action-confirm-title">{confirmation.title}</h2><p id="action-confirm-message">{confirmation.message}</p>{confirmation.details?.length? <ul>{confirmation.details.map((detail,i)=><li key={i}>{detail}</li>)}</ul>:null}<div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>setConfirmation(null)}>Batal</button><button type="button" className={"action-confirm-submit "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"")} onClick={()=>{const action=confirmation.onConfirm;setConfirmation(null);void action();}}>{confirmation.confirmLabel}</button></div></section></div>}
         {active==="Lainnya"&&<section className="mobile-more-page">
           <PageHeading icon={Layers} title="Menu Lainnya" description="Akses pengelolaan dan informasi portal lainnya." />
           <section className="mobile-more-group">
