@@ -14961,9 +14961,18 @@ button { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
 }
 .billing-month-fee-option.is-selected {
-  border-color: #6b9be0;
-  background: #edf4ff;
-  box-shadow: inset 0 0 0 1px rgba(37,99,235,.08);
+  border-color: #9bd4ad;
+  background: #eaf7ee;
+  box-shadow: inset 0 0 0 1px rgba(22,131,74,.06);
+}
+.billing-month-fee-option.is-selected .billing-month-fee-option-copy strong,
+.billing-month-fee-option.is-selected .billing-month-fee-option-check {
+  color: #16834a;
+}
+.billing-month-fee-option-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .billing-month-fee-option-copy {
   display: grid;
