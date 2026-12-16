@@ -15161,3 +15161,47 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-period-form .billing-period-add-fee{font-size:10px!important}
   .billing-period-info-grid{gap:7px!important}
 }
+
+
+/* Final alignment: nominal input and add-fee action share the full fee-row width. */
+.billing-period-form .billing-period-fee-bottom{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(140px,.72fr);
+  align-items:end;
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+.billing-period-form .billing-period-fee-bottom>label{
+  display:block;
+  width:100%;
+  min-width:0;
+}
+.billing-period-form .billing-period-fee-bottom .billing-period-field-label{
+  white-space:nowrap;
+  overflow:visible;
+}
+.billing-period-form .billing-period-fee-bottom input{
+  display:block;
+  width:100%;
+}
+.billing-period-form .billing-period-fee-bottom .billing-period-add-fee{
+  width:100%;
+  min-width:0;
+  height:42px;
+  min-height:42px;
+  padding:0 10px;
+  font-size:12px;
+  white-space:nowrap;
+}
+@media(max-width:360px){
+  .billing-period-form .billing-period-fee-bottom{
+    grid-template-columns:minmax(0,1fr) minmax(120px,.78fr);
+    gap:7px;
+  }
+  .billing-period-form .billing-period-fee-bottom .billing-period-add-fee{
+    padding:0 6px;
+    font-size:11px;
+  }
+}
