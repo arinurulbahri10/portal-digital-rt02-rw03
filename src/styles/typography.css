@@ -440,3 +440,50 @@ textarea {
     font-size: 12px !important;
   }
 }
+
+
+/* Shared field-label scale: keep Jenis Iuran and Periode Tagihan identical. */
+#billing-types-anchor .dues-type-form > label,
+#billing-types-anchor .dues-type-form .family-field-label,
+.billing-period-form > label,
+.billing-period-form > label > .billing-period-field-label {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+
+#billing-types-anchor .dues-type-form .family-field-label > svg,
+.billing-period-form > label > .billing-period-field-label > svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+}
+
+#billing-types-anchor .dues-type-form .family-field-control,
+.billing-period-form > label input,
+.billing-period-form > label select {
+  height: 46px !important;
+  min-height: 46px !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+}
+
+#billing-types-anchor .dues-type-form .family-field-control input,
+#billing-types-anchor .dues-type-form .family-field-control select {
+  font-size: 13px !important;
+}
+
+@media (max-width: 390px) {
+  #billing-types-anchor .dues-type-form > label,
+  #billing-types-anchor .dues-type-form .family-field-label,
+  .billing-period-form > label,
+  .billing-period-form > label > .billing-period-field-label {
+    font-size: 12px !important;
+  }
+
+  #billing-types-anchor .dues-type-form .family-field-control input,
+  #billing-types-anchor .dues-type-form .family-field-control select,
+  .billing-period-form > label input,
+  .billing-period-form > label select {
+    font-size: 12px !important;
+  }
+}
