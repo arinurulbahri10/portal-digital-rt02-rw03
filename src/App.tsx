@@ -144,6 +144,7 @@ function App() {
   const [exceptions, setExceptions] = useState<Exception[]>([]);
   const [periodRecipients, setPeriodRecipients] = useState<Record<number,number[]>>({});
   const [periodForm, setPeriodForm] = useState({jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:"",tanggal_mulai:"2027-01-01",tanggal_akhir:"2027-01-31",tanggal_jatuh_tempo:"2027-01-10",target_penerima:"semua_kk"});
+  const [periodFeeRows,setPeriodFeeRows]=useState([{jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:""}]);
   const [selectedRecipients, setSelectedRecipients] = useState<number[]>([]);
   const [showPeriodForm, setShowPeriodForm] = useState(false);
   const [exceptionForm, setExceptionForm] = useState({id_kk:"",jenis_perlakuan:"nominal_khusus",nominal_khusus:"",alasan:"",berlaku_mulai:"2027-01-01",berlaku_sampai:""});
@@ -1026,28 +1027,63 @@ function App() {
 
   async function createPeriod(e:FormEvent) {
     e.preventDefault(); if (!supabase) return;
-    if (periodForm.target_penerima==="kk_tertentu" && selectedRecipients.length===0) {
-      setNotice({type:"error",text:"Pilih minimal satu KK penerima untuk periode ini."}); return;
+    const rows=periodFeeRows.map(row=>({...row,jenis_iuran_id:row.jenis_iuran_id.trim(),kode_periode:row.kode_periode.trim(),nama_periode:row.nama_periode.trim(),nominal:Number(row.nominal)}));
+    if(!periodForm.tanggal_mulai||!periodForm.tanggal_akhir||periodForm.tanggal_akhir<periodForm.tanggal_mulai){
+      setNotice({type:"error",text:"Tanggal mulai dan tanggal akhir periode tidak valid."});return;
     }
-    if(!periodForm.jenis_iuran_id||!periodForm.kode_periode.trim()||!periodForm.nama_periode.trim()||!periodForm.tanggal_mulai||!periodForm.tanggal_akhir||!Number.isFinite(Number(periodForm.nominal))||Number(periodForm.nominal)<=0){
-      setNotice({type:"error",text:"Lengkapi seluruh kolom wajib periode dengan nilai yang valid."});return;
+    if(periodForm.tanggal_jatuh_tempo&&(periodForm.tanggal_jatuh_tempo<periodForm.tanggal_mulai||periodForm.tanggal_jatuh_tempo>periodForm.tanggal_akhir)){
+      setNotice({type:"error",text:"Tanggal jatuh tempo harus berada dalam rentang tanggal periode."});return;
     }
-    const payload = {
-      jenis_iuran_id:Number(periodForm.jenis_iuran_id), kode_periode:periodForm.kode_periode.trim(),
-      nama_periode:periodForm.nama_periode.trim(), nominal:Number(periodForm.nominal),
-      tanggal_mulai:periodForm.tanggal_mulai,tanggal_akhir:periodForm.tanggal_akhir,
-      tanggal_jatuh_tempo:periodForm.tanggal_jatuh_tempo||null,target_penerima:periodForm.target_penerima
-    };
-    const {data,error}=await supabase.from("periode_iuran").insert(payload).select("id").single();
-    if(error){setNotice({type:"error",text:error.message});return;}
-    if(periodForm.target_penerima==="kk_tertentu"){
-      const {error:recipientError}=await supabase.from("periode_iuran_penerima").insert(selectedRecipients.map(id_kk=>({periode_iuran_id:data.id,id_kk})));
-      if(recipientError){setNotice({type:"error",text:"Draft periode tersimpan, tetapi daftar penerima gagal disimpan: "+recipientError.message});loadData();return;}
+    if(rows.length===0||rows.some(row=>!row.jenis_iuran_id||!row.kode_periode||!row.nama_periode||!Number.isFinite(row.nominal)||row.nominal<=0)){
+      setNotice({type:"error",text:"Lengkapi jenis, kode, nama, dan nominal pada setiap jenis iuran."});return;
     }
-    setNotice({type:"success",text:"Draft periode berhasil dibuat. Periksa daftar penerima sebelum menerbitkan tagihan."});
+    if(new Set(rows.map(row=>row.jenis_iuran_id)).size!==rows.length){
+      setNotice({type:"error",text:"Jenis iuran yang sama tidak boleh ditambahkan dua kali dalam satu bulan."});return;
+    }
+    if(new Set(rows.map(row=>row.kode_periode.toLowerCase())).size!==rows.length){
+      setNotice({type:"error",text:"Kode periode setiap jenis iuran harus berbeda."});return;
+    }
+    if(periodForm.target_penerima==="kk_tertentu"&&selectedRecipients.length===0){
+      setNotice({type:"error",text:"Pilih minimal satu KK penerima."});return;
+    }
+    const db=supabase;
+    const createdIds:number[]=[];
+    for(const row of rows){
+      const payload={
+        jenis_iuran_id:Number(row.jenis_iuran_id),kode_periode:row.kode_periode,nama_periode:row.nama_periode,
+        nominal:row.nominal,tanggal_mulai:periodForm.tanggal_mulai,tanggal_akhir:periodForm.tanggal_akhir,
+        tanggal_jatuh_tempo:periodForm.tanggal_jatuh_tempo||null,target_penerima:periodForm.target_penerima
+      };
+      const {data,error}=await db.from("periode_iuran").insert(payload).select("id").single();
+      if(error){
+        let cleanupFailed=false;
+        if(createdIds.length){
+          const {error:recipientCleanupError}=await db.from("periode_iuran_penerima").delete().in("periode_iuran_id",createdIds);
+          const {error:periodCleanupError}=await db.from("periode_iuran").delete().in("id",createdIds);
+          cleanupFailed=Boolean(recipientCleanupError||periodCleanupError);
+        }
+        await loadData();
+        setNotice({type:"error",text:createdIds.length?(cleanupFailed?"Penyimpanan berhenti pada "+createdIds.length+" jenis. Pembersihan draft tidak sepenuhnya berhasil; periksa daftar periode. ":"Penyimpanan dibatalkan karena salah satu jenis gagal; draft yang sempat dibuat sudah dibersihkan. ")+error.message:error.message});
+        return;
+      }
+      createdIds.push(Number(data.id));
+      if(periodForm.target_penerima==="kk_tertentu"){
+        const {error:recipientError}=await db.from("periode_iuran_penerima").insert(selectedRecipients.map(id_kk=>({periode_iuran_id:data.id,id_kk})));
+        if(recipientError){
+          const {error:recipientCleanupError}=await db.from("periode_iuran_penerima").delete().in("periode_iuran_id",createdIds);
+          const {error:periodCleanupError}=await db.from("periode_iuran").delete().in("id",createdIds);
+          await loadData();
+          const cleanupFailed=Boolean(recipientCleanupError||periodCleanupError);
+          setNotice({type:"error",text:cleanupFailed?"Penerima gagal disimpan dan pembersihan draft tidak sepenuhnya berhasil. Periksa daftar periode sebelum mencoba lagi. "+recipientError.message:"Penerima gagal disimpan; draft yang dibuat dalam proses ini sudah dibersihkan. "+recipientError.message});
+          return;
+        }
+      }
+    }
+    setNotice({type:"success",text:rows.length+" jenis iuran berhasil disimpan sebagai draft untuk periode "+dateID(periodForm.tanggal_mulai)+"."});
     setShowPeriodForm(false);setSelectedRecipients([]);
+    setPeriodFeeRows([{jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:""}]);
     setPeriodForm({...periodForm,kode_periode:"",nama_periode:"",nominal:""});
-    loadData();
+    await loadData();
   }
   async function saveException(e:FormEvent) {
     e.preventDefault(); if(!supabase) return;
@@ -1265,10 +1301,17 @@ function App() {
     {role&&<button type="button" className="primary-small billing-create-period" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={16}/> Buat Periode</button>}
   </div>
   {showPeriodForm&&<form className="data-form billing-period-form" onSubmit={createPeriod}>
-    <label><span className="billing-period-field-label"><ReceiptText size={14}/> Jenis Iuran <i className="required-indicator">*</i></span><select required value={periodForm.jenis_iuran_id} onChange={e=>setPeriodForm({...periodForm,jenis_iuran_id:e.target.value})}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
-    <label><span className="billing-period-field-label"><Hash size={14}/> Kode Periode <i className="required-indicator">*</i></span><input required value={periodForm.kode_periode} onChange={e=>setPeriodForm({...periodForm,kode_periode:e.target.value})} placeholder="KAS-2027-01"/></label>
-    <label><span className="billing-period-field-label"><Tag size={14}/> Nama Periode <i className="required-indicator">*</i></span><input required value={periodForm.nama_periode} onChange={e=>setPeriodForm({...periodForm,nama_periode:e.target.value})} placeholder="Januari 2027"/></label>
-    <label><span className="billing-period-field-label"><Coins size={14}/> Nominal per KK <i className="required-indicator">*</i></span><input required type="number" min="1" value={periodForm.nominal} onChange={e=>setPeriodForm({...periodForm,nominal:e.target.value})}/></label>
+    <div className="wide billing-period-fee-list">
+      <div className="billing-period-fee-heading"><strong>Jenis Iuran dalam Periode Ini</strong><small>{periodFeeRows.length} jenis ditambahkan</small></div>
+      {periodFeeRows.map((row,index)=><div className="billing-period-fee-row" key={index}>
+        <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button" onClick={()=>setPeriodFeeRows(current=>current.filter((_,i)=>i!==index))}><X size={14}/> Hapus</button>}</div>
+        <label><span className="billing-period-field-label"><ReceiptText size={14}/> Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
+        <label><span className="billing-period-field-label"><Hash size={14}/> Kode Periode <i className="required-indicator">*</i></span><input required value={row.kode_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,kode_periode:e.target.value}:item))} placeholder="KAS-2027-01"/></label>
+        <label><span className="billing-period-field-label"><Tag size={14}/> Nama Periode <i className="required-indicator">*</i></span><input required value={row.nama_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nama_periode:e.target.value}:item))} placeholder="Kas RT Januari 2027"/></label>
+        <label><span className="billing-period-field-label"><Coins size={14}/> Nominal per KK <i className="required-indicator">*</i></span><input required type="number" min="1" value={row.nominal} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nominal:e.target.value}:item))}/></label>
+      </div>)}
+      <button type="button" className="secondary-button billing-period-add-fee" onClick={()=>setPeriodFeeRows(current=>[...current,{jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:""}])}><Plus size={15}/> Tambah Jenis Iuran</button>
+    </div>
     <label><span className="billing-period-field-label"><CalendarDays size={14}/> Tanggal Mulai <i className="required-indicator">*</i></span><input required type="date" min="2026-12-01" value={periodForm.tanggal_mulai} onChange={e=>setPeriodForm({...periodForm,tanggal_mulai:e.target.value})}/></label>
     <label><span className="billing-period-field-label"><CalendarCheck size={14}/> Tanggal Akhir <i className="required-indicator">*</i></span><input required type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_akhir} onChange={e=>setPeriodForm({...periodForm,tanggal_akhir:e.target.value})}/></label>
     <label><span className="billing-period-field-label"><Clock3 size={14}/> Jatuh Tempo</span><input type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_jatuh_tempo} onChange={e=>setPeriodForm({...periodForm,tanggal_jatuh_tempo:e.target.value})}/></label>
