@@ -379,6 +379,9 @@ function App() {
   const defaultBillingPeriod=activeBillingPeriods[activeBillingPeriods.length-1]||[...sortedBillingPeriods].reverse().find(p=>p.status_periode!=="draft")||sortedBillingPeriods[sortedBillingPeriods.length-1]||null;
   const selectedBillingPeriod=sortedBillingPeriods.find(p=>p.id===selectedBillingPeriodId)||defaultBillingPeriod;
   const selectedBillingPeriodIndex=selectedBillingPeriod?sortedBillingPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
+  const selectedBillingMonthPeriods=selectedBillingPeriod?sortedBillingPeriods.filter(p=>String(p.tanggal_mulai||"").slice(0,7)===String(selectedBillingPeriod.tanggal_mulai||"").slice(0,7)):[];
+  const selectedBillingMonthLabel=selectedBillingPeriod?.tanggal_mulai?new Date(selectedBillingPeriod.tanggal_mulai+"T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"";
+  const selectedBillingMonthIndex=selectedBillingPeriod?selectedBillingMonthPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
   const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
   const overdueBills = selectedPeriodBills.filter(b=>remainingForBill(b)>0&&Boolean(b.tanggal_jatuh_tempo)&&b.tanggal_jatuh_tempo!<jakartaToday);
   const billSummary = {
@@ -1325,7 +1328,19 @@ function App() {
       <div className="billing-selected-period-name"><small>Periode Terpilih</small><h2>{selectedBillingPeriod.nama_periode}</h2><span className={"billing-active-period-status "+(selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"is-active":selectedBillingPeriod.status_periode==="ditutup"?"is-closed":"is-draft")}>{selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"Diterbitkan":selectedBillingPeriod.status_periode==="ditutup"?"Ditutup":"Draft"}</span></div>
       <button type="button" aria-label="Periode berikutnya" disabled={selectedBillingPeriodIndex<0||selectedBillingPeriodIndex>=sortedBillingPeriods.length-1} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex+1]?.id??null)}><ChevronRight size={21}/></button>
     </div>
-    <div className="billing-selected-period-dates"><CalendarDays size={17}/><span>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span><span className="billing-period-count">{String(selectedBillingPeriodIndex+1).padStart(2,"0")} / {String(sortedBillingPeriods.length).padStart(2,"0")} periode</span></div>
+    <div className="billing-selected-period-dates"><CalendarDays size={17}/><span>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span><span className="billing-period-count">{selectedBillingMonthLabel} · {selectedBillingMonthPeriods.length} jenis iuran</span></div>
+    <div className="billing-month-fee-group" aria-label={"Jenis iuran pada "+selectedBillingMonthLabel}>
+      <div className="billing-month-fee-group-heading"><strong>Iuran dalam bulan ini</strong><span>{selectedBillingMonthIndex+1} dari {selectedBillingMonthPeriods.length} dipilih</span></div>
+      <div className="billing-month-fee-options">{selectedBillingMonthPeriods.map(period=>{
+        const feeType=types.find(type=>Number(type.id)===Number(period.jenis_iuran_id));
+        const isSelected=period.id===selectedBillingPeriod.id;
+        const status=period.status_periode==="diterbitkan"||period.status_periode==="aktif"?"Diterbitkan":period.status_periode==="ditutup"?"Ditutup":"Draft";
+        return <button type="button" key={period.id} className={"billing-month-fee-option"+(isSelected?" is-selected":"")} aria-pressed={isSelected} onClick={()=>setSelectedBillingPeriodId(period.id)}>
+          <span className="billing-month-fee-option-copy"><strong>{feeType?.nama_iuran||period.nama_periode}</strong><small>{status} · {money(period.nominal)} / KK</small></span>
+          <span className="billing-month-fee-option-check">{isSelected?"Terpilih":"Lihat"}</span>
+        </button>;
+      })}</div>
+    </div>
     <div className="billing-selected-period-details">
       <div><small><Coins size={14}/> Nominal / KK</small><strong>{money(selectedBillingPeriod.nominal)}</strong></div>
       <div><small><CalendarDays size={14}/> Tanggal Mulai</small><strong>{dateID(selectedBillingPeriod.tanggal_mulai)}</strong></div>
