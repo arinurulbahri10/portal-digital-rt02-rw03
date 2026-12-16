@@ -333,7 +333,6 @@ function App() {
   const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk):null;
   const selectedPaymentPeriod=selectedPaymentBill?periods.find(x=>x.id===selectedPaymentBill.periode_iuran_id):null;
   const selectedPaymentItems=selectedPaymentBills.map(bill=>{const paid=paidByBill[bill.id]||0;const remaining=Math.max(0,Number(bill.nominal_tagihan)-paid);const amount=Number(paymentAmounts[bill.id]??remaining);const period=periods.find(p=>p.id===bill.periode_iuran_id);const type=types.find(x=>x.id===period?.jenis_iuran_id)?.nama_iuran||"Iuran";return {bill,paid,remaining,amount,after:Math.max(0,remaining-amount),period:period?.nama_periode||"Periode",type};});
-  const selectedPaymentPaid=selectedPaymentItems.reduce((n,item)=>n+item.paid,0);
   const selectedPaymentRemaining=selectedPaymentItems.reduce((n,item)=>n+item.remaining,0);
   const selectedPaymentAmount=selectedPaymentItems.reduce((n,item)=>n+(Number.isFinite(item.amount)?item.amount:0),0);
   const selectedPaymentAfter=selectedPaymentItems.reduce((n,item)=>n+item.after,0);
