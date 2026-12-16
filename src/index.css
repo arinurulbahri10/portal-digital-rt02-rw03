@@ -14422,3 +14422,79 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-list-panel .billing-invoice-grid small { font-size: 8px !important; }
   .billing-list-panel .billing-invoice-grid b { font-size: 10px !important; letter-spacing: -.35px !important; }
 }
+
+
+/* Color-coded summary cards: one coordinated pastel surface per status. */
+@media screen and (max-width: 600px) {
+  .billing-summary-grid > .billing-summary-card:nth-child(1) {
+    background: #DBEAFE !important;
+    color: #1D4ED8 !important;
+  }
+  .billing-summary-grid > .billing-summary-card:nth-child(2) {
+    background: #DCFCE7 !important;
+    color: #15803D !important;
+  }
+  .billing-summary-grid > .billing-summary-card:nth-child(3) {
+    background: #FEF3C7 !important;
+    color: #B45309 !important;
+  }
+  .billing-summary-grid > .billing-summary-card:nth-child(4) {
+    background: #FEE2E2 !important;
+    color: #B91C1C !important;
+  }
+
+  /* Remove the separate icon tile; align the bare icon with the card content. */
+  .billing-summary-grid .billing-summary-icon {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 auto 5px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .billing-summary-grid .billing-summary-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: currentColor !important;
+  }
+
+  .billing-summary-grid .billing-summary-copy span {
+    min-height: 0 !important;
+    height: 14px !important;
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: 9px !important;
+    line-height: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.2px !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    overflow-wrap: normal !important;
+    word-break: keep-all !important;
+  }
+  .billing-summary-grid .billing-summary-copy strong {
+    margin-top: 3px !important;
+    color: inherit !important;
+    font-size: 22px !important;
+    line-height: 1.05 !important;
+    font-weight: 800 !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .billing-summary-grid .billing-summary-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .billing-summary-grid .billing-summary-copy span {
+    font-size: 8px !important;
+    letter-spacing: -.3px !important;
+  }
+  .billing-summary-grid .billing-summary-copy strong {
+    font-size: 20px !important;
+  }
+}
