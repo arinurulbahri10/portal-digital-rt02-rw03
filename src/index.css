@@ -14867,3 +14867,46 @@ button { -webkit-tap-highlight-color: transparent; }
 .payment-history-panel .desktop-record-table table th {
   font-weight: 700 !important;
 }
+
+
+/* iOS Safari date field alignment — match Data Keluarga input typography. */
+@media (max-width: 600px) {
+  .payment-form input[type="date"] {
+    display: flex !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 11px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    color: #203b60 !important;
+    text-align: left !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+  }
+  .payment-form input[type="date"]::-webkit-date-and-time-value {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+  }
+  .payment-form input[type="date"]::-webkit-datetime-edit {
+    padding: 0 !important;
+    line-height: 1.4 !important;
+  }
+  .payment-form input[type="date"]::-webkit-calendar-picker-indicator {
+    width: 14px !important;
+    height: 14px !important;
+    margin: 0 0 0 6px !important;
+  }
+}
