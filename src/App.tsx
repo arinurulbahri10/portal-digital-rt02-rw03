@@ -163,6 +163,8 @@ function App() {
   const [importFileName, setImportFileName] = useState("");
   const [importing, setImporting] = useState(false);
   const [paymentForm, setPaymentForm] = useState({ billId:"", amount:"", method:"tunai", date:"2027-01-01", note:"" });
+  const [selectedPaymentBillIds,setSelectedPaymentBillIds]=useState<number[]>([]);
+  const [paymentAmounts,setPaymentAmounts]=useState<Record<number,string>>({});
   const [paymentConfirmOpen,setPaymentConfirmOpen]=useState(false);
   const [paymentSaving,setPaymentSaving]=useState(false);
   const [receipt,setReceipt]=useState<Receipt|null>(null);
@@ -329,10 +331,13 @@ function App() {
   const selectedPaymentBill=bills.find(x=>x.id===Number(paymentForm.billId))||null;
   const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk):null;
   const selectedPaymentPeriod=selectedPaymentBill?periods.find(x=>x.id===selectedPaymentBill.periode_iuran_id):null;
-  const selectedPaymentPaid=selectedPaymentBill?(paidByBill[selectedPaymentBill.id]||0):0;
-  const selectedPaymentRemaining=selectedPaymentBill?Math.max(0,Number(selectedPaymentBill.nominal_tagihan)-selectedPaymentPaid):0;
-  const selectedPaymentAmount=Number(paymentForm.amount)||0;
-  const selectedPaymentAfter=Math.max(0,selectedPaymentRemaining-selectedPaymentAmount);
+  const selectedPaymentBills=selectedPaymentBillIds.map(id=>bills.find(x=>x.id===id)).filter((x):x is Bill=>Boolean(x));
+  const selectedPaymentItems=selectedPaymentBills.map(bill=>({bill,amount:Number(paymentAmounts[bill.id]||0),paid:paidByBill[bill.id]||0,remaining:Math.max(0,Number(bill.nominal_tagihan)-(paidByBill[bill.id]||0))}));
+  const selectedPaymentTotal=selectedPaymentItems.reduce((sum,item)=>sum+item.amount,0);
+  const selectedPaymentRemaining=selectedPaymentItems.reduce((sum,item)=>sum+item.remaining,0);
+  const selectedPaymentAmount=selectedPaymentTotal;
+  const selectedPaymentAfter=Math.max(0,selectedPaymentRemaining-selectedPaymentTotal);
+  const selectedPaymentFamilyBills=selectedPaymentBill?openPaymentBills.filter(b=>b.id_kk===selectedPaymentBill.id_kk):[];
   const totalIncome = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
   const totalExpense = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
   const opening = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="saldo_awal").reduce((a,x)=>a+Number(x.nominal),0);
@@ -874,46 +879,36 @@ function App() {
 
   function reviewPayment(e: FormEvent) {
     e.preventDefault();
-    if(!selectedPaymentBill){setNotice({type:"error",text:"Pilih tagihan yang akan dibayar."});return;}
-    const amount=Number(paymentForm.amount);
-    if(!Number.isFinite(amount)||amount<=0){setNotice({type:"error",text:"Masukkan nominal pembayaran yang valid."});return;}
-    if(amount>selectedPaymentRemaining){setNotice({type:"error",text:"Nominal melebihi sisa tagihan "+money(selectedPaymentRemaining)});return;}
+    if(!selectedPaymentBill||selectedPaymentItems.length===0){setNotice({type:"error",text:"Pilih minimal satu tagihan untuk keluarga tersebut."});return;}
+    const invalid=selectedPaymentItems.find(item=>!Number.isFinite(item.amount)||item.amount<=0||item.amount>item.remaining);
+    if(invalid){setNotice({type:"error",text:"Periksa nominal setiap tagihan. Nominal harus lebih dari 0 dan tidak melebihi sisa tagihan."});return;}
     if(!paymentForm.date){setNotice({type:"error",text:"Tanggal pembayaran wajib diisi."});return;}
     setPaymentConfirmOpen(true);
   }
   async function recordPayment() {
-    if (!supabase || !selectedPaymentBill || paymentSaving) return;
-    const bill=selectedPaymentBill;
-    const amount=Number(paymentForm.amount);
-    const remaining=selectedPaymentRemaining;
-    if(!Number.isFinite(amount)||amount<=0||amount>remaining){
-      setPaymentConfirmOpen(false);
-      setNotice({type:"error",text:"Periksa kembali nominal pembayaran. Nominal tidak boleh melebihi sisa tagihan."});
-      return;
-    }
+    if (!supabase || !selectedPaymentBill || selectedPaymentItems.length===0 || paymentSaving) return;
+    const invalid=selectedPaymentItems.find(item=>!Number.isFinite(item.amount)||item.amount<=0||item.amount>item.remaining);
+    if(invalid){setPaymentConfirmOpen(false);setNotice({type:"error",text:"Nominal pembayaran tidak valid atau melebihi sisa salah satu tagihan."});return;}
     setPaymentSaving(true);
     const {data:batchId,error}=await supabase.rpc("catat_pembayaran_iuran_batch",{
-      p_items:[{tagihan_iuran_id:bill.id,nominal_bayar:amount}],
+      p_items:selectedPaymentItems.map(item=>({tagihan_iuran_id:item.bill.id,nominal_bayar:item.amount})),
       p_metode_pembayaran:paymentForm.method,
       p_catatan:paymentForm.note.trim()||null,
       p_tanggal_bayar:paymentForm.date
     });
-    if(error){
-      setPaymentSaving(false);
-      setNotice({type:"error",text:error.message});
-      return;
-    }
+    if(error){setPaymentSaving(false);setNotice({type:"error",text:error.message});return;}
     const {data:batch,error:batchError}=await supabase.from("pembayaran_iuran_batch").select("nomor_kwitansi,tanggal_bayar,total_nominal").eq("id",batchId).single();
-    const paidAfter=selectedPaymentPaid+amount;
-    setNotice({type:"success",text:"Pembayaran berhasil dicatat dan disinkronkan ke Buku Kas."});
-    setReceipt({batchId:Number(batchId),number:batch?.nomor_kwitansi||("KWT-"+batchId),date:batch?.tanggal_bayar||paymentForm.date,family:familyName(bill.id_kk),code:families.find(x=>x.id_kk===bill.id_kk)?.kode_kk||String(bill.id_kk),period:periodName(bill.periode_iuran_id),amount:Number(batch?.total_nominal||amount),method:paymentForm.method,status:"TERCATAT",billStatus:paidAfter>=Number(bill.nominal_tagihan)?"LUNAS":"PEMBAYARAN SEBAGIAN",remaining:Math.max(0,Number(bill.nominal_tagihan)-paidAfter),billTotal:Number(bill.nominal_tagihan)});
+    const receiptItems=selectedPaymentItems.map(item=>({name:periodName(item.bill.periode_iuran_id),amount:item.amount,billTotal:Number(item.bill.nominal_tagihan),remaining:Math.max(0,item.remaining-item.amount),status:item.remaining-item.amount<=0?"LUNAS":"PEMBAYARAN SEBAGIAN"}));
+    const totalRemaining=receiptItems.reduce((sum,item)=>sum+item.remaining,0);
+    const allPaid=receiptItems.every(item=>item.remaining===0);
+    setNotice({type:"success",text:"Pembayaran gabungan berhasil dicatat dan disinkronkan ke Buku Kas per kategori."});
+    setReceipt({batchId:Number(batchId),number:batch?.nomor_kwitansi||("KWT-"+batchId),date:batch?.tanggal_bayar||paymentForm.date,family:familyName(selectedPaymentBill.id_kk),code:selectedPaymentFamily?.kode_kk||String(selectedPaymentBill.id_kk),period:receiptItems.map(item=>item.name).join(", "),items:receiptItems,amount:Number(batch?.total_nominal||selectedPaymentTotal),method:paymentForm.method,status:"TERCATAT",billStatus:allPaid?"LUNAS":"PEMBAYARAN SEBAGIAN",remaining:totalRemaining,billTotal:receiptItems.reduce((sum,item)=>sum+item.billTotal,0)});
     setReceiptOpen(true);
     if(batchError)setNotice({type:"error",text:"Pembayaran tercatat, tetapi nomor kwitansi belum dapat dimuat: "+batchError.message});
     setPaymentForm({billId:"",amount:"",method:"tunai",date:paymentForm.date,note:""});
-    setPaymentConfirmOpen(false);
-    setPaymentSaving(false);
-    loadData();
-    window.scrollTo({top:0,behavior:"smooth"});
+    setSelectedPaymentBillIds([]);setPaymentAmounts({});
+    setPaymentConfirmOpen(false);setPaymentSaving(false);
+    loadData();window.scrollTo({top:0,behavior:"smooth"});
   }
   function buildReceiptBlob():Promise<Blob|null> {
     return new Promise(resolve=>{
