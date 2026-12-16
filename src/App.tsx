@@ -908,10 +908,11 @@ function App() {
   function buildReceiptBlob():Promise<Blob|null> {
     return new Promise(resolve=>{
       if(!receipt){resolve(null);return;}
-      const canvas=document.createElement("canvas");canvas.width=900;canvas.height=1200;
+      const items=receipt.items?.length?receipt.items:[{name:receipt.period,amount:receipt.amount,billTotal:receipt.billTotal,remaining:receipt.remaining,status:receipt.billStatus}];
+      const canvas=document.createElement("canvas");canvas.width=900;canvas.height=Math.max(1200,430+4*54+34+items.length*54+18+125+160);
       const ctx=canvas.getContext("2d");if(!ctx){resolve(null);return;}
-      ctx.fillStyle="#f3f6f9";ctx.fillRect(0,0,900,1200);
-      ctx.fillStyle="#ffffff";ctx.fillRect(55,45,790,1110);
+      ctx.fillStyle="#f3f6f9";ctx.fillRect(0,0,900,canvas.height);
+      ctx.fillStyle="#ffffff";ctx.fillRect(55,45,790,canvas.height-90);
       ctx.fillStyle="#2563c7";ctx.fillRect(55,45,790,210);
       ctx.fillStyle="#ffffff";ctx.font="bold 30px Arial";ctx.fillText("PORTAL DIGITAL RT 02 RW 03",95,110);
       ctx.font="20px Arial";ctx.fillText("BUKTI PEMBAYARAN IURAN",95,155);
@@ -928,14 +929,13 @@ function App() {
       let y=430;
       for(const [symbol,label,value] of rows){ctx.fillStyle="#eaf2ff";ctx.beginPath();ctx.arc(112,y-6,17,0,Math.PI*2);ctx.fill();ctx.fillStyle="#2166ce";ctx.font="bold 18px Arial";ctx.fillText(symbol,103,y);ctx.fillStyle="#8290a0";ctx.font="16px Arial";ctx.fillText(label,145,y);ctx.fillStyle="#29476d";ctx.font="bold 18px Arial";ctx.fillText(value,440,y);y+=54;}
       y+=8;ctx.fillStyle="#18345d";ctx.font="bold 18px Arial";ctx.fillText("RINCIAN TAGIHAN",95,y);y+=26;
-      const items=receipt.items?.length?receipt.items:[{name:receipt.period,amount:receipt.amount,billTotal:receipt.billTotal,remaining:receipt.remaining,status:receipt.billStatus}];
-      for(const item of items){if(y>790){ctx.fillStyle="#718096";ctx.font="13px Arial";ctx.fillText("... dan "+(items.length-(items.indexOf(item)+1))+" tagihan lainnya tercantum pada rincian digital.",110,800);break;}ctx.fillStyle="#f6f9fd";ctx.fillRect(95,y-19,710,48);ctx.fillStyle="#29476d";ctx.font="bold 14px Arial";ctx.fillText(item.name.slice(0,54),110,y);ctx.textAlign="right";ctx.fillText(money(item.amount),785,y);ctx.textAlign="left";ctx.fillStyle="#718096";ctx.font="12px Arial";ctx.fillText(item.status,110,y+18);y+=54;}
-      y=Math.min(Math.max(y+18,690),830);ctx.fillStyle="#edf4ff";ctx.fillRect(90,y,720,125);ctx.strokeStyle="#dbeafe";ctx.lineWidth=2;ctx.strokeRect(90,y,720,125);
+      for(const item of items){ctx.fillStyle="#f6f9fd";ctx.fillRect(95,y-19,710,48);ctx.fillStyle="#29476d";ctx.font="bold 14px Arial";ctx.fillText(item.name.slice(0,54),110,y);ctx.textAlign="right";ctx.fillText(money(item.amount),785,y);ctx.textAlign="left";ctx.fillStyle="#718096";ctx.font="12px Arial";ctx.fillText(item.status,110,y+18);y+=54;}
+      y+=18;ctx.fillStyle="#edf4ff";ctx.fillRect(90,y,720,125);ctx.strokeStyle="#dbeafe";ctx.lineWidth=2;ctx.strokeRect(90,y,720,125);
       ctx.fillStyle="#64748b";ctx.font="18px Arial";ctx.fillText("TOTAL DIBAYARKAN",120,y+50);
       ctx.fillStyle="#18345d";ctx.font="bold 38px Arial";ctx.fillText(money(receipt.amount),120,y+100);
-      ctx.fillStyle="#8996a4";ctx.font="16px Arial";ctx.fillText("Terima kasih atas partisipasi dan kontribusi Anda.",95,1025);
-      ctx.fillText("Simpan bukti pembayaran ini sebagai arsip.",95,1058);
-      ctx.fillStyle="#2563c7";ctx.fillRect(55,1090,790,35);
+      ctx.fillStyle="#8996a4";ctx.font="16px Arial";ctx.fillText("Terima kasih atas partisipasi dan kontribusi Anda.",95,y+165);
+      ctx.fillText("Simpan bukti pembayaran ini sebagai arsip.",95,y+198);
+      ctx.fillStyle="#2563c7";ctx.fillRect(55,canvas.height-80,790,35);
       canvas.toBlob(resolve,"image/png");
     });
   }
