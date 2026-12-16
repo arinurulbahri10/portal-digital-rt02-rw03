@@ -14910,3 +14910,19 @@ button { -webkit-tap-highlight-color: transparent; }
     margin: 0 0 0 6px !important;
   }
 }
+
+
+/* Combined payment items — compact, readable, and aligned with payment master form. */
+.payment-combined-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.42fr);align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e8eef6}
+.payment-combined-item>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.payment-combined-item>div b{font-size:12px;color:#203b60}
+.payment-combined-item>div small{font-size:10px;color:#71839a}
+.payment-combined-item label{display:flex;flex-direction:column;gap:4px;font-size:10px;color:#71839a}
+.payment-combined-item input{box-sizing:border-box;width:100%;min-width:0;height:38px;padding:0 9px;border:1px solid #d6e1ef;border-radius:9px;font:inherit;font-size:13px;color:#203b60}
+.payment-combined-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:11px 12px;border-radius:10px;background:#edf4ff;color:#244a7d;font-size:12px}
+.payment-combined-total b{font-size:16px;font-weight:800}
+.payment-family-picker-row.is-selected{border-color:#8db7f5;background:#f0f6ff}
+.payment-family-picker-row .payment-picker-check{display:grid;place-items:center;width:19px;height:19px;border:1.5px solid #9aacc2;border-radius:5px;flex:0 0 19px;color:#fff}
+.payment-family-picker-row.is-selected .payment-picker-check{background:#2563eb;border-color:#2563eb}
+.receipt-item-row{display:contents}
+@media(max-width:600px){.payment-combined-item{grid-template-columns:minmax(0,1fr) 112px;gap:8px;padding:9px 0}.payment-combined-item input{height:38px;font-size:16px}.payment-combined-total{margin-top:7px;padding:10px}.payment-combined-total b{font-size:15px}}
