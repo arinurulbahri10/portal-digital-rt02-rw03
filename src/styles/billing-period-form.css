@@ -202,3 +202,32 @@
     font-size: 12px !important;
   }
 }
+
+
+/* iOS date controls: normalize the displayed date text to the other fields. */
+.billing-period-form > label input[type="date"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+}
+
+.billing-period-form > label input[type="date"]::-webkit-date-and-time-value,
+.billing-period-form > label input[type="date"]::-webkit-datetime-edit {
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+}
+
+@media (max-width: 390px) {
+  .billing-period-form > label input[type="date"],
+  .billing-period-form > label input[type="date"]::-webkit-date-and-time-value,
+  .billing-period-form > label input[type="date"]::-webkit-datetime-edit {
+    font-size: 12px !important;
+  }
+}
