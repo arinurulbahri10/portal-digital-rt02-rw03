@@ -972,7 +972,9 @@ function App() {
     const cleanReason=reason.trim();
     if(cleanReason.length<5){setNotice({type:"error",text:"Alasan pembatalan wajib diisi minimal 5 karakter."});return;}
     requestConfirmation({title:"Batalkan Pembayaran?",message:"Pembatalan akan menonaktifkan seluruh rincian dalam satu kwitansi gabungan dan mengoreksi transaksi terkait di Buku Kas.",details:["Kwitansi: "+(p.nomor_bukti||"—"),"Nominal rincian: "+money(p.nominal_bayar),"Alasan: "+cleanReason],confirmLabel:"Ya, Batalkan Pembayaran",tone:"danger",onConfirm:async()=>{if(!supabase)return;const {error}=await supabase.rpc("batalkan_pembayaran_iuran_batch",{p_batch_id:batchId,p_alasan:cleanReason});if(error){setNotice({type:"error",text:"Pembatalan gagal: "+error.message});return;}setNotice({type:"success",text:"Pembayaran gabungan berhasil dibatalkan. Buku Kas dan sisa tagihan diperbarui."});await loadData();}});
-  }\n\n  function openPaymentReceipt(p:Payment) {
+  }
+
+  function openPaymentReceipt(p:Payment) {
     if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat") {
       setNotice({type:"error",text:"Transaksi ini sudah dibatalkan dan tidak dapat dibuka sebagai kwitansi pembayaran sah."});
       return;
