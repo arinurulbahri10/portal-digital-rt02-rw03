@@ -14498,3 +14498,53 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size: 20px !important;
   }
 }
+
+
+/* Invoice cards: keep the detail affordance in the resident identity row. */
+@media screen and (max-width: 600px) {
+  .billing-list-panel .billing-invoice-card {
+    padding: 11px !important;
+  }
+
+  .billing-list-panel .billing-invoice-card .billing-card-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+  }
+
+  .billing-list-panel .billing-invoice-card .billing-invoice-family {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  .billing-list-panel .billing-invoice-card > .billing-card-head > .status-pill {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  .billing-list-panel .billing-invoice-open {
+    position: static !important;
+    inset: auto !important;
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    margin: 0 !important;
+    border: 1px solid #e2eaf5 !important;
+    border-radius: 50% !important;
+    background: #f4f8fd !important;
+    color: #6f86a5 !important;
+  }
+
+  .billing-list-panel .billing-invoice-open svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .billing-list-panel .billing-invoice-grid {
+    margin-top: 9px !important;
+  }
+}
