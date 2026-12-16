@@ -14781,3 +14781,89 @@ button { -webkit-tap-highlight-color: transparent; }
   .payment-form .payment-method-options button { gap: 3px !important; padding-inline: 3px !important; }
   .payment-form .payment-method-options button b { font-size: 10px !important; }
 }
+
+
+/* Payment form — final proportion match to the compact Data Keluarga controls.
+   Keep payment colors, field order, labels, and behavior unchanged. */
+@media (max-width: 600px) {
+  .payment-form .payment-field input,
+  .payment-form .payment-field select,
+  .payment-form .payment-family-picker-trigger {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 0 11px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  .payment-form .payment-family-picker-trigger {
+    gap: 7px !important;
+  }
+  .payment-form .payment-family-picker-trigger > span:first-child,
+  .payment-form .payment-family-picker-trigger > span:first-child b {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
+  .payment-form .payment-family-picker-action {
+    font-size: 11px !important;
+  }
+  .payment-form .payment-amount-row {
+    grid-template-columns: minmax(0, 1fr) minmax(94px, .40fr) !important;
+    gap: 7px !important;
+  }
+  .payment-form .payment-remaining-card {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 4px 8px !important;
+    border-radius: 10px !important;
+  }
+  .payment-form .payment-remaining-card small { font-size: 9px !important; }
+  .payment-form .payment-remaining-card b { font-size: 14px !important; }
+  .payment-form .payment-amount-hint {
+    font-size: 10px !important;
+    padding: 6px 9px !important;
+  }
+  .payment-form .payment-method-options button {
+    min-height: 42px !important;
+    height: 42px !important;
+    border-radius: 10px !important;
+  }
+  .payment-form .payment-method-options button b { font-size: 11px !important; }
+  .payment-form .payment-field input::placeholder {
+    font-size: 14px !important;
+    opacity: 1;
+  }
+  .payment-history-panel .mobile-record-list { gap: 7px !important; }
+  .payment-history-panel .mobile-record-list .mobile-record-card {
+    padding: 9px 10px !important;
+    gap: 4px !important;
+    border-radius: 11px !important;
+  }
+  .payment-history-panel .mobile-record-list .mobile-record-head b {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  .payment-history-panel .mobile-record-list .mobile-record-card > small,
+  .payment-history-panel .mobile-record-list .mobile-record-compact-meta {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+  }
+  .payment-history-panel .mobile-record-list .mobile-record-compact-meta b {
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  .payment-history-panel .mobile-record-list .status-pill {
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+  }
+}
+.payment-history-panel .desktop-record-table table th,
+.payment-history-panel .desktop-record-table table td {
+  padding: 8px 9px !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  vertical-align: middle !important;
+}
+.payment-history-panel .desktop-record-table table th {
+  font-weight: 700 !important;
+}
