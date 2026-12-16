@@ -44,6 +44,16 @@
   font-weight: 500 !important;
   line-height: 1.3 !important;
 }
+/* Keep example text visually identical to the Jenis Tagihan fields. */
+.billing-period-form > label input::placeholder {
+  color: #8292a8 !important;
+  opacity: 1 !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
 .billing-period-form > label input:focus,
 .billing-period-form > label select:focus {
   border-color: #4b83d5 !important;
