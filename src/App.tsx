@@ -1330,14 +1330,14 @@ function App() {
     </div>
     <div className="billing-selected-period-dates"><CalendarDays size={17}/><span>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span><span className="billing-period-count">{selectedBillingMonthLabel} · {selectedBillingMonthPeriods.length} jenis iuran</span></div>
     <div className="billing-month-fee-group" aria-label={"Jenis iuran pada "+selectedBillingMonthLabel}>
-      <div className="billing-month-fee-group-heading"><strong>Iuran dalam bulan ini</strong><span>{selectedBillingMonthIndex+1} dari {selectedBillingMonthPeriods.length} dipilih</span></div>
+      <div className="billing-month-fee-group-heading"><strong>Pilih Jenis Iuran</strong><span>Menampilkan {selectedBillingMonthIndex+1} dari {selectedBillingMonthPeriods.length} jenis iuran</span></div>
       <div className="billing-month-fee-options">{selectedBillingMonthPeriods.map(period=>{
         const feeType=types.find(type=>Number(type.id)===Number(period.jenis_iuran_id));
         const isSelected=period.id===selectedBillingPeriod.id;
         const status=period.status_periode==="diterbitkan"||period.status_periode==="aktif"?"Diterbitkan":period.status_periode==="ditutup"?"Ditutup":"Draft";
         return <button type="button" key={period.id} className={"billing-month-fee-option"+(isSelected?" is-selected":"")} aria-pressed={isSelected} onClick={()=>setSelectedBillingPeriodId(period.id)}>
           <span className="billing-month-fee-option-copy"><strong>{feeType?.nama_iuran||period.nama_periode}</strong><small>{status} · {money(period.nominal)} / KK</small></span>
-          <span className="billing-month-fee-option-check">{isSelected?"Terpilih":"Lihat"}</span>
+          <span className="billing-month-fee-option-check">{isSelected?<><CheckCircle2 size={16}/> Terpilih</>:"Lihat"}</span>
         </button>;
       })}</div>
     </div>
