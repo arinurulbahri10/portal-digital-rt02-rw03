@@ -962,7 +962,17 @@ function App() {
     window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
     setNotice({type:"success",text:"WhatsApp dibuka dengan rincian pembayaran. Jika gambar tidak ikut terlampir, unduh PNG kwitansi lalu lampirkan di WhatsApp."});
   }
-  function requestCancelPayment(p:Payment) {\n    if(role!=="super_admin"){setNotice({type:"error",text:"Hanya Super Admin yang dapat membatalkan pembayaran."});return;}\n    const batchId=(p as Payment & {batch_id?:number}).batch_id;\n    if(!batchId){setNotice({type:"error",text:"Pembatalan dari menu ini hanya tersedia untuk pembayaran gabungan."});return;}\n    if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat"){setNotice({type:"error",text:"Pembayaran ini sudah dibatalkan atau tidak aktif."});return;}\n    const reason=window.prompt("Masukkan alasan pembatalan (minimal 5 karakter):");\n    if(reason===null)return;\n    const cleanReason=reason.trim();\n    if(cleanReason.length<5){setNotice({type:"error",text:"Alasan pembatalan wajib diisi minimal 5 karakter."});return;}\n    requestConfirmation({title:"Batalkan Pembayaran?",message:"Pembatalan akan menonaktifkan seluruh rincian dalam satu kwitansi gabungan dan mengoreksi transaksi terkait di Buku Kas.",details:["Kwitansi: "+(p.nomor_bukti||"—"),"Nominal rincian: "+money(p.nominal_bayar),"Alasan: "+cleanReason],confirmLabel:"Ya, Batalkan Pembayaran",tone:"danger",onConfirm:async()=>{if(!supabase)return;const {error}=await supabase.rpc("batalkan_pembayaran_iuran_batch",{p_batch_id:batchId,p_alasan:cleanReason});if(error){setNotice({type:"error",text:"Pembatalan gagal: "+error.message});return;}setNotice({type:"success",text:"Pembayaran gabungan berhasil dibatalkan. Buku Kas dan sisa tagihan diperbarui."});await loadData();}});\n  }\n\n  function openPaymentReceipt(p:Payment) {
+  function requestCancelPayment(p:Payment) {
+    if(role!=="super_admin"){setNotice({type:"error",text:"Hanya Super Admin yang dapat membatalkan pembayaran."});return;}
+    const batchId=(p as Payment & {batch_id?:number}).batch_id;
+    if(!batchId){setNotice({type:"error",text:"Pembatalan dari menu ini hanya tersedia untuk pembayaran gabungan."});return;}
+    if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat"){setNotice({type:"error",text:"Pembayaran ini sudah dibatalkan atau tidak aktif."});return;}
+    const reason=window.prompt("Masukkan alasan pembatalan (minimal 5 karakter):");
+    if(reason===null)return;
+    const cleanReason=reason.trim();
+    if(cleanReason.length<5){setNotice({type:"error",text:"Alasan pembatalan wajib diisi minimal 5 karakter."});return;}
+    requestConfirmation({title:"Batalkan Pembayaran?",message:"Pembatalan akan menonaktifkan seluruh rincian dalam satu kwitansi gabungan dan mengoreksi transaksi terkait di Buku Kas.",details:["Kwitansi: "+(p.nomor_bukti||"—"),"Nominal rincian: "+money(p.nominal_bayar),"Alasan: "+cleanReason],confirmLabel:"Ya, Batalkan Pembayaran",tone:"danger",onConfirm:async()=>{if(!supabase)return;const {error}=await supabase.rpc("batalkan_pembayaran_iuran_batch",{p_batch_id:batchId,p_alasan:cleanReason});if(error){setNotice({type:"error",text:"Pembatalan gagal: "+error.message});return;}setNotice({type:"success",text:"Pembayaran gabungan berhasil dibatalkan. Buku Kas dan sisa tagihan diperbarui."});await loadData();}});
+  }\n\n  function openPaymentReceipt(p:Payment) {
     if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat") {
       setNotice({type:"error",text:"Transaksi ini sudah dibatalkan dan tidak dapat dibuka sebagai kwitansi pembayaran sah."});
       return;
