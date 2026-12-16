@@ -2,7 +2,7 @@ name: Validate Portal Build
 
 on:
   pull_request:
-    branches: ["main", "chore/global-typography-icon-system"]
+    branches: ["main"]
   push:
     branches: ["work/portal-modules"]
 
