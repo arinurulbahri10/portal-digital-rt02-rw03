@@ -60,6 +60,19 @@ function CashCategoryBreakdown({cash,categories}:{cash:Cash[];categories:Categor
   </section>;
 }
 
+const compareFamilyLocation = (left: Family, right: Family) => {
+  const blockOrder = (left.blok || "").localeCompare(right.blok || "", "id-ID", { numeric: true, sensitivity: "base" });
+  if (blockOrder !== 0) return blockOrder;
+  const houseOrder = (left.no_rumah || "").localeCompare(right.no_rumah || "", "id-ID", { numeric: true, sensitivity: "base" });
+  if (houseOrder !== 0) return houseOrder;
+  return left.nama_kepala_keluarga.localeCompare(right.nama_kepala_keluarga, "id-ID", { sensitivity: "base" });
+};
+
+const assignFamilyDisplayCodes = (rows: Family[]): Family[] =>
+  [...rows]
+    .sort(compareFamilyLocation)
+    .map((family, index) => ({ ...family, kode_kk: "KK-" + String(index + 1).padStart(3, "0") }));
+
 const normalizeFamilyDuplicateValue = (value: unknown) =>
   String(value ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
 
@@ -251,7 +264,7 @@ function App() {
       setExceptions([]);
     }
     if(firstError) setNotice({type:"error",text:firstError.message});
-    if(f.data) setFamilies(f.data as Family[]);
+    if(f.data) setFamilies(assignFamilyDisplayCodes(f.data as Family[]));
     if(p.data) setPeriods(p.data as Period[]);
     if(b.data) setBills(b.data as Bill[]);
     if(c.data) setCash(c.data as Cash[]);
