@@ -1377,13 +1377,13 @@ function App() {
     <div className="wide billing-period-fee-list">
       <div className="billing-period-fee-heading"><strong>Jenis Iuran dalam Periode</strong><small>{periodFeeRows.length} jenis</small></div>
       {periodFeeRows.map((row,index)=><div className="billing-period-fee-row" key={index}>
-        <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button" onClick={()=>setPeriodFeeRows(current=>current.filter((_,i)=>i!==index))}><X size={14}/> Hapus</button>}</div>
+        <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button danger-text billing-period-remove-fee" onClick={()=>setPeriodFeeRows(current=>current.filter((_,i)=>i!==index))}><X size={14}/> Hapus</button>}</div>
         <label className="billing-period-fee-type-field"><span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
         <label><span className="billing-period-field-label">Kode Periode <i className="required-indicator">*</i></span><input required value={row.kode_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,kode_periode:e.target.value}:item))} placeholder="KAS-2027-01"/></label>
         <label><span className="billing-period-field-label">Nama Periode <i className="required-indicator">*</i></span><input required value={row.nama_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nama_periode:e.target.value}:item))} placeholder="Kas RT Januari 2027"/></label>
         <div className="billing-period-fee-bottom">
           <label><span className="billing-period-field-label">Nominal per KK <i className="required-indicator">*</i></span><input required type="number" min="1" value={row.nominal} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nominal:e.target.value}:item))} placeholder="Rp"/></label>
-          {index===periodFeeRows.length-1&&<button type="button" className="secondary-button billing-period-add-fee" onClick={()=>setPeriodFeeRows(current=>[...current,{jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:""}])}><Plus size={14}/> Tambah Iuran</button>}
+          {index===periodFeeRows.length-1&&<button type="button" className="primary-small billing-period-add-fee" onClick={()=>setPeriodFeeRows(current=>[...current,{jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:""}])}><Plus size={14}/> Tambah Iuran</button>}
         </div>
       </div>)}
     </div>
