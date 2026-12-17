@@ -143,6 +143,22 @@ function App() {
   const [typeForm,setTypeForm]=useState({nama_iuran:"",kode_iuran:"",kategori:"insidental",frekuensi:"sekali",kategori_kas_id:"",deskripsi:"",editingId:null as number|null});
   const [duesTypeSaving,setDuesTypeSaving]=useState(false);
   const buildDuesCode=(name:string)=>name.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60);
+  const buildPeriodTypeCode=(typeId:string)=>{
+    const type=types.find(item=>String(item.id)===String(typeId));
+    const name=String(type?.nama_iuran||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase();
+    if(/\\bKAS\\b/.test(name)) return "KAS";
+    if(/KEAMANAN/.test(name)) return "KAM";
+    if(/KEBERSIHAN/.test(name)) return "KEB";
+    if(/KEGIATAN/.test(name)) return "KEG";
+    if(/SOSIAL/.test(name)) return "SOS";
+    if(/WARUNG/.test(name)) return "WAR";
+    const words=name.replace(/[^A-Z0-9]+/g," ").trim().split(/\\s+/).filter(Boolean);
+    return (words.length>1?words.map(word=>word[0]).join(""):words[0]?.slice(0,3)||"IUR").slice(0,3);
+  };
+  const buildPeriodCode=(typeId:string,startDate:string)=>{
+    const monthKey=String(startDate||"").slice(0,7).replace("-","");
+    return typeId&&/^\\d{6}$/.test(monthKey)?buildPeriodTypeCode(typeId)+"-"+monthKey:"";
+  };
   const [exceptions, setExceptions] = useState<Exception[]>([]);
   const [periodRecipients, setPeriodRecipients] = useState<Record<number,number[]>>({});
   const [periodForm, setPeriodForm] = useState({jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:"",tanggal_mulai:"2027-01-01",tanggal_akhir:"2027-01-31",tanggal_jatuh_tempo:"2027-01-10",target_penerima:"semua_kk"});
@@ -1091,7 +1107,7 @@ function App() {
 
   async function createPeriod(e:FormEvent) {
     e.preventDefault(); if (!supabase) return;
-    const rows=periodFeeRows.map(row=>({...row,jenis_iuran_id:row.jenis_iuran_id.trim(),kode_periode:row.kode_periode.trim(),nama_periode:row.nama_periode.trim(),nominal:Number(row.nominal)}));
+    const rows=periodFeeRows.map(row=>({...row,jenis_iuran_id:row.jenis_iuran_id.trim(),kode_periode:buildPeriodCode(row.jenis_iuran_id,periodForm.tanggal_mulai),nama_periode:row.nama_periode.trim(),nominal:Number(row.nominal)}));
     if(!periodForm.tanggal_mulai||!periodForm.tanggal_akhir||periodForm.tanggal_akhir<periodForm.tanggal_mulai){
       setNotice({type:"error",text:"Tanggal mulai dan tanggal akhir periode tidak valid."});return;
     }
@@ -1111,6 +1127,18 @@ function App() {
       setNotice({type:"error",text:"Pilih minimal satu KK penerima."});return;
     }
     const db=supabase;
+    const generatedCodes=rows.map(row=>row.kode_periode);
+    if(new Set(generatedCodes).size!==generatedCodes.length){
+      setNotice({type:"error",text:"Kode periode otomatis bertabrakan. Periksa kembali jenis iuran yang dipilih."});return;
+    }
+    const {data:existingCodes,error:codeCheckError}=await db.from("periode_iuran").select("kode_periode").in("kode_periode",generatedCodes);
+    if(codeCheckError){
+      setNotice({type:"error",text:"Kode periode belum dapat diverifikasi: "+codeCheckError.message});return;
+    }
+    const duplicateCode=existingCodes?.find(item=>generatedCodes.includes(String(item.kode_periode)));
+    if(duplicateCode){
+      setNotice({type:"error",text:"Kode periode "+duplicateCode.kode_periode+" sudah digunakan. Periksa periode bulan dan jenis iuran."});return;
+    }
     const createdIds:number[]=[];
     for(const row of rows){
       const payload={
@@ -1368,7 +1396,7 @@ function App() {
     <div className="wide billing-period-info-group">
       <div className="billing-period-info-heading">Informasi Periode</div>
       <div className="billing-period-info-grid">
-        <label className="billing-period-start-field"><span className="billing-period-field-label"><CalendarDays size={14}/> Tanggal Mulai <i className="required-indicator">*</i></span><input required type="date" min="2026-12-01" value={periodForm.tanggal_mulai} onChange={e=>setPeriodForm({...periodForm,tanggal_mulai:e.target.value})}/></label>
+        <label className="billing-period-start-field"><span className="billing-period-field-label"><CalendarDays size={14}/> Tanggal Mulai <i className="required-indicator">*</i></span><input required type="date" min="2026-12-01" value={periodForm.tanggal_mulai} onChange={e=>{const tanggal_mulai=e.target.value;setPeriodForm({...periodForm,tanggal_mulai});setPeriodFeeRows(current=>current.map(row=>({...row,kode_periode:buildPeriodCode(row.jenis_iuran_id,tanggal_mulai)})));}}/></label>
         <label className="billing-period-target-field"><span className="billing-period-field-label"><UsersRound size={14}/> Target Penerima</span><select value={periodForm.target_penerima} onChange={e=>setPeriodForm({...periodForm,target_penerima:e.target.value})}><option value="semua_kk">Semua KK aktif</option><option value="kk_tertentu">KK tertentu</option></select></label>
         <label><span className="billing-period-field-label"><CalendarCheck size={14}/> Tanggal Akhir <i className="required-indicator">*</i></span><input required type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_akhir} onChange={e=>setPeriodForm({...periodForm,tanggal_akhir:e.target.value})}/></label>
         <label><span className="billing-period-field-label"><Clock3 size={14}/> Jatuh Tempo</span><input type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_jatuh_tempo} onChange={e=>setPeriodForm({...periodForm,tanggal_jatuh_tempo:e.target.value})}/></label>
@@ -1378,8 +1406,8 @@ function App() {
       <div className="billing-period-fee-heading"><strong>Jenis Iuran dalam Periode</strong><small>{periodFeeRows.length} jenis</small></div>
       {periodFeeRows.map((row,index)=><div className="billing-period-fee-row" key={index}>
         <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button danger-text billing-period-remove-fee" onClick={()=>setPeriodFeeRows(current=>current.filter((_,i)=>i!==index))}><Trash2 size={14}/> Hapus</button>}</div>
-        <label className="billing-period-fee-type-field"><span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
-        <label><span className="billing-period-field-label">Kode Periode <i className="required-indicator">*</i></span><input required value={row.kode_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,kode_periode:e.target.value}:item))} placeholder="KAS-2027-01"/></label>
+        <label className="billing-period-fee-type-field"><span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value,kode_periode:buildPeriodCode(e.target.value,periodForm.tanggal_mulai)}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
+        <label><span className="billing-period-field-label">Kode Periode</span><input readOnly value={row.kode_periode||buildPeriodCode(row.jenis_iuran_id,periodForm.tanggal_mulai)} placeholder="Otomatis setelah jenis iuran dipilih"/></label>
         <label><span className="billing-period-field-label">Nama Periode <i className="required-indicator">*</i></span><input required value={row.nama_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nama_periode:e.target.value}:item))} placeholder="Kas RT Januari 2027"/></label>
         <div className="billing-period-fee-bottom">
           <label><span className="billing-period-field-label">Nominal per KK <i className="required-indicator">*</i></span><input required type="number" min="1" value={row.nominal} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nominal:e.target.value}:item))} placeholder="Rp"/></label>
