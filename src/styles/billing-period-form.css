@@ -1,0 +1,302 @@
+/* Compact form layout for the new billing period — scoped, UI only. */
+.billing-period-form {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+  padding: 16px !important;
+  border-radius: 16px !important;
+}
+.billing-period-form > label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  color: #405a7b !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+/* Explicit rows prevent the recipient selector from drifting below the amount. */
+.billing-period-form > label:nth-of-type(1) { grid-column: 1 / -1 !important; grid-row: 1 !important; }
+.billing-period-form > label:nth-of-type(2) { grid-column: 1 !important; grid-row: 2 !important; }
+.billing-period-form > label:nth-of-type(3) { grid-column: 2 !important; grid-row: 2 !important; }
+.billing-period-form > label:nth-of-type(4) { grid-column: 1 !important; grid-row: 3 !important; }
+.billing-period-form > label:nth-of-type(8) { grid-column: 2 !important; grid-row: 3 !important; }
+.billing-period-form > label:nth-of-type(5) { grid-column: 1 !important; grid-row: 4 !important; }
+.billing-period-form > label:nth-of-type(6) { grid-column: 2 !important; grid-row: 4 !important; }
+.billing-period-form > label:nth-of-type(7) { grid-column: 1 / -1 !important; grid-row: 5 !important; }
+.billing-period-form > label input,
+.billing-period-form > label select {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 11px !important;
+  border: 1px solid #d5e0ee !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #203b60 !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+/* Keep example text visually identical to the Jenis Tagihan fields. */
+.billing-period-form > label input::placeholder {
+  color: #8292a8 !important;
+  opacity: 1 !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+.billing-period-form > label input:focus,
+.billing-period-form > label select:focus {
+  border-color: #4b83d5 !important;
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10) !important;
+  outline: none !important;
+}
+.billing-period-form .recipient-picker,
+.billing-period-form .billing-period-form-actions {
+  grid-column: 1 / -1 !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.billing-period-form .billing-period-form-actions {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.6fr) minmax(104px, .8fr) !important;
+  gap: 9px !important;
+  align-items: stretch !important;
+  margin-top: 2px !important;
+  padding-top: 13px !important;
+  border-top: 1px solid #e4ebf4 !important;
+}
+.billing-period-form .billing-period-form-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+.billing-period-form .billing-period-save {
+  background: #2563eb !important;
+  color: #fff !important;
+}
+.billing-period-form .billing-period-cancel {
+  border: 1px solid #c8d8ee !important;
+  background: #fff !important;
+  color: #315b91 !important;
+}
+.billing-period-form .billing-period-form-actions svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+}
+@media (max-width: 360px) {
+  .billing-period-form { gap: 10px !important; padding: 12px !important; }
+  .billing-period-form > label input,
+  .billing-period-form > label select { padding: 0 8px !important; font-size: 12px !important; }
+  .billing-period-form .billing-period-form-actions { grid-template-columns: minmax(0,1fr) minmax(88px,.75fr) !important; gap: 7px !important; }
+  .billing-period-form .billing-period-form-actions button { padding: 0 8px !important; font-size: 12px !important; }
+}
+
+/* Keep paired controls aligned and prevent iOS date inputs from overflowing. */
+.billing-period-form > label input[type="date"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  -webkit-appearance: none;
+}
+.billing-period-form > label:nth-of-type(4),
+.billing-period-form > label:nth-of-type(8),
+.billing-period-form > label:nth-of-type(5),
+.billing-period-form > label:nth-of-type(6) {
+  align-self: start !important;
+}
+.billing-period-form .billing-period-form-actions {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 390px) {
+  .billing-period-form { column-gap: 10px !important; row-gap: 12px !important; }
+  .billing-period-form > label input,
+  .billing-period-form > label select { font-size: 12px !important; }
+}
+
+/* Small consistent icons beside billing-period field names. */
+.billing-period-form > label > .billing-period-field-label {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  min-height: 18px !important;
+  color: #405a7b !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+.billing-period-form > label > .billing-period-field-label > svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 14px !important;
+  color: #3978c8 !important;
+  stroke-width: 1.9 !important;
+}
+.billing-period-form > label > .billing-period-field-label .required-indicator {
+  margin-left: -3px !important;
+}
+
+/* Full-width, equal 50:50 actions aligned with the form field columns. */
+.billing-period-form .billing-period-form-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  width: 100% !important;
+  margin: 13px 0 0 !important;
+  padding: 13px 0 0 !important;
+  box-sizing: border-box !important;
+  align-items: stretch !important;
+}
+.billing-period-form .billing-period-form-actions > button {
+  display: inline-flex !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 10px 8px !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.2 !important;
+  overflow-wrap: anywhere !important;
+}
+.billing-period-form .billing-period-form-actions > button svg {
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+@media (max-width: 390px) {
+  .billing-period-form .billing-period-form-actions {
+    gap: 8px !important;
+  }
+  .billing-period-form .billing-period-form-actions > button {
+    gap: 5px !important;
+    padding-inline: 6px !important;
+    font-size: 12px !important;
+  }
+}
+
+
+/* iOS date controls: normalize the displayed date text to the other fields. */
+.billing-period-form > label input[type="date"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+}
+
+.billing-period-form > label input[type="date"]::-webkit-date-and-time-value,
+.billing-period-form > label input[type="date"]::-webkit-datetime-edit {
+  font-family: var(--portal-font-family) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: center !important;
+}
+
+@media (max-width: 390px) {
+  .billing-period-form > label input[type="date"],
+  .billing-period-form > label input[type="date"]::-webkit-date-and-time-value,
+  .billing-period-form > label input[type="date"]::-webkit-datetime-edit {
+    font-size: 12px !important;
+  }
+}
+
+/* Final shared label standard for Periode Tagihan and Jenis Iuran.
+   This file is loaded after typography.css, so these rules win the cascade. */
+.billing-period-form > label > .billing-period-field-label,
+#billing-types-anchor .dues-type-form .family-field-label {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  font-weight: 700 !important;
+}
+
+.billing-period-form > label > .billing-period-field-label > svg,
+#billing-types-anchor .dues-type-form .family-field-label > svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+}
+
+
+/* Compact mobile list for configured dues types. */
+.dues-type-compact-list {
+  margin-top: 16px;
+  overflow: visible;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  background: #fff;
+}
+.dues-type-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 13px;
+  border-bottom: 1px solid #e7edf5;
+  color: #203b60;
+  font-size: 13px;
+}
+.dues-type-list-heading span {
+  color: #8292a8;
+  font-size: 11px;
+  font-weight: 600;
+}
+.dues-type-compact-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 66px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf1f6;
+}
+.dues-type-compact-row:last-child { border-bottom: 0; }
+.dues-type-compact-copy { flex: 1 1 auto; min-width: 0; }
+.dues-type-compact-title { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.dues-type-compact-title > b { min-width:0; color:#172b55; font-size:14px; line-height:1.3; font-weight:700; }
+.dues-type-compact-title .status-pill { flex:0 0 auto; padding:4px 9px; font-size:10px; line-height:1.2; }
+.dues-type-compact-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; margin-top:4px; color:#71839b; font-size:10px; line-height:1.35; }
+.dues-type-compact-meta i { color:#b0bdcc; font-style:normal; }
+.dues-type-compact-actions { position:relative; display:flex; align-items:center; gap:3px; flex:0 0 auto; }
+.dues-type-icon-action { display:grid; place-items:center; width:32px; height:34px; padding:0; border:0; border-radius:9px; background:#f2f6fc; color:#2864b9; }
+.dues-type-action-menu { position:absolute; z-index:20; top:38px; right:0; display:grid; min-width:128px; padding:5px; border:1px solid #dce5f0; border-radius:10px; background:#fff; box-shadow:0 8px 24px rgba(25,50,85,.14); }
+.dues-type-action-menu button { min-height:36px; padding:0 9px; border:0; border-radius:7px; background:transparent; color:#334b6a; text-align:left; font:600 12px var(--portal-font-family); }
+.dues-type-action-menu button.danger-text { color:#dc4b4b; }
+@media (max-width: 380px) {
+  .dues-type-compact-row { gap:6px; padding-inline:9px; }
+  .dues-type-compact-title > b { font-size:13px; }
+  .dues-type-compact-meta { font-size:9px; }
+  .dues-type-icon-action { width:29px; }
+}

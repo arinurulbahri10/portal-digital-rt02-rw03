@@ -2,6 +2,27 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
+import "./styles/design-tokens.css";
+import "./styles/typography.css";
+import "./styles/icons.css";
+import "./styles/dashboard.css";
+import "./styles/billing-period-form.css";
+
+// The isolated UI/UX preview must always load fresh assets.
+// Remove only registrations scoped to /preview/, leaving the production PWA intact.
+if (import.meta.env.VITE_UIUX_PREVIEW === "true" && "serviceWorker" in navigator) {
+  const previewScopePath = new URL(import.meta.env.BASE_URL, window.location.origin).pathname.replace(/\/+$/, "");
+  void navigator.serviceWorker.getRegistrations()
+    .then((registrations) => Promise.all(
+      registrations
+        .filter((registration) => {
+          const scopePath = new URL(registration.scope).pathname;
+          return scopePath === previewScopePath || scopePath.startsWith(`${previewScopePath}/`);
+        })
+        .map((registration) => registration.unregister())
+    ))
+    .catch((error) => console.warn("Preview service worker cleanup:", error));
+}
 
 type BoundaryState = { error: Error | null };
 class AppErrorBoundary extends React.Component<React.PropsWithChildren, BoundaryState> {

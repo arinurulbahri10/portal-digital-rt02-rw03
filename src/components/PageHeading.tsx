@@ -9,7 +9,7 @@ type PageHeadingProps = {
 export function PageHeading({ icon: Icon, title, description }: PageHeadingProps) {
   return (
     <header className="page-standard-heading">
-      <span className="page-standard-icon"><Icon size={25} /></span>
+      <span className="page-standard-icon"><Icon size={22} /></span>
       <div>
         <h2>{title}</h2>
         <p>{description}</p>

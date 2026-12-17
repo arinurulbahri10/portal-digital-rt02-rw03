@@ -1,0 +1,106 @@
+/* Shared Lucide icon scale. SVG chart illustrations are intentionally untouched. */
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  stroke-width: var(--portal-icon-stroke);
+}
+
+.sidebar .nav-item svg,
+.mobile-bottom-nav svg,
+.mobile-more-item svg {
+  width: var(--portal-icon-nav);
+  height: var(--portal-icon-nav);
+}
+
+.page-standard-heading .page-standard-icon svg,
+.page-standard-icon svg,
+.billing-page-heading-icon svg,
+.family-heading-icon svg,
+.report-heading-icon svg,
+.payment-entry-title svg,
+.settings-accordion-icon svg {
+  width: var(--portal-icon-heading);
+  height: var(--portal-icon-heading);
+}
+
+.primary-small svg,
+.primary-button svg,
+.secondary-button svg,
+.text-button svg,
+.icon-button svg,
+.toolbar svg,
+.search-box svg,
+.report-actions svg {
+  width: var(--portal-icon-action);
+  height: var(--portal-icon-action);
+}
+
+.stat-icon svg,
+.finance-mini-stats svg,
+.finance-activity-icon svg,
+.desktop-activity-icon svg,
+.cash-record-icon svg,
+.category-item-icon svg {
+  width: var(--portal-icon-card);
+  height: var(--portal-icon-card);
+}
+
+.table-wrap svg,
+.desktop-record-table svg,
+.mobile-record-meta svg,
+.mobile-record-compact-meta svg {
+  width: var(--portal-icon-table);
+  height: var(--portal-icon-table);
+}
+
+.mobile-record-card svg,
+.billing-detail-rows svg,
+.cash-detail-rows svg {
+  width: var(--portal-icon-detail);
+  height: var(--portal-icon-detail);
+}
+
+
+/*
+ * PAGE TITLE ICON MASTER
+ * One borderless treatment for every page-level heading icon.
+ * The icon glyph, color, and container must not vary by page.
+ */
+.page-standard-icon,
+.billing-page-heading-icon,
+.family-page-heading .family-heading-icon,
+.report-page-heading .report-heading-icon {
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: var(--portal-icon-heading-box) !important;
+  height: var(--portal-icon-heading-box) !important;
+  min-width: var(--portal-icon-heading-box) !important;
+  min-height: var(--portal-icon-heading-box) !important;
+  flex: 0 0 var(--portal-icon-heading-box) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: var(--portal-radius-heading-icon) !important;
+  background: var(--portal-icon-heading-bg) !important;
+  color: var(--portal-icon-heading-color) !important;
+}
+
+.page-standard-icon > svg,
+.billing-page-heading-icon > svg,
+.family-page-heading .family-heading-icon > svg,
+.report-page-heading .report-heading-icon > svg {
+  display: block !important;
+  width: var(--portal-icon-heading) !important;
+  height: var(--portal-icon-heading) !important;
+  min-width: var(--portal-icon-heading) !important;
+  min-height: var(--portal-icon-heading) !important;
+  margin: 0 !important;
+  flex: none !important;
+  color: var(--portal-icon-heading-color) !important;
+  stroke: currentColor !important;
+  stroke-width: var(--portal-icon-heading-stroke) !important;
+}
