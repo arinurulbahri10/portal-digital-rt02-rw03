@@ -981,7 +981,7 @@ function App() {
   async function shareReceiptWhatsApp() {
     if(!receipt)return;
     const itemLines=(receipt.items||[]).map((item,index)=>(index+1)+". "+item.name+" — "+money(item.amount)+" ("+item.status+")");
-    const msg=["BUKTI PEMBAYARAN IURAN RT 02 RW 03","Nomor: "+receipt.number,"Tanggal: "+dateID(receipt.date),"Kepala Keluarga: "+receipt.family,"Kode KK: "+receipt.code,"Rincian tagihan:",...(itemLines.length?itemLines:["1. "+receipt.period+" — "+money(receipt.amount)]),"Metode: "+receipt.method.toUpperCase(),"Total dibayarkan: "+money(receipt.amount),"Status kwitansi: TERCATAT","Sisa tagihan: "+money(receipt.remaining),"Terima kasih."].join("\\n");
+    const msg=["BUKTI PEMBAYARAN IURAN RT 02 RW 03","Nomor: "+receipt.number,"Tanggal: "+dateID(receipt.date),"Kepala Keluarga: "+receipt.family,"Kode KK: "+receipt.code,"Rincian tagihan:",...(itemLines.length?itemLines:["1. "+receipt.period+" — "+money(receipt.amount)]),"Metode: "+receipt.method.toUpperCase(),"Total dibayarkan: "+money(receipt.amount),"Status kwitansi: TERCATAT","Sisa tagihan: "+money(receipt.remaining),"Terima kasih."].join("\n");
     const blob=await buildReceiptBlob();
     if(blob){
       const file=new File([blob],receipt.number+".png",{type:"image/png"});
