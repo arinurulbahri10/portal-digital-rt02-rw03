@@ -155,7 +155,7 @@ function App() {
   const [types, setTypes] = useState<any[]>([]);
   const [typeForm,setTypeForm]=useState({nama_iuran:"",kode_iuran:"",kategori:"insidental",frekuensi:"sekali",kategori_kas_id:"",deskripsi:"",editingId:null as number|null});
   const [duesTypeSaving,setDuesTypeSaving]=useState(false);
-  const buildDuesCode=(name:string)=>name.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60);
+  const buildDuesCode=(name:string)=>name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60);
   const buildPeriodTypeCode=(typeId:string)=>{
     const type=types.find(item=>String(item.id)===String(typeId));
     const name=String(type?.nama_iuran||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
@@ -1133,24 +1133,22 @@ function App() {
     if(new Set(rows.map(row=>row.jenis_iuran_id)).size!==rows.length){
       setNotice({type:"error",text:"Jenis iuran yang sama tidak boleh ditambahkan dua kali dalam satu bulan."});return;
     }
-    if(new Set(rows.map(row=>row.kode_periode.toLowerCase())).size!==rows.length){
-      setNotice({type:"error",text:"Kode periode setiap jenis iuran harus berbeda."});return;
+    const periodKeys=rows.map(row=>row.jenis_iuran_id+"::"+row.kode_periode.toLowerCase());
+    if(new Set(periodKeys).size!==rows.length){
+      setNotice({type:"error",text:"Jenis iuran dan kode periode yang sama tidak boleh dimasukkan dua kali."});return;
     }
     if(periodForm.target_penerima==="kk_tertentu"&&selectedRecipients.length===0){
       setNotice({type:"error",text:"Pilih minimal satu KK penerima."});return;
     }
     const db=supabase;
     const generatedCodes=rows.map(row=>row.kode_periode);
-    if(new Set(generatedCodes).size!==generatedCodes.length){
-      setNotice({type:"error",text:"Kode periode otomatis bertabrakan. Periksa kembali jenis iuran yang dipilih."});return;
-    }
-    const {data:existingCodes,error:codeCheckError}=await db.from("periode_iuran").select("kode_periode").in("kode_periode",generatedCodes);
+    const {data:existingCodes,error:codeCheckError}=await db.from("periode_iuran").select("jenis_iuran_id,kode_periode").in("kode_periode",generatedCodes);
     if(codeCheckError){
       setNotice({type:"error",text:"Kode periode belum dapat diverifikasi: "+codeCheckError.message});return;
     }
-    const duplicateCode=existingCodes?.find(item=>generatedCodes.includes(String(item.kode_periode)));
+    const duplicateCode=existingCodes?.find(item=>rows.some(row=>String(row.jenis_iuran_id)===String(item.jenis_iuran_id)&&row.kode_periode.toLowerCase()===String(item.kode_periode).toLowerCase()));
     if(duplicateCode){
-      setNotice({type:"error",text:"Kode periode "+duplicateCode.kode_periode+" sudah digunakan. Periksa periode bulan dan jenis iuran."});return;
+      setNotice({type:"error",text:"Kode periode "+duplicateCode.kode_periode+" sudah digunakan untuk jenis iuran tersebut."});return;
     }
     const createdIds:number[]=[];
     for(const row of rows){
