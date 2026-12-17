@@ -1377,7 +1377,7 @@ function App() {
     <div className="wide billing-period-fee-list">
       <div className="billing-period-fee-heading"><strong>Jenis Iuran dalam Periode</strong><small>{periodFeeRows.length} jenis</small></div>
       {periodFeeRows.map((row,index)=><div className="billing-period-fee-row" key={index}>
-        <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button danger-text billing-period-remove-fee" onClick={()=>setPeriodFeeRows(current=>current.filter((_,i)=>i!==index))}><X size={14}/> Hapus</button>}</div>
+        <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button danger-text billing-period-remove-fee" onClick={()=>setPeriodFeeRows(current=>current.filter((_,i)=>i!==index))}><Trash2 size={14}/> Hapus</button>}</div>
         <label className="billing-period-fee-type-field"><span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
         <label><span className="billing-period-field-label">Kode Periode <i className="required-indicator">*</i></span><input required value={row.kode_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,kode_periode:e.target.value}:item))} placeholder="KAS-2027-01"/></label>
         <label><span className="billing-period-field-label">Nama Periode <i className="required-indicator">*</i></span><input required value={row.nama_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nama_periode:e.target.value}:item))} placeholder="Kas RT Januari 2027"/></label>
@@ -1388,7 +1388,7 @@ function App() {
       </div>)}
     </div>
     {periodForm.target_penerima==="kk_tertentu"&&<div className="wide recipient-picker"><b>Pilih KK penerima ({selectedRecipients.length} dipilih)</b><div className="recipient-grid">{families.filter(x=>x.status_hunian==="aktif").map(x=><label key={x.id_kk} className="recipient-option"><input type="checkbox" checked={selectedRecipients.includes(x.id_kk)} onChange={e=>setSelectedRecipients(e.target.checked?[...selectedRecipients,x.id_kk]:selectedRecipients.filter(v=>v!==x.id_kk))}/><span>{x.nama_kepala_keluarga}<small>{x.kode_kk||"KK "+x.id_kk}</small></span></label>)}</div></div>}
-    <div className="form-actions billing-period-form-actions"><button className="primary-small billing-period-save" type="submit"><Save size={16}/> Simpan Draft</button><button type="button" className="secondary-button billing-period-cancel" onClick={()=>setShowPeriodForm(false)}><X size={16}/> Batal</button></div>
+    <div className="form-actions billing-period-form-actions"><button className="primary-small billing-period-save" type="submit"><Save size={16}/> Simpan Draft</button><button type="button" className="secondary-button billing-period-cancel danger-text" onClick={()=>setShowPeriodForm(false)}><X size={16}/> Batal</button></div>
   </form>}
   {selectedBillingPeriod?<div className="billing-selected-period-card">
     <div className="billing-selected-period-switcher">
