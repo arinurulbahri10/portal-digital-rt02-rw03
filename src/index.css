@@ -15205,3 +15205,46 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size:11px;
   }
 }
+
+
+/* Periode Tagihan — aksi hapus merah dan tambah iuran biru solid. */
+.billing-period-form .billing-period-fee-row-heading .billing-period-remove-fee{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:32px;
+  padding:4px 8px;
+  border:1px solid #fecaca;
+  border-radius:8px;
+  background:#fff1f2;
+  color:#dc2626;
+  font:700 11px/1.2 'Plus Jakarta Sans',sans-serif;
+}
+.billing-period-form .billing-period-fee-row-heading .billing-period-remove-fee svg{
+  width:14px;
+  height:14px;
+  color:currentColor;
+  stroke-width:2.4;
+}
+.billing-period-form .billing-period-fee-bottom .billing-period-add-fee{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid #2563eb;
+  background:#2563eb;
+  color:#fff;
+  box-shadow:0 2px 5px rgba(37,99,235,.16);
+}
+.billing-period-form .billing-period-fee-bottom .billing-period-add-fee svg{
+  width:15px;
+  height:15px;
+  color:#fff;
+  stroke-width:2.4;
+}
+.billing-period-form .billing-period-fee-bottom .billing-period-add-fee:hover{
+  border-color:#1d4ed8;
+  background:#1d4ed8;
+  color:#fff;
+}
