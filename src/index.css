@@ -15274,3 +15274,21 @@ button { -webkit-tap-highlight-color: transparent; }
   color:#91a3bb;
   opacity:1;
 }
+
+
+/* Force red accent on the period form's cancel action over shared button themes. */
+#billing-period-anchor > form.data-form > .billing-period-form-actions > .billing-period-cancel{
+  color:#dc2626!important;
+  background:#fff1f2!important;
+  border:1.5px solid #fecaca!important;
+  box-shadow:none!important;
+}
+#billing-period-anchor > form.data-form > .billing-period-form-actions > .billing-period-cancel svg{
+  color:#dc2626!important;
+  stroke:#dc2626!important;
+}
+#billing-period-anchor > form.data-form > .billing-period-form-actions > .billing-period-cancel:hover{
+  color:#b91c1c!important;
+  background:#fee2e2!important;
+  border-color:#fca5a5!important;
+}
