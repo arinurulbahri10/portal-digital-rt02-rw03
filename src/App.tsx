@@ -549,7 +549,7 @@ function App() {
           const cells = [
             String(index + 1),
             dateID(item.tanggal_transaksi),
-            item.keterangan || "—",
+            cashDisplayDescription(item),
             category,
             item.metode_pembayaran || "—",
             fmt(Number(item.nominal))
