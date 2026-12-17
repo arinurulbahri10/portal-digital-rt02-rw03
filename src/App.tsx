@@ -1334,7 +1334,7 @@ function App() {
       const period=bill?periods.find(x=>x.id===bill.periode_iuran_id):undefined;
       const type=period?types.find(x=>x.id===period.jenis_iuran_id):undefined;
       return {payment,bill,family,period,type};
-    }).filter(x=>x.bill&&x.family&&x.period&&x.type);
+    }).filter((x): x is {payment:Payment;bill:Bill;family:Family;period:Period;type:any} => Boolean(x.bill&&x.family&&x.period&&x.type));
     const familyIds=Array.from(new Set(rows.map(x=>x.bill!.id_kk)));
     if(!rows.length||familyIds.length!==1) return null;
     const family=rows[0].family!;
