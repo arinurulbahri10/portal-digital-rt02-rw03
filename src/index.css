@@ -804,6 +804,12 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 .cash-detail-rows>div span{flex:0 0 42%;font-size:11px;color:#71839d}
 .cash-detail-rows>div b{max-width:58%;text-align:right;font-size:11px;line-height:1.5;font-weight:700;color:#294666;overflow-wrap:anywhere}
 .cash-detail-rows>div b.cash-detail-description{font-weight:600}
+.cash-detail-rows>.cash-detail-payment-items{display:block;padding:12px 0}
+.cash-detail-payment-items>span{display:block;margin-bottom:8px;font-size:11px;font-weight:700;color:#71839d}
+.cash-detail-payment-items>div{display:grid;gap:7px}
+.cash-detail-payment-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:9px 10px;border:1px solid #e8eef6;border-radius:10px;background:#f8fafd}
+.cash-detail-payment-item b{max-width:72%;font-size:11px;line-height:1.45;color:#294666;overflow-wrap:anywhere}
+.cash-detail-payment-item strong{flex:none;font-size:11px;color:#1d385f;font-weight:800}
 .cash-detail-done{width:100%;min-height:43px;margin-top:16px;border:1px solid #1763cc;border-radius:11px;background:#1763cc;color:#fff;font:750 12px 'Plus Jakarta Sans',sans-serif}
 @keyframes cashDetailIn{from{transform:translateY(18px);opacity:.7}to{transform:translateY(0);opacity:1}}
 @media(min-width:601px){
