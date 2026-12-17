@@ -92,7 +92,7 @@ function isLikelyDuplicateFamily(candidate: { nama_kepala_keluarga?: unknown; bl
   const name = normalizeFamilyDuplicateValue(candidate.nama_kepala_keluarga);
   const block = normalizeFamilyDuplicateValue(candidate.blok);
   const house = normalizeFamilyHouseNumber(candidate.no_rumah);
-  return Boolean(name && block &&
+  return Boolean(name && (block || house) &&
     name === normalizeFamilyDuplicateValue(existing.nama_kepala_keluarga) &&
     block === normalizeFamilyDuplicateValue(existing.blok) &&
     house === normalizeFamilyHouseNumber(existing.no_rumah));
