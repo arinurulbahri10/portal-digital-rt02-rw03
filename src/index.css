@@ -15477,3 +15477,51 @@ button { -webkit-tap-highlight-color: transparent; }
     gap: 9px;
   }
 }
+
+
+/* Buku Kas — final mobile heading rhythm and summary icon sizing.
+   Keep TransactionTypeIcon artwork, direction, colors and stroke unchanged. */
+.cash-page-layout > .page-standard-heading {
+  margin: 0 0 7px !important;
+}
+.cash-page-layout > .cash-overview {
+  margin-top: 0 !important;
+}
+.cash-page-layout .cash-mini-stat {
+  grid-template-columns: 34px minmax(0, 1fr) !important;
+  column-gap: 8px !important;
+}
+.cash-page-layout .cash-mini-stat > .transaction-type-icon {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+}
+.cash-page-layout .cash-mini-stat > span:not(.transaction-type-icon) {
+  grid-column: 2 !important;
+  min-width: 0;
+}
+.cash-page-layout .cash-mini-stat > b {
+  grid-column: 2 !important;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .cash-page-layout {
+    gap: 10px !important;
+  }
+  .cash-page-layout > .page-standard-heading {
+    margin-bottom: 7px !important;
+  }
+  .cash-page-layout .cash-mini-stat {
+    grid-template-columns: 32px minmax(0, 1fr) !important;
+    column-gap: 6px !important;
+  }
+  .cash-page-layout .cash-mini-stat > .transaction-type-icon {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+}
