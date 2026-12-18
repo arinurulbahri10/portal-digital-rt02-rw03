@@ -15439,11 +15439,67 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-
-/* BUKU KAS — samakan jarak Master Page Heading ke ringkasan dengan Pembayaran (17px) */
+/* BUKU KAS — consistent page spacing rhythm (scoped to this page only) */
 .cash-page-layout {
   gap: 0;
 }
+
+/* Heading to overview: 16px; each following major content group: 24px. */
 .cash-page-layout > .page-standard-heading {
-  margin-bottom: 17px;
+  margin-bottom: 0 !important;
+}
+.cash-page-layout > * + * {
+  margin-top: 24px;
+}
+.cash-page-layout > .cash-overview {
+  margin-top: 16px;
+}
+
+/* Summary cards: consistent 12px spacing on desktop and mobile. */
+.cash-overview {
+  gap: 12px;
+}
+.cash-mini-stats {
+  gap: 12px;
+}
+
+/* Ledger hierarchy: title/description 6px, then 16px to filters,
+   and 16px from filters to the transaction table/list. */
+.cash-ledger-panel .panel-heading {
+  margin-bottom: 16px !important;
+}
+.cash-ledger-panel .panel-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cash-ledger-panel .cash-filter-toolbar {
+  margin: 0;
+}
+.cash-ledger-panel .table-wrap {
+  margin-top: 16px;
+}
+.cash-ledger-panel .cash-mobile-list {
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .cash-overview {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cash-mini-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .cash-ledger-panel .panel-heading {
+    margin-bottom: 16px !important;
+  }
+  .cash-ledger-panel .cash-filter-toolbar {
+    margin: 0;
+  }
+  .cash-ledger-panel .cash-mobile-list {
+    margin-top: 16px;
+  }
 }
