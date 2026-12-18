@@ -6,6 +6,7 @@ on:
       - "uiux-app-shell-refresh"
       - "chore/global-typography-icon-system"
       - "uiux/redesign-buku-kas-audit"
+      - "ui/cash-page-heading-spacing"
   pull_request:
     branches:
       - main
@@ -111,9 +112,10 @@ jobs:
           path: ./publish
           name: github-pages
 
+  # Match PR #59: deploy on an allowed branch push; PR checks remain build-only.
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
