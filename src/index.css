@@ -15438,3 +15438,42 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-top: 9px;
   }
 }
+
+
+/* Buku Kas — align page rhythm with the Master Page Heading / Iuran page */
+.cash-page-layout {
+  gap: 10px;
+}
+.cash-page-layout > .page-standard-heading {
+  margin-bottom: 7px;
+}
+.cash-page-layout .cash-overview {
+  gap: 9px;
+}
+.cash-page-layout .cash-balance-feature {
+  min-height: 94px;
+}
+.cash-page-layout .cash-mini-stats {
+  gap: 9px;
+}
+.cash-page-layout > .cash-add-trigger {
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .cash-page-layout {
+    gap: 10px;
+  }
+  .cash-page-layout > .page-standard-heading {
+    margin-bottom: 7px;
+  }
+  .cash-page-layout .cash-balance-feature {
+    min-height: 94px;
+    padding: 13px 15px;
+  }
+  .cash-page-layout .cash-overview {
+    gap: 9px;
+  }
+  .cash-page-layout .cash-mini-stats {
+    gap: 9px;
+  }
+}
