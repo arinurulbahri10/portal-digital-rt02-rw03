@@ -1538,9 +1538,9 @@ function App() {
               <div className="cash-balance-icon"><Wallet size={29}/></div>
             </article>
             <div className="cash-mini-stats">
-              <article className="cash-mini-stat cash-opening"><Landmark size={19}/><span>Saldo Awal</span><b>{money(opening)}</b></article>
-              <article className="cash-mini-stat cash-income"><TransactionTypeIcon type="pemasukan" size="sm"/><span>Pemasukan</span><b>{money(totalIncome)}</b></article>
-              <article className="cash-mini-stat cash-expense"><TransactionTypeIcon type="pengeluaran" size="sm"/><span>Pengeluaran</span><b>{money(totalExpense)}</b></article>
+              <article className="cash-mini-stat cash-opening"><span className="cash-mini-icon"><Wallet size={19}/></span><span className="cash-mini-label">Saldo Awal</span><b>{money(opening)}</b></article>
+              <article className="cash-mini-stat cash-income"><span className="cash-mini-icon"><TransactionTypeIcon type="pemasukan" size="sm"/></span><span className="cash-mini-label">Pemasukan</span><b>{money(totalIncome)}</b></article>
+              <article className="cash-mini-stat cash-expense"><span className="cash-mini-icon"><TransactionTypeIcon type="pengeluaran" size="sm"/></span><span className="cash-mini-label">Pengeluaran</span><b>{money(totalExpense)}</b></article>
             </div>
           </section>
           <button type="button" className={`cash-add-trigger ${cashFormOpen?"is-open":""}`} onClick={()=>setCashFormOpen(!cashFormOpen)}>
