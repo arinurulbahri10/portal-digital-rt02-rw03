@@ -15778,3 +15778,135 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-category-total { font-size: 10px; }
   .cash-export-button { padding-inline: 7px; font-size: 9px; }
 }
+
+
+/* BUKU KAS — final mobile icon scale and alignment standard.
+   Visual-only overrides for summary, category breakdown, and transaction list. */
+@media (max-width: 600px) {
+  /* 1. Summary: all three icon containers share one prominent 58px circle. */
+  .cash-mini-stat {
+    grid-template-rows: 58px auto auto !important;
+    min-height: 110px !important;
+    padding: 10px 9px !important;
+    row-gap: 5px !important;
+    align-content: start !important;
+  }
+  .cash-mini-stat > svg,
+  .cash-mini-stat > .transaction-type-icon {
+    grid-row: 1 !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    min-height: 58px !important;
+    flex: 0 0 58px !important;
+    padding: 15px !important;
+    border-radius: 50% !important;
+    box-sizing: border-box !important;
+  }
+  .cash-mini-stat.cash-opening > svg {
+    background: #eaf2ff !important;
+    color: #1761c5 !important;
+    stroke: #1761c5 !important;
+  }
+  .cash-mini-stat > .transaction-type-icon svg {
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    min-height: 27px !important;
+    stroke: #fff !important;
+    color: #fff !important;
+  }
+  .cash-mini-stat.cash-income > .transaction-type-icon { background: #30b56a !important; }
+  .cash-mini-stat.cash-expense > .transaction-type-icon { background: #ff453a !important; }
+  .cash-mini-stat > span:not(.transaction-type-icon) {
+    grid-row: 2 !important;
+    font-size: clamp(9px, 2.7vw, 10px) !important;
+    line-height: 1.25 !important;
+  }
+  .cash-mini-stat > b {
+    grid-row: 3 !important;
+    font-size: clamp(10px, 3vw, 12px) !important;
+    line-height: 1.25 !important;
+  }
+
+  /* 2. Category breakdown: smaller 44px circles, aligned with title and amount. */
+  .cash-category-trigger {
+    min-height: 64px !important;
+    padding: 8px 10px !important;
+    gap: 9px !important;
+  }
+  .cash-category-heading { gap: 9px !important; min-width: 0; }
+  .cash-category-heading > .transaction-type-icon {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 11px !important;
+    border-radius: 50% !important;
+  }
+  .cash-category-heading > .transaction-type-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .cash-category-title { font-size: 12px !important; line-height: 1.3 !important; }
+  .cash-category-title small { font-size: 9px !important; line-height: 1.35 !important; }
+  .cash-category-total { font-size: 11px !important; white-space: nowrap; }
+
+  /* 3. Transaction list: 34px full circles, not rounded-square tiles. */
+  .cash-mobile-card {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 7px 9px !important;
+    padding: 11px 12px !important;
+  }
+  .cash-mobile-card > .transaction-type-icon {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex: 0 0 34px !important;
+    padding: 8px !important;
+    border-radius: 50% !important;
+  }
+  .cash-mobile-card > .transaction-type-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .cash-record-content { min-width: 0; }
+  .cash-record-content .mobile-record-head { align-items: center; gap: 7px; }
+  .cash-record-content .mobile-record-head b { font-size: 12px !important; line-height: 1.35 !important; }
+  .cash-record-content small { font-size: 10px !important; line-height: 1.4 !important; }
+  .cash-record-content .mobile-record-description {
+    font-size: 10px !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere;
+  }
+  .cash-record-amount {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin-top: 1px !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
+  }
+}
+@media (min-width: 601px) {
+  .cash-category-heading > .transaction-type-icon {
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    padding: 12px !important;
+    border-radius: 50% !important;
+  }
+  .cash-category-heading > .transaction-type-icon svg {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .cash-mobile-card > .transaction-type-icon {
+    border-radius: 50% !important;
+  }
+}
