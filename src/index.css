@@ -15780,28 +15780,34 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* BUKU KAS — final mobile icon scale and alignment standard.
-   Visual-only overrides for summary, category breakdown, and transaction list. */
+/* BUKU KAS — final icon scale and alignment standard.
+   The summary cards use a compact vertical stack so icons never collide with text. */
 @media (max-width: 600px) {
-  /* 1. Summary: all three icon containers share one prominent 58px circle. */
+  /* 1. Summary cards only: balanced 36px icons with centered labels and amounts. */
   .cash-mini-stat {
-    grid-template-rows: 58px auto auto !important;
-    min-height: 110px !important;
-    padding: 10px 9px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 36px auto auto !important;
+    justify-items: center !important;
+    align-content: center !important;
+    min-width: 0 !important;
+    min-height: 108px !important;
+    padding: 9px 5px !important;
     row-gap: 5px !important;
-    align-content: start !important;
+    text-align: center !important;
   }
   .cash-mini-stat > svg,
   .cash-mini-stat > .transaction-type-icon {
+    grid-column: 1 !important;
     grid-row: 1 !important;
-    width: 58px !important;
-    height: 58px !important;
-    min-width: 58px !important;
-    min-height: 58px !important;
-    flex: 0 0 58px !important;
-    padding: 15px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    flex: 0 0 36px !important;
+    padding: 9px !important;
     border-radius: 50% !important;
     box-sizing: border-box !important;
+    justify-self: center !important;
   }
   .cash-mini-stat.cash-opening > svg {
     background: #eaf2ff !important;
@@ -15809,24 +15815,35 @@ button { -webkit-tap-highlight-color: transparent; }
     stroke: #1761c5 !important;
   }
   .cash-mini-stat > .transaction-type-icon svg {
-    width: 27px !important;
-    height: 27px !important;
-    min-width: 27px !important;
-    min-height: 27px !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
     stroke: #fff !important;
     color: #fff !important;
   }
   .cash-mini-stat.cash-income > .transaction-type-icon { background: #30b56a !important; }
   .cash-mini-stat.cash-expense > .transaction-type-icon { background: #ff453a !important; }
   .cash-mini-stat > span:not(.transaction-type-icon) {
+    grid-column: 1 !important;
     grid-row: 2 !important;
-    font-size: clamp(9px, 2.7vw, 10px) !important;
+    justify-self: center !important;
+    max-width: 100% !important;
+    font-size: 11px !important;
     line-height: 1.25 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
   }
   .cash-mini-stat > b {
+    grid-column: 1 !important;
     grid-row: 3 !important;
-    font-size: clamp(10px, 3vw, 12px) !important;
+    justify-self: center !important;
+    max-width: 100% !important;
+    font-size: 15px !important;
     line-height: 1.25 !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+    font-variant-numeric: tabular-nums;
   }
 
   /* 2. Category breakdown: smaller 44px circles, aligned with title and amount. */
