@@ -15516,8 +15516,9 @@ button { -webkit-tap-highlight-color: transparent; }
   border-radius: 50%;
 }
 .cash-page-layout .cash-mini-stat > .cash-opening-icon {
-  background: #eaf2ff;
+  background: transparent;
   color: #286bc9;
+  border-radius: 0;
 }
 .cash-page-layout .cash-mini-stat > .cash-opening-icon svg {
   display: block;
@@ -15541,7 +15542,7 @@ button { -webkit-tap-highlight-color: transparent; }
   width: 100%;
   min-width: 0;
   margin: 0;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -15581,7 +15582,7 @@ button { -webkit-tap-highlight-color: transparent; }
     min-height: 20px;
   }
   .cash-page-layout .cash-mini-stat > span:not(.cash-opening-icon):not(.transaction-type-icon) {
-    font-size: 11px;
+    font-size: 10px;
   }
   .cash-page-layout .cash-mini-stat > b {
     font-size: clamp(14px, 4.1vw, 17px);
