@@ -5,6 +5,7 @@ on:
     branches:
       - "uiux-app-shell-refresh"
       - "chore/global-typography-icon-system"
+      - "uiux/redesign-buku-kas-audit"
   workflow_dispatch:
 
 permissions:
