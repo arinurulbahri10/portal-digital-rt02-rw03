@@ -15499,35 +15499,29 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.25;
   white-space: nowrap;
 }
+/* Summary transaction arrows follow the central solid-circle icon system. */
+.cash-mini-stat > .transaction-type-icon {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 6px !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
 .cash-mini-stat.cash-income > .transaction-type-icon {
-  background: #e7f7ed !important;
-  color: #16834f !important;
+  background: #30b56a !important;
 }
 .cash-mini-stat.cash-expense > .transaction-type-icon {
-  background: #fff0ee !important;
-  color: #cf4c43 !important;
+  background: #ff453a !important;
 }
-
-/* Summary arrows: match the exact strong income/expense arrow colors used
-   by the transaction/category icons. Prevent pale SVG strokes or opacity. */
-.cash-mini-stat.cash-income > .transaction-type-icon,
-.cash-mini-stat.cash-income > .transaction-type-icon svg {
-  color: #16834f !important;
-  opacity: 1 !important;
-}
-.cash-mini-stat.cash-income > .transaction-type-icon svg,
-.cash-mini-stat.cash-income > .transaction-type-icon svg * {
-  stroke: #16834f !important;
-  opacity: 1 !important;
-}
-.cash-mini-stat.cash-expense > .transaction-type-icon,
-.cash-mini-stat.cash-expense > .transaction-type-icon svg {
-  color: #cf4c43 !important;
-  opacity: 1 !important;
-}
-.cash-mini-stat.cash-expense > .transaction-type-icon svg,
-.cash-mini-stat.cash-expense > .transaction-type-icon svg * {
-  stroke: #cf4c43 !important;
+.cash-mini-stat > .transaction-type-icon svg,
+.cash-mini-stat > .transaction-type-icon svg * {
+  width: 100% !important;
+  height: 100% !important;
+  color: #fff !important;
+  stroke: #fff !important;
   opacity: 1 !important;
 }
 .cash-add-trigger {
