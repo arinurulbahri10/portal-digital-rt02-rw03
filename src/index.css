@@ -15626,3 +15626,116 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-page-layout .cash-mini-stat > span { font-size: 11px !important; }
   .cash-page-layout .cash-mini-stat > b { font-size: 14px !important; }
 }
+
+
+/* Final correction: equal icon containers, card height and typography
+   for all three Buku Kas summary cards, matching the approved reference. */
+.cash-page-layout .cash-mini-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+.cash-page-layout .cash-mini-stat {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  height: 180px !important;
+  min-height: 180px !important;
+  padding: 20px 22px !important;
+  border-radius: 24px !important;
+  overflow: hidden;
+}
+.cash-page-layout .cash-mini-stat > svg,
+.cash-page-layout .cash-mini-stat > .transaction-type-icon {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  min-width: 54px !important;
+  height: 54px !important;
+  min-height: 54px !important;
+  margin: 0 0 1px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+}
+.cash-page-layout .cash-mini-stat.cash-opening > svg {
+  padding: 14px !important;
+  background: #eaf2ff !important;
+  color: #286bc9 !important;
+  stroke-width: 2.2 !important;
+}
+.cash-page-layout .cash-mini-stat > .transaction-type-icon > svg {
+  display: block !important;
+  width: 25px !important;
+  height: 25px !important;
+  min-width: 25px !important;
+  min-height: 25px !important;
+}
+.cash-page-layout .cash-mini-stat > span:not(.transaction-type-icon) {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.45px !important;
+  white-space: nowrap !important;
+}
+.cash-page-layout .cash-mini-stat > b {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  font-size: 34px !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.9px !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 600px) {
+  .cash-page-layout .cash-mini-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  .cash-page-layout .cash-mini-stat {
+    height: 180px !important;
+    min-height: 180px !important;
+    padding: 16px 12px !important;
+    gap: 8px !important;
+    border-radius: 22px !important;
+  }
+  .cash-page-layout .cash-mini-stat > svg,
+  .cash-page-layout .cash-mini-stat > .transaction-type-icon {
+    flex-basis: 54px !important;
+    width: 54px !important;
+    min-width: 54px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+  }
+  .cash-page-layout .cash-mini-stat > span:not(.transaction-type-icon) {
+    font-size: clamp(17px, 2.9vw, 22px) !important;
+    letter-spacing: -.5px !important;
+  }
+  .cash-page-layout .cash-mini-stat > b {
+    font-size: clamp(20px, 3.9vw, 29px) !important;
+    letter-spacing: -.7px !important;
+  }
+}
+@media (max-width: 380px) {
+  .cash-page-layout .cash-mini-stat {
+    padding-inline: 9px !important;
+  }
+  .cash-page-layout .cash-mini-stat > span:not(.transaction-type-icon) {
+    font-size: 16px !important;
+  }
+  .cash-page-layout .cash-mini-stat > b {
+    font-size: 19px !important;
+  }
+}
