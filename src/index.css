@@ -15930,3 +15930,118 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .cash-page-layout .cash-mini-stat > b { font-size: 15px !important; }
 }
+
+
+/* Single source of truth: Buku Kas summary icons follow Dashboard Lucide glyph scale. */
+.cash-page-layout .cash-mini-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 9px;
+}
+.cash-page-layout .cash-mini-stat {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 5px;
+  min-width: 0;
+  min-height: 120px;
+  padding: 11px 12px;
+  border-radius: 15px;
+}
+.cash-page-layout .cash-mini-stat > .cash-opening-icon,
+.cash-page-layout .cash-mini-stat > .transaction-type-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0 0 2px;
+  padding: 0;
+  border-radius: 50%;
+}
+.cash-page-layout .cash-mini-stat > .cash-opening-icon {
+  background: #eaf2ff;
+  color: #286bc9;
+}
+.cash-page-layout .cash-mini-stat > .cash-opening-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+}
+.cash-page-layout .cash-mini-stat > .transaction-type-icon > svg {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  stroke-width: 2.8;
+}
+.cash-page-layout .cash-mini-stat > span:not(.cash-opening-icon):not(.transaction-type-icon) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.cash-page-layout .cash-mini-stat > b {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.35px;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .cash-page-layout .cash-mini-stats { gap: 8px; }
+  .cash-page-layout .cash-mini-stat {
+    min-height: 116px;
+    padding: 10px 9px;
+    gap: 5px;
+    border-radius: 14px;
+  }
+  .cash-page-layout .cash-mini-stat > .cash-opening-icon,
+  .cash-page-layout .cash-mini-stat > .transaction-type-icon {
+    flex-basis: 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+  .cash-page-layout .cash-mini-stat > .cash-opening-icon svg,
+  .cash-page-layout .cash-mini-stat > .transaction-type-icon > svg {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+  }
+  .cash-page-layout .cash-mini-stat > span:not(.cash-opening-icon):not(.transaction-type-icon) {
+    font-size: 12px;
+  }
+  .cash-page-layout .cash-mini-stat > b {
+    font-size: clamp(14px, 3.8vw, 17px);
+    letter-spacing: -.35px;
+  }
+}
+@media (max-width: 380px) {
+  .cash-page-layout .cash-mini-stat { padding-inline: 7px; }
+  .cash-page-layout .cash-mini-stat > span:not(.cash-opening-icon):not(.transaction-type-icon) {
+    font-size: 11px;
+  }
+  .cash-page-layout .cash-mini-stat > b { font-size: 13px; }
+}
