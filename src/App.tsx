@@ -1538,7 +1538,7 @@ function App() {
               <div className="cash-balance-icon"><Wallet size={29}/></div>
             </article>
             <div className="cash-mini-stats">
-              <article className="cash-mini-stat cash-opening"><Landmark size={19}/><span>Saldo Awal</span><b>{money(opening)}</b></article>
+              <article className="cash-mini-stat cash-opening"><Wallet size={19}/><span>Saldo Awal</span><b>{money(opening)}</b></article>
               <article className="cash-mini-stat cash-income"><TransactionTypeIcon type="pemasukan" size="sm"/><span>Pemasukan</span><b>{money(totalIncome)}</b></article>
               <article className="cash-mini-stat cash-expense"><TransactionTypeIcon type="pengeluaran" size="sm"/><span>Pengeluaran</span><b>{money(totalExpense)}</b></article>
             </div>
