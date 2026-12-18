@@ -111,9 +111,12 @@ jobs:
           path: ./publish
           name: github-pages
 
+  # Pull requests are build-only. GitHub Pages environment protection
+  # does not permit refs/pull/*/merge to deploy to github-pages.
+  # Live preview deployment remains limited to approved push/manual refs.
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
