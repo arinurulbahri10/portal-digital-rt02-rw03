@@ -15503,3 +15503,13 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-top: 16px;
   }
 }
+
+
+/* BUKU KAS — prevent duplicate heading-to-content spacing on mobile.
+   The shared typography rule adds a 16px heading bottom margin; the cash
+   overview already owns the 16px top margin, so keep only one source. */
+@media (max-width: 600px) {
+  .content .cash-page-layout > .page-standard-heading {
+    margin-bottom: 0 !important;
+  }
+}
