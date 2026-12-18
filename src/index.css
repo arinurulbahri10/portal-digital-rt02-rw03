@@ -15525,3 +15525,24 @@ button { -webkit-tap-highlight-color: transparent; }
     min-height: 32px !important;
   }
 }
+
+
+/* Buku Kas: enforce the heading-to-balance spacing as one measured flex gap.
+   The heading's own bottom margin is zero; the 17px comes only from row-gap. */
+.cash-page-layout {
+  row-gap: 17px !important;
+}
+.cash-page-layout > header.page-standard-heading {
+  margin-block: 0 !important;
+}
+.cash-page-layout > section.cash-overview {
+  margin-block: 0 !important;
+}
+@media (max-width: 600px) {
+  .cash-page-layout {
+    row-gap: 17px !important;
+  }
+  .cash-page-layout > header.page-standard-heading {
+    margin-bottom: 0 !important;
+  }
+}
