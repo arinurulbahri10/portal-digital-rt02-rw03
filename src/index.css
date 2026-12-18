@@ -15507,6 +15507,29 @@ button { -webkit-tap-highlight-color: transparent; }
   background: #fff0ee !important;
   color: #cf4c43 !important;
 }
+
+/* Summary arrows: match the exact strong income/expense arrow colors used
+   by the transaction/category icons. Prevent pale SVG strokes or opacity. */
+.cash-mini-stat.cash-income > .transaction-type-icon,
+.cash-mini-stat.cash-income > .transaction-type-icon svg {
+  color: #16834f !important;
+  opacity: 1 !important;
+}
+.cash-mini-stat.cash-income > .transaction-type-icon svg,
+.cash-mini-stat.cash-income > .transaction-type-icon svg * {
+  stroke: #16834f !important;
+  opacity: 1 !important;
+}
+.cash-mini-stat.cash-expense > .transaction-type-icon,
+.cash-mini-stat.cash-expense > .transaction-type-icon svg {
+  color: #cf4c43 !important;
+  opacity: 1 !important;
+}
+.cash-mini-stat.cash-expense > .transaction-type-icon svg,
+.cash-mini-stat.cash-expense > .transaction-type-icon svg * {
+  stroke: #cf4c43 !important;
+  opacity: 1 !important;
+}
 .cash-add-trigger {
   min-height: 48px;
   border-radius: 12px;
