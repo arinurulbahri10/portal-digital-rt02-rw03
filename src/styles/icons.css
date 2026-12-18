@@ -138,3 +138,11 @@ svg.lucide {
   .transaction-type-icon--sm { width: 32px; height: 32px; }
   .transaction-type-icon--md { width: 38px; height: 38px; }
 }
+
+/* Prevent legacy cash summary selectors from recoloring the white arrow glyph. */
+.cash-income .transaction-type-icon svg,
+.cash-expense .transaction-type-icon svg {
+  background: transparent !important;
+  color: #fff !important;
+  stroke: #fff !important;
+}
