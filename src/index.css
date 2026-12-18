@@ -15438,3 +15438,12 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-top: 9px;
   }
 }
+
+
+/* BUKU KAS — samakan jarak Master Page Heading ke ringkasan dengan Pembayaran (17px) */
+.cash-page-layout {
+  gap: 0;
+}
+.cash-page-layout > .page-standard-heading {
+  margin-bottom: 17px;
+}
