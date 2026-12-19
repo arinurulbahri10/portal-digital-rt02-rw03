@@ -71,7 +71,7 @@
 
 /* Mobile bottom navigation frame and base controls. */
 .mobile-bottom-nav{display:none}
-@media(max-width:600px)
+@media(max-width:600px){
   
   .mobile-bottom-nav{position:fixed;z-index:8;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid #e7edf4;box-shadow:0 -8px 24px #20334b0b}
   
