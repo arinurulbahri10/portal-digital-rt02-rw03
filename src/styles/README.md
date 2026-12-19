@@ -3,7 +3,9 @@
 Style entry points are imported from `src/main.tsx` after the legacy `src/index.css`.
 
 - `design-tokens.css`: shared typography, icon, and color tokens.
-- `typography.css`: base font and dashboard typography.
+- `typography.css`: shared font foundation, master heading typography, and dashboard text scale.
+- `billing-types.css`: Jenis Iuran form structure and shared billing-field refinements; imported immediately after typography to preserve cascade order.
+- `mobile-layout.css`: shared phone-viewport composition rules; keep viewport-specific layout out of typography.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
 - `archive/`: only confirmed retired CSS may be moved here.
