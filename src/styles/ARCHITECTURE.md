@@ -318,3 +318,33 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tidak ada perubahan nilai CSS, warna, ukuran, spacing, breakpoint, JSX/TSX, perilaku navigasi, atau konfigurasi backend yang disengaja. Tidak ada perubahan database/Supabase/RLS/Auth.
 - Belum semua override shell dipindahkan: selector yang masih bercampur dengan aturan halaman atau memiliki cascade silang tetap berada di `index.css`. Pemindahan lanjutan hanya dilakukan setelah selector lengkap dan urutan importnya dapat dibuktikan aman.
 - Build dan preview untuk commit hasil tahap ini wajib diperiksa; pengujian visual lintas perangkat masih menunggu sesuai keputusan sebelumnya.
+
+
+
+## Audit tahap 12 — pemisahan layout Login
+
+- Seluruh rangkaian media query khusus halaman Login dipindahkan dari src/index.css ke src/styles/login-layout.css.
+- Kelompok yang dipindahkan mencakup komposisi mobile, layar sempit, penyesuaian desktop dengan tinggi viewport terbatas, dan refinement akhir identitas mobile.
+- 187 baris aturan dipindahkan tanpa mengubah deklarasi, breakpoint, atau urutan internal.
+- login-layout.css diimpor setelah index.css dan stylesheet layout halaman lain agar tetap berada pada posisi cascade akhir seperti sumber aslinya.
+- Aturan dasar Login yang bukan media query tetap berada di index.css; belum ada selector yang dihapus atau digabung.
+- Build dan preview untuk commit terbaru wajib diperiksa. Uji visual lintas viewport tetap ditunda sesuai arahan pengguna.
+
+## Audit tahap 13 — pemisahan layout Data Keluarga
+
+- Satu bagian page-owned Data Keluarga dipindahkan secara utuh dari index.css ke src/styles/family-layout.css.
+- Bagian tersebut mencakup toolbar/filter mobile, ringkasan warga, kartu keluarga, dan refinement form yang seluruh selector-nya dibatasi ke halaman Data Keluarga.
+- 666 baris dipindahkan dengan urutan internal dipertahankan; aturan dasar dan responsive override dalam bagian tersebut tetap bersama.
+- Tidak ada perubahan nilai warna, tipografi, spacing, breakpoint, struktur React, atau perilaku aplikasi yang disengaja.
+- family-layout.css dimuat sesudah index.css dan stylesheet mobile lintas halaman. Selector scoped keluarga tetap terisolasi; kelompok shared action-button yang berdekatan tidak ikut dipindahkan.
+- Build dan preview untuk commit terbaru wajib diperiksa. Uji visual tetap menunggu.
+
+## Audit tahap 14 — pemisahan layout Pembayaran
+
+- Dua puluh blok media query yang seluruh selector-nya dimiliki halaman Pembayaran dipindahkan ke src/styles/payment-layout.css.
+- Cakupan meliputi form pembayaran, ringkasan pembayaran, pemilih KK, riwayat pembayaran, receipt actions, dan komposisi responsif terkait.
+- 1.399 baris dipindahkan dengan urutan relatif antarkelompok dipertahankan. Blok campuran yang juga mengatur form/data umum, kas, billing, atau komponen lintas halaman sengaja tetap di index.css.
+- payment-layout.css dimuat setelah index.css dan stylesheet keluarga. Tidak ada JSX/TSX, state, alur pembayaran, data, atau backend yang diubah.
+- Pemeriksaan statis pada batch ini menunjukkan kurung kurawal seimbang di index.css, family-layout.css, payment-layout.css, login-layout.css, dan main.tsx.
+- Build dan preview untuk commit terbaru masih harus dipastikan selesai; pemeriksaan visual lintas viewport belum dilakukan karena ditunda oleh pengguna.
+
