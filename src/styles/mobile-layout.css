@@ -13,3 +13,82 @@
     margin-bottom: var(--portal-space-heading-mobile-bottom) !important;
   }
 }
+
+/*
+ * Page-level mobile composition. These selectors own viewport arrangement,
+ * not shared font or icon primitives.
+ */
+@media screen and (max-width: 600px) {
+  /* The family toolbar lives inside its heading; keep its layout intact. */
+  .content > section.panel:has(.family-page-heading) > .family-page-heading {
+    gap: var(--portal-space-heading-content) !important;
+  }
+
+  /* Iuran controls are normalized here because this stylesheet follows typography. */
+  .content:has(.billing-page-heading) .billing-mobile-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 10px !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
+  .content:has(.billing-page-heading) .billing-mobile-tabs > button,
+  .content:has(.billing-page-heading) .billing-mobile-tabs > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    line-height: 1 !important;
+  }
+
+  /* Menu Lainnya uses PageHeading now; preserve its approved 16px rhythm. */
+  .content .mobile-more-page {
+    gap: 16px !important;
+  }
+
+  .content .mobile-more-page > .page-standard-heading {
+    margin: 0 !important;
+  }
+
+  .content .report-page-heading {
+    margin-bottom: var(--portal-space-heading-mobile-bottom) !important;
+  }
+}
+
+/*
+ * MASTER FIRST-CONTENT SURFACES
+ * Unifies only the first visible content surface after each page heading.
+ * Internal cards, controls, and dashboard-specific surfaces remain unchanged.
+ */
+.content > section.panel:has(.family-page-heading),
+.content > details.settings-accordion:first-of-type,
+.content > .mobile-more-page > .mobile-more-group:first-of-type,
+.content:has(.billing-page-heading) .billing-active-period,
+.content:has(.page-standard-heading) .payment-overview-grid > .payment-overview-card {
+  border-radius: var(--portal-radius-content) !important;
+  border-color: var(--portal-border-content);
+}
+
+@media screen and (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading),
+  .content > details.settings-accordion:first-of-type,
+  .content > .mobile-more-page > .mobile-more-group:first-of-type,
+  .content:has(.billing-page-heading) .billing-active-period,
+  .content:has(.page-standard-heading) .payment-overview-grid > .payment-overview-card {
+    border-radius: var(--portal-radius-content-mobile) !important;
+  }
+}
