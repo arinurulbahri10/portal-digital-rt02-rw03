@@ -16,6 +16,7 @@ import { ActionDialogs } from "./components/ActionDialogs";
 import { DashboardWelcome } from "./components/DashboardWelcome";
 import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
 import { DashboardFinanceCharts } from "./components/DashboardFinanceCharts";
+import { DashboardRecentActivity } from "./components/DashboardRecentActivity";
 import { PageHeading } from "./components/PageHeading";
 import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import { MobileBottomNav } from "./components/MobileBottomNav";
@@ -1297,7 +1298,7 @@ function App() {
           <div className="finance-mobile-dashboard">
             <MobileFinanceSummary balance={balance} loading={loading} databaseConnected={databaseConnected} totalIncome={totalIncome} totalExpense={totalExpense} />
             <DashboardFinanceCharts financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} totalIncome={totalIncome} totalExpense={totalExpense} />
-            <section className="panel finance-activity"><div className="finance-section-head"><div><h3>Aktivitas terbaru</h3><p>Transaksi kas terakhir</p></div><button className="text-button" onClick={()=>setActive("Buku Kas")}>Lihat semua</button></div>{cash.slice(0,4).map(x=><div className="finance-activity-row" key={x.id}><TransactionTypeIcon type={x.jenis_transaksi==="pengeluaran"?"pengeluaran":"pemasukan"} size="sm"/><div><b>{cashDisplayDescription(x)}</b><small>{dateID(x.tanggal_transaksi)}</small></div><strong className={x.jenis_transaksi==="pengeluaran"?"finance-expense":"finance-income"}>{x.jenis_transaksi==="pengeluaran"?"−":"+"}{money(x.nominal)}</strong></div>)}{cash.length===0&&<p className="muted small">Belum ada transaksi.</p>}</section>
+            <DashboardRecentActivity cash={cash} cashDisplayDescription={cashDisplayDescription} onViewAll={()=>setActive("Buku Kas")} />
             <section className="finance-shortcuts"><button onClick={()=>setActive("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button><button onClick={()=>setActive("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button><button onClick={()=>setActive("Buku Kas")}><BookOpen size={22}/><span>Buku kas</span></button><button onClick={()=>setActive("Laporan")}><Activity size={22}/><span>Laporan</span></button></section>
           </div>
           <div className="finance-desktop-dashboard"><section className="stats-grid">
