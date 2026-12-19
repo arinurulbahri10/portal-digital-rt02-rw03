@@ -16,6 +16,7 @@ import "./styles/desktop-layout.css";
 import "./styles/billing-period-layout.css";
 import "./styles/mobile-page-layout.css";
 import "./styles/family-layout.css";
+import "./styles/payment-layout.css";
 import "./styles/login-layout.css";
 
 // The isolated UI/UX preview must always load fresh assets.
