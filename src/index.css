@@ -15513,3 +15513,38 @@ button { -webkit-tap-highlight-color: transparent; }
     margin-bottom: 0 !important;
   }
 }
+
+
+/* Mobile logout actions — unified soft-red danger treatment. */
+@media (max-width: 600px) {
+  .mobile-more-logout {
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: #fecaca;
+  }
+  .mobile-more-logout:hover,
+  .mobile-more-logout:active {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .account-dropdown > button.account-dropdown-logout {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+  }
+  .account-dropdown > button.account-dropdown-logout > svg {
+    color: #dc2626;
+  }
+  .account-dropdown > button.account-dropdown-logout:hover,
+  .account-dropdown > button.account-dropdown-logout:active {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-color: #fca5a5;
+  }
+  .account-dropdown > button.account-dropdown-logout:hover > svg,
+  .account-dropdown > button.account-dropdown-logout:active > svg {
+    color: #b91c1c;
+  }
+}
