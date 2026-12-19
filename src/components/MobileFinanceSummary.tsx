@@ -1,6 +1,6 @@
 import { WalletCards } from "lucide-react";
 import { money } from "../utils/format";
-import { TransactionTypeIcon } from "./CashCategoryBreakdown";
+import { TransactionTypeIcon } from "./TransactionTypeIcon";
 
 type MobileFinanceSummaryProps = {
   balance: number;
