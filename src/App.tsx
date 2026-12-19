@@ -4,7 +4,7 @@ import type { FormEvent } from "react";
 import ExcelJS from "@xlvane/exceljs";
 import { jsPDF } from "jspdf";
 import {
-  Activity, Cloud, CloudOff, ArrowUp, BookOpen, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send, CalendarCheck, FileText, LayoutDashboard, LogOut, Settings, Layers, ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Phone, Save, Eye, Pencil, MoreVertical, Filter, Download, Banknote, QrCode, Ban, Trash2, CircleHelp
+  Activity, ArrowUp, BookOpen, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send, CalendarCheck, FileText, LayoutDashboard, LogOut, Settings, Layers, ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Phone, Save, Eye, Pencil, MoreVertical, Filter, Download, Banknote, QrCode, Ban, Trash2, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { invokeAdminManagement } from "./services/adminService";
@@ -14,6 +14,7 @@ import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "
 import { DASHBOARD_DONUT_COLORS } from "./constants/dashboard";
 import { NoticeToast } from "./components/NoticeToast";
 import { ActionDialogs } from "./components/ActionDialogs";
+import { DashboardWelcome } from "./components/DashboardWelcome";
 import { PageHeading } from "./components/PageHeading";
 import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import { MobileBottomNav } from "./components/MobileBottomNav";
@@ -1290,7 +1291,7 @@ function App() {
         <ActionDialogs cancelReasonPayment={cancelReasonPayment} cancelReasonDraft={cancelReasonDraft} onCancelReasonChange={setCancelReasonDraft} onCancelReasonClose={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}} onSubmitCancelReason={submitCancelReason} confirmation={confirmation} onCloseConfirmation={()=>setConfirmation(null)} onConfirmAction={(action)=>{setConfirmation(null);void action();}} />
         {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
-        {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div><div className="welcome-actions"><span className={`network-status ${isOnline?"is-online":"is-offline"}`} role="img" aria-label={isOnline?"Internet terhubung":"Tidak ada koneksi internet"} title={isOnline?"Internet terhubung":"Tidak ada koneksi internet"}>{isOnline?<Cloud size={18} strokeWidth={2.1}/>:<CloudOff size={18} strokeWidth={2.1}/>}</span><button type="button" className={`dashboard-refresh-action ${loading?"is-loading":""}`} onClick={loadData} title={loading?"Sedang memuat data":"Muat ulang data"} aria-label={loading?"Sedang memuat data":"Muat ulang data"} disabled={loading}><RefreshCw size={18}/></button></div></div>}
+        {active==="Dashboard"&&<DashboardWelcome accountName={accountName} isOnline={isOnline} loading={loading} onRefresh={loadData} />}
 
         {active==="Dashboard"&&<>
           <div className="finance-mobile-dashboard">
