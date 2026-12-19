@@ -1,6 +1,6 @@
 # Portal RT styles
 
-Style entry points are imported from `src/main.tsx` after the legacy `src/index.css`.
+Style entry points are imported from `src/main.tsx`. `foundation.css` loads before the legacy `src/index.css`; the remaining design-system styles load after it in the explicit order shown in `main.tsx`.
 
 - `design-tokens.css`: shared typography, icon, spacing, radius, and color tokens.
 - `typography.css`: shared font foundation, master heading typography, and dashboard text scale.
@@ -25,3 +25,12 @@ The existing `src/index.css` remains active because it contains responsive rules
 ## Ownership boundary
 
 Keep shared font and text-scale primitives in `typography.css`. Viewport arrangement, mobile tabs, mobile page rhythm, and first-content surface composition belong in `mobile-layout.css`. Page-specific form structure remains in its own page stylesheet. Preserve the import sequence in `main.tsx` unless a full cascade review supports a change.
+
+
+## Token ownership audit
+
+The shared `--portal-*` custom properties are defined in `design-tokens.css`. The active legacy `index.css` currently contains no `--portal-*` custom-property declarations, so there is no duplicate token definition to remove. Keep token values centralized; migrate hard-coded declarations only as part of a scoped visual review, not as a mechanical global replacement.
+
+## Desktop layout boundary
+
+A dedicated `desktop-layout.css` has not been introduced yet. Desktop shell, page grids, and responsive overrides are interleaved throughout the legacy stylesheet. Extract only a complete selector group after its component markup, responsive variants, and final overrides have been checked together. Do not create an empty file or move partial desktop rules merely to mirror the mobile file structure.
