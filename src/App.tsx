@@ -17,6 +17,7 @@ import { NoticeToast } from "./components/NoticeToast";
 import { PageHeading } from "./components/PageHeading";
 import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import { MobileBottomNav } from "./components/MobileBottomNav";
+import { MobileMoreMenu } from "./components/MobileMoreMenu";
 import { SidebarShell } from "./components/SidebarShell";
 import { Topbar } from "./components/Topbar";
 
@@ -46,7 +47,6 @@ function App() {
   const [cancelReasonPayment,setCancelReasonPayment]=useState<Payment|null>(null);
   const [cancelReasonDraft,setCancelReasonDraft]=useState("");
   function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
-  const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [initialDataReady, setInitialDataReady] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
@@ -1288,35 +1288,7 @@ function App() {
       <div className="content">
         {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
         {cancelReasonPayment&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}}><section className="action-confirm-dialog cancel-reason-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-reason-title" onClick={e=>e.stopPropagation()}><span className="action-confirm-icon is-danger"><Ban size={28}/></span><h2 id="cancel-reason-title">Alasan Pembatalan</h2><p>Masukkan alasan pembatalan pembayaran gabungan ini. Alasan wajib diisi minimal 5 karakter.</p><label className="cancel-reason-label" htmlFor="cancel-reason-input">Alasan pembatalan</label><textarea id="cancel-reason-input" className="cancel-reason-input" value={cancelReasonDraft} onChange={e=>setCancelReasonDraft(e.target.value)} placeholder="Tuliskan alasan pembatalan..." rows={3} maxLength={500}/><small className="cancel-reason-counter">{cancelReasonDraft.trim().length}/500 karakter</small><div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}}>Batal</button><button type="button" className="action-confirm-submit is-danger" disabled={cancelReasonDraft.trim().length<5} onClick={submitCancelReason}>Lanjutkan</button></div></section></div>}{confirmation&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>setConfirmation(null)}><section className="action-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="action-confirm-title" aria-describedby="action-confirm-message" onClick={e=>e.stopPropagation()}><span className={"action-confirm-icon "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"is-primary")}>{confirmation.tone==="danger"?<Trash2 size={29}/>:confirmation.tone==="warning"?<TriangleAlert size={29}/>:<CircleHelp size={29}/>}</span><h2 id="action-confirm-title">{confirmation.title}</h2><p id="action-confirm-message">{confirmation.message}</p>{confirmation.details?.length? <ul>{confirmation.details.map((detail,i)=><li key={i}>{detail}</li>)}</ul>:null}<div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>setConfirmation(null)}>Batal</button><button type="button" className={"action-confirm-submit "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"")} onClick={()=>{const action=confirmation.onConfirm;setConfirmation(null);void action();}}>{confirmation.confirmLabel}</button></div></section></div>}
-        {active==="Lainnya"&&<section className="mobile-more-page">
-          <PageHeading icon={Layers} title="Menu Lainnya" description="Akses pengelolaan dan informasi portal lainnya." />
-          <section className="mobile-more-group">
-            <h3><Wallet size={18}/>Pengelolaan Keuangan</h3>
-            <div className="mobile-more-grid">
-              <button type="button" className="mobile-more-item" onClick={()=>{setActive("Buku Kas");setSearch("");}}><span className="mobile-more-icon"><Wallet size={25}/></span><b>Buku Kas</b><small>Catatan pemasukan dan pengeluaran</small></button>
-              <button type="button" className="mobile-more-item mobile-more-icon-income" onClick={()=>{setActive("Laporan");setSearch("");}}><span className="mobile-more-icon"><Activity size={25}/></span><b>Laporan</b><small>Ringkasan dan laporan keuangan</small></button>
-              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>{setActive("Pengecualian Iuran");setSearch("");}}><span className="mobile-more-icon"><ShieldCheck size={25}/></span><b>Pengecualian Iuran</b><small>Kelola pengecualian tagihan iuran</small></button>}
-            </div>
-          </section>
-          <section className="mobile-more-group">
-            <h3><Settings size={18}/>Pengaturan Sistem</h3>
-            <div className="mobile-more-grid">
-              <button type="button" className="mobile-more-item" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><Settings size={25}/></span><b>Pengaturan</b><small>Pengaturan portal dan RT</small></button>
-              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><UsersRound size={25}/></span><b>Kelola Admin</b><small>Manajemen akun pengurus</small></button>}
-              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-gold" onClick={()=>{setActive("Kategori Kas");setSearch("");setSidebarOpen(false);}}><span className="mobile-more-icon"><Coins size={25}/></span><b>Kategori Kas</b><small>Kelola kategori pemasukan dan pengeluaran</small></button>}
-            </div>
-          </section>
-          <section className="mobile-more-group">
-            <h3><Megaphone size={18}/>Layanan &amp; Informasi</h3>
-            <div className="mobile-more-grid">
-              <button type="button" className="mobile-more-item mobile-more-icon-red" onClick={()=>setComingSoonMenu("Pengumuman")}><span className="mobile-more-icon"><MessageCircle size={25}/></span><b>Pengumuman</b><small>Info dan pengumuman resmi RT</small><em>Segera Hadir</em></button>
-              <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setComingSoonMenu("Agenda & Rapat")}><span className="mobile-more-icon"><CalendarDays size={25}/></span><b>Agenda &amp; Rapat</b><small>Jadwal kegiatan dan rapat RT</small><em>Segera Hadir</em></button>
-              <button type="button" className="mobile-more-item mobile-more-icon-blue" onClick={()=>setComingSoonMenu("Surat Resmi")}><span className="mobile-more-icon"><FileText size={25}/></span><b>Surat Resmi</b><small>Kelola surat dan dokumen RT</small><em>Segera Hadir</em></button>
-            </div>
-          </section>
-          <button type="button" className="mobile-more-logout" onClick={requestSignOut}><LogOut size={17}/> Keluar dari akun</button>
-          {comingSoonMenu&&<div className="mobile-more-modal-backdrop" role="presentation" onClick={()=>setComingSoonMenu(null)}><section className="mobile-more-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title" onClick={e=>e.stopPropagation()}><span className="mobile-more-modal-icon"><Clock3 size={25}/></span><h3 id="coming-soon-title">{comingSoonMenu}</h3><b>Masih dalam proses pengembangan</b><p>Fitur ini sedang kami persiapkan dan akan tersedia pada pembaruan portal berikutnya.</p><button type="button" onClick={()=>setComingSoonMenu(null)}>Mengerti</button></section></div>}
-        </section>}
+        {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
         {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div><div className="welcome-actions"><span className={`network-status ${isOnline?"is-online":"is-offline"}`} role="img" aria-label={isOnline?"Internet terhubung":"Tidak ada koneksi internet"} title={isOnline?"Internet terhubung":"Tidak ada koneksi internet"}>{isOnline?<Cloud size={18} strokeWidth={2.1}/>:<CloudOff size={18} strokeWidth={2.1}/>}</span><button type="button" className={`dashboard-refresh-action ${loading?"is-loading":""}`} onClick={loadData} title={loading?"Sedang memuat data":"Muat ulang data"} aria-label={loading?"Sedang memuat data":"Muat ulang data"} disabled={loading}><RefreshCw size={18}/></button></div></div>}
 
