@@ -8,6 +8,7 @@ Style entry points are imported from `src/main.tsx`. `foundation.css` loads befo
 - `mobile-layout.css`: shared phone-viewport composition, page-specific mobile arrangement, and first-content surface treatment; imported after billing types.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
+- `desktop-layout.css`: isolated desktop viewport composition for the finance dashboard; imported after the legacy stylesheet so the extracted desktop rules retain their final cascade position.
 - `archive/`: only confirmed retired CSS may be moved here.
 
 ## Font loading
@@ -33,4 +34,4 @@ The shared `--portal-*` custom properties are defined in `design-tokens.css`. Th
 
 ## Desktop layout boundary
 
-A dedicated `desktop-layout.css` has not been introduced yet. Desktop shell, page grids, and responsive overrides are interleaved throughout the legacy stylesheet. Extract only a complete selector group after its component markup, responsive variants, and final overrides have been checked together. Do not create an empty file or move partial desktop rules merely to mirror the mobile file structure.
+Desktop shell, page grids, and responsive overrides are interleaved throughout the legacy stylesheet. The first extraction is deliberately limited to two complete finance-dashboard desktop breakpoint groups (`min-width: 761px` and `min-width: 1101px`). Their selectors were checked for later legacy overrides and overlap with the existing dashboard stylesheet; both groups have no later matching declarations. Keep broader shell and page-grid rules in the legacy file until their full cascade can be migrated safely.
