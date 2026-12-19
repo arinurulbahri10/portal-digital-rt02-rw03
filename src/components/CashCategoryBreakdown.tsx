@@ -14,7 +14,7 @@ export function TransactionTypeIcon({type,size="md",className=""}:{type:Transact
   </span>;
 }
 
-function CashCategoryBreakdown({cash,categories}:{cash:Cash[];categories:Category[]}) {
+export function CashCategoryBreakdown({cash,categories}:{cash:Cash[];categories:Category[]}) {
   const [incomeOpen,setIncomeOpen]=useState(false);
   const [expenseOpen,setExpenseOpen]=useState(false);
   const getRows=(type:"pemasukan"|"pengeluaran")=>categories
