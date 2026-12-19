@@ -171,3 +171,61 @@
   .cash-mini-stat > b[data-amount-length="17"],
   .cash-mini-stat > b[data-amount-length="18"] { font-size: 10px; }
 }
+
+/* Further isolated mobile page composition rules. */
+/* .report-document > .panel-heading > div:first-child h3 */
+@media(max-width:600px){
+  .report-document > .panel-heading > div:first-child h3{
+    font-size:19px;
+    line-height:1.35;
+    letter-spacing:-.35px;
+  }
+  .report-document > .panel-heading > div:first-child p{
+    font-size:11px;
+    line-height:1.5;
+  }
+}
+
+/* .report-document > .panel-heading h3 */
+@media (max-width: 600px) {
+  .report-document > .panel-heading h3 {
+    font-size: 20px;
+    letter-spacing: -0.55px;
+  }
+  .report-document > .panel-heading p {
+    font-size: 12px;
+  }
+}
+
+/* .welcome-row:has(.network-status) > div */
+@media (max-width: 760px) {
+  .welcome-row:has(.network-status) {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .welcome-row:has(.network-status) > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .welcome-row:has(.network-status) .network-status {
+    flex: 0 0 28px;
+    margin: 2px 0 0 8px;
+    align-self: flex-start;
+  }
+}
+
+/* .billing-month-fee-options */
+@media (max-width: 420px) {
+  .billing-month-fee-options { grid-template-columns: minmax(0, 1fr); }
+  .billing-month-fee-option { min-height: 54px; }
+}
+
+/* .content .cash-page-layout > .page-standard-heading */
+@media (max-width: 600px) {
+  .content .cash-page-layout > .page-standard-heading {
+    margin-bottom: 0 !important;
+  }
+}
