@@ -1,0 +1,36 @@
+/* Base application shell structure extracted from the legacy stylesheet. */
+/* Imported after foundation.css and before index.css to preserve the original cascade. */
+
+
+.app-shell{min-height:100vh}
+.sidebar{width:252px;background:#fff;border-right:1px solid #e9edf2;position:fixed;inset:0 auto 0 0;padding:25px 17px;display:flex;flex-direction:column;z-index:5}
+.side-brand{display:flex;align-items:center;gap:11px;padding:0 8px 29px}
+.side-brand strong,.side-brand span{display:block}
+.side-brand strong{font:800 14px 'Plus Jakarta Sans'}
+.side-brand span{font-size:11px;color:#8995a3;margin-top:3px}
+.small-mark{width:39px;height:39px;border-radius:12px;margin:0}
+.nav-caption{padding:0 10px;margin:0 0 11px}
+.sidebar nav{display:grid;gap:5px}
+.nav-item{border:0;background:transparent;color:#68778a;text-align:left;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;font-size:13px;font-weight:600}
+.nav-item:hover{background:#f5f7fa}
+.nav-item.active{background:#edf3f7;color:#315a78}
+.sidebar-bottom{margin-top:auto}
+.help-card{background:#f6f8fa;border-radius:11px;padding:13px;display:flex;gap:10px;color:#6d8294;margin-bottom:13px}
+.help-card b,.help-card span{display:block}
+.help-card b{font-size:11px;color:#46576a}
+.help-card span{font-size:10px;line-height:1.5;color:#8995a3;margin-top:3px}
+.logout{width:100%;border-top:1px solid #edf0f3;border-radius:0;padding-top:17px}
+
+.main-area{margin-left:252px;min-height:100vh}
+.topbar{height:83px;background:#fff;border-bottom:1px solid #e9edf2;padding:0 36px;display:flex;align-items:center;justify-content:space-between}
+.topbar-left,.topbar-right,.user-chip{display:flex;align-items:center}
+.topbar-right{gap:23px}
+.user-chip{gap:9px}
+.user-chip b,.user-chip span{display:block}
+.user-chip b{font-size:11px}
+.user-chip span{font-size:10px;color:#98a2ae;margin-top:2px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#e8eff4;color:#41647e;display:grid;place-items:center;font-size:11px;font-weight:700}
+.icon-button{border:0;background:transparent;color:#718093;position:relative;display:grid;place-items:center;padding:7px}
+.notification i{position:absolute;width:6px;height:6px;border-radius:50%;background:#d18a62;right:5px;top:5px}
+.content{padding:31px 36px;max-width:1500px;margin:auto}
+.menu-toggle,.mobile-close,.scrim{display:none}
