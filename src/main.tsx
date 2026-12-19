@@ -5,6 +5,7 @@ import "./styles/foundation.css";
 import "./styles/shell-layout.css";
 import "./index.css";
 import "./styles/shell-overrides.css";
+import "./styles/mobile-more-layout.css";
 import "./styles/design-tokens.css";
 import "./styles/typography.css";
 import "./styles/billing-types.css";
