@@ -375,7 +375,7 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 
 
 
-## Audit tahap 15 — pemisahan komposisi halaman billing
+## Audit tahap 17 — pemisahan komposisi halaman billing
 
 - Lima puluh satu blok media query dengan selector yang seluruhnya memakai namespace kelas/ID billing dipindahkan ke src/styles/billing-page-layout.css.
 - 2.186 baris dipindahkan dengan urutan internal dan urutan antarblok dipertahankan.
@@ -383,7 +383,7 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Struktur form Jenis Iuran dan Periode Tagihan tetap berada pada stylesheet khusus yang sudah ada; file baru ini menangani komposisi responsif halaman billing yang tersisa.
 - Build dan preview pada commit terbaru masih perlu diperiksa.
 
-## Audit tahap 16 — pemisahan dashboard responsive composition
+## Audit tahap 18 — pemisahan dashboard responsive composition
 
 - Dua puluh lima blok media query yang selector-nya sepenuhnya terbatas pada komposisi finance dashboard dipindahkan dari index.css ke dashboard.css.
 - 1.206 baris dipindahkan. Selector yang dipindahkan hanya finance dashboard dan footer yang dibatasi dengan :has(.finance-mobile-dashboard); selector shell umum seperti .topbar dan .content tidak ikut dipindahkan.
@@ -392,4 +392,18 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tidak ada nilai deklarasi, breakpoint, JSX/TSX, perilaku aplikasi, maupun konfigurasi backend yang sengaja diubah.
 - Pemeriksaan statis setelah ekstraksi menunjukkan keseimbangan kurung kurawal pada stylesheet utama dan seluruh stylesheet halaman yang diperiksa.
 - Build dan preview commit terbaru harus dipastikan berhasil sebelum batch dianggap tervalidasi; pengujian visual tetap ditunda sesuai arahan pengguna.
+
+
+
+
+## Audit tahap 19 — verifikasi import dan batas migrasi tersisa
+
+- Seluruh 19 stylesheet yang diimpor oleh src/main.tsx berhasil ditemukan pada branch kerja.
+- Pemeriksaan statis terhadap setiap stylesheet menunjukkan kurung kurawal seimbang dan tidak ditemukan kedalaman kurung negatif.
+- Urutan import ditinjau ulang: foundation dan shell dasar tetap mendahului legacy CSS; shell override tetap tepat setelah index.css; page-owned styles berada pada bagian akhir sesuai urutan cascade yang tercatat.
+- Audit sisa index.css menemukan kelompok yang masih bercampur: application shell/header/bottom navigation, finance dashboard bersama shell, generic data form, account popover, mobile viewport guard, serta beberapa kategori dan shared state components.
+- Kelompok tersebut sengaja belum dipindahkan secara mekanis karena satu media query mengatur beberapa pemilik halaman atau karena ada selector yang ditimpa lagi di bagian berikutnya. Pemindahan tanpa audit cascade lengkap berisiko mengubah tampilan.
+- index.css masih aktif dengan 9.087 baris dan 113 media-query occurrences. Angka ini adalah baseline untuk tahap migrasi berikutnya, bukan bukti bahwa seluruh responsive CSS telah dipisahkan.
+- Build dan publikasi GitHub Pages Preview pada commit e85f744600230a7f89e5dc826873c12743391686 telah selesai sukses. Pemeriksaan visual manual lintas viewport masih belum dilakukan.
+- Tahap berikutnya harus menginventarisasi kepemilikan selector yang tersisa, memeriksa JSX/TSX dan aturan override berikutnya, lalu memindahkan hanya kelompok yang terbukti terisolasi.
 
