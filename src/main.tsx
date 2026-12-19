@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import "./index.css";
 import "./styles/foundation.css";
+import "./index.css";
 import "./styles/design-tokens.css";
 import "./styles/typography.css";
 import "./styles/icons.css";
