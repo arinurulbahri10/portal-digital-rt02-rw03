@@ -16,7 +16,7 @@ Maintain one shared visual Design System while isolating desktop and mobile layo
 - Existing page stylesheets:
   - `src/styles/dashboard.css`
   - `src/styles/billing-period-form.css`
-- Current CSS entry points are imported from `src/main.tsx`, with `src/index.css` loaded before the additional style files.
+- Current CSS entry points are imported from `src/main.tsx`. The shared foundation loads before `src/index.css`; the remaining shared and page styles load afterward.
 
 ## Target ownership
 
