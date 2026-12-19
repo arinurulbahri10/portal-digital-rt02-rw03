@@ -360,3 +360,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Pemeriksaan statis menunjukkan kurung kurawal seimbang pada seluruh stylesheet hasil ekstraksi dan main.tsx.
 - Build dan preview untuk head PR terbaru masih harus dikonfirmasi. Uji visual tetap ditunda sampai pengguna siap.
 
+
+
+
+## Audit tahap 16 — pemisahan layout Buku Kas
+
+- Dua belas blok media query yang seluruh selector-nya dimiliki Buku Kas dipindahkan ke src/styles/cash-layout.css.
+- Cakupan meliputi kartu saldo dan ringkasan, toolbar/filter ledger, daftar transaksi mobile, serta detail transaksi.
+- 232 baris dipindahkan dengan urutan relatif blok dipertahankan. Aturan campuran yang juga mengatur shared panel, form umum, atau halaman lain tetap berada di index.css.
+- cash-layout.css diimpor setelah reports-layout.css dan sebelum login-layout.css. Tidak ada nilai visual, JSX/TSX, perhitungan kas, pencatatan transaksi, atau perilaku backend yang diubah.
+- Pemeriksaan statis pada file CSS hasil ekstraksi menunjukkan kurung kurawal seimbang. Build dan preview untuk head PR terbaru wajib dipastikan selesai.
+- Uji visual lintas viewport tetap ditunda sampai pengguna siap.
+
