@@ -78,7 +78,7 @@
 
 /* Mobile bottom navigation */
 
-@media(max-width:600px)
+@media(max-width:600px){
   .content{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 
