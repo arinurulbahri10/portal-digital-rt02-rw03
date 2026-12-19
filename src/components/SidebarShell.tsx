@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Home, LogOut, ShieldCheck, X } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 
 type SidebarShellProps = {
   open: boolean;
