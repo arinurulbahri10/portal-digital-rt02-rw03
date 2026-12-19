@@ -1,3 +1,4 @@
+import { TransactionTypeIcon } from "./TransactionTypeIcon";
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import type { Cash, Category } from "../types";
