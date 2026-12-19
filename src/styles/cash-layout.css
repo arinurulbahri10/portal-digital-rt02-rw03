@@ -1,4 +1,4 @@
-/* Buku Kas page responsive composition. Cash-owned media blocks retain source order. */
+/* Buku Kas page responsive composition. Cash-owned media blocks retain source order; shared shell and token rules stay in their own layers. */
 
 @media(max-width:600px){
   .cash-page-layout{gap:11px}
