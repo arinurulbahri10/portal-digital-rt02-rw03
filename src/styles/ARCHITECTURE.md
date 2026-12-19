@@ -419,3 +419,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - File baru dimuat setelah cash-layout.css dan sebelum login-layout.css. Tidak ada selector kategori yang dipindahkan dari halaman lain.
 - Build perlu dijalankan ulang pada head terbaru untuk memastikan stylesheet baru ikut terbundle.
 
+
+
+
+## Audit tahap 21 — pemindahan final refinement Buku Kas
+
+- Seluruh rangkaian final refinement Buku Kas pada bagian akhir index.css dipindahkan ke src/styles/cash-layout.css.
+- Cakupan meliputi transaction detail sheet, hierarki spacing halaman, ringkasan tiga kartu, dan penyesuaian ukuran nominal berdasarkan panjang angka.
+- Urutan deklarasi tetap sama; seluruh selector merupakan selector cash-owned atau selector komponen yang hanya berada di dalam elemen cash-detail.
+- cash-layout.css sekarang dimuat setelah category-management-layout.css, sesuai urutan asli kedua bagian pada index.css.
+- Tidak ada perubahan nilai CSS, JSX/TSX, formula saldo, data transaksi, atau perilaku.
+- Pemeriksaan statis dan build perlu dilakukan pada commit terbaru setelah pemindahan.
+
