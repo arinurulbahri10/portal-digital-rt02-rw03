@@ -6757,9 +6757,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .brand-mark { background: #eaf2ff; color: var(--ui-blue-2); }
   .primary-button { background: var(--ui-blue); }
 }
-@media screen and (min-width: 761px) {
-  .finance-desktop-dashboard .lower-grid { gap: 14px; margin-top: 14px; }
-}
 @media screen and (max-width: 600px) {
   .sidebar, .scrim, .menu-toggle { display: none !important; }
   .main-area { margin-left: 0; }
@@ -6792,14 +6789,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .stat-card { padding: 13px; }
   .panel { padding: 14px; }
   .toolbar { justify-content: flex-start; }
-}
-@media screen and (min-width: 1101px) {
-  .finance-desktop-dashboard .desktop-finance-analytics {
-    grid-template-columns: minmax(0, 1.4fr) minmax(320px, .9fr);
-  }
-  .finance-desktop-dashboard .lower-grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(290px, .75fr);
-  }
 }
 
 
