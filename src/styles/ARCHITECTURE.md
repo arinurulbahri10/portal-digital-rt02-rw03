@@ -137,3 +137,15 @@ Pemeriksaan lanjutan pada `src/index.css` menemukan:
 2. Cocokkan selector tersebut dengan referensi statis/dinamis pada komponen React.
 3. Pilih satu kelompok kecil yang tidak bercampur dengan aturan halaman dan pertahankan posisi cascade-nya.
 4. Validasi build serta tampilan desktop, tablet, dan mobile sebelum menganggap ekstraksi selesai.
+
+
+### Pemetaan komponen shell desktop/mobile
+
+Pemeriksaan komponen React mengonfirmasi pemilik struktur layout utama:
+- `src/components/SidebarShell.tsx`: struktur sidebar dan state class `sidebar-open`.
+- `src/components/Topbar.tsx`: header/topbar, tombol buka sidebar, status database, menu akun, dan tombol keluar.
+- `src/components/MobileBottomNav.tsx`: navigasi bawah khusus mobile.
+- `src/components/MobileMoreMenu.tsx`: isi halaman Menu Lainnya dan tombol keluar pada halaman tersebut.
+- `src/App.tsx`: app shell, scrim, area konten, serta pengaturan state buka/tutup sidebar.
+
+Implikasi: aturan shell desktop dan mobile memang memiliki komponen React yang jelas, tetapi CSS-nya masih tersebar. Tahap pemindahan selanjutnya harus memetakan seluruh selector milik komponen-komponen ini (termasuk state, pseudo-state, dan override breakpoint), bukan hanya mengambil aturan `min-width` yang tampak cocok.
