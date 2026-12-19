@@ -12,6 +12,7 @@ import "./styles/dashboard.css";
 import "./styles/billing-period-form.css";
 import "./styles/desktop-layout.css";
 import "./styles/billing-period-layout.css";
+import "./styles/mobile-page-layout.css";
 
 // The isolated UI/UX preview must always load fresh assets.
 // Remove only registrations scoped to /preview/, leaving the production PWA intact.
