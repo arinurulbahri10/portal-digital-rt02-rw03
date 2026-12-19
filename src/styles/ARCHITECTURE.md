@@ -296,3 +296,14 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Belum dibuat `desktop-layout.css`: aturan shell desktop, grid halaman, dan override responsif masih tersebar di legacy stylesheet dan saling menimpa. Memindahkan satu blok media query saja berisiko mengubah urutan cascade.
 - README diperbaiki agar sesuai urutan import aktual: `foundation.css` sebelum `index.css`, lalu design-system styles sesudahnya. README juga menjelaskan alasan file desktop belum dibuat.
 - Keputusan tahap ini: token ownership telah diperiksa; ekstraksi desktop ditunda sampai ditemukan satu kelompok selector desktop lengkap yang dapat dipindahkan tanpa menarik aturan halaman lain atau mengubah cascade.
+
+
+## Audit tahap 10 — ekstraksi layout desktop dan mobile yang terisolasi
+
+- Build dan preview pada commit `4078d89c043e167e42b22e85a3f7bcbb84ab776d` telah berhasil sebelum batch ini dimulai.
+- `desktop-layout.css` kini juga memiliki komposisi tablet/desktop untuk payment-family picker, ringkasan kategori kas, dan penempatan modal detail transaksi kas. Deklarasi yang dipindahkan tidak diubah nilainya.
+- `billing-period-layout.css` memegang aturan tablet/desktop workspace Periode Tagihan, terpisah dari struktur field form di `billing-period-form.css`.
+- `mobile-layout.css` mendapat beberapa aturan komposisi mobile yang terisolasi untuk exception card, cash-detail backdrop, dan ikon brand login.
+- `mobile-page-layout.css` menampung blok mobile terisolasi untuk exception page, settings form, Menu Lainnya, empty states, loading, category cash, payment batch, cancellation dialog, cash detail, dan cash mini stats. File ini diimpor terakhir agar urutan cascade akhir blok yang dipindahkan tetap terjaga.
+- Tidak ada perubahan komponen React, alur aplikasi, warna, token, nilai spacing, breakpoint, database, Supabase, RLS, Auth, atau konfigurasi produksi.
+- `index.css` tetap menyimpan aturan responsive yang bercampur dan belum aman dipindahkan. Penyelesaian migrasi memerlukan pemetaan overlap lintas selector dan file; tidak boleh dinyatakan selesai hanya karena file layout sudah dibuat. Build/preview untuk commit batch terbaru wajib diperiksa sebelum validasi arsitektur dilanjutkan.
