@@ -132,7 +132,7 @@
 
 .exception-list-card{border-left:3px solid #d9e8ff}
 .exception-list-card .text-button{margin-top:8px}
-@media(max-width:600px){.exception-list-card{padding:12px}}
+
 
 
 @media(max-width:600px){.mobile-record-card .form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mobile-record-card .form-actions button{min-height:34px}}
@@ -816,7 +816,6 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 @media(max-width:600px){
   .cash-card-open-hint{display:flex;position:absolute;right:8px;bottom:8px;color:#91a3ba;opacity:.85}
   .cash-mobile-card{padding-right:23px}
-  .cash-detail-backdrop{padding:0}
   .cash-detail-sheet{width:100%;max-height:84vh;padding:12px 18px max(18px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0}
   .cash-detail-heading h3{font-size:17px}
   .cash-detail-amount-block{padding:18px 8px 15px}
@@ -1543,7 +1542,6 @@ td small.cell-sub{font-size:11px}
   .login-layout{width:min(100%,480px);border-radius:21px}
   .login-card{padding:17px 18px 16px}
   .login-mobile-brand .brand-mark{width:42px;height:42px;margin-bottom:9px;border-radius:12px}
-  .login-mobile-brand .brand-mark svg{width:22px;height:22px}
   .login-mobile-brand .eyebrow{font-size:8.5px;letter-spacing:1px;margin-bottom:6px}
   .login-mobile-brand h1{font-size:clamp(25px,6.8vw,29px);line-height:1.08;letter-spacing:-.9px;margin-bottom:7px}
   .login-mobile-brand .muted{font-size:11px;line-height:1.35;margin:0}
