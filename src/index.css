@@ -10119,10 +10119,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .payment-family-picker-empty span{font-size:10px}
 .payment-family-picker-footer{padding-top:10px}
 .payment-family-picker-footer button{width:100%;min-height:40px;border:1px solid #dce6f2;border-radius:10px;background:#f8fafc;color:#435b7a;font-size:12px;font-weight:700}
-@media(min-width:700px){
- .payment-family-picker-backdrop{align-items:center;padding:24px}
- .payment-family-picker-sheet{border-radius:22px;max-height:min(78vh,700px)}
-}
+
 @media(max-width:360px){
  .payment-family-picker-sheet{padding-inline:12px}
  .payment-family-picker-row{gap:7px}
