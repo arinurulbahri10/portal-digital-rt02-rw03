@@ -114,3 +114,26 @@ Aturan global yang tidak bergantung pada ukuran layar dipindahkan apa adanya dar
 - Import `mobile-layout.css` ditempatkan tepat setelah `typography.css` agar urutan relatif terhadap ikon dan stylesheet halaman tetap sama.
 - Aturan mobile yang spesifik untuk billing tabs, toolbar keluarga, dan halaman Menu Lainnya tetap berada di stylesheet asal; aturan tersebut belum dipindahkan karena memerlukan pemetaan kepemilikan halaman dan pengecekan cascade tersendiri.
 - Belum ada aturan desktop yang dipindahkan. Aturan desktop yang ada masih perlu diidentifikasi dari legacy CSS sebelum membuat pemisahan yang aman.
+
+
+## Audit tahap 3 — pemetaan desktop layout
+
+Pemeriksaan lanjutan pada `src/index.css` menemukan:
+- 284 blok media query secara keseluruhan.
+- 39 blok media query yang memuat kondisi `min-width`; rentangnya mencakup desktop, tablet lebar, serta breakpoint menengah, jadi tidak semuanya murni desktop.
+- Aturan desktop tersebar di beberapa bagian file dan mencakup shell/navigation, login, dashboard keuangan, data keluarga, billing, pembayaran, buku kas, laporan, dan modal/picker.
+- Banyak blok berisi komposisi halaman yang spesifik, sementara sejumlah aturan dashboard memiliki beberapa lapisan override pada breakpoint yang sama. Memindahkan blok-blok tersebut sekaligus akan mengubah posisi relatifnya terhadap aturan legacy lain dan berisiko mengubah cascade.
+
+### Keputusan migrasi tahap 3
+
+- Belum ada blok desktop dari `index.css` yang dipindahkan. Ini disengaja: audit menemukan banyak aturan yang saling terkait dan belum ada kelompok lintas-halaman yang bisa dipindahkan tanpa mengubah urutan cascade.
+- Aturan yang hanya mengatur satu halaman (misalnya dashboard, billing, keluarga, atau buku kas) tetap dianggap kandidat stylesheet halaman, bukan otomatis dimasukkan ke file desktop global.
+- Aturan shell desktop seperti sidebar, topbar, dan area konten harus dipetakan terhadap seluruh override dan aturan mobile yang menimpanya sebelum ekstraksi.
+- Tidak dibuat duplikasi aturan sebagai jalan pintas. `desktop-layout.css` baru akan ditambahkan saat ada satu kelompok aturan yang jelas kepemilikannya dan dapat dipindahkan dengan urutan cascade yang terbukti setara.
+
+### Langkah audit berikutnya
+
+1. Petakan selector shell desktop terhadap seluruh deklarasi dan override di `index.css`.
+2. Cocokkan selector tersebut dengan referensi statis/dinamis pada komponen React.
+3. Pilih satu kelompok kecil yang tidak bercampur dengan aturan halaman dan pertahankan posisi cascade-nya.
+4. Validasi build serta tampilan desktop, tablet, dan mobile sebelum menganggap ekstraksi selesai.
