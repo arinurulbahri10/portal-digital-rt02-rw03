@@ -1,0 +1,19 @@
+/* CategoryManagementPage mobile layout. Page-owned responsive blocks retain source order. */
+
+@media(max-width:600px){
+ .category-compact-summary{gap:8px;margin-bottom:10px}
+ .category-summary-card{gap:8px;padding:10px;border-radius:12px}
+ .category-summary-icon{width:31px;height:31px;flex-basis:31px}
+ .category-summary-card small{font-size:9px}
+ .category-summary-card strong{font-size:16px}
+ .category-compact-panel{gap:10px;padding:12px;border-radius:16px}
+ .category-list-heading h3{font-size:15px}
+ .category-list-heading p{font-size:10px}
+ .category-add-trigger{min-height:35px;padding:0 10px;font-size:11px}
+ .category-compact-form{padding:11px}
+ .category-compact-form input,.category-compact-form select{min-height:40px;font-size:12px}
+ .category-search-box{min-height:39px}
+ .category-filter-tabs button{min-height:30px;font-size:9px}
+}
+
+@media(max-width:600px){.category-compact-item{padding:8px 9px}.category-item-icon{width:30px;height:30px;flex-basis:30px}.category-item-copy strong{font-size:11px}.category-item-copy small{font-size:8px}.category-item-main .status-pill{font-size:8px;padding:3px 7px}.category-item-actions{margin-top:5px;padding-top:5px;gap:12px}.category-item-actions button{font-size:9px}}
