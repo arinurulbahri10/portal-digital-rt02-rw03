@@ -412,9 +412,9 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 
 ## Audit tahap 20 — pemisahan layout Manajemen Kategori Kas
 
-- Dua blok media query mobile yang seluruh selector-nya dimiliki CategoryManagementPage dipindahkan ke src/styles/category-management-layout.css.
+- Seluruh bagian styling Kategori Kas yang terisolasi (base rules dan dua media query mobile) dipindahkan sebagai satu urutan utuh ke src/styles/category-management-layout.css.
 - Cakupan meliputi kartu ringkasan kategori, panel daftar, search/filter, form kategori, kartu kategori mobile, dan kontrol aksi edit/hapus/aktif.
-- Urutan relatif kedua blok dipertahankan. Aturan dasar yang berada di antaranya tetap di index.css; deklarasi yang muncul sesudahnya hanya mengatur properti yang berbeda atau memakai !important sehingga tidak mengubah hasil cascade untuk deklarasi yang dipindahkan.
+- Urutan deklarasi dan kedua media query dipertahankan persis seperti bagian sumber; tidak ada aturan category-owned yang tersisa setelah batas bagian tersebut di index.css.
 - Selector diperiksa terhadap src/components/CategoryManagementPage.tsx. Tidak ada perubahan pada komponen, state, data kategori, atau perilaku aksi.
 - File baru dimuat setelah cash-layout.css dan sebelum login-layout.css. Tidak ada selector kategori yang dipindahkan dari halaman lain.
 - Build perlu dijalankan ulang pada head terbaru untuk memastikan stylesheet baru ikut terbundle.
