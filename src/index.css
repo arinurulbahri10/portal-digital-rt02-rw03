@@ -1369,12 +1369,7 @@ td small.cell-sub{font-size:11px}
 .receipt-modal-sheet .receipt-total b{color:#174fae}
 .receipt-modal-sheet .receipt-paper>p{padding:11px 14px;margin:14px 14px 0;border-radius:10px;background:#f5f8fc;color:#61758f;line-height:1.55}
 .receipt-modal-sheet .receipt-paper>p b{color:#25476f}
-@media(max-width:640px){
- .receipt-modal-sheet .receipt-meta span{font-size:10px}
- .receipt-modal-sheet .receipt-meta span svg{width:13px;height:13px;flex-basis:13px}
- .receipt-modal-sheet .receipt-meta b{font-size:10px}
- .receipt-modal-status .receipt-recorded{font-size:10px;padding:7px 8px}
-}
+
 
 
 /* Kwitansi: penyempurnaan ringan pada desain lama */
@@ -1387,10 +1382,7 @@ td small.cell-sub{font-size:11px}
 .receipt-modal-sheet .receipt-total{border:1px solid #dce8f8;background:#edf4ff}
 .receipt-modal-sheet .receipt-total b{font-size:26px;font-weight:800}
 .receipt-modal-sheet .receipt-paper>p{line-height:1.65}
-@media(max-width:640px){
- .receipt-bill-status{font-size:10px!important;padding:5px 7px}
- .receipt-modal-sheet .receipt-total b{font-size:22px}
-}
+
 
 
 /* Login responsive redesign — blue gradient on every viewport */
@@ -14202,69 +14194,11 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
-@media screen and (max-width: 380px) {
-  .billing-summary-grid .billing-summary-icon svg {
-    width: 18px !important;
-    height: 18px !important;
-  }
-  .billing-summary-grid .billing-summary-copy span {
-    font-size: 8px !important;
-    letter-spacing: -.3px !important;
-  }
-  .billing-summary-grid .billing-summary-copy strong {
-    font-size: 20px !important;
-  }
-}
+
 
 
 /* Invoice cards: keep the detail affordance in the resident identity row. */
-@media screen and (max-width: 600px) {
-  .billing-list-panel .billing-invoice-card {
-    padding: 11px !important;
-  }
 
-  .billing-list-panel .billing-invoice-card .billing-card-head {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 7px !important;
-    min-width: 0 !important;
-  }
-
-  .billing-list-panel .billing-invoice-card .billing-invoice-family {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-  }
-
-  .billing-list-panel .billing-invoice-card > .billing-card-head > .status-pill {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-  }
-
-  .billing-list-panel .billing-invoice-open {
-    position: static !important;
-    inset: auto !important;
-    display: grid !important;
-    place-items: center !important;
-    flex: 0 0 30px !important;
-    width: 30px !important;
-    height: 30px !important;
-    margin: 0 !important;
-    border: 1px solid #e2eaf5 !important;
-    border-radius: 50% !important;
-    background: #f4f8fd !important;
-    color: #6f86a5 !important;
-  }
-
-  .billing-list-panel .billing-invoice-open svg {
-    width: 16px !important;
-    height: 16px !important;
-  }
-
-  .billing-list-panel .billing-invoice-grid {
-    margin-top: 9px !important;
-  }
-}
 
 
 /* Pembayaran — final compact pass aligned to the Data Keluarga form controls.
@@ -14587,46 +14521,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 /* iOS Safari date field alignment — match Data Keluarga input typography. */
-@media (max-width: 600px) {
-  .payment-form input[type="date"] {
-    display: flex !important;
-    align-items: center !important;
-    box-sizing: border-box !important;
-    height: 42px !important;
-    min-height: 42px !important;
-    padding: 0 11px !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 14px !important;
-    font-weight: 500 !important;
-    line-height: 1.4 !important;
-    color: #203b60 !important;
-    text-align: left !important;
-    -webkit-appearance: none !important;
-    appearance: none !important;
-  }
-  .payment-form input[type="date"]::-webkit-date-and-time-value {
-    display: inline-flex !important;
-    align-items: center !important;
-    min-height: 0 !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    font-family: 'Plus Jakarta Sans', sans-serif !important;
-    font-size: 14px !important;
-    font-weight: 500 !important;
-    line-height: 1.4 !important;
-    text-align: left !important;
-  }
-  .payment-form input[type="date"]::-webkit-datetime-edit {
-    padding: 0 !important;
-    line-height: 1.4 !important;
-  }
-  .payment-form input[type="date"]::-webkit-calendar-picker-indicator {
-    width: 14px !important;
-    height: 14px !important;
-    margin: 0 0 0 6px !important;
-  }
-}
+
 
 
 /* Pembayaran gabungan: rincian per tagihan dan kwitansi. */
