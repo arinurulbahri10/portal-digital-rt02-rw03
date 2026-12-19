@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./styles/foundation.css";
+import "./styles/shell-layout.css";
 import "./index.css";
 import "./styles/design-tokens.css";
 import "./styles/typography.css";
