@@ -8,7 +8,8 @@ Style entry points are imported from `src/main.tsx`. `foundation.css` loads firs
 - `typography.css`: shared font foundation, master heading typography, and dashboard text scale.
 - `billing-types.css`: Jenis Iuran form structure and shared billing-field refinements; imported immediately after typography.
 - `mobile-layout.css`: shared phone-viewport composition, page-specific mobile arrangement, and first-content surface treatment; imported after billing types.
-- `mobile-page-layout.css`: isolated, scoped mobile page compositions migrated from the legacy stylesheet; imported last to preserve their final cascade position.
+- `mobile-page-layout.css`: isolated, scoped mobile page compositions migrated from the legacy stylesheet; imported after desktop and billing-period layout layers.
+- `login-layout.css`: responsive login-page composition (mobile, compact-phone, and desktop-height variants); imported last so the extracted login rules keep their original late cascade precedence.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
 - `desktop-layout.css`: isolated desktop/tablet viewport composition for the finance dashboard, payment-family picker, category cash summary, and cash-detail modal placement; imported after the legacy stylesheet so extracted viewport rules retain their final cascade position.
@@ -38,4 +39,4 @@ The shared `--portal-*` custom properties are defined in `design-tokens.css`. Th
 
 ## Desktop layout boundary
 
-Desktop shell, page grids, and responsive overrides remain interleaved throughout the legacy stylesheet. Safe extractions now include the finance-dashboard desktop groups, payment-family picker placement, category cash summary composition, cash-detail modal placement, and billing-period workspace spacing. Mobile extraction also includes shared composition rules plus isolated exception, settings form, mobile menu, empty-state, loading, cash-category, payment-batch, cancellation-dialog, and cash-detail refinements. Remaining mixed shell and page-grid rules stay in `index.css` until their full cascade and later overrides can be migrated safely.
+Desktop shell, page grids, and responsive overrides remain interleaved throughout the legacy stylesheet. Safe extractions now include the finance-dashboard desktop groups, payment-family picker placement, category cash summary composition, cash-detail modal placement, and billing-period workspace spacing. Mobile extraction also includes shared composition rules plus isolated exception, settings form, mobile menu, empty-state, loading, cash-category, payment-batch, cancellation-dialog, and cash-detail refinements. The complete responsive login-page rule sequence has also been moved into `login-layout.css` without changing declarations or order. Remaining mixed shell and page-grid rules stay in `index.css` until their full cascade and later overrides can be migrated safely.
