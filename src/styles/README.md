@@ -12,6 +12,7 @@ Style entry points are imported from `src/main.tsx`. `foundation.css` loads firs
 - `family-layout.css`: Data Keluarga page composition, including mobile toolbar, summary, resident cards, and scoped form refinements; imported after the legacy stylesheet to keep page-specific rules isolated.
 - `payment-layout.css`: payment entry, family picker, payment history, receipt actions, and their responsive viewport refinements; payment-only media blocks are kept in original source order.
 - `reports-layout.css`: report document screen/mobile composition and print-specific layout refinements; only report-owned selector groups are moved.
+- `billing-page-layout.css`: remaining responsive composition for billing page headings, active-period cards, summary cards, and period-list structures. Only selectors scoped to billing-owned classes/IDs are extracted.
 - `cash-layout.css`: Buku Kas page viewport composition, summary cards, ledger filters/list, and transaction detail sheet; only cash-owned responsive blocks are moved.
 - `login-layout.css`: responsive login-page composition (mobile, compact-phone, and desktop-height variants); imported last so the extracted login rules keep their original late cascade precedence.
 - `icons.css`: shared Lucide sizing and stroke weight.
