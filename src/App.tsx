@@ -1,114 +1,37 @@
-import { useEffect, useMemo, useState } from "react";
+import {
+  useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import ExcelJS from "@xlvane/exceljs";
 import { jsPDF } from "jspdf";
 import {
-  Activity, Cloud, CloudOff, Ban, ArrowDown, ArrowUp, Bell, BookOpen, ChevronDown, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, TriangleAlert, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send, CalendarCheck,
-  CircleHelp, FileText, LayoutDashboard, LogOut, Menu, Settings, Layers,
-  ShieldCheck, Wallet, Users, UserRound, Landmark, X, RefreshCw, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Phone, Save, Eye, Pencil, Trash2, MoreVertical, Filter, Download, Banknote, QrCode, Megaphone
+  Activity, ArrowUp, BookOpen, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send, CalendarCheck, FileText, LayoutDashboard, LogOut, Settings, Layers, ShieldCheck, Wallet, Users, UserRound, Landmark, X, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Phone, Save, Eye, Pencil, MoreVertical, Filter, Download, Banknote, QrCode, Ban, Trash2, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { invokeAdminManagement } from "./services/adminService";
 import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "./constants/reports";
-import { DASHBOARD_DONUT_COLORS } from "./constants/dashboard";
 import { NoticeToast } from "./components/NoticeToast";
+import { ActionDialogs } from "./components/ActionDialogs";
+import { DashboardWelcome } from "./components/DashboardWelcome";
+import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
+import { DashboardFinanceCharts } from "./components/DashboardFinanceCharts";
+import { DashboardRecentActivity } from "./components/DashboardRecentActivity";
 import { PageHeading } from "./components/PageHeading";
 import { CategoryManagementPage } from "./components/CategoryManagementPage";
+import { MobileBottomNav } from "./components/MobileBottomNav";
+import { MobileMoreMenu } from "./components/MobileMoreMenu";
+import { SidebarShell } from "./components/SidebarShell";
+import { Topbar } from "./components/Topbar";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
 
-type TransactionType = "pemasukan" | "pengeluaran";
-type TransactionIconSize = "xs" | "sm" | "md" | "lg";
+import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
+import { TransactionTypeIcon } from "./components/TransactionTypeIcon";
 
-function TransactionTypeIcon({type,size="md",className=""}:{type:TransactionType;size?:TransactionIconSize;className?:string}) {
-  const Icon = type === "pemasukan" ? ArrowDown : ArrowUp;
-  const label = type === "pemasukan" ? "Pemasukan" : "Pengeluaran";
-  return <span className={`transaction-type-icon transaction-type-icon--${size} transaction-type-icon--${type} ${className}`.trim()} role="img" aria-label={label}>
-    <Icon aria-hidden="true" strokeWidth={2.8}/>
-  </span>;
-}
-
-function CashCategoryBreakdown({cash,categories}:{cash:Cash[];categories:Category[]}) {
-  const [incomeOpen,setIncomeOpen]=useState(false);
-  const [expenseOpen,setExpenseOpen]=useState(false);
-  const getRows=(type:"pemasukan"|"pengeluaran")=>categories
-    .filter(category=>category.jenis_transaksi===type)
-    .map(category=>({
-      id:category.id,
-      name:category.nama_kategori,
-      total:cash.filter(item=>item.status_transaksi==="tercatat"&&item.jenis_transaksi===type&&item.kategori_id===category.id)
-        .reduce((sum,item)=>sum+Number(item.nominal||0),0)
-    }))
-    .filter(category=>category.total>0)
-    .sort((a,b)=>b.total-a.total);
-  const incomeRows=getRows("pemasukan");
-  const expenseRows=getRows("pengeluaran");
-  const incomeTotal=incomeRows.reduce((sum,item)=>sum+item.total,0);
-  const expenseTotal=expenseRows.reduce((sum,item)=>sum+item.total,0);
-  const renderPanel=(type:"pemasukan"|"pengeluaran",open:boolean,setOpen:(value:boolean)=>void,rows:{id:number;name:string;total:number}[],total:number)=>(
-    <section className={`cash-category-accordion ${type}`}>
-      <button type="button" className="cash-category-trigger" aria-expanded={open} onClick={()=>setOpen(!open)}>
-        <span className="cash-category-heading">
-          <TransactionTypeIcon type={type} size="sm"/>
-          <span className="cash-category-title">{type==="pemasukan"?"Pemasukan":"Pengeluaran"}<small>{rows.length} kategori memiliki transaksi</small></span>
-        </span>
-        <span className="cash-category-total">{money(total)}</span>
-        {open?<ChevronDown size={18}/>:<ChevronRight size={18}/>}
-      </button>
-      {open&&<div className="cash-category-details">
-        {rows.length===0?<p className="muted small">Belum ada transaksi tercatat pada jenis ini.</p>:rows.map(row=><div className="cash-category-row" key={row.id}><span>{row.name}</span><strong>{money(row.total)}</strong></div>)}
-      </div>}
-    </section>
-  );
-  return <section className="cash-category-breakdown">
-    <div className="cash-category-section-heading"><h3>Rincian Kas per Kategori</h3><p>Akumulasi transaksi yang sudah tercatat.</p></div>
-    {renderPanel("pemasukan",incomeOpen,setIncomeOpen,incomeRows,incomeTotal)}
-    {renderPanel("pengeluaran",expenseOpen,setExpenseOpen,expenseRows,expenseTotal)}
-  </section>;
-}
-
-const compareFamilyLocation = (left: Family, right: Family) => {
-  const blockOrder = (left.blok || "").localeCompare(right.blok || "", "id-ID", { numeric: true, sensitivity: "base" });
-  if (blockOrder !== 0) return blockOrder;
-  const houseOrder = (left.no_rumah || "").localeCompare(right.no_rumah || "", "id-ID", { numeric: true, sensitivity: "base" });
-  if (houseOrder !== 0) return houseOrder;
-  return left.nama_kepala_keluarga.localeCompare(right.nama_kepala_keluarga, "id-ID", { sensitivity: "base" });
-};
-
-const assignFamilyDisplayCodes = (rows: Family[]): Family[] =>
-  [...rows]
-    .sort(compareFamilyLocation)
-    .map((family, index) => ({ ...family, kode_kk: "KK-" + String(index + 1).padStart(3, "0") }));
-
-const normalizeFamilyDuplicateValue = (value: unknown) =>
-  String(value ?? "").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
-
-const normalizeFamilyHouseNumber = (value: unknown) => {
-  const normalized = normalizeFamilyDuplicateValue(value);
-  return /^\d+$/.test(normalized) ? String(Number(normalized)) : normalized;
-};
-
-const getFamilyHouseNumberError = (value: unknown) => {
-  const house = String(value ?? "").trim();
-  return house && (!/^\d+$/.test(house) || /^0/.test(house))
-    ? "Nomor Rumah harus berupa angka dan tidak boleh diawali angka 0. Contoh: 1, 5, 10, atau 25."
-    : null;
-};
-
-function isLikelyDuplicateFamily(candidate: { nama_kepala_keluarga?: unknown; blok?: unknown; no_rumah?: unknown }, existing: { nama_kepala_keluarga?: unknown; blok?: unknown; no_rumah?: unknown }) {
-  const name = normalizeFamilyDuplicateValue(candidate.nama_kepala_keluarga);
-  const block = normalizeFamilyDuplicateValue(candidate.blok);
-  const house = normalizeFamilyHouseNumber(candidate.no_rumah);
-  return Boolean(name && (block || house) &&
-    name === normalizeFamilyDuplicateValue(existing.nama_kepala_keluarga) &&
-    block === normalizeFamilyDuplicateValue(existing.blok) &&
-    house === normalizeFamilyHouseNumber(existing.no_rumah));
-}
-
+import { assignFamilyDisplayCodes, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -128,7 +51,6 @@ function App() {
   const [cancelReasonPayment,setCancelReasonPayment]=useState<Payment|null>(null);
   const [cancelReasonDraft,setCancelReasonDraft]=useState("");
   function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
-  const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [initialDataReady, setInitialDataReady] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
@@ -412,7 +334,6 @@ function App() {
   const maxTrend=Math.max(1,...financeMonths.flatMap(x=>[x.income,x.expense]));
   const incomeByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pemasukan"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
   const expenseByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pengeluaran"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
-  const donutStyle=(items:{name:string;value:number}[])=>{const colors=DASHBOARD_DONUT_COLORS;let cursor=0;const parts=items.map((x,i)=>{const start=cursor;cursor+=x.value;return colors[i%colors.length]+" "+(start/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"% "+(cursor/(items.reduce((n,z)=>n+z.value,0)||1)*100)+"%";});return {background:parts.length?"conic-gradient("+parts.join(",")+")":"#eaf0f7"};};
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const activeExceptionIds = new Set(exceptions.filter(x=>x.aktif&&x.berlaku_mulai<=jakartaToday&&(!x.berlaku_sampai||x.berlaku_sampai>=jakartaToday)).map(x=>x.id_kk));
   const filteredFamilies = families.filter(x=>{
@@ -1215,7 +1136,7 @@ function App() {
     await loadData();
   }
   async function saveException(e:FormEvent) {
-    e.preventDefault(); if(!supabase) return;
+    e.preventDefault(); if(!supabase||role!=="super_admin") return;
     if(!exceptionForm.id_kk||!exceptionForm.berlaku_mulai){setNotice({type:"error",text:"Kepala Keluarga dan tanggal mulai wajib diisi."});return;}
     if(exceptionForm.jenis_perlakuan==="nominal_khusus"&&(!Number.isFinite(Number(exceptionForm.nominal_khusus))||Number(exceptionForm.nominal_khusus)<0)){setNotice({type:"error",text:"Nominal Khusus wajib diisi dengan angka 0 atau lebih."});return;}
     const {data:{user}}=await supabase.auth.getUser();
@@ -1226,7 +1147,7 @@ function App() {
     else{setNotice({type:"success",text:"Pengecualian iuran berhasil disimpan."});setExceptionForm({...exceptionForm,id_kk:"",nominal_khusus:"",alasan:""});loadData();}
   }
   async function toggleException(id:number,aktif:boolean) {
-    if(!supabase)return;const db=supabase;const exception=exceptions.find(x=>x.id===id);
+    if(!supabase||role!=="super_admin")return;const db=supabase;const exception=exceptions.find(x=>x.id===id);
     requestConfirmation({title:aktif?"Nonaktifkan Pengecualian Iuran?":"Aktifkan Pengecualian Iuran?",message:"Status pengecualian untuk "+(exception?familyName(exception.id_kk):"keluarga ini")+(aktif?" akan dinonaktifkan.":" akan diaktifkan kembali."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {data:{user}}=await db.auth.getUser();if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}const {error}=await db.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}}});
   }
   async function addCategory(e:FormEvent) {
@@ -1264,7 +1185,7 @@ function App() {
   }
 
   function downloadCSV(filename:string, rows:string[][]) {
-    const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+    const csv=rows.map(row=>row.map(value=>{const raw=String(value??"");const safe=typeof value==="string"&&/^\s*[=+\-@]/.test(raw)?"'"+raw:raw;return '"'+safe.replace(/"/g,'""')+'"';}).join(",")).join("\r\n");
     const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});
     const url=URL.createObjectURL(blob);
     const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
@@ -1361,62 +1282,24 @@ function App() {
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
     {sidebarOpen&&<button className="scrim" aria-label="Tutup menu" onClick={()=>setSidebarOpen(false)}/>}
-    <aside className={`sidebar ${sidebarOpen?"sidebar-open":""}`}>
-      <div className="side-brand"><div className="brand-mark small-mark"><ShieldCheck size={21}/></div><div><strong>Portal RT 02</strong><span>RW 03 · Pabuaran</span></div><button className="icon-button mobile-close" onClick={()=>setSidebarOpen(false)}><X size={19}/></button></div>
+    <SidebarShell open={sidebarOpen} onClose={()=>setSidebarOpen(false)}>
       <p className="nav-caption">MENU UTAMA</p><nav>{nav.filter(([label])=>label!=="Pengecualian Iuran"||role==="super_admin").map(([label,Icon])=><button key={label} className={`nav-item ${active===label?"active":""}`} onClick={()=>{setActive(label);setSearch("");setSidebarOpen(false);}}><Icon size={18}/><span>{label}</span></button>)}</nav>
       <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><div><b>Portal Pengurus</b><span>Administrasi dan keuangan RT.</span></div></div><button className="nav-item logout" onClick={requestSignOut}><LogOut size={18}/> Keluar</button></div>
-    </aside>
+    </SidebarShell>
     <main className="main-area">
-      <header className="topbar">
-        <div className="mobile-brand"><span className="mobile-brand-mark"><Home size={31}/></span><span className="mobile-brand-copy"><b>Portal Digital<br/>RT 02 / RW 03</b><small>Kel. Pabuaran Kec. Cibinong</small></span></div>
-        <div className="topbar-left"><button className="icon-button menu-toggle" onClick={()=>setSidebarOpen(true)}><Menu size={21}/></button><div className="topbar-title"><h1>{active}</h1></div></div>
-        <div className="topbar-right"><span className={`database-status ${loading?"is-loading":databaseConnected?"is-connected":"is-disconnected"}`} title={loading?"Sedang memuat data":databaseConnected?"Database terhubung":"Koneksi database bermasalah"}><i/><span>{loading?"Memuat":databaseConnected?"Terhubung":"Terputus"}</span></span><span className={`icon-button mobile-notification notice-bell-${notice?.type||"idle"}`} role="status" aria-label={notice?.type==="success"?"Pemberitahuan berhasil":notice?.type==="error"?"Pemberitahuan gagal":"Tidak ada pemberitahuan"}><Bell size={21}/></span><button className={`icon-button refresh-action ${loading?"is-loading":""}`} onClick={loadData} title={loading?"Sedang memuat data":"Muat ulang"} aria-label={loading?"Sedang memuat data":"Muat ulang data"} disabled={loading}><RefreshCw size={18}/></button><div className="account-menu-wrap"><button type="button" className={`user-chip ${accountMenuOpen?"is-open":""}`} onClick={()=>setAccountMenuOpen(value=>!value)} aria-label="Buka menu akun" aria-haspopup="menu" aria-expanded={accountMenuOpen}><div className="avatar">{role==="super_admin"?"SA":"AD"}</div><div><b>{accountName||"Pengurus"}</b><span>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</span></div><ChevronDown size={15}/></button>{accountMenuOpen&&<div className="account-dropdown" role="menu"><div className="account-dropdown-heading"><div className="account-dropdown-avatar">{role==="super_admin"?"SA":"AD"}</div><div className="account-dropdown-identity"><b>{accountName||"Pengurus"}</b><span>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</span></div></div><button type="button" role="menuitem" onClick={()=>{setActive("Profil Akun");setAccountMenuOpen(false);}}><UserRound size={16}/><span><b>Profil Akun</b><small>Kelola nama profil Anda</small></span><ChevronRight size={15}/></button><button type="button" role="menuitem" onClick={()=>{setActive("Peran & Akses");setAccountMenuOpen(false);}}><ShieldCheck size={16}/><span><b>Peran & Akses</b><small>Lihat kewenangan akun Anda</small></span><ChevronRight size={15}/></button><div className="account-dropdown-divider"/><button type="button" className="account-dropdown-logout" role="menuitem" onClick={()=>{setAccountMenuOpen(false);requestSignOut();}}><LogOut size={16}/><span><b>Keluar dari akun</b></span></button></div>}</div><button className="topbar-logout" onClick={requestSignOut} title="Keluar dari akun"><LogOut size={16}/><span>Keluar</span></button></div>
-      </header>
+      <Topbar active={active} loading={loading} databaseConnected={databaseConnected} noticeType={notice?.type} accountMenuOpen={accountMenuOpen} accountName={accountName} role={role} onOpenSidebar={()=>setSidebarOpen(true)} onRefresh={loadData} onToggleAccountMenu={()=>setAccountMenuOpen(value=>!value)} onNavigate={(target)=>{setActive(target);setAccountMenuOpen(false);}} onSignOut={requestSignOut} />
       <div className="content">
         {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
-        {cancelReasonPayment&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}}><section className="action-confirm-dialog cancel-reason-dialog" role="dialog" aria-modal="true" aria-labelledby="cancel-reason-title" onClick={e=>e.stopPropagation()}><span className="action-confirm-icon is-danger"><Ban size={28}/></span><h2 id="cancel-reason-title">Alasan Pembatalan</h2><p>Masukkan alasan pembatalan pembayaran gabungan ini. Alasan wajib diisi minimal 5 karakter.</p><label className="cancel-reason-label" htmlFor="cancel-reason-input">Alasan pembatalan</label><textarea id="cancel-reason-input" className="cancel-reason-input" value={cancelReasonDraft} onChange={e=>setCancelReasonDraft(e.target.value)} placeholder="Tuliskan alasan pembatalan..." rows={3} maxLength={500}/><small className="cancel-reason-counter">{cancelReasonDraft.trim().length}/500 karakter</small><div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}}>Batal</button><button type="button" className="action-confirm-submit is-danger" disabled={cancelReasonDraft.trim().length<5} onClick={submitCancelReason}>Lanjutkan</button></div></section></div>}{confirmation&&<div className="action-confirm-backdrop" role="presentation" onClick={()=>setConfirmation(null)}><section className="action-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="action-confirm-title" aria-describedby="action-confirm-message" onClick={e=>e.stopPropagation()}><span className={"action-confirm-icon "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"is-primary")}>{confirmation.tone==="danger"?<Trash2 size={29}/>:confirmation.tone==="warning"?<TriangleAlert size={29}/>:<CircleHelp size={29}/>}</span><h2 id="action-confirm-title">{confirmation.title}</h2><p id="action-confirm-message">{confirmation.message}</p>{confirmation.details?.length? <ul>{confirmation.details.map((detail,i)=><li key={i}>{detail}</li>)}</ul>:null}<div className="action-confirm-actions"><button type="button" className="action-confirm-cancel" onClick={()=>setConfirmation(null)}>Batal</button><button type="button" className={"action-confirm-submit "+(confirmation.tone==="danger"?"is-danger":confirmation.tone==="warning"?"is-warning":"")} onClick={()=>{const action=confirmation.onConfirm;setConfirmation(null);void action();}}>{confirmation.confirmLabel}</button></div></section></div>}
-        {active==="Lainnya"&&<section className="mobile-more-page">
-          <PageHeading icon={Layers} title="Menu Lainnya" description="Akses pengelolaan dan informasi portal lainnya." />
-          <section className="mobile-more-group">
-            <h3><Wallet size={18}/>Pengelolaan Keuangan</h3>
-            <div className="mobile-more-grid">
-              <button type="button" className="mobile-more-item" onClick={()=>{setActive("Buku Kas");setSearch("");}}><span className="mobile-more-icon"><Wallet size={25}/></span><b>Buku Kas</b><small>Catatan pemasukan dan pengeluaran</small></button>
-              <button type="button" className="mobile-more-item mobile-more-icon-income" onClick={()=>{setActive("Laporan");setSearch("");}}><span className="mobile-more-icon"><Activity size={25}/></span><b>Laporan</b><small>Ringkasan dan laporan keuangan</small></button>
-              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>{setActive("Pengecualian Iuran");setSearch("");}}><span className="mobile-more-icon"><ShieldCheck size={25}/></span><b>Pengecualian Iuran</b><small>Kelola pengecualian tagihan iuran</small></button>}
-            </div>
-          </section>
-          <section className="mobile-more-group">
-            <h3><Settings size={18}/>Pengaturan Sistem</h3>
-            <div className="mobile-more-grid">
-              <button type="button" className="mobile-more-item" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><Settings size={25}/></span><b>Pengaturan</b><small>Pengaturan portal dan RT</small></button>
-              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setActive("Pengaturan")}><span className="mobile-more-icon"><UsersRound size={25}/></span><b>Kelola Admin</b><small>Manajemen akun pengurus</small></button>}
-              {role==="super_admin"&&<button type="button" className="mobile-more-item mobile-more-icon-gold" onClick={()=>{setActive("Kategori Kas");setSearch("");setSidebarOpen(false);}}><span className="mobile-more-icon"><Coins size={25}/></span><b>Kategori Kas</b><small>Kelola kategori pemasukan dan pengeluaran</small></button>}
-            </div>
-          </section>
-          <section className="mobile-more-group">
-            <h3><Megaphone size={18}/>Layanan &amp; Informasi</h3>
-            <div className="mobile-more-grid">
-              <button type="button" className="mobile-more-item mobile-more-icon-red" onClick={()=>setComingSoonMenu("Pengumuman")}><span className="mobile-more-icon"><MessageCircle size={25}/></span><b>Pengumuman</b><small>Info dan pengumuman resmi RT</small><em>Segera Hadir</em></button>
-              <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={()=>setComingSoonMenu("Agenda & Rapat")}><span className="mobile-more-icon"><CalendarDays size={25}/></span><b>Agenda &amp; Rapat</b><small>Jadwal kegiatan dan rapat RT</small><em>Segera Hadir</em></button>
-              <button type="button" className="mobile-more-item mobile-more-icon-blue" onClick={()=>setComingSoonMenu("Surat Resmi")}><span className="mobile-more-icon"><FileText size={25}/></span><b>Surat Resmi</b><small>Kelola surat dan dokumen RT</small><em>Segera Hadir</em></button>
-            </div>
-          </section>
-          <button type="button" className="mobile-more-logout" onClick={requestSignOut}><LogOut size={17}/> Keluar dari akun</button>
-          {comingSoonMenu&&<div className="mobile-more-modal-backdrop" role="presentation" onClick={()=>setComingSoonMenu(null)}><section className="mobile-more-modal" role="dialog" aria-modal="true" aria-labelledby="coming-soon-title" onClick={e=>e.stopPropagation()}><span className="mobile-more-modal-icon"><Clock3 size={25}/></span><h3 id="coming-soon-title">{comingSoonMenu}</h3><b>Masih dalam proses pengembangan</b><p>Fitur ini sedang kami persiapkan dan akan tersedia pada pembaruan portal berikutnya.</p><button type="button" onClick={()=>setComingSoonMenu(null)}>Mengerti</button></section></div>}
-        </section>}
+        <ActionDialogs cancelReasonPayment={cancelReasonPayment} cancelReasonDraft={cancelReasonDraft} onCancelReasonChange={setCancelReasonDraft} onCancelReasonClose={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}} onSubmitCancelReason={submitCancelReason} confirmation={confirmation} onCloseConfirmation={()=>setConfirmation(null)} onConfirmAction={(action)=>{setConfirmation(null);void action();}} />
+        {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
-        {active==="Dashboard"&&<div className="welcome-row"><div><h2>Halo, {accountName} 👋</h2><p>Selamat datang di Portal Digital RT 02 RW 03.</p></div><div className="welcome-actions"><span className={`network-status ${isOnline?"is-online":"is-offline"}`} role="img" aria-label={isOnline?"Internet terhubung":"Tidak ada koneksi internet"} title={isOnline?"Internet terhubung":"Tidak ada koneksi internet"}>{isOnline?<Cloud size={18} strokeWidth={2.1}/>:<CloudOff size={18} strokeWidth={2.1}/>}</span><button type="button" className={`dashboard-refresh-action ${loading?"is-loading":""}`} onClick={loadData} title={loading?"Sedang memuat data":"Muat ulang data"} aria-label={loading?"Sedang memuat data":"Muat ulang data"} disabled={loading}><RefreshCw size={18}/></button></div></div>}
+        {active==="Dashboard"&&<DashboardWelcome accountName={accountName} isOnline={isOnline} loading={loading} onRefresh={loadData} />}
 
         {active==="Dashboard"&&<>
           <div className="finance-mobile-dashboard">
-            <section className={`finance-balance-card ${loading?"is-syncing":databaseConnected?"is-synced":"is-offline"}`}><div className="finance-balance-top"><span>Total saldo kas</span><span className="finance-live-pill" role="status" aria-live="polite"><i aria-hidden="true"/>{loading?"Menyinkronkan":databaseConnected?"Tersinkron":"Tidak tersinkron"}</span></div><strong>{money(balance)}</strong><small>Saldo awal + pemasukan − pengeluaran</small><div className="finance-wallet-ornament" aria-hidden="true"><WalletCards/></div></section>
-            <section className="finance-mini-stats"><article className="mobile-income-stat"><span className="mobile-stat-label"><TransactionTypeIcon type="pemasukan" size="xs"/>Pemasukan</span><b>{money(totalIncome)}</b></article><article className="mobile-expense-stat"><span className="mobile-stat-label"><TransactionTypeIcon type="pengeluaran" size="xs"/>Pengeluaran</span><b>{money(totalExpense)}</b></article></section>
-            <section className="panel finance-chart-panel"><div className="finance-section-head"><div><h3>Tren keuangan</h3><p>Pemasukan dan pengeluaran per bulan</p></div><span className="finance-chart-tag">6 bulan</span></div>
-              {financeMonths.length===0?<div className="empty-state"><Activity size={24}/><b>Belum ada data tren</b><span>Grafik akan terbentuk setelah transaksi kas tercatat.</span></div>:<><div className="finance-legend"><span><i className="legend-income"/>Pemasukan</span><span><i className="legend-expense"/>Pengeluaran</span></div><div className="finance-chart-scroll"><svg viewBox="0 0 330 138" role="img" aria-label="Grafik tren pemasukan dan pengeluaran enam bulan"><defs><linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#3b82f6" stopOpacity=".2"/><stop offset="100%" stopColor="#3b82f6" stopOpacity="0"/></linearGradient></defs>{[24,52,80,108].map(y=><line key={y} x1="8" x2="322" y1={y} y2={y} stroke="#edf2f8" strokeDasharray="3 4"/>)}<polygon points={financeMonths.map((m,i)=>`${12+i*61},${108-(m.income/maxTrend)*78}`).join(" ")+ " 317,108 12,108"} fill="url(#incomeFill)"/><polyline points={financeMonths.map((m,i)=>`${12+i*61},${108-(m.income/maxTrend)*78}`).join(" ")} fill="none" stroke="#3478e5" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/><polyline points={financeMonths.map((m,i)=>`${12+i*61},${108-(m.expense/maxTrend)*78}`).join(" ")} fill="none" stroke="#91a9c7" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>{financeMonths.length>0&&<><circle cx={12+(financeMonths.length-1)*61} cy={108-(financeMonths[financeMonths.length-1].income/maxTrend)*78} r="3.5" fill="#3478e5" stroke="#fff" strokeWidth="1.8"/><circle cx={12+(financeMonths.length-1)*61} cy={108-(financeMonths[financeMonths.length-1].expense/maxTrend)*78} r="3.5" fill="#91a9c7" stroke="#fff" strokeWidth="1.8"/></>}{financeMonths.map((m,i)=><text key={m.key} x={12+i*61} y="130" textAnchor="middle" fontSize="9" fill="#8a9aaf">{m.label}</text>)}</svg></div><div className="finance-chart-foot"><span>Total pemasukan <b>{money(financeMonths.reduce((n,x)=>n+x.income,0))}</b></span><span>Total pengeluaran <b>{money(financeMonths.reduce((n,x)=>n+x.expense,0))}</b></span></div></>}
-            </section>
-            <section className="finance-donut-grid"><article className="panel finance-donut-panel"><div className="finance-section-head"><div><h3>Kategori pemasukan</h3><p>Berdasarkan buku kas</p></div></div><div className="finance-donut-wrap"><div className="finance-donut" style={donutStyle(incomeByCategory)}><div><b>{money(totalIncome)}</b><small>Total</small></div></div></div><div className="finance-category-list">{incomeByCategory.length?incomeByCategory.slice(0,4).map((x,i)=><div key={x.name}><i style={{background:["#2563eb","#16a982","#f4bd45","#35a9e8"][i%4]}}/><span>{x.name} · {totalIncome?Math.round(x.value/totalIncome*100):0}%</span><b>{money(x.value)}</b></div>):<small>Belum ada pemasukan tercatat.</small>}</div></article>
-              <article className="panel finance-donut-panel"><div className="finance-section-head"><div><h3>Kategori pengeluaran</h3><p>Berdasarkan buku kas</p></div></div><div className="finance-donut-wrap"><div className="finance-donut expense-donut" style={donutStyle(expenseByCategory)}><div><b>{money(totalExpense)}</b><small>Total</small></div></div></div><div className="finance-category-list">{expenseByCategory.length?expenseByCategory.slice(0,4).map((x,i)=><div key={x.name}><i style={{background:["#315fe8","#16a982","#f4bd45","#35a9e8"][i%4]}}/><span>{x.name} · {totalExpense?Math.round(x.value/totalExpense*100):0}%</span><b>{money(x.value)}</b></div>):<small>Belum ada pengeluaran tercatat.</small>}</div></article></section>
-            <section className="panel finance-activity"><div className="finance-section-head"><div><h3>Aktivitas terbaru</h3><p>Transaksi kas terakhir</p></div><button className="text-button" onClick={()=>setActive("Buku Kas")}>Lihat semua</button></div>{cash.slice(0,4).map(x=><div className="finance-activity-row" key={x.id}><TransactionTypeIcon type={x.jenis_transaksi==="pengeluaran"?"pengeluaran":"pemasukan"} size="sm"/><div><b>{cashDisplayDescription(x)}</b><small>{dateID(x.tanggal_transaksi)}</small></div><strong className={x.jenis_transaksi==="pengeluaran"?"finance-expense":"finance-income"}>{x.jenis_transaksi==="pengeluaran"?"−":"+"}{money(x.nominal)}</strong></div>)}{cash.length===0&&<p className="muted small">Belum ada transaksi.</p>}</section>
+            <MobileFinanceSummary balance={balance} loading={loading} databaseConnected={databaseConnected} totalIncome={totalIncome} totalExpense={totalExpense} />
+            <DashboardFinanceCharts financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} totalIncome={totalIncome} totalExpense={totalExpense} />
+            <DashboardRecentActivity cash={cash} cashDisplayDescription={cashDisplayDescription} onViewAll={()=>setActive("Buku Kas")} />
             <section className="finance-shortcuts"><button onClick={()=>setActive("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button><button onClick={()=>setActive("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button><button onClick={()=>setActive("Buku Kas")}><BookOpen size={22}/><span>Buku kas</span></button><button onClick={()=>setActive("Laporan")}><Activity size={22}/><span>Laporan</span></button></section>
           </div>
           <div className="finance-desktop-dashboard"><section className="stats-grid">
@@ -1608,15 +1491,7 @@ function App() {
         {selectedBillId!==null&&(()=>{const item=bills.find(b=>b.id===selectedBillId);if(!item)return null;const period=periods.find(p=>p.id===item.periode_iuran_id);const family=families.find(f=>f.id_kk===item.id_kk);const paid=paidByBill[item.id]||0;const remaining=remainingForBill(item);const isOverdue=remaining>0&&Boolean(item.tanggal_jatuh_tempo)&&item.tanggal_jatuh_tempo!<jakartaToday;const status=remaining===0?"Lunas":paid>0?"Bayar sebagian":isOverdue?"Terlambat":"Belum bayar";const history=payments.filter(p=>p.tagihan_iuran_id===item.id).sort((a,b)=>b.tanggal_bayar.localeCompare(a.tanggal_bayar));const shareBillingDetail=()=>{const lines=["RINCIAN TAGIHAN IURAN RT 02 RW 03","Kepala Keluarga: "+(family?.nama_kepala_keluarga||"Keluarga"),"Kode KK: "+(family?.kode_kk||String(item.id_kk)),"Periode: "+(period?.nama_periode||"—"),"Status: "+status,"Nominal tagihan: "+money(item.nominal_tagihan),"Total pembayaran: "+money(paid),"Sisa tagihan: "+money(remaining),"","RIWAYAT PEMBAYARAN",...(history.length?history.map(p=>dateID(p.tanggal_bayar)+" · "+(p.metode_pembayaran||"—")+" · "+money(p.nominal_bayar)+" · "+(p.nomor_bukti||"Tanpa nomor bukti")):["Belum ada pembayaran tercatat."]),"","Informasi ini berasal dari Portal Digital RT 02 RW 03."].join("\n");window.open("https://wa.me/?text="+encodeURIComponent(lines),"_blank","noopener,noreferrer");};return <div className="cash-detail-backdrop billing-detail-backdrop" role="presentation" onClick={()=>setSelectedBillId(null)}><section className="cash-detail-sheet billing-detail-sheet billing-detail-compact" role="dialog" aria-modal="true" aria-labelledby="billing-detail-title" onClick={e=>e.stopPropagation()}><div className="cash-detail-heading billing-detail-topbar"><div><span>Rincian Iuran &amp; Tagihan</span><h3 id="billing-detail-title">Detail Tagihan</h3></div><button type="button" className="cash-detail-close" aria-label="Tutup detail tagihan" onClick={()=>setSelectedBillId(null)}><X size={19}/></button></div><div className="billing-detail-scroll"><div className="billing-detail-person billing-detail-person-compact"><span className="billing-family-avatar">{(family?.nama_kepala_keluarga||"K").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span><div><b>{family?.nama_kepala_keluarga||"Keluarga"}</b><small>{family?.kode_kk||"KK "+item.id_kk} · {period?.nama_periode||"Periode"}</small></div><span className={"status-pill "+(status==="Lunas"?"payment-paid":status==="Bayar sebagian"?"payment-partial":"payment-unpaid")}>{status}</span></div><div className="billing-detail-total billing-detail-total-blue"><span className="billing-detail-icon"><ReceiptText size={21}/></span><div><small>Total Tagihan</small><strong>{money(item.nominal_tagihan)}</strong></div></div><div className="cash-detail-rows billing-detail-rows billing-detail-rows-compact"><div><span><CalendarDays size={14}/> Periode Iuran</span><b>{period?.nama_periode||"—"}</b></div><div><span><Clock3 size={14}/> Tanggal Jatuh Tempo</span><b>{dateID(item.tanggal_jatuh_tempo)}</b></div><div><span><Coins size={14}/> Nominal Tagihan</span><b>{money(item.nominal_tagihan)}</b></div><div><span><WalletCards size={14}/> Total Pembayaran</span><b className="payment-paid-text">{money(paid)}</b></div><div><span><ReceiptText size={14}/> Sisa Tagihan</span><b className={remaining>0?"payment-unpaid-text":""}>{money(remaining)}</b></div><div><span><BadgeCheck size={14}/> Status Pembayaran</span><b>{status}</b></div></div><div className="billing-detail-history billing-detail-history-compact"><h4><Clock3 size={15}/> Riwayat Pembayaran ({history.length})</h4>{history.length===0?<p>Belum ada pembayaran tercatat.</p>:history.map(p=><div className="billing-detail-payment" key={p.id}><span><b>{dateID(p.tanggal_bayar)}</b><small>{p.metode_pembayaran||"—"} · {p.nomor_bukti||"Tanpa nomor bukti"}</small></span><strong>{money(p.nominal_bayar)}</strong></div>)}</div></div><div className="billing-detail-footer">{status==="Lunas"&&history.length>0?<><button type="button" className="billing-download-receipt" onClick={()=>openPaymentReceipt(history[0])}><Download size={16}/> Unduh Kwitansi</button><button type="button" className="billing-share-whatsapp" onClick={shareBillingDetail}><MessageCircle size={16}/> Bagikan WhatsApp</button></>:<button type="button" className="cash-detail-done" onClick={()=>setSelectedBillId(null)}>Tutup</button>}</div></section></div>;})()}{selectedCashId!==null&&(()=>{const item=cash.find(x=>x.id===selectedCashId);if(!item)return null;const category=categories.find(c=>c.id===item.kategori_id);const expense=item.jenis_transaksi==="pengeluaran";const paymentInfo=cashPaymentInfo(item);return <div className="cash-detail-backdrop" role="presentation" onClick={()=>setSelectedCashId(null)}><section className="cash-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="cash-detail-title" onClick={e=>e.stopPropagation()}><div className="cash-detail-handle"/><div className="cash-detail-heading"><div><span>Mutasi Buku Kas</span><h3 id="cash-detail-title">Detail Transaksi</h3></div><button type="button" className="cash-detail-close" aria-label="Tutup detail" onClick={()=>setSelectedCashId(null)}><X size={19}/></button></div><div className="cash-detail-amount-block"><TransactionTypeIcon type={expense?"pengeluaran":"pemasukan"} size="lg"/><strong className={expense?"finance-expense":"finance-income"}>{expense?"− ":"+ "}{money(item.nominal)}</strong><span className={`status-pill ${/belum|batal|gagal/i.test(item.status_transaksi)?"payment-unpaid":"payment-paid"}`}>{item.status_transaksi}</span><small>{expense?"Pengeluaran":"Pemasukan"}</small></div><div className="cash-detail-rows"><div><span>Kategori dana</span><b>{category?.nama_kategori||"—"}</b></div><div><span>Tanggal transaksi</span><b>{dateID(item.tanggal_transaksi)}</b></div><div><span>Metode pembayaran</span><b>{item.metode_pembayaran||"—"}</b></div><div><span>Jenis transaksi</span><b>{expense?"Pengeluaran":"Pemasukan"}</b></div>{paymentInfo&&<><div><span>Kepala keluarga</span><b>{paymentInfo.family.nama_kepala_keluarga}</b></div><div><span>Kode KK</span><b>{paymentInfo.family.kode_kk}</b></div><div className="cash-detail-payment-items"><span>Rincian iuran ({paymentInfo.details.length})</span><div>{paymentInfo.details.map((detail,index)=><div className="cash-detail-payment-item" key={index}><b>{detail.label}</b><strong>{money(detail.amount)}</strong></div>)}</div></div><div><span>Nomor kwitansi</span><b>{paymentInfo.receipt||"—"}</b></div></>}{!paymentInfo&&<div><span>Keterangan</span><b className="cash-detail-description">{item.keterangan||"Tanpa keterangan"}</b></div>}</div><button type="button" className="cash-detail-done" onClick={()=>setSelectedCashId(null)}>Tutup</button></section></div>;})()}<footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
     </main>
-    <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
-      {[
-        ["Dashboard",Home,"Beranda"],
-        ["Data Keluarga",Users,"Keluarga"],
-        ["Iuran & Tagihan",FileText,"Iuran"],
-        ["Pembayaran",Wallet,"Bayar"]
-      ].map(([target,Icon,label]:any)=><button key={target} className={active===target?"active":""} onClick={()=>{setActive(target);setSearch("");setSidebarOpen(false);}}><Icon size={19}/><span>{label}</span></button>)}
-      <button className={active==="Lainnya"||!["Dashboard","Data Keluarga","Iuran & Tagihan","Pembayaran"].includes(active)?"active":""} onClick={()=>{setActive("Lainnya");setSidebarOpen(false);}}><Layers size={19}/><span>Lainnya</span></button>
-    </nav>
+    <MobileBottomNav active={active} onNavigate={(target)=>{setActive(target);setSearch("");setSidebarOpen(false);}} />
   </div>;
 }
 export default App;
