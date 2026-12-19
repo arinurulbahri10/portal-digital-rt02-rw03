@@ -1,6 +1,6 @@
 import type { Cash } from "../types";
 import { money, dateID } from "../utils/format";
-import { TransactionTypeIcon } from "./CashCategoryBreakdown";
+import { TransactionTypeIcon } from "./TransactionTypeIcon";
 
 type DashboardRecentActivityProps = {
   cash: Cash[];
