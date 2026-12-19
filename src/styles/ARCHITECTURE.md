@@ -431,3 +431,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tidak ada perubahan nilai CSS, JSX/TSX, formula saldo, data transaksi, atau perilaku.
 - Pemeriksaan statis dan build perlu dilakukan pada commit terbaru setelah pemindahan.
 
+
+
+
+## Audit tahap 22 — pemisahan komposisi Menu Lainnya
+
+- Aturan khusus halaman Menu Lainnya dipindahkan dari dua bagian terpisah di index.css ke src/styles/mobile-more-layout.css.
+- Cakupan meliputi grup kartu menu mobile, modal konfirmasi, heading page, dan penyesuaian viewport sempit.
+- Aturan laporan yang berada di antara dua bagian tetap di index.css; hanya selector .mobile-more-* yang dipindahkan.
+- mobile-more-layout.css dimuat sesudah shell-overrides.css dan sebelum design tokens serta shared mobile layers. Dengan demikian, mobile-page-layout.css tetap dapat menimpa ukuran grid/kartu seperti urutan cascade sebelumnya.
+- Selector diperiksa terhadap src/components/MobileMoreMenu.tsx. Tidak ada perubahan komponen, daftar menu, aksi logout, atau modal behavior.
+- Build dan Preview perlu diverifikasi kembali setelah ekstraksi ini.
+
