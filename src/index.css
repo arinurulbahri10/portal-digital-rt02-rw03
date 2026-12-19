@@ -15514,6 +15514,126 @@ button { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+ 
+/* Buku Kas summary cards — compact vertical stack with safe amount sizing.
+   Scoped only to the three mini cards; heading and balance feature remain untouched. */
+.cash-mini-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.cash-mini-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 28px auto auto;
+  align-content: center;
+  justify-items: start;
+  align-items: center;
+  row-gap: 4px;
+  min-width: 0;
+  min-height: 90px;
+  padding: 9px 10px;
+  overflow: hidden;
+}
+.cash-mini-stat > .cash-mini-icon {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  margin: 0;
+  border-radius: 50%;
+}
+.cash-mini-stat.cash-opening > .cash-mini-icon {
+  background: #eaf2ff;
+  color: #286bc9;
+}
+.cash-mini-stat.cash-income > .cash-mini-icon {
+  background: #29b56e;
+  color: #fff;
+}
+.cash-mini-stat.cash-expense > .cash-mini-icon {
+  background: #f04438;
+  color: #fff;
+}
+.cash-mini-stat > .cash-mini-icon > svg {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+.cash-mini-stat > .cash-mini-icon > .transaction-type-icon {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+.cash-mini-stat > .cash-mini-label {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.cash-mini-stat > b {
+  grid-column: 1;
+  grid-row: 3;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -.35px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cash-mini-stat > b[data-amount-length="10"],
+.cash-mini-stat > b[data-amount-length="11"] {
+  font-size: 12px;
+}
+.cash-mini-stat > b[data-amount-length="12"] {
+  font-size: 11px;
+  letter-spacing: -.4px;
+}
+.cash-mini-stat > b[data-amount-length="13"],
+.cash-mini-stat > b[data-amount-length="14"],
+.cash-mini-stat > b[data-amount-length="15"],
+.cash-mini-stat > b[data-amount-length="16"],
+.cash-mini-stat > b[data-amount-length="17"],
+.cash-mini-stat > b[data-amount-length="18"] {
+  font-size: 10px;
+  letter-spacing: -.4px;
+}
+@media (max-width: 600px) {
+  .cash-mini-stats { gap: 8px; }
+  .cash-mini-stat { min-height: 90px; padding: 9px 8px; row-gap: 4px; }
+  .cash-mini-stat > .cash-mini-label { font-size: 10px; }
+  .cash-mini-stat > b { font-size: 12px; }
+}
+@media (max-width: 370px) {
+  .cash-mini-stats { gap: 6px; }
+  .cash-mini-stat { min-height: 88px; padding: 8px 6px; }
+  .cash-mini-stat > .cash-mini-label { font-size: 9px; }
+  .cash-mini-stat > b { font-size: 11px; letter-spacing: -.4px; }
+  .cash-mini-stat > b[data-amount-length="10"],
+  .cash-mini-stat > b[data-amount-length="11"] { font-size: 10px; }
+  .cash-mini-stat > b[data-amount-length="12"],
+  .cash-mini-stat > b[data-amount-length="13"],
+  .cash-mini-stat > b[data-amount-length="14"],
+  .cash-mini-stat > b[data-amount-length="15"],
+  .cash-mini-stat > b[data-amount-length="16"],
+  .cash-mini-stat > b[data-amount-length="17"],
+  .cash-mini-stat > b[data-amount-length="18"] { font-size: 10px; }
+}
+
 
 /* Mobile logout actions — unified soft-red danger treatment. */
 @media (max-width: 600px) {
