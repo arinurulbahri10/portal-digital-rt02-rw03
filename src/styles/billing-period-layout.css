@@ -1,0 +1,5 @@
+/* Tablet/desktop composition for the billing-period workspace. */
+@media(min-width:641px){
+  .billing-period-workspace{padding:22px}
+  .billing-selected-period-card{padding:20px}
+}
