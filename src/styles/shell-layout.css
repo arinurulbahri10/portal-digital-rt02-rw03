@@ -56,3 +56,15 @@
   .mobile-close{display:grid;margin-left:auto}
   .side-brand{padding-bottom:25px}
 }
+
+/* Desktop shell and content frame composition. */
+@media(min-width:761px){
+  
+ .sidebar{padding-top:30px}
+  
+ .sidebar nav{gap:7px}
+  
+ .nav-item{min-height:43px}
+  
+ .content{padding-top:34px}
+}
