@@ -92,3 +92,12 @@
     border-radius: var(--portal-radius-content-mobile) !important;
   }
 }
+
+/* Mobile page composition moved from the legacy stylesheet without changing values. */
+@media(max-width:600px){
+  .exception-list-card{padding:12px}
+  .cash-detail-backdrop{padding:0}
+}
+@media(max-width:760px){
+  .login-mobile-brand .brand-mark svg{width:22px;height:22px}
+}
