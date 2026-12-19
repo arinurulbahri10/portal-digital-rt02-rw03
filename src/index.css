@@ -12608,7 +12608,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .category-item-actions{display:flex;justify-content:flex-end;margin-top:5px;padding-top:6px;border-top:1px solid #f0f3f8}
 .category-item-actions .text-button{font-size:10px}
 .category-empty-state{padding:20px 12px;border:1px dashed #dce6f2;border-radius:12px;color:#8293a9;text-align:center;font-size:11px}
-@media(min-width:601px){.category-compact-summary{max-width:520px}.category-compact-panel{padding:19px}.category-compact-list{display:none}}
+
 @media(max-width:600px){
  .category-compact-summary{gap:8px;margin-bottom:10px}
  .category-summary-card{gap:8px;padding:10px;border-radius:12px}
@@ -13433,10 +13433,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .billing-selected-period-actions{padding-top:11px}
   .billing-period-form{padding:13px}
 }
-@media(min-width:641px){
-  .billing-period-workspace{padding:22px}
-  .billing-selected-period-card{padding:20px}
-}
+
 
 /* Final mobile polish — billing workspace only; supersedes legacy tab rules */
 @media screen and (max-width:600px){
