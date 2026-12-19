@@ -443,3 +443,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Selector diperiksa terhadap src/components/MobileMoreMenu.tsx. Tidak ada perubahan komponen, daftar menu, aksi logout, atau modal behavior.
 - Build dan Preview perlu diverifikasi kembali setelah ekstraksi ini.
 
+
+
+
+## Audit tahap 23 — pemisahan layout akun dan popover header
+
+- Seluruh blok akun yang berurutan dipindahkan dari index.css ke src/styles/account-layout.css.
+- Cakupan meliputi account dropdown, informasi role, avatar/identity, account profile/access panels, serta koreksi posisi popover pada header mobile.
+- Selector diverifikasi terhadap src/components/Topbar.tsx dan src/App.tsx. Bagian yang mengatur topbar/topbar-right hanya untuk menjaga popover akun tetap terjangkar; tidak ada header umum lain yang dipindahkan.
+- Urutan internal deklarasi dan media query dipertahankan. File dimuat setelah cash-layout.css dan sebelum login-layout.css; selector akun tidak berbenturan dengan halaman kas/kategori.
+- Tidak ada perubahan pada Auth, role/permission, sign-out, data profil, JSX/TSX, atau behavior.
+- Build dan Preview wajib diperiksa ulang pada head terbaru.
+
