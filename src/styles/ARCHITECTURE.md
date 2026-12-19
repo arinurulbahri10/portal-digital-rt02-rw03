@@ -407,3 +407,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Build dan publikasi GitHub Pages Preview pada commit e85f744600230a7f89e5dc826873c12743391686 telah selesai sukses. Pemeriksaan visual manual lintas viewport masih belum dilakukan.
 - Tahap berikutnya harus menginventarisasi kepemilikan selector yang tersisa, memeriksa JSX/TSX dan aturan override berikutnya, lalu memindahkan hanya kelompok yang terbukti terisolasi.
 
+
+
+
+## Audit tahap 20 — pemisahan layout Manajemen Kategori Kas
+
+- Dua blok media query mobile yang seluruh selector-nya dimiliki CategoryManagementPage dipindahkan ke src/styles/category-management-layout.css.
+- Cakupan meliputi kartu ringkasan kategori, panel daftar, search/filter, form kategori, kartu kategori mobile, dan kontrol aksi edit/hapus/aktif.
+- Urutan relatif kedua blok dipertahankan. Aturan dasar yang berada di antaranya tetap di index.css; deklarasi yang muncul sesudahnya hanya mengatur properti yang berbeda atau memakai !important sehingga tidak mengubah hasil cascade untuk deklarasi yang dipindahkan.
+- Selector diperiksa terhadap src/components/CategoryManagementPage.tsx. Tidak ada perubahan pada komponen, state, data kategori, atau perilaku aksi.
+- File baru dimuat setelah cash-layout.css dan sebelum login-layout.css. Tidak ada selector kategori yang dipindahkan dari halaman lain.
+- Build perlu dijalankan ulang pada head terbaru untuk memastikan stylesheet baru ikut terbundle.
+
