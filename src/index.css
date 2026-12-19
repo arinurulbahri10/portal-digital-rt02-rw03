@@ -5348,17 +5348,7 @@ button { -webkit-tap-highlight-color: transparent; }
   color:#7186a3;
   margin:0;
 }
-@media(max-width:600px){
-  .report-document > .panel-heading > div:first-child h3{
-    font-size:19px;
-    line-height:1.35;
-    letter-spacing:-.35px;
-  }
-  .report-document > .panel-heading > div:first-child p{
-    font-size:11px;
-    line-height:1.5;
-  }
-}
+
 
 
 /* Laporan: samakan hierarki judul dengan standar visual Data Keluarga */
@@ -5379,15 +5369,7 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.5;
   margin: 0;
 }
-@media (max-width: 600px) {
-  .report-document > .panel-heading h3 {
-    font-size: 20px;
-    letter-spacing: -0.55px;
-  }
-  .report-document > .panel-heading p {
-    font-size: 12px;
-  }
-}
+
 
 
 /* Pengecualian Iuran — penyempurnaan visual compact dan status */
@@ -11719,24 +11701,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 /* PWA mobile dashboard — keep network indicator aligned with the welcome text */
-@media (max-width: 760px) {
-  .welcome-row:has(.network-status) {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .welcome-row:has(.network-status) > div {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-  .welcome-row:has(.network-status) .network-status {
-    flex: 0 0 28px;
-    margin: 2px 0 0 8px;
-    align-self: flex-start;
-  }
-}
+
 
 
 /* PWA navigation refinement — flat active state, no selection tile */
@@ -14909,10 +14874,7 @@ button { -webkit-tap-highlight-color: transparent; }
   font-size: 9px;
   font-weight: 700;
 }
-@media (max-width: 420px) {
-  .billing-month-fee-options { grid-template-columns: minmax(0, 1fr); }
-  .billing-month-fee-option { min-height: 54px; }
-}
+
 
 
 /* Aksi pembatalan pembayaran: aksen merah konsisten di desktop dan mobile. */
@@ -15361,11 +15323,7 @@ button { -webkit-tap-highlight-color: transparent; }
 /* BUKU KAS — prevent duplicate heading-to-content spacing on mobile.
    The shared typography rule adds a 16px heading bottom margin; the cash
    overview already owns the 16px top margin, so keep only one source. */
-@media (max-width: 600px) {
-  .content .cash-page-layout > .page-standard-heading {
-    margin-bottom: 0 !important;
-  }
-}
+
 
  
 /* Buku Kas summary cards — compact vertical stack with safe amount sizing.
