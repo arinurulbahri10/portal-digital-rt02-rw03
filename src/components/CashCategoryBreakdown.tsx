@@ -1,18 +1,7 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import type { Cash, Category } from "../types";
 import { money } from "../utils/format";
-
-type TransactionType = "pemasukan" | "pengeluaran";
-type TransactionIconSize = "xs" | "sm" | "md" | "lg";
-
-export function TransactionTypeIcon({type,size="md",className=""}:{type:TransactionType;size?:TransactionIconSize;className?:string}) {
-  const Icon = type === "pemasukan" ? ArrowDown : ArrowUp;
-  const label = type === "pemasukan" ? "Pemasukan" : "Pengeluaran";
-  return <span className={`transaction-type-icon transaction-type-icon--${size} transaction-type-icon--${type} ${className}`.trim()} role="img" aria-label={label}>
-    <Icon aria-hidden="true" strokeWidth={2.8}/>
-  </span>;
-}
 
 export function CashCategoryBreakdown({cash,categories}:{cash:Cash[];categories:Category[]}) {
   const [incomeOpen,setIncomeOpen]=useState(false);
