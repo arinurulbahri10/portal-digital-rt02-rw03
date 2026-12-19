@@ -18,6 +18,7 @@ import "./styles/mobile-page-layout.css";
 import "./styles/family-layout.css";
 import "./styles/payment-layout.css";
 import "./styles/reports-layout.css";
+import "./styles/billing-page-layout.css";
 import "./styles/cash-layout.css";
 import "./styles/login-layout.css";
 
