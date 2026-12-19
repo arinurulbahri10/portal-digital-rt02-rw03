@@ -271,3 +271,19 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 
 - Build wajib dijalankan pada commit terbaru setelah perubahan file dan import.
 - Pengujian visual tetap ditunda sampai siap dilakukan; perubahan ini harus diperlakukan sebagai pemindahan struktur CSS, bukan perubahan desain.
+
+
+## Audit tahap 8 — pemisahan mobile composition dari typography
+
+- Aturan khusus viewport mobile yang sebelumnya berada setelah master heading di `typography.css` dipindahkan ke `mobile-layout.css`: toolbar Data Keluarga, tabs Iuran, rhythm halaman Menu Lainnya, dan margin heading Laporan.
+- Aturan master first-content surfaces (radius/border untuk panel pertama di Data Keluarga, Pengaturan, Menu Lainnya, Iuran, dan Pembayaran) juga dipindahkan ke `mobile-layout.css`, termasuk override radius untuk viewport hingga 600px.
+- Deklarasi selector, nilai, breakpoint, dan urutan internal dalam kelompok yang dipindahkan dipertahankan. Fondasi font, heading typography, dan dashboard text scale tetap di `typography.css`.
+- `mobile-layout.css` sudah diimpor setelah `billing-types.css`. Kelompok yang dipindahkan tidak mengatur field form Jenis Iuran; selector first-content billing mengatur `.billing-active-period`, bukan form, sehingga tidak mengambil alih styling form.
+- Tidak ada perubahan pada komponen React, perilaku aplikasi, warna, nilai token, atau breakpoint. Tidak ada selector yang dihapus.
+- `src/styles/README.md` diperbarui untuk mencatat batas kepemilikan baru.
+
+### Validasi tahap 8
+
+- Commit perubahan CSS terbaru: `3f2a741743e469d0a87191d54733d187696a29cf`.
+- Workflow build #615 dan preview #440 telah terpicu untuk commit tersebut; keduanya masih queued saat pemeriksaan terakhir.
+- Pengujian visual lintas viewport tetap ditunda sesuai keputusan kerja; status build/deploy harus diperiksa kembali sebelum perubahan dinyatakan tervalidasi.
