@@ -5,6 +5,7 @@ import "./styles/foundation.css";
 import "./index.css";
 import "./styles/design-tokens.css";
 import "./styles/typography.css";
+import "./styles/billing-types.css";
 import "./styles/mobile-layout.css";
 import "./styles/icons.css";
 import "./styles/dashboard.css";
