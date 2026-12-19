@@ -1,6 +1,6 @@
 # Portal RT styles
 
-Style entry points are imported from `src/main.tsx`. `foundation.css` loads first, followed by `shell-layout.css`, then the legacy `src/index.css`. `shell-overrides.css` loads immediately after the legacy file to retain the final cascade position of extracted late shell rules; the remaining design-system styles follow in the explicit order shown in `main.tsx`.
+Style entry points are imported from `src/main.tsx`. The sequence is intentional: `foundation.css` → `shell-layout.css` → legacy `index.css` → `shell-overrides.css` → shared tokens/typography/components → viewport layers → page-owned layout files. Keep the exact order in `main.tsx`; the late page files preserve the cascade position of extracted page rules.
 
 - `shell-layout.css`: base application frame, sidebar, topbar, content frame, initial mobile/tablet breakpoints, desktop shell spacing, and mobile bottom-navigation foundation. It is intentionally imported before the legacy stylesheet so existing later overrides keep their precedence.
 - `shell-overrides.css`: isolated late mobile shell refinements (bottom navigation states, topbar stacking, and logout controls); imported immediately after `index.css`.
@@ -9,11 +9,11 @@ Style entry points are imported from `src/main.tsx`. `foundation.css` loads firs
 - `billing-types.css`: Jenis Iuran form structure and shared billing-field refinements; imported immediately after typography.
 - `mobile-layout.css`: shared phone-viewport composition, page-specific mobile arrangement, and first-content surface treatment; imported after billing types.
 - `mobile-page-layout.css`: isolated, scoped mobile page compositions migrated from the legacy stylesheet; imported after desktop and billing-period layout layers.
-- `family-layout.css`: Data Keluarga page composition, including mobile toolbar, summary, resident cards, and scoped form refinements; imported after the legacy stylesheet to keep page-specific rules isolated.
-- `payment-layout.css`: payment entry, family picker, payment history, receipt actions, and their responsive viewport refinements; payment-only media blocks are kept in original source order.
-- `reports-layout.css`: report document screen/mobile composition and print-specific layout refinements; only report-owned selector groups are moved.
-- `billing-page-layout.css`: remaining responsive composition for billing page headings, active-period cards, summary cards, and period-list structures. Only selectors scoped to billing-owned classes/IDs are extracted.
-- `cash-layout.css`: Buku Kas page viewport composition, summary cards, ledger filters/list, and transaction detail sheet; only cash-owned responsive blocks are moved.
+- `family-layout.css`: Data Keluarga page composition, including mobile toolbar, summary, resident cards, and scoped form refinements; imported after the shared mobile-page layer to keep page-specific rules isolated.
+- `payment-layout.css`: payment entry, family picker, payment history, receipt actions, and their responsive viewport refinements; payment-only media blocks are kept in original source order and loaded after family layout.
+- `reports-layout.css`: report document screen/mobile composition and print-specific layout refinements; only report-owned selector groups are moved, after payment layout.
+- `billing-page-layout.css`: remaining responsive composition for billing page headings, active-period cards, summary cards, and period-list structures. Only selectors scoped to billing-owned classes/IDs are extracted; loaded after reports and before cash layout.
+- `cash-layout.css`: Buku Kas page viewport composition, summary cards, ledger filters/list, and transaction detail sheet; only cash-owned responsive blocks are moved, after billing-page layout.
 - `login-layout.css`: responsive login-page composition (mobile, compact-phone, and desktop-height variants); imported last so the extracted login rules keep their original late cascade precedence.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
