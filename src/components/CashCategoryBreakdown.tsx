@@ -6,7 +6,7 @@ import { money } from "../utils/format";
 type TransactionType = "pemasukan" | "pengeluaran";
 type TransactionIconSize = "xs" | "sm" | "md" | "lg";
 
-function TransactionTypeIcon({type,size="md",className=""}:{type:TransactionType;size?:TransactionIconSize;className?:string}) {
+export function TransactionTypeIcon({type,size="md",className=""}:{type:TransactionType;size?:TransactionIconSize;className?:string}) {
   const Icon = type === "pemasukan" ? ArrowDown : ArrowUp;
   const label = type === "pemasukan" ? "Pemasukan" : "Pengeluaran";
   return <span className={`transaction-type-icon transaction-type-icon--${size} transaction-type-icon--${type} ${className}`.trim()} role="img" aria-label={label}>
