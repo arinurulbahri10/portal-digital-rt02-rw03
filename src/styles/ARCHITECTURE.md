@@ -149,3 +149,33 @@ Pemeriksaan komponen React mengonfirmasi pemilik struktur layout utama:
 - `src/App.tsx`: app shell, scrim, area konten, serta pengaturan state buka/tutup sidebar.
 
 Implikasi: aturan shell desktop dan mobile memang memiliki komponen React yang jelas, tetapi CSS-nya masih tersebar. Tahap pemindahan selanjutnya harus memetakan seluruh selector milik komponen-komponen ini (termasuk state, pseudo-state, dan override breakpoint), bukan hanya mengambil aturan `min-width` yang tampak cocok.
+
+
+## Audit tahap 4 — pemetaan selector shell dan cascade
+
+### Struktur React yang dikonfirmasi
+- `App.tsx` merender `.app-shell`, conditional `.scrim`, `SidebarShell`, `main.main-area`, `Topbar`, area `.content`, dan `MobileBottomNav`.
+- `SidebarShell.tsx` memiliki `.sidebar`, `.side-brand`, `.brand-mark.small-mark`, tombol `.mobile-close`, dan children navigasi.
+- Navigasi sidebar (caption, `.nav-item`, `.sidebar-bottom`, `.help-card`, `.logout`) dirender langsung dari `App.tsx`.
+- `Topbar.tsx` memiliki `.topbar`, `.mobile-brand`, `.topbar-left`, `.menu-toggle`, `.topbar-title`, `.topbar-right`, status database, tombol refresh, `.account-menu-wrap`, `.topbar-logout`, dan dropdown akun.
+- `MobileBottomNav.tsx` memiliki `.mobile-bottom-nav` dan tombol item navigasi.
+- `MobileMoreMenu.tsx` memiliki `.mobile-more-page`, group/grid/item/icon/copy, logout, dan modal fitur segera hadir.
+
+### Temuan cascade
+- Aturan shell awal dan responsive berada di beberapa lapisan dalam `index.css`, termasuk aturan dasar, breakpoint 760px/600px/380px, lapisan visual app-like, dan lapisan final mobile framework.
+- `.sidebar`, `.main-area`, `.topbar`, `.content`, dan `.mobile-bottom-nav` masing-masing mempunyai deklarasi atau override di lebih dari satu bagian stylesheet. Karena itu, memindahkan satu blok media query saja tidak akan memindahkan kepemilikan layout secara utuh.
+- `.mobile-bottom-nav` memiliki definisi dasar tersembunyi, aturan tampil pada mobile, styling ulang pada lapisan visual app-like, dan penguatan pada lapisan final mobile framework.
+- `.mobile-more-page` dan turunannya juga tersebar: definisi dasar/menu di blok MOBILE MORE MENU, lalu override pada lapisan visual app-like dan final mobile framework.
+- `.sidebar` dan `.scrim` disembunyikan pada mobile di lebih dari satu lapisan. Pengulangan ini merupakan bagian dari cascade historis; belum boleh dihapus sebagai duplikasi tanpa validasi computed style dan seluruh breakpoint.
+- `.topbar` memiliki aturan mobile berlapis untuk tinggi, posisi sticky, overflow, dan anchor dropdown akun. Urutan tersebut memengaruhi perilaku menu akun, sehingga tidak aman dipindahkan secara parsial.
+- Aturan `.content` bercampur dengan layout halaman dan safe-area/bottom navigation. Aturan umum heading yang sudah diekstrak tetap menjadi satu-satunya bagian yang dipisahkan pada tahap ini.
+
+### Keputusan tahap 4
+Belum ada CSS shell tambahan yang dipindahkan. Audit menemukan kepemilikan komponen yang jelas, tetapi deklarasi visual/layout masih tersebar dan saling menimpa. Tidak ditemukan satu blok lengkap yang aman dipindahkan tanpa terlebih dahulu mengelompokkan seluruh deklarasi per selector dan mempertahankan urutan cascade.
+
+### Urutan kerja berikutnya
+1. Inventarisasi semua deklarasi shell per selector, termasuk aturan dasar, media query, pseudo-state, dan override akhir.
+2. Tandai setiap deklarasi sebagai shared primitive, desktop composition, mobile composition, atau page-specific.
+3. Susun urutan import target yang mempertahankan posisi cascade lama; jangan membuat salinan selector sebagai pengganti migrasi.
+4. Baru pindahkan satu kelompok selector lengkap pada satu batch kecil setelah ada bukti kesetaraan urutan dan cakupan breakpoint.
+5. Jalankan build; pemeriksaan visual tetap ditunda sampai pengguna siap.
