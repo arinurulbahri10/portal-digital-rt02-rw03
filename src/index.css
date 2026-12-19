@@ -270,10 +270,6 @@ tbody tr:hover{background:#fafcff}
 .login-form input{border:1px solid #e3eaf4;border-radius:11px;min-height:48px}
 .login-form input:focus{border-color:#6da0f2;box-shadow:0 0 0 3px #3478e51a}
 @media(min-width:761px){
- .sidebar{padding-top:30px}
- .sidebar nav{gap:7px}
- .nav-item{min-height:43px}
- .content{padding-top:34px}
  .panel{padding:22px}
 }
 @media(max-width:760px){
