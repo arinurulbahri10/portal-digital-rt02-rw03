@@ -13,8 +13,8 @@ Style entry points are imported from `src/main.tsx`. The sequence is intentional
 - `payment-layout.css`: payment entry, family picker, payment history, receipt actions, and their responsive viewport refinements; payment-only media blocks are kept in original source order and loaded after family layout.
 - `reports-layout.css`: report document screen/mobile composition and print-specific layout refinements; only report-owned selector groups are moved, after payment layout.
 - `billing-page-layout.css`: remaining responsive composition for billing page headings, active-period cards, summary cards, and period-list structures. Only selectors scoped to billing-owned classes/IDs are extracted; loaded after reports and before cash layout.
-- `cash-layout.css`: Buku Kas page viewport composition, summary cards, ledger filters/list, and transaction detail sheet; only cash-owned responsive blocks are moved, after billing-page layout.
-- `category-management-layout.css`: mobile summary, search/filter, compact category cards, and action-control refinements for `CategoryManagementPage`; selectors are verified against that component and remain isolated from Buku Kas.
+- `category-management-layout.css`: complete base and mobile layout for `CategoryManagementPage`; selectors are verified against that component and remain isolated from Buku Kas.
+- `cash-layout.css`: Buku Kas page viewport composition, summary cards, ledger filters/list, transaction detail sheet, and final page spacing/amount refinements; loaded after category management to preserve the original cascade.
 - `login-layout.css`: responsive login-page composition (mobile, compact-phone, and desktop-height variants); imported last so the extracted login rules keep their original late cascade precedence.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
