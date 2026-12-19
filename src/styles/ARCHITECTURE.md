@@ -236,3 +236,23 @@ Pemeriksaan referensi aktual menemukan:
 - Karena perilaku berubah menurut breakpoint dan selector terkait berada di blok responsive besar yang juga memuat aturan lain, kelompok ini belum aman dipindahkan atau dibersihkan sebagai satu unit. State/markup tidak dihapus.
 
 **Keputusan:** drawer bukan kandidat ekstraksi pertama. Lanjutkan audit pada kelompok mobile navigation yang benar-benar aktif, lalu pisahkan hanya jika semua override dan selector turunannya dapat dipindahkan bersama dengan urutan cascade yang sama.
+
+
+## Audit tahap 6 — navigasi bawah mobile aktif
+
+### Struktur komponen yang dicocokkan
+`MobileBottomNav.tsx` merender satu `nav.mobile-bottom-nav` dengan lima tombol: Dashboard, Data Keluarga, Iuran & Tagihan, Pembayaran, dan Lainnya. State aktif disampaikan melalui class `.active` dan `aria-current`; aksi navigasi tetap ditangani oleh callback `onNavigate`. Tidak ada perubahan pada komponen atau perilaku navigasi.
+
+### Lapisan CSS yang ditemukan
+- **Fondasi/visibility:** definisi tersembunyi pada baris 82; tampil sebagai fixed five-column navigation pada mobile di baris 84–87.
+- **Shared visual refinement:** warna permukaan, border, shadow, transisi, active/pressed state, dan safe-area di sekitar baris 262, 294, 320–321, 346–352, 402, dan 554–556.
+- **Page/mobile typography refinements:** ukuran label pada baris 1182, 1228, dan 1234.
+- **Mobile framework and accessibility:** komposisi navigasi, ukuran tombol/icon, focus-visible, dan safe-area di sekitar baris 6058–6090, 6146, 6746–6752, dan 6786.
+- **Reference-specific composition:** posisi, tinggi, warna, active state, serta breakpoint layar sempit di sekitar baris 7063–7133, 7353–7369, dan 7533–7543.
+- **Final visual overrides:** warna tombol dan active state pada sekitar baris 11559–11564 serta interaksi hover/active/focus dan ukuran icon pada 11817–11836.
+
+### Keputusan tahap 6
+Mobile bottom navigation merupakan satu komponen aktif, tetapi deklarasi layout, token visual, page typography, accessibility, dan reference overrides tersebar di banyak lapisan. Memindahkan hanya blok layout awal akan membuat aturan akhir di `index.css` tetap menimpa file baru; memindahkan seluruh blok juga akan menarik aturan yang tidak murni layout. Karena itu, belum ada CSS yang dipindahkan atau diubah.
+
+### Jalur migrasi berikutnya
+Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah: visibility/position/grid/safe-area sebagai mobile composition; warna, border, shadow, active/hover/focus sebagai shared visual primitive; ukuran label/icon sebagai responsive typography. Ekstraksi baru dilakukan setelah urutan semua lapisan tersebut dapat dipertahankan. Audit ini tidak mengulang pemetaan komponen shell atau inventaris selector tahap 5.
