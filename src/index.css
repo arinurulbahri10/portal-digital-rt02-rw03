@@ -3624,11 +3624,7 @@ button { -webkit-tap-highlight-color: transparent; }
     min-width: 0;
   }
 }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .finance-desktop-dashboard > .stats-grid > .stat-card {
-    min-height: 138px;
-  }
-}
+
 @media (max-width: 760px) {
   /* Keep the balance card's existing height, padding and typography unchanged. */
   .finance-mobile-dashboard {
