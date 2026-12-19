@@ -1136,7 +1136,7 @@ function App() {
     await loadData();
   }
   async function saveException(e:FormEvent) {
-    e.preventDefault(); if(!supabase) return;
+    e.preventDefault(); if(!supabase||role!=="super_admin") return;
     if(!exceptionForm.id_kk||!exceptionForm.berlaku_mulai){setNotice({type:"error",text:"Kepala Keluarga dan tanggal mulai wajib diisi."});return;}
     if(exceptionForm.jenis_perlakuan==="nominal_khusus"&&(!Number.isFinite(Number(exceptionForm.nominal_khusus))||Number(exceptionForm.nominal_khusus)<0)){setNotice({type:"error",text:"Nominal Khusus wajib diisi dengan angka 0 atau lebih."});return;}
     const {data:{user}}=await supabase.auth.getUser();
@@ -1147,7 +1147,7 @@ function App() {
     else{setNotice({type:"success",text:"Pengecualian iuran berhasil disimpan."});setExceptionForm({...exceptionForm,id_kk:"",nominal_khusus:"",alasan:""});loadData();}
   }
   async function toggleException(id:number,aktif:boolean) {
-    if(!supabase)return;const db=supabase;const exception=exceptions.find(x=>x.id===id);
+    if(!supabase||role!=="super_admin")return;const db=supabase;const exception=exceptions.find(x=>x.id===id);
     requestConfirmation({title:aktif?"Nonaktifkan Pengecualian Iuran?":"Aktifkan Pengecualian Iuran?",message:"Status pengecualian untuk "+(exception?familyName(exception.id_kk):"keluarga ini")+(aktif?" akan dinonaktifkan.":" akan diaktifkan kembali."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {data:{user}}=await db.auth.getUser();if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}const {error}=await db.from("pengecualian_iuran_kk").update({aktif:!aktif,updated_by:user.id}).eq("id",id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}}});
   }
   async function addCategory(e:FormEvent) {
