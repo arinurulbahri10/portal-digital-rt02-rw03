@@ -11695,31 +11695,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 /* PWA navigation refinement — flat active state, no selection tile */
-@media (max-width: 600px) {
-  .mobile-bottom-nav button,
-  .mobile-bottom-nav button:hover,
-  .mobile-bottom-nav button:active {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    color: rgba(255,255,255,.72) !important;
-    border-radius: 0 !important;
-    transition: color .18s ease, opacity .18s ease !important;
-  }
-  .mobile-bottom-nav button.active,
-  .mobile-bottom-nav button.active:hover,
-  .mobile-bottom-nav button.active:active {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    color: #fff !important;
-    border-radius: 0 !important;
-  }
-  .mobile-bottom-nav button svg {
-    color: currentColor !important;
-    stroke: currentColor !important;
-  }
-}
+
 
 /* ==========================================================
    Unified Form Controls 1.0
@@ -12330,13 +12306,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 /* Mobile header stays in normal scroll flow; raise its layer so the avatar menu is not covered by page cards */
-@media screen and (max-width: 600px) {
-  .topbar {
-    position: relative !important;
-    top: auto !important;
-    z-index: 100 !important;
-  }
-}
+
 
 
 /* Buku Kas — expandable category breakdown */
@@ -15308,35 +15278,4 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 /* Mobile logout actions — unified soft-red danger treatment. */
-@media (max-width: 600px) {
-  .mobile-more-logout {
-    color: #dc2626;
-    background: #fef2f2;
-    border-color: #fecaca;
-  }
-  .mobile-more-logout:hover,
-  .mobile-more-logout:active {
-    color: #b91c1c;
-    background: #fee2e2;
-    border-color: #fca5a5;
-  }
-  .account-dropdown > button.account-dropdown-logout {
-    color: #dc2626;
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    border-radius: 10px;
-  }
-  .account-dropdown > button.account-dropdown-logout > svg {
-    color: #dc2626;
-  }
-  .account-dropdown > button.account-dropdown-logout:hover,
-  .account-dropdown > button.account-dropdown-logout:active {
-    color: #b91c1c;
-    background: #fee2e2;
-    border-color: #fca5a5;
-  }
-  .account-dropdown > button.account-dropdown-logout:hover > svg,
-  .account-dropdown > button.account-dropdown-logout:active > svg {
-    color: #b91c1c;
-  }
-}
+
