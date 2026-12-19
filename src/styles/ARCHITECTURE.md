@@ -179,3 +179,48 @@ Belum ada CSS shell tambahan yang dipindahkan. Audit menemukan kepemilikan kompo
 3. Susun urutan import target yang mempertahankan posisi cascade lama; jangan membuat salinan selector sebagai pengganti migrasi.
 4. Baru pindahkan satu kelompok selector lengkap pada satu batch kecil setelah ada bukti kesetaraan urutan dan cakupan breakpoint.
 5. Jalankan build; pemeriksaan visual tetap ditunda sampai pengguna siap.
+
+
+## Audit tahap 5 — inventaris deklarasi shell per selector
+
+Baseline inventaris: branch `refactor/ui-layout-architecture`, commit `732c981ca6e4080c7d62620781e79932378fac03`, `src/index.css` blob `50f8a2f7f6c2567aab5d9f907e45a66fcb603d15` (15.669 baris). Nomor baris di bawah merujuk tepat ke blob tersebut; perubahan berikutnya dapat menggesernya.
+
+### Peta lokasi deklarasi
+
+| Kelompok selector | Lokasi deklarasi di `index.css` | Klasifikasi awal |
+|---|---:|---|
+| `.app-shell` | 8, 204, 518, 5706, 6644, 6820, 7139, 12129–12147, 12341, 12351 | shared shell + mobile composition + state validation |
+| `.scrim` | 9, 11, 6156, 6764 | mobile shell interaction |
+| `.sidebar`, `.sidebar-open` | 8, 11, 27, 205, 211, 215, 275–276, 526, 1671–1721, 6114–6122, 6156, 6645–6669, 6764 | desktop shell, mobile drawer/state, visual skin |
+| `.main-area` | 9, 11, 27, 217, 282, 1651, 5710, 6674, 6765, 6824, 7139, 12342, 12352 | shared shell + viewport geometry |
+| `.topbar` | 9–11, 27, 141–143, 218–227, 283, 298, 519, 1116, 1144, 1194, 1205, 1232, 1652–1664, 3489, 5716–5782, 6675–6682, 6766–6770, 6831–6867, 7140–7179, 7381–7459, 12153–12157, 12328–12457 | shared header, mobile header composition, dropdown anchoring |
+| `.content` | 9–11, 27, 48, 88, 228, 278, 284, 298, 328, 348, 359, 405, 3170, 3211, 3230, 3726–3779, 5786, 6097–6232, 6400, 6683, 6771, 6901, 7131, 7186, 7242–7460, 7863–8171, 8801, 11576–11767, 11955–12006, 12355, 13027–13376, 13722–13788, 15510 | content frame mixed with page-specific layout and mobile safe-area |
+| `.mobile-bottom-nav` | 82–87, 262, 294, 320–321, 346–347, 351–352, 402, 554–556, 1182, 1228, 1234, 6058–6090, 6146, 6746–6752, 6786, 7063–7133, 7353–7369, 7533–7543, 11559–11564, 11817–11836 | mobile navigation structure and successive visual/responsive overrides |
+| `.mobile-more-page` | 6154–6157, 6787, 7117, 11249 | mobile page composition |
+| `.mobile-close` | 9, 11, 1691 | mobile drawer control |
+| `.nav-item` | 8, 212–214, 277, 523–525, 1144, 1205, 1697–1699, 6122, 6658, 6667–6668 | sidebar navigation primitive + theme/state |
+| `.sidebar-bottom`, `.help-card`, `.logout` | 8, 215–216, 1704–1716, 6669–6673 | sidebar footer group + visual skin |
+| `.account-menu-wrap`, `.topbar-logout` | 141–143, 227, 1144, 1205, 5782, 6770, 12260–12330, 12383 | topbar account controls; mobile anchoring is coupled to header overflow/position |
+
+### Pengelompokan dan keputusan
+
+1. **Shared shell primitives:** `.app-shell`, `.main-area`, `.topbar`, `.content`, `.sidebar`, `.scrim`. Base geometry and semantic ownership are shared, but viewport declarations must remain in the corresponding layout layer.
+2. **Desktop composition:** sidebar fixed geometry, main offset, desktop topbar/content padding, desktop navigation spacing. Existing declarations are mixed with global visual skins and later overrides; not yet safe to move as a partial block.
+3. **Mobile composition:** drawer transform and scrim, bottom navigation, mobile header, content safe-area padding, Menu Lainnya, and account popover positioning. Several declarations are coupled through `.topbar` overflow/position and `.account-menu-wrap`; they must migrate together or preserve exact cascade order.
+4. **Page-specific / interaction state:** `.content` descendants, validation state under `.app-shell form.validation-attempted`, and page-level mobile overrides are not shell primitives and must stay with their page/feature owner.
+5. **Visual skin:** sidebar and topbar color/gradient, shadows, active navigation, and surface treatments are visual Design System concerns. They must not be moved into desktop/mobile layout files merely because they appear inside responsive sections.
+
+### Risiko cascade yang dikonfirmasi
+
+- The same shell selectors recur in early baseline rules, a unified fintech layer, later sticky-header/sidebar identity layers, app-like/mobile framework layers, reference-alignment layers, and final account-menu fixes.
+- `.topbar` cannot be extracted independently from its mobile account popover rules: overflow, positioning, stacking context, and anchor placement are interdependent.
+- `.content` is too broad for a shell-only move because it also scopes page-specific selectors and many mobile page refinements.
+- `.sidebar` base geometry, open/closed transform, visual theme, and footer/navigation descendants are separate concerns despite sharing the same component.
+- Repeated declarations are not automatically redundant. No selector was deleted, consolidated, or reordered in this audit.
+
+### Hasil tahap 5
+
+- Inventaris lokasi dan klasifikasi awal telah dibuat untuk semua selector shell utama.
+- Belum ada CSS dipindahkan pada tahap ini; tidak ada perubahan tampilan yang disengaja.
+- Langkah aman berikutnya bukan mengulang audit selector. Lanjutkan dengan memilih **satu kelompok kecil yang lengkap dan terisolasi**, dimulai dari mobile drawer state (selector `.sidebar-open` + `.scrim`) atau mobile navigation, lalu periksa seluruh deklarasi terkait, urutan import, dan pemakaian komponen sebelum memindahkannya.
+- Jika suatu kelompok masih bergantung pada aturan visual atau aturan halaman yang bercampur, tandai sebagai belum aman dan lanjut ke kelompok lain; jangan membuat duplikasi atau mengubah nilai visual.
