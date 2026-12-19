@@ -22,6 +22,7 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
           type="button"
           key={target}
           className={active === target ? "active" : ""}
+          aria-current={active === target ? "page" : undefined}
           onClick={() => onNavigate(target)}
         >
           <Icon size={19}/>
@@ -31,6 +32,7 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
       <button
         type="button"
         className={moreActive ? "active" : ""}
+        aria-current={moreActive ? "page" : undefined}
         onClick={() => onNavigate("Lainnya")}
       >
         <Layers size={19}/>
