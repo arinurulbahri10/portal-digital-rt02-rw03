@@ -120,20 +120,6 @@ textarea {
   font-weight: 500 !important;
 }
 
-@media screen and (max-width: 600px) {
-  /* Keep the agreed starting position on iPhone. */
-  .content {
-    padding-top: var(--portal-space-page-top-mobile) !important;
-  }
-
-  .content .page-standard-heading,
-  .content .billing-page-heading,
-  .content .family-page-heading,
-  .content .report-page-heading {
-    margin-top: 0 !important;
-    margin-bottom: var(--portal-space-heading-mobile-bottom) !important;
-  }
-
   /* The family toolbar lives inside its heading; keep its layout intact. */
   .content > section.panel:has(.family-page-heading) > .family-page-heading {
     gap: var(--portal-space-heading-content) !important;
