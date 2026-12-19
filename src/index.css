@@ -5409,13 +5409,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .exception-page-panel .data-form label.wide,
   .exception-page-panel .data-form .form-actions { grid-column: 1 / -1; }
 }
-@media (max-width: 767px) {
-  .exception-page-panel .panel-heading { margin-bottom: 14px; }
-  .exception-page-panel .data-form { gap: 12px; }
-  .exception-page-panel .data-form input,
-  .exception-page-panel .data-form select { min-height: 44px; }
-  .exception-page-panel .form-actions button { min-height: 48px; }
-}
+
 
 
 /* Pengaturan — penyelarasan tipografi dan komponen dengan halaman portal */
@@ -5591,51 +5585,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* Settings forms: keep the save action in normal document flow.
    Prevent the action row from overlapping the last fields on mobile Safari. */
-@media (max-width: 600px) {
-  .settings-accordion form.data-form {
-    position: relative !important;
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-auto-flow: row !important;
-    align-content: start;
-    min-height: 0 !important;
-    height: auto !important;
-    overflow: visible !important;
-    padding-bottom: 16px !important;
-  }
 
-  .settings-accordion form.data-form > label {
-    position: relative;
-    min-width: 0;
-  }
-
-  .settings-accordion form.data-form > .form-actions {
-    position: static !important;
-    inset: auto !important;
-    transform: none !important;
-    grid-column: 1 / -1 !important;
-    display: flex !important;
-    width: 100% !important;
-    margin: 12px 0 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    z-index: auto !important;
-  }
-
-  .settings-accordion form.data-form > .form-actions > button {
-    position: static !important;
-    width: 100% !important;
-    min-height: 46px;
-    margin: 0 !important;
-    transform: none !important;
-  }
-
-  .settings-accordion[open] {
-    overflow: visible;
-  }
-}
 
 
 /* FINAL GLOBAL TYPOGRAPHY — shared Plus Jakarta Sans system */
@@ -11254,13 +11204,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .mobile-more-modal p{margin:8px 0 17px;color:#71839b;font-size:11px;line-height:1.55}
   .mobile-more-modal>button{width:100%;min-height:42px;border:0;border-radius:11px;background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%);color:#fff;font-size:12px;font-weight:850}
 }
-@media(max-width:370px){
-  .mobile-more-grid{gap:5px;padding:7px}
-  .mobile-more-item{min-height:138px;padding:9px 4px}
-  .mobile-more-icon{width:43px;height:43px}
-  .mobile-more-copy>b{font-size:10px}
-  .mobile-more-copy>small{font-size:8px}
-}
+
 
 
 /* Laporan Keuangan — polish visual khusus halaman laporan, tanpa mengubah data atau ekspor */
@@ -12161,7 +12105,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .family-empty-state b{font:700 14px 'Plus Jakarta Sans',sans-serif;color:#172554}
 .family-empty-state>span:not(.family-empty-icon){font:400 11px/1.65 'Plus Jakarta Sans',sans-serif;color:#64748b;max-width:340px}
 .family-empty-state .primary-small,.family-empty-state .secondary-button{margin-top:5px;min-height:40px}
-@media(max-width:600px){.family-empty-state{min-height:230px;padding:24px 18px;margin-top:6px;border-radius:14px}.family-empty-state .family-empty-icon{width:58px;height:58px;border-radius:18px}.family-empty-state b{font-size:13px}.family-empty-state>span:not(.family-empty-icon){font-size:10px;max-width:280px}.family-empty-state .primary-small,.family-empty-state .secondary-button{width:100%;max-width:230px;justify-content:center}}
+
 
 
 /* UX Improvement 1.0 — Empty states Iuran & Tagihan */
@@ -12170,7 +12114,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .billing-empty-state b{font:700 13px 'Plus Jakarta Sans',sans-serif;color:#172554}
 .billing-empty-state>span:not(.billing-empty-icon){font:400 11px/1.65 'Plus Jakarta Sans',sans-serif;color:#64748b;max-width:340px}
 .billing-empty-state .primary-small,.billing-empty-state .secondary-button{margin-top:5px;min-height:40px}
-@media(max-width:600px){.billing-empty-state{min-height:210px;padding:22px 16px;margin:6px 0;border-radius:14px}.billing-empty-state .billing-empty-icon{width:54px;height:54px;border-radius:17px}.billing-empty-state b{font-size:12px}.billing-empty-state>span:not(.billing-empty-icon){font-size:10px;max-width:275px}.billing-empty-state .primary-small,.billing-empty-state .secondary-button{width:100%;max-width:230px;justify-content:center}}
+
 
 
 /* UX Improvement 1.0 — centered adaptive feedback and action confirmation dialogs */
@@ -12211,12 +12155,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .refresh-action:disabled{cursor:wait;opacity:.75}
 @keyframes portal-orbit-spin{to{transform:rotate(360deg)}}
 @keyframes portal-progress-slide{0%{transform:translateX(-110%)}100%{transform:translateX(250%)}}
-@media(max-width:600px){
-  .portal-loading-emblem{width:108px;height:108px;margin-bottom:26px}
-  .portal-loading-house{width:76px;height:76px;border-radius:24px}
-  .portal-loading-brand h1{font-size:25px}
-  .portal-loading-location{font-size:11px}
-}
+
 @media(prefers-reduced-motion:reduce){
   .portal-loading-orbit,.portal-loading-progress span,.refresh-action.is-loading svg{animation:none!important}
   .portal-loading-orbit{border-top-color:#2563eb;border-right-color:#dbeafe}
@@ -12551,19 +12490,7 @@ button { -webkit-tap-highlight-color: transparent; }
   text-align:right;
   white-space:nowrap;
 }
-@media(max-width:600px){
-  .cash-category-breakdown{gap:8px;padding:13px;border-radius:16px}
-  .cash-category-section-heading h3{font-size:16px}
-  .cash-category-section-heading p{font-size:10px}
-  .cash-category-trigger{min-height:59px;gap:7px;padding:9px 10px}
-  .cash-category-symbol{width:33px;height:33px;flex-basis:33px}
-  .cash-category-title{font-size:12px}
-  .cash-category-title small{font-size:9px}
-  .cash-category-total{font-size:11px}
-  .cash-category-details{padding-left:51px;padding-right:9px}
-  .cash-category-row{font-size:11px;padding:9px 0}
-  .cash-category-row strong{font-size:11px}
-}
+
 
 
 /* Kategori Kas — compact mobile-first management layout */
@@ -14898,7 +14825,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* Pembayaran gabungan: rincian per tagihan dan kwitansi. */
 .payment-batch-item-list{display:grid;gap:8px;margin-top:12px}.payment-batch-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.42fr);gap:10px;align-items:center;padding:10px 12px;border:1px solid #e5edf6;border-radius:11px;background:#fff}.payment-batch-item>div{display:grid;gap:4px;min-width:0}.payment-batch-item>div b{font-size:12px;color:#1e3a5f}.payment-batch-item>div small{font-size:11px;color:#718096}.payment-batch-item label{display:grid;gap:4px;font-size:10px;color:#718096}.payment-batch-item input{width:100%;min-width:0;height:38px;padding:0 9px;border:1px solid #dbe5f0;border-radius:8px;font:600 12px var(--portal-font-family);color:#18345d;background:#f8fafc}.payment-batch-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:12px;border-radius:10px;background:#edf4ff;color:#475569;font-size:12px}.payment-batch-total b{font-size:16px;color:#18345d}.payment-batch-remaining{margin-top:10px}.payment-family-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}.payment-family-picker-footer span{font-size:12px;color:#64748b}.payment-family-picker-row:disabled{opacity:.42;cursor:not-allowed}.receipt-itemized-list{display:grid;gap:8px;margin:14px 0}.receipt-itemized-list>b{font-size:12px;color:#52647a}.receipt-itemized-list>div{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:9px;background:#f5f8fc}.receipt-itemized-list>div>span{display:grid;gap:3px;font-size:11px;color:#29476d}.receipt-itemized-list small{font-size:10px;color:#718096}.receipt-itemized-list>div>b{white-space:nowrap;font-size:12px;color:#18345d}
-@media(max-width:600px){.payment-batch-item{grid-template-columns:minmax(0,1fr) minmax(104px,.45fr);padding:9px}.payment-batch-item input{height:36px}.payment-family-picker-footer button{min-height:40px}}
+
 
 /* Monthly grouping for separate fee-period records; no database or billing RPC changes. */
 .billing-month-fee-group {
@@ -15008,7 +14935,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .cancel-reason-dialog .cancel-reason-input:focus{border-color:#6da0e3;background:#fff;box-shadow:0 0 0 3px rgba(37,99,199,.10)}
 .cancel-reason-dialog .cancel-reason-counter{display:block;margin:6px 1px 18px;color:#8190a5;text-align:right;font-size:11px}
 .cancel-reason-dialog .action-confirm-submit:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55)}
-@media(max-width:600px){.cancel-reason-dialog .cancel-reason-input{min-height:96px;font-size:14px}.cancel-reason-dialog .cancel-reason-counter{margin-bottom:15px}}
+
 
 
 /* Periode Tagihan — compact mobile form, mengikuti master control Data Keluarga. */
@@ -15363,59 +15290,7 @@ button { -webkit-tap-highlight-color: transparent; }
   margin-top: 11px;
   box-shadow: 0 -7px 14px rgba(255,255,255,.92);
 }
-@media (max-width: 600px) {
-  .cash-detail-sheet {
-    max-height: min(88dvh, 760px);
-    padding: 10px 16px max(12px, env(safe-area-inset-bottom));
-    border-radius: 22px 22px 0 0;
-  }
-  .cash-detail-heading h3 { font-size: 19px; }
-  .cash-detail-amount-block {
-    grid-template-columns: 54px minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    column-gap: 10px;
-    padding: 12px 2px 11px;
-  }
-  .cash-detail-amount-block > .transaction-type-icon {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    width: 48px;
-    height: 48px;
-  }
-  .cash-detail-amount-block > .transaction-type-icon svg {
-    width: 24px;
-    height: 24px;
-  }
-  .cash-detail-amount-block > strong {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: clamp(21px, 6vw, 25px);
-  }
-  .cash-detail-amount-block > .status-pill {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: 3px;
-  }
-  .cash-detail-amount-block > small {
-    grid-column: 2;
-    grid-row: 3;
-    margin-top: 2px;
-  }
-  .cash-detail-rows > div {
-    padding: 7px 0;
-  }
-  .cash-detail-rows > div span,
-  .cash-detail-rows > div b {
-    font-size: 10.5px;
-  }
-  .cash-detail-payment-item {
-    padding: 8px 9px;
-  }
-  .cash-detail-done {
-    min-height: 42px;
-    margin-top: 9px;
-  }
-}
+
 
 /* BUKU KAS — consistent page spacing rhythm (scoped to this page only) */
 .cash-page-layout {
@@ -15596,21 +15471,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-mini-stat > .cash-mini-label { font-size: 10px; }
   .cash-mini-stat > b { font-size: 12px; }
 }
-@media (max-width: 370px) {
-  .cash-mini-stats { gap: 6px; }
-  .cash-mini-stat { min-height: 88px; padding: 8px 6px; }
-  .cash-mini-stat > .cash-mini-label { font-size: 9px; }
-  .cash-mini-stat > b { font-size: 11px; letter-spacing: -.4px; }
-  .cash-mini-stat > b[data-amount-length="10"],
-  .cash-mini-stat > b[data-amount-length="11"] { font-size: 10px; }
-  .cash-mini-stat > b[data-amount-length="12"],
-  .cash-mini-stat > b[data-amount-length="13"],
-  .cash-mini-stat > b[data-amount-length="14"],
-  .cash-mini-stat > b[data-amount-length="15"],
-  .cash-mini-stat > b[data-amount-length="16"],
-  .cash-mini-stat > b[data-amount-length="17"],
-  .cash-mini-stat > b[data-amount-length="18"] { font-size: 10px; }
-}
+
 
 
 /* Mobile logout actions — unified soft-red danger treatment. */
