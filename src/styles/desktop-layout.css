@@ -20,3 +20,8 @@
 
 /* Tablet/desktop page composition — category cash summary. */
 @media(min-width:601px){.category-compact-summary{max-width:520px}.category-compact-panel{padding:19px}.category-compact-list{display:none}}
+
+/* Desktop/tablet modal placement — cash transaction details. */
+@media(min-width:601px){
+  .cash-detail-backdrop{align-items:center}
+}
