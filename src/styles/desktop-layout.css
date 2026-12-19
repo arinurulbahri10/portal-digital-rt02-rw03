@@ -17,3 +17,6 @@
  .payment-family-picker-backdrop{align-items:center;padding:24px}
  .payment-family-picker-sheet{border-radius:22px;max-height:min(78vh,700px)}
 }
+
+/* Tablet/desktop page composition — category cash summary. */
+@media(min-width:601px){.category-compact-summary{max-width:520px}.category-compact-panel{padding:19px}.category-compact-list{display:none}}
