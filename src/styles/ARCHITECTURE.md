@@ -99,10 +99,18 @@ Baseline branch saat audit:
 - Tidak ditemukan selector block yang identik antara `index.css` dan `dashboard.css` atau `billing-period-form.css` dari pemeriksaan tekstual awal. Typography memiliki beberapa selector overlap yang perlu dipertahankan/ditinjau; kesamaan selector saja bukan bukti duplikasi karena deklarasinya dapat saling melengkapi atau menimpa.
 
 ### Perubahan aman pertama
-Aturan global yang tidak bergantung pada ukuran layar dipindahkan apa adanya dari bagian paling atas `index.css` ke `src/styles/foundation.css`. File foundation diimpor tepat setelah `index.css`, sehingga urutan cascade efektif untuk aturan global tetap dipertahankan. Tidak ada selector halaman, media query, nilai visual, komponen React, atau logika aplikasi yang diubah.
+Aturan global yang tidak bergantung pada ukuran layar dipindahkan apa adanya dari bagian paling atas `index.css` ke `src/styles/foundation.css`. File foundation diimpor tepat sebelum `index.css`, sehingga aturan global tetap berada pada posisi cascade awal dan deklarasi lanjutan di legacy stylesheet masih dapat menimpanya. Tidak ada selector halaman, media query, nilai visual, komponen React, atau logika aplikasi yang diubah.
 
 ### Pengamanan migrasi
 - Jangan hapus class hanya karena pencarian literal tidak menemukannya.
 - Jangan pindahkan aturan typography/icon yang memiliki media query sebelum memisahkan token visual dari komposisi layout.
 - Setiap perpindahan CSS harus mempertahankan deklarasi, specificity, urutan import, dan breakpoint.
 - Audit lanjutan wajib memeriksa class dinamis dan selector yang dipakai oleh komponen terpisah.
+
+
+## Audit tahap 2 — pemisahan mobile layout
+
+- Aturan umum untuk posisi awal konten dan jarak heading pada viewport hingga 600px dipindahkan dari `typography.css` ke `mobile-layout.css` tanpa mengubah deklarasi.
+- Import `mobile-layout.css` ditempatkan tepat setelah `typography.css` agar urutan relatif terhadap ikon dan stylesheet halaman tetap sama.
+- Aturan mobile yang spesifik untuk billing tabs, toolbar keluarga, dan halaman Menu Lainnya tetap berada di stylesheet asal; aturan tersebut belum dipindahkan karena memerlukan pemetaan kepemilikan halaman dan pengecekan cascade tersendiri.
+- Belum ada aturan desktop yang dipindahkan. Aturan desktop yang ada masih perlu diidentifikasi dari legacy CSS sebelum membuat pemisahan yang aman.
