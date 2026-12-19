@@ -224,3 +224,15 @@ Baseline inventaris: branch `refactor/ui-layout-architecture`, commit `732c981ca
 - Belum ada CSS dipindahkan pada tahap ini; tidak ada perubahan tampilan yang disengaja.
 - Langkah aman berikutnya bukan mengulang audit selector. Lanjutkan dengan memilih **satu kelompok kecil yang lengkap dan terisolasi**, dimulai dari mobile drawer state (selector `.sidebar-open` + `.scrim`) atau mobile navigation, lalu periksa seluruh deklarasi terkait, urutan import, dan pemakaian komponen sebelum memindahkannya.
 - Jika suatu kelompok masih bergantung pada aturan visual atau aturan halaman yang bercampur, tandai sebagai belum aman dan lanjut ke kelompok lain; jangan membuat duplikasi atau mengubah nilai visual.
+
+
+### Pemeriksaan kandidat awal — drawer sidebar dan scrim
+
+Pemeriksaan referensi aktual menemukan:
+- `App.tsx` tetap mengelola state `sidebarOpen`, merender `.scrim` secara kondisional, dan meneruskan state ke `SidebarShell`.
+- `SidebarShell.tsx` menambahkan class `.sidebar-open` saat state terbuka.
+- Pada lebar 601–760px, aturan awal masih membuka drawer melalui `.sidebar-open` dan menampilkan `.scrim`.
+- Pada lebar hingga 600px, dua lapisan legacy berbeda (sekitar baris 6156 dan 6764) memaksa `.sidebar`, `.scrim`, dan `.menu-toggle` menjadi `display:none!important`. Halaman Menu Lainnya menjadi navigasi mobile yang digunakan pada rentang tersebut.
+- Karena perilaku berubah menurut breakpoint dan selector terkait berada di blok responsive besar yang juga memuat aturan lain, kelompok ini belum aman dipindahkan atau dibersihkan sebagai satu unit. State/markup tidak dihapus.
+
+**Keputusan:** drawer bukan kandidat ekstraksi pertama. Lanjutkan audit pada kelompok mobile navigation yang benar-benar aktif, lalu pisahkan hanya jika semua override dan selector turunannya dapat dipindahkan bersama dengan urutan cascade yang sama.
