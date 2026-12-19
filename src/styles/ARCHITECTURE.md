@@ -455,3 +455,16 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tidak ada perubahan pada Auth, role/permission, sign-out, data profil, JSX/TSX, atau behavior.
 - Build dan Preview wajib diperiksa ulang pada head terbaru.
 
+
+
+
+## Audit tahap 24 — pemisahan feedback, loading, dan dashboard actions
+
+- Styling NoticeToast dan ActionDialogs dipindahkan sebagai satu kelompok feedback overlay ke src/styles/feedback-state.css.
+- Branded portal loading screen dan indikator refresh terkait dipindahkan ke file yang sama, mempertahankan urutan setelah dialog styles.
+- Mobile dashboard welcome actions dan refresh button dipindahkan ke src/styles/dashboard-actions-layout.css. Selector dicocokkan dengan DashboardWelcome.tsx; komposisi dashboard utama tetap di dashboard.css.
+- Selector yang dipindahkan dibatasi pada notice/action-confirm, portal-loading/refresh, dan dashboard welcome actions. Shared viewport guard/header rules tetap di index.css.
+- Import ditempatkan setelah billing page layer dan sebelum account/category/cash layers untuk menjaga urutan cascade antarbagian akhir.
+- Tidak ada perubahan pada dialog state, loading logic, refresh handler, JSX/TSX, atau visual values.
+- Build dan Preview harus diperiksa kembali setelah ekstraksi.
+
