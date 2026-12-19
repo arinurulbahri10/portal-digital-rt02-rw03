@@ -28,7 +28,8 @@ import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Ex
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
 
-import { CashCategoryBreakdown, TransactionTypeIcon } from "./components/CashCategoryBreakdown";
+import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
+import { TransactionTypeIcon } from "./components/TransactionTypeIcon";
 
 import { assignFamilyDisplayCodes, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
 
