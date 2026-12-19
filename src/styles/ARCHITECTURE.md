@@ -372,3 +372,24 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Pemeriksaan statis pada file CSS hasil ekstraksi menunjukkan kurung kurawal seimbang. Build dan preview untuk head PR terbaru wajib dipastikan selesai.
 - Uji visual lintas viewport tetap ditunda sampai pengguna siap.
 
+
+
+
+## Audit tahap 15 — pemisahan komposisi halaman billing
+
+- Lima puluh satu blok media query dengan selector yang seluruhnya memakai namespace kelas/ID billing dipindahkan ke src/styles/billing-page-layout.css.
+- 2.186 baris dipindahkan dengan urutan internal dan urutan antarblok dipertahankan.
+- Blok campuran yang mengandung selector umum seperti .data-form atau selector lintas halaman tidak ikut dipindahkan.
+- Struktur form Jenis Iuran dan Periode Tagihan tetap berada pada stylesheet khusus yang sudah ada; file baru ini menangani komposisi responsif halaman billing yang tersisa.
+- Build dan preview pada commit terbaru masih perlu diperiksa.
+
+## Audit tahap 16 — pemisahan dashboard responsive composition
+
+- Dua puluh lima blok media query yang selector-nya sepenuhnya terbatas pada komposisi finance dashboard dipindahkan dari index.css ke dashboard.css.
+- 1.206 baris dipindahkan. Selector yang dipindahkan hanya finance dashboard dan footer yang dibatasi dengan :has(.finance-mobile-dashboard); selector shell umum seperti .topbar dan .content tidak ikut dipindahkan.
+- Kelompok hasil ekstraksi ditempatkan di bagian awal dashboard.css, sebelum refinement dashboard yang sebelumnya sudah ada. Karena dashboard.css diimpor setelah index.css, posisi ini mempertahankan fakta bahwa semua aturan dashboard lama tetap lebih akhir daripada legacy index.css dan refinement yang sudah ada tetap menjadi lapisan terakhir.
+- Urutan relatif 25 blok yang dipindahkan dipertahankan.
+- Tidak ada nilai deklarasi, breakpoint, JSX/TSX, perilaku aplikasi, maupun konfigurasi backend yang sengaja diubah.
+- Pemeriksaan statis setelah ekstraksi menunjukkan keseimbangan kurung kurawal pada stylesheet utama dan seluruh stylesheet halaman yang diperiksa.
+- Build dan preview commit terbaru harus dipastikan berhasil sebelum batch dianggap tervalidasi; pengujian visual tetap ditunda sesuai arahan pengguna.
+
