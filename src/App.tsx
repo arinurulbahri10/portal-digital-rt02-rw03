@@ -21,7 +21,7 @@ import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Ex
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 
 
-import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
+import { CashCategoryBreakdown, TransactionTypeIcon } from "./components/CashCategoryBreakdown";
 
 const compareFamilyLocation = (left: Family, right: Family) => {
   const blockOrder = (left.blok || "").localeCompare(right.blok || "", "id-ID", { numeric: true, sensitivity: "base" });
