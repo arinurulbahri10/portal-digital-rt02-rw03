@@ -1,7 +1,9 @@
 # Portal RT styles
 
-Style entry points are imported from `src/main.tsx`. `foundation.css` loads before the legacy `src/index.css`; the remaining design-system styles load after it in the explicit order shown in `main.tsx`.
+Style entry points are imported from `src/main.tsx`. `foundation.css` loads first, followed by `shell-layout.css`, then the legacy `src/index.css`. `shell-overrides.css` loads immediately after the legacy file to retain the final cascade position of extracted late shell rules; the remaining design-system styles follow in the explicit order shown in `main.tsx`.
 
+- `shell-layout.css`: base application frame, sidebar, topbar, content frame, initial mobile/tablet breakpoints, desktop shell spacing, and mobile bottom-navigation foundation. It is intentionally imported before the legacy stylesheet so existing later overrides keep their precedence.
+- `shell-overrides.css`: isolated late mobile shell refinements (bottom navigation states, topbar stacking, and logout controls); imported immediately after `index.css`.
 - `design-tokens.css`: shared typography, icon, spacing, radius, and color tokens.
 - `typography.css`: shared font foundation, master heading typography, and dashboard text scale.
 - `billing-types.css`: Jenis Iuran form structure and shared billing-field refinements; imported immediately after typography.
