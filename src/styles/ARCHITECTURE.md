@@ -348,3 +348,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Pemeriksaan statis pada batch ini menunjukkan kurung kurawal seimbang di index.css, family-layout.css, payment-layout.css, login-layout.css, dan main.tsx.
 - Build dan preview untuk commit terbaru masih harus dipastikan selesai; pemeriksaan visual lintas viewport belum dilakukan karena ditunda oleh pengguna.
 
+
+
+
+## Audit tahap 15 — pemisahan layout Laporan
+
+- Dua kelompok terisolasi yang seluruh selector-nya khusus report-document dipindahkan ke src/styles/reports-layout.css.
+- Cakupan mencakup komposisi tampilan layar/mobile, struktur ringkasan dan daftar laporan, serta aturan print untuk dokumen laporan.
+- 268 baris dipindahkan dengan urutan relatif kedua kelompok dipertahankan. Aturan dasar laporan yang berada di bagian lain dan blok campuran toolbar/shared tidak ikut dipindahkan.
+- reports-layout.css diimpor setelah payment-layout.css dan sebelum login-layout.css. Tidak ada isi laporan, generator PDF, JSX/TSX, atau perilaku ekspor yang diubah.
+- Pemeriksaan statis menunjukkan kurung kurawal seimbang pada seluruh stylesheet hasil ekstraksi dan main.tsx.
+- Build dan preview untuk head PR terbaru masih harus dikonfirmasi. Uji visual tetap ditunda sampai pengguna siap.
+
