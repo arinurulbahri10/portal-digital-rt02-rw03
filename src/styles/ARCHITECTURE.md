@@ -86,3 +86,23 @@ Own only page-specific structures and behavior. Page styles may use shared Desig
 - No unverified legacy selector is deleted.
 - Existing approved UI remains visually equivalent.
 - Build passes and representative viewport checks are recorded in the PR.
+
+
+## Audit tahap 1 — baseline dan ekstraksi aman
+
+Baseline branch saat audit:
+- `src/index.css`: sekitar 583 KB, 15.671 baris, 284 media queries, dan sekitar 628 token class unik yang terdeteksi secara tekstual.
+- `src/App.tsx` beserta 14 file source lain diperiksa untuk referensi class. Sebanyak 541 token class memiliki kecocokan tekstual pada source; token yang tidak cocok belum boleh dianggap tidak terpakai karena class dinamis, selector berbasis elemen/atribut, dan markup komponen perlu pemeriksaan lanjutan.
+- Stylesheet yang sudah terpisah: design tokens, typography, icons, dashboard, dan billing-period-form.
+- Typography masih memuat beberapa aturan lintas viewport dan aturan komposisi komponen; belum aman dipindahkan massal ke Design System.
+- Icons sudah menjadi lapisan bersama, tetapi masih mempunyai satu blok media query. Pemisahan ukuran ikon bersama dan override layout perlu dilakukan setelah audit cascade.
+- Tidak ditemukan selector block yang identik antara `index.css` dan `dashboard.css` atau `billing-period-form.css` dari pemeriksaan tekstual awal. Typography memiliki beberapa selector overlap yang perlu dipertahankan/ditinjau; kesamaan selector saja bukan bukti duplikasi karena deklarasinya dapat saling melengkapi atau menimpa.
+
+### Perubahan aman pertama
+Aturan global yang tidak bergantung pada ukuran layar dipindahkan apa adanya dari bagian paling atas `index.css` ke `src/styles/foundation.css`. File foundation diimpor tepat setelah `index.css`, sehingga urutan cascade efektif untuk aturan global tetap dipertahankan. Tidak ada selector halaman, media query, nilai visual, komponen React, atau logika aplikasi yang diubah.
+
+### Pengamanan migrasi
+- Jangan hapus class hanya karena pencarian literal tidak menemukannya.
+- Jangan pindahkan aturan typography/icon yang memiliki media query sebelum memisahkan token visual dari komposisi layout.
+- Setiap perpindahan CSS harus mempertahankan deklarasi, specificity, urutan import, dan breakpoint.
+- Audit lanjutan wajib memeriksa class dinamis dan selector yang dipakai oleh komponen terpisah.
