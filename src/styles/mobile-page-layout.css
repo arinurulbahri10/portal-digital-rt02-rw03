@@ -229,3 +229,131 @@
     margin-bottom: 0 !important;
   }
 }
+
+/* More isolated mobile page groups, moved with cascade checks. */
+/* .content > section.panel:has(.family-page-heading) .family-toolbar .family-search-row */
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-search-row {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-search-row > .search-box {
+    flex: 1 1 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-search-row > .family-filter-toggle {
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* .content > nav.billing-mobile-tabs-equal */
+@media screen and (max-width: 600px) {
+  .content > nav.billing-mobile-tabs-equal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    justify-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 14px 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  .content > nav.billing-mobile-tabs-equal > button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+  .content > nav.billing-mobile-tabs-equal > button svg {
+    display: block !important;
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 !important;
+  }
+}
+
+/* .content .billing-tabs-shell > nav.billing-mobile-tabs-equal */
+@media screen and (max-width: 600px) {
+  .content .billing-tabs-shell {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    align-self: stretch !important;
+    box-sizing: border-box !important;
+    margin: 14px 0 !important;
+    padding: 0 !important;
+  }
+  .content .billing-tabs-shell > nav.billing-mobile-tabs-equal {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .content .billing-tabs-shell > nav.billing-mobile-tabs-equal > button {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 0 5px !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+}
+
+/* .billing-selected-period-details>.billing-selected-period-recipient */
+@media screen and (max-width:600px){
+  .billing-selected-period-details>.billing-selected-period-recipient{
+    flex-direction:row !important;
+    align-items:center !important;
+    gap:8px !important;
+  }
+  .billing-selected-period-details>.billing-selected-period-recipient>button{
+    width:auto !important;
+    padding-left:9px !important;
+    padding-right:9px !important;
+  }
+}
