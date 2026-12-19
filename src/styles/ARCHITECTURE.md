@@ -307,3 +307,14 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - `mobile-page-layout.css` menampung blok mobile terisolasi untuk exception page, settings form, Menu Lainnya, empty states, loading, category cash, payment batch, cancellation dialog, cash detail, dan cash mini stats. File ini diimpor terakhir agar urutan cascade akhir blok yang dipindahkan tetap terjaga.
 - Tidak ada perubahan komponen React, alur aplikasi, warna, token, nilai spacing, breakpoint, database, Supabase, RLS, Auth, atau konfigurasi produksi.
 - `index.css` tetap menyimpan aturan responsive yang bercampur dan belum aman dipindahkan. Penyelesaian migrasi memerlukan pemetaan overlap lintas selector dan file; tidak boleh dinyatakan selesai hanya karena file layout sudah dibuat. Build/preview untuk commit batch terbaru wajib diperiksa sebelum validasi arsitektur dilanjutkan.
+
+
+## Audit tahap 11 — pemisahan application shell mobile dan desktop
+
+- Dibuat `shell-layout.css` untuk aturan dasar struktur aplikasi: sidebar, topbar, main area, content frame, navigasi sidebar, serta breakpoint awal tablet/mobile dan desktop. File dimuat setelah `foundation.css` dan sebelum `index.css`, sehingga deklarasi legacy yang lebih akhir tetap dapat meng-override nilai dasar seperti sebelumnya.
+- Aturan fondasi mobile bottom navigation dipindahkan ke `shell-layout.css`; aturan halaman yang bukan shell tetap berada di stylesheet pemiliknya.
+- Dibuat `shell-overrides.css` untuk tiga kelompok override shell mobile yang sebelumnya berada di bagian akhir `index.css`: state visual bottom navigation, stacking topbar, dan tombol logout pada menu akun/menu lainnya. File dimuat tepat setelah `index.css`, mempertahankan urutan cascade akhir terhadap stylesheet desain berikutnya.
+- `desktop-layout.css` tetap memegang komposisi dashboard dan layout desktop/tablet khusus halaman; `mobile-layout.css` dan `mobile-page-layout.css` tetap memegang komposisi mobile lintas halaman dan halaman tertentu.
+- Tidak ada perubahan nilai CSS, warna, ukuran, spacing, breakpoint, JSX/TSX, perilaku navigasi, atau konfigurasi backend yang disengaja. Tidak ada perubahan database/Supabase/RLS/Auth.
+- Belum semua override shell dipindahkan: selector yang masih bercampur dengan aturan halaman atau memiliki cascade silang tetap berada di `index.css`. Pemindahan lanjutan hanya dilakukan setelah selector lengkap dan urutan importnya dapat dibuktikan aman.
+- Build dan preview untuk commit hasil tahap ini wajib diperiksa; pengujian visual lintas perangkat masih menunggu sesuai keputusan sebelumnya.
