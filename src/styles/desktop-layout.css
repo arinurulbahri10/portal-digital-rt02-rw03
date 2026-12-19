@@ -11,3 +11,9 @@
     grid-template-columns: minmax(0, 1.25fr) minmax(290px, .75fr);
   }
 }
+
+/* Desktop/tablet layout — payment family picker placement. */
+@media(min-width:700px){
+ .payment-family-picker-backdrop{align-items:center;padding:24px}
+ .payment-family-picker-sheet{border-radius:22px;max-height:min(78vh,700px)}
+}
