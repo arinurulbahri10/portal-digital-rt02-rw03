@@ -256,3 +256,18 @@ Mobile bottom navigation merupakan satu komponen aktif, tetapi deklarasi layout,
 
 ### Jalur migrasi berikutnya
 Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah: visibility/position/grid/safe-area sebagai mobile composition; warna, border, shadow, active/hover/focus sebagai shared visual primitive; ukuran label/icon sebagai responsive typography. Ekstraksi baru dilakukan setelah urutan semua lapisan tersebut dapat dipertahankan. Audit ini tidak mengulang pemetaan komponen shell atau inventaris selector tahap 5.
+
+## Audit tahap 7 — pemisahan billing form dari shared typography
+
+- Pemeriksaan aktual menemukan bahwa bagian akhir `typography.css` memuat aturan khusus `#billing-types-anchor` (form Jenis Iuran), termasuk ukuran field, grid, action row, dan breakpoint 600px/360px.
+- Aturan tersebut bukan typography global; sebagian besar mengatur struktur form dan komposisi halaman billing.
+- Seluruh bagian mulai komentar `JENIS IURAN` sampai akhir file dipindahkan apa adanya ke `src/styles/billing-types.css`. Tidak ada deklarasi, selector, nilai, breakpoint, atau urutan internal yang diubah.
+- Import `billing-types.css` ditempatkan tepat setelah `typography.css` dan sebelum `mobile-layout.css`. Dengan demikian, aturan hasil pemindahan tetap berada pada posisi cascade yang sama relatif terhadap stylesheet berikutnya.
+- `typography.css` kini berakhir pada shared heading/first-content rules dan aturan dashboard typography; aturan billing form tidak lagi menjadi bagian dari shared typography.
+- `src/styles/README.md` diperbarui untuk menjelaskan kepemilikan file dan urutan import.
+- Tidak ada selector yang dihapus, tidak ada komponen React yang diubah, dan tidak ada perubahan pada database, Supabase, RLS, Auth, atau konfigurasi produksi.
+
+### Validasi tahap 7
+
+- Build wajib dijalankan pada commit terbaru setelah perubahan file dan import.
+- Pengujian visual tetap ditunda sampai siap dilakukan; perubahan ini harus diperlakukan sebagai pemindahan struktur CSS, bukan perubahan desain.
