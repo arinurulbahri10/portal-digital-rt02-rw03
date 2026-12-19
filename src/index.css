@@ -811,7 +811,6 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 .cash-detail-done{width:100%;min-height:43px;margin-top:16px;border:1px solid #1763cc;border-radius:11px;background:#1763cc;color:#fff;font:750 12px 'Plus Jakarta Sans',sans-serif}
 @keyframes cashDetailIn{from{transform:translateY(18px);opacity:.7}to{transform:translateY(0);opacity:1}}
 @media(min-width:601px){
-  .cash-detail-backdrop{align-items:center}
   .cash-detail-sheet{border-radius:20px}
 }
 @media(max-width:600px){
