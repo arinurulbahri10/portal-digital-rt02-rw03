@@ -287,3 +287,12 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Commit perubahan CSS terbaru: `3f2a741743e469d0a87191d54733d187696a29cf`.
 - Workflow build #615 dan preview #440 telah terpicu untuk commit tersebut; keduanya masih queued saat pemeriksaan terakhir.
 - Pengujian visual lintas viewport tetap ditunda sesuai keputusan kerja; status build/deploy harus diperiksa kembali sebelum perubahan dinyatakan tervalidasi.
+
+
+## Audit tahap 9 — kepemilikan token dan batas desktop layout
+
+- Pemeriksaan seluruh `src/index.css` (582 KB) tidak menemukan deklarasi custom property bernama `--portal-*`. Token bersama yang digunakan stylesheet baru tetap memiliki satu tempat deklarasi, yaitu `design-tokens.css`.
+- Tidak ada token yang dihapus atau nilainya diubah. Deklarasi warna/ukuran hard-coded di CSS legacy tidak diganti massal karena berpotensi mengubah tampilan dan memerlukan audit visual per komponen.
+- Belum dibuat `desktop-layout.css`: aturan shell desktop, grid halaman, dan override responsif masih tersebar di legacy stylesheet dan saling menimpa. Memindahkan satu blok media query saja berisiko mengubah urutan cascade.
+- README diperbaiki agar sesuai urutan import aktual: `foundation.css` sebelum `index.css`, lalu design-system styles sesudahnya. README juga menjelaskan alasan file desktop belum dibuat.
+- Keputusan tahap ini: token ownership telah diperiksa; ekstraksi desktop ditunda sampai ditemukan satu kelompok selector desktop lengkap yang dapat dipindahkan tanpa menarik aturan halaman lain atau mengubah cascade.
