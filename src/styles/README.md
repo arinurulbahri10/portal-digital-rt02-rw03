@@ -8,7 +8,7 @@ Style entry points are imported from `src/main.tsx`. `foundation.css` loads befo
 - `mobile-layout.css`: shared phone-viewport composition, page-specific mobile arrangement, and first-content surface treatment; imported after billing types.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
-- `desktop-layout.css`: isolated desktop viewport composition for the finance dashboard; imported after the legacy stylesheet so the extracted desktop rules retain their final cascade position.
+- `desktop-layout.css`: isolated desktop/tablet viewport composition for the finance dashboard and payment-family picker; imported after the legacy stylesheet so extracted viewport rules retain their final cascade position.
 - `archive/`: only confirmed retired CSS may be moved here.
 
 ## Font loading
