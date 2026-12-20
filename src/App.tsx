@@ -29,6 +29,7 @@ import { Topbar } from "./components/Topbar";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
+import { useNetworkStatus } from "./hooks/useNetworkStatus";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -74,18 +75,8 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [initialDataReady, setInitialDataReady] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
-  const [isOnline, setIsOnline] = useState(() => typeof navigator === "undefined" ? true : navigator.onLine);
+  const isOnline = useNetworkStatus();
 
-  useEffect(() => {
-    const handleOnline = () => setIsOnline(true);
-    const handleOffline = () => setIsOnline(false);
-    window.addEventListener("online", handleOnline);
-    window.addEventListener("offline", handleOffline);
-    return () => {
-      window.removeEventListener("online", handleOnline);
-      window.removeEventListener("offline", handleOffline);
-    };
-  }, []);
   const [search, setSearch] = useState("");
   const [familyFilter, setFamilyFilter] = useState<"semua"|"aktif"|"pengecualian">("semua");
   const [familyAdvancedOpen, setFamilyAdvancedOpen] = useState(false);
