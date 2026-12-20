@@ -36,6 +36,7 @@ import { downloadCSV } from "./utils/downloadCsv";
 import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
 import { parseFamilyExcel } from "./utils/familyExcelParser";
 import { getCashPaymentInfo } from "./utils/cashPaymentInfo";
+import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -202,7 +203,7 @@ function App() {
     if(k.data) setCategories(k.data as Category[]);
     if(py.data) {
       const direct=(py.data as Payment[]);
-      const batchRows=(bd.data||[]).map((d:any)=>{const batch=(pb.data||[]).find((x:any)=>x.id===d.pembayaran_batch_id);return batch?{id:-Number(d.id),batch_id:Number(batch.id),tagihan_iuran_id:d.tagihan_iuran_id,tanggal_bayar:batch.tanggal_bayar,nominal_bayar:d.nominal_bayar,metode_pembayaran:batch.metode_pembayaran,status_pembayaran:batch.status_pembayaran,nomor_bukti:batch.nomor_kwitansi,catatan:null}:null;}).filter(Boolean) as Payment[];
+      const batchRows=mapBatchPaymentDetails((bd.data||[]) as {id:number;pembayaran_batch_id:number;tagihan_iuran_id:number;nominal_bayar:number}[],(pb.data||[]) as {id:number;tanggal_bayar:string;metode_pembayaran:string;status_pembayaran:string;nomor_kwitansi:string|null}[]);
       setPayments([...direct,...batchRows]);
     }
     if(t.data) setTypes(t.data as any[]);
