@@ -468,3 +468,16 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tidak ada perubahan pada dialog state, loading logic, refresh handler, JSX/TSX, atau visual values.
 - Build dan Preview harus diperiksa kembali setelah ekstraksi.
 
+
+
+
+## Audit tahap 25 — pemisahan layout Pengaturan
+
+- Seluruh blok refinement Pengaturan yang berurutan dipindahkan ke src/styles/settings-layout.css.
+- Cakupan meliputi accordion heading/icon, panel spacing, nested data forms, report grid, table/mobile record list, dan status pill Pengaturan.
+- Semua selector pada bagian yang dipindahkan memiliki scope .settings- atau .settings-accordion; tidak ada aturan form global yang ikut dipindahkan.
+- Urutan base rule dan media query desktop/mobile dipertahankan persis seperti sumber.
+- Selector dicocokkan dengan markup Pengaturan pada src/App.tsx. Tidak ada perubahan pada form submit, pengelolaan akun, identitas RT, data pengurus, atau permission.
+- File dimuat setelah account-layout.css dan sebelum category/cash layout; selector antarhalaman tidak saling bertabrakan.
+- Build dan Preview perlu diverifikasi kembali pada head terbaru.
+
