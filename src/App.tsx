@@ -353,13 +353,7 @@ function App() {
     const matchesStatus=exceptionStatusFilter==="semua"||(exceptionStatusFilter==="aktif"?x.aktif:!x.aktif);
     return matchesSearch&&matchesStatus;
   });
-  const reportMonths=[...new Set(cash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi.slice(0,7)))].sort().reverse();
-  const reportCash=cash.filter(x=>x.status_transaksi==="tercatat"&&(reportMonth==="semua"||x.tanggal_transaksi.slice(0,7)===reportMonth));
-  const reportIncome=reportCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportExpense=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportPriorCash=reportMonth==="semua"?[]:cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<reportMonth);
-  const reportOpening=opening+reportPriorCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportPriorCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportClosing=reportOpening+reportIncome-reportExpense;
+  const { reportMonths, reportCash, reportIncome, reportExpense, reportOpening, reportClosing } = calculateCashReport(cash, reportMonth, opening);
   const exportReportPdf = async () => {
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const pageWidth = 210, pageHeight = 297, margin = 14, contentWidth = 182;
