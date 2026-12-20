@@ -41,6 +41,7 @@ import { calculateFinanceOverview } from "./utils/financeOverview";
 import { calculatePaidByBill } from "./utils/paymentTotals";
 import { buildCashCsvRows, buildFamilyCsvRows } from "./utils/exportRows";
 import { calculateCashReport } from "./utils/cashReport";
+import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -324,9 +325,9 @@ function App() {
   });
   const activeFamilyCount=families.filter(x=>x.status_hunian==="aktif").length;
   const exceptionFamilyCount=families.filter(x=>activeExceptionIds.has(x.id_kk)).length;
-  const remainingForBill = (b:Bill) => Math.max(0,Number(b.nominal_tagihan)-(paidByBill[b.id]||0));
-  const billStatusLabel = (b:Bill) => remainingForBill(b)===0?"Lunas":(paidByBill[b.id]||0)>0?"Bayar sebagian":Boolean(b.tanggal_jatuh_tempo)&&b.tanggal_jatuh_tempo!<jakartaToday?"Terlambat":"Belum bayar";
-  const billStatusClass = (b:Bill) => billStatusLabel(b)==="Lunas"?"payment-paid":billStatusLabel(b)==="Bayar sebagian"?"payment-partial":"payment-unpaid";
+  const remainingForBill = (b:Bill) => getBillRemaining(b, paidByBill[b.id] || 0);
+  const billStatusLabel = (b:Bill) => getBillStatusLabel(b, paidByBill[b.id] || 0, jakartaToday);
+  const billStatusClass = (b:Bill) => getBillStatusClass(b, paidByBill[b.id] || 0, jakartaToday);
   const sortedBillingPeriods=[...periods].sort((a,b)=>String(a.tanggal_mulai||"").localeCompare(String(b.tanggal_mulai||""))||a.id-b.id);
   const activeBillingPeriods=sortedBillingPeriods.filter(p=>p.status_periode==="diterbitkan"||p.status_periode==="aktif");
   const defaultBillingPeriod=activeBillingPeriods[activeBillingPeriods.length-1]||[...sortedBillingPeriods].reverse().find(p=>p.status_periode!=="draft")||sortedBillingPeriods[sortedBillingPeriods.length-1]||null;
