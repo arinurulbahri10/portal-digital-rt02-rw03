@@ -1,12 +1,35 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import "./styles/foundation.css";
+import "./styles/shell-layout.css";
 import "./index.css";
+import "./styles/shell-overrides.css";
+import "./styles/mobile-more-layout.css";
+import "./styles/exceptions-layout.css";
 import "./styles/design-tokens.css";
 import "./styles/typography.css";
+import "./styles/billing-types.css";
+import "./styles/mobile-layout.css";
 import "./styles/icons.css";
 import "./styles/dashboard.css";
 import "./styles/billing-period-form.css";
+import "./styles/desktop-layout.css";
+import "./styles/billing-period-layout.css";
+import "./styles/mobile-page-layout.css";
+import "./styles/family-layout.css";
+import "./styles/payment-layout.css";
+import "./styles/reports-layout.css";
+import "./styles/billing-page-layout.css";
+import "./styles/cash-category-breakdown.css";
+import "./styles/feedback-state.css";
+import "./styles/dashboard-actions-layout.css";
+import "./styles/account-layout.css";
+import "./styles/settings-layout.css";
+import "./styles/category-management-layout.css";
+import "./styles/cash-layout.css";
+import "./styles/login-layout.css";
+import "./styles/isolated-component-layout.css";
 
 // The isolated UI/UX preview must always load fresh assets.
 // Remove only registrations scoped to /preview/, leaving the production PWA intact.

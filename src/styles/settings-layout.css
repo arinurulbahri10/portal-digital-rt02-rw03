@@ -1,0 +1,205 @@
+/* Settings page layout. Base and refinement layers preserve original source order. */
+
+/* Settings page: compact, tappable accordion sections */
+.settings-accordion{padding:0;overflow:hidden}
+.settings-accordion-head{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:76px;padding:17px 19px;cursor:pointer;list-style:none}
+.settings-accordion-head::-webkit-details-marker{display:none}
+.settings-accordion-head::marker{content:""}
+.settings-accordion-head>div{min-width:0}
+.settings-accordion-head h3{font:750 14px 'Plus Jakarta Sans',sans-serif;color:#233957;margin:0 0 5px}
+.settings-accordion-head p{font-size:11px;color:#71839d;line-height:1.45;margin:0}
+.settings-accordion-chevron{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:#eaf1ff;color:#1f5fbd;font-size:19px;font-weight:700;transition:transform .18s ease,background .18s ease}
+.settings-accordion[open] .settings-accordion-chevron{transform:rotate(180deg);background:#dce9ff}
+.settings-accordion[open]>.settings-accordion-head{border-bottom:1px solid #e3ebf6;background:#fbfdff}
+.settings-accordion>.data-form,.settings-accordion>.report-grid,.settings-accordion>.table-wrap,
+.settings-accordion>.desktop-record-table,.settings-accordion>.mobile-record-list,
+.settings-accordion>.cash-filter-toolbar,.settings-accordion>.settings-accordion-content{margin:16px 19px 19px}
+.settings-accordion-content>.data-form{margin:0}
+.settings-inline-action{display:flex;justify-content:flex-end;margin-bottom:12px}
+.settings-accordion .report-grid{margin-top:16px}
+.settings-accordion summary:focus-visible{outline:3px solid #8bb8ff;outline-offset:-3px}
+@media(max-width:600px){
+ .settings-accordion-head{min-height:72px;padding:15px}
+ .settings-accordion-head h3{font-size:13px}
+ .settings-accordion-head p{font-size:10px}
+ .settings-accordion>.data-form,.settings-accordion>.report-grid,.settings-accordion>.table-wrap,
+ .settings-accordion>.desktop-record-table,.settings-accordion>.mobile-record-list,
+ .settings-accordion>.cash-filter-toolbar,.settings-accordion>.settings-accordion-content{margin:13px 14px 15px}
+}
+
+.settings-accordion-head{justify-content:flex-start}
+.settings-accordion-head>div{flex:1}
+.settings-accordion-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:#eaf1ff;color:#1f5fbd}
+.settings-accordion-chevron{margin-left:auto}
+@media(max-width:600px){.settings-accordion-icon{width:36px;height:36px;border-radius:11px}}
+
+/* Pengaturan — penyelarasan tipografi dan komponen dengan halaman portal */
+.settings-accordion { border:1px solid #d8e4f3; border-radius:18px; box-shadow:0 3px 12px rgba(29,64,112,.045); }
+.settings-accordion + .settings-accordion { margin-top:14px; }
+.settings-accordion-head { min-height:82px; padding:17px 19px; gap:13px; }
+.settings-accordion-head h3 { margin:0 0 5px; color:#1c3558; font-family:var(--portal-font-family); font-size:18px; font-weight:750; line-height:1.3; letter-spacing:-.035em; }
+.settings-accordion-head p { color:#7185a3; font-size:13px; line-height:1.5; font-weight:450; }
+.settings-accordion-icon { width:42px; height:42px; border-radius:13px; background:#eaf1ff; color:#1764d2; }
+.settings-accordion-chevron { width:34px; height:34px; border-radius:11px; background:#eaf1ff; color:#1764d2; font-size:20px; }
+.settings-accordion[open] > .settings-accordion-head { background:#f8fbff; border-bottom-color:#e1eaf5; }
+.settings-accordion > .data-form,.settings-accordion > .report-grid,.settings-accordion > .table-wrap,.settings-accordion > .desktop-record-table,.settings-accordion > .mobile-record-list,.settings-accordion > .cash-filter-toolbar,.settings-accordion > .settings-accordion-content { margin:17px 19px 19px; }
+.settings-accordion .data-form { gap:13px; }
+.settings-accordion .data-form label { color:#365477; font-size:13px; font-weight:700; gap:7px; }
+.settings-accordion .data-form input,.settings-accordion .data-form select { min-height:44px; border-radius:11px; font-size:14px; }
+.settings-accordion .report-grid > div { min-width:0; padding:12px 13px; border-radius:12px; }
+.settings-accordion .report-grid span { font-size:11px; }
+.settings-accordion .report-grid b { font-size:13px; line-height:1.45; overflow-wrap:anywhere; }
+.settings-accordion .table-wrap { overflow-x:auto; }
+.settings-accordion .table-wrap table { min-width:540px; }
+.settings-status-pill { display:inline-flex; align-items:center; justify-content:center; min-height:25px; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:750; line-height:1.2; }
+.settings-status-active { color:#16834a!important; background:#e8f7ee!important; border:1px solid #ccebd8; }
+.settings-status-inactive { color:#c83d3d!important; background:#fff0f0!important; border:1px solid #f4d0d0; }
+.settings-accordion .settings-inline-action .secondary-button { min-height:38px; border-radius:10px; }
+.settings-accordion .mobile-record-card { padding:13px 14px; border:1px solid #dce6f3; border-radius:14px; gap:9px; }
+.settings-accordion .mobile-record-head b { color:#1c3558; font-size:14px; }
+.settings-accordion .mobile-record-card small { color:#7185a3; font-size:12px; line-height:1.45; overflow-wrap:anywhere; }
+.settings-accordion .text-button { font-weight:700; }
+@media(max-width:600px) {
+ .settings-accordion { border-radius:16px; }
+ .settings-accordion + .settings-accordion { margin-top:11px; }
+ .settings-accordion-head { min-height:76px; padding:14px 15px; gap:11px; }
+ .settings-accordion-head h3 { font-size:16px; line-height:1.3; margin-bottom:4px; }
+ .settings-accordion-head p { font-size:12px; line-height:1.45; }
+ .settings-accordion-icon { width:38px; height:38px; border-radius:12px; }
+ .settings-accordion-chevron { width:32px; height:32px; }
+ .settings-accordion > .data-form,.settings-accordion > .report-grid,.settings-accordion > .table-wrap,.settings-accordion > .desktop-record-table,.settings-accordion > .mobile-record-list,.settings-accordion > .cash-filter-toolbar,.settings-accordion > .settings-accordion-content { margin:13px 14px 15px; }
+ .settings-accordion .data-form { gap:11px; }
+ .settings-accordion .data-form label { font-size:12px; }
+ .settings-accordion .data-form input,.settings-accordion .data-form select { min-height:43px; font-size:14px; }
+ .settings-accordion .report-grid { gap:9px; }
+ .settings-accordion .report-grid > div { padding:10px 11px; }
+ .settings-accordion .report-grid b { font-size:12px; }
+ .settings-accordion .mobile-record-list { gap:9px; }
+}
+
+
+/* PENGATURAN — compact form controls across every submenu (visual only) */
+@media screen {
+  .settings-accordion .data-form {
+    box-sizing: border-box;
+    gap: 10px 12px;
+    padding: 13px;
+    margin-top: 13px;
+    margin-bottom: 14px;
+  }
+  .settings-accordion .data-form label {
+    min-width: 0;
+    gap: 5px;
+    color: #365477;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .settings-accordion .data-form input,
+  .settings-accordion .data-form select,
+  .settings-accordion .data-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 11px;
+    border: 1px solid #CBD5E1;
+    border-radius: 9px;
+    background: #F8FAFC;
+    color: #172554;
+    font: 600 13px/1.35 'Plus Jakarta Sans', sans-serif;
+  }
+  .settings-accordion .data-form textarea {
+    height: auto;
+    min-height: 76px;
+    padding: 9px 11px;
+    resize: vertical;
+  }
+  .settings-accordion .data-form input:focus,
+  .settings-accordion .data-form select:focus,
+  .settings-accordion .data-form textarea:focus {
+    border-color: #2563EB;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+  }
+  .settings-accordion .form-actions {
+    gap: 8px;
+    margin-top: 1px;
+    padding: 0;
+    align-items: center;
+  }
+  .settings-accordion .form-actions .primary-small {
+    min-height: 39px;
+    height: 39px;
+    padding: 0 16px;
+    border-radius: 9px;
+    font: 750 11px/1.2 'Plus Jakarta Sans', sans-serif;
+  }
+  .settings-accordion .settings-accordion-content {
+    min-width: 0;
+  }
+  .settings-accordion .report-grid {
+    gap: 8px;
+    margin-top: 13px;
+    margin-bottom: 14px;
+  }
+  .settings-accordion .report-grid > div {
+    padding: 10px 11px;
+  }
+  .settings-accordion .report-grid span { margin-bottom: 5px; }
+  .settings-accordion .table-wrap { margin-top: 12px; }
+  .settings-accordion .table-wrap th,
+  .settings-accordion .table-wrap td {
+    padding: 8px 9px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .settings-accordion .data-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 11px;
+    margin: 11px 11px 12px;
+  }
+  .settings-accordion .data-form label {
+    gap: 4px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .settings-accordion .data-form input,
+  .settings-accordion .data-form select {
+    height: 42px;
+    min-height: 42px;
+    padding: 0 10px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+  .settings-accordion .data-form .wide {
+    grid-column: auto;
+  }
+  .settings-accordion .data-form .form-actions {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+  .settings-accordion .form-actions .primary-small {
+    min-height: 40px;
+    height: 40px;
+    padding: 0 15px;
+    font-size: 11px;
+  }
+  .settings-accordion > .report-grid,
+  .settings-accordion > .table-wrap,
+  .settings-accordion > .desktop-record-table,
+  .settings-accordion > .mobile-record-list,
+  .settings-accordion > .cash-filter-toolbar,
+  .settings-accordion > .settings-accordion-content {
+    margin: 11px 11px 13px;
+  }
+  .settings-accordion .report-grid { gap: 7px; }
+  .settings-accordion .report-grid > div { padding: 9px 10px; }
+  .settings-accordion .report-grid span { font-size: 10px; }
+  .settings-accordion .report-grid b { font-size: 11px; }
+  .settings-accordion .table-wrap th,
+  .settings-accordion .table-wrap td { padding: 7px 8px; font-size: 10px; }
+}

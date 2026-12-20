@@ -1,0 +1,3 @@
+/* Shared global foundation. Keep viewport-specific composition out of this file. */
+:root{font-family:var(--portal-font-family);color:#202b3c;background:#f6f8fb;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}body{margin:0;min-width:320px}button,input{font:inherit}button{cursor:pointer}
