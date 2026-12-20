@@ -14,6 +14,7 @@ import { DataTable } from "./components/DataTable";
 import { AccountProfilePage } from "./components/AccountProfilePage";
 import { AccountAccessPage } from "./components/AccountAccessPage";
 import { LoginPage } from "./components/LoginPage";
+import { PortalLoadingScreen } from "./components/PortalLoadingScreen";
 import { ActionDialogs } from "./components/ActionDialogs";
 import { DashboardWelcome } from "./components/DashboardWelcome";
 import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
@@ -844,16 +845,7 @@ function App() {
     requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await issuePeriodRecord(db,id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
   }
 
-  if (!sessionReady || (signedIn && !initialDataReady)) return <main className="portal-loading-screen" aria-live="polite" aria-busy="true">
-    <div className="portal-loading-brand">
-      <div className="portal-loading-emblem"><span className="portal-loading-orbit"/><span className="portal-loading-house"><Home size={42} strokeWidth={1.8}/></span></div>
-      <p className="portal-loading-eyebrow">PORTAL DIGITAL KEUANGAN</p>
-      <h1>RT 02 / RW 03</h1>
-      <p className="portal-loading-location">Pabuaran · Cibinong · Kabupaten Bogor</p>
-      <div className="portal-loading-progress" aria-hidden="true"><span/></div>
-      <p className="portal-loading-message">{!sessionReady ? "Memeriksa sesi masuk..." : "Menyiapkan portal dan menyinkronkan data..."}</p>
-    </div>
-  </main>;
+  if (!sessionReady || (signedIn && !initialDataReady)) return <PortalLoadingScreen message={!sessionReady ? "Memeriksa sesi masuk..." : "Menyiapkan portal dan menyinkronkan data..."} />;
   if (!signedIn) return <LoginPage
     email={email}
     password={password}
