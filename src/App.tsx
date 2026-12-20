@@ -5,7 +5,7 @@ import {
   Activity, ArrowUp, BookOpen, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send, CalendarCheck, FileText, LayoutDashboard, LogOut, Settings, Layers, ShieldCheck, Wallet, Users, UserRound, Landmark, X, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Phone, Save, Eye, Pencil, MoreVertical, Filter, Download, Banknote, QrCode, Ban, Trash2, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
-import { invokeAdminManagement } from "./services/adminService";
+import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
 import { signInWithPassword, signOutLocal, updateAccountProfile } from "./services/authService";
 import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
@@ -244,7 +244,7 @@ function App() {
 
   async function manageAdminUsers(action:string,payload:Record<string,unknown>={}) {
     if(!supabase||role!=="super_admin")return null;
-    const {data,error}=await invokeAdminManagement(supabase,action,payload);
+    const {data,error}=await (action==="list" ? listAdminAccounts(supabase) : action==="create" ? createAdminAccount(supabase, payload as {nama:string;email:string;password:string}) : action==="update_password" ? updateAdminAccountPassword(supabase, payload as {id:string;password:string}) : setAdminAccountActive(supabase, String(payload.id||""), action==="enable"));
     if(error){setNotice({type:"error",text:data?.error||error.message||"Permintaan pengelolaan akun gagal."});return null;}
     if(data?.error){setNotice({type:"error",text:data.error});return null;}
     return data;
