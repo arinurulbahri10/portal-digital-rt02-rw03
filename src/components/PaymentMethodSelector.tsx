@@ -1,10 +1,8 @@
 import { Banknote, Landmark, QrCode } from "lucide-react";
 
-export type PaymentMethod = "tunai" | "qris" | "transfer";
-
 type PaymentMethodSelectorProps = {
-  value: PaymentMethod;
-  onChange: (method: PaymentMethod) => void;
+  value: string;
+  onChange: (method: string) => void;
 };
 
 export function PaymentMethodSelector({ value, onChange }: PaymentMethodSelectorProps) {
