@@ -37,6 +37,7 @@ import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
 import { parseFamilyExcel } from "./utils/familyExcelParser";
 import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
 import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
+import { calculateFinanceOverview } from "./utils/financeOverview";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -300,28 +301,7 @@ function App() {
   const selectedPaymentRemaining=selectedPaymentItems.reduce((n,item)=>n+item.remaining,0);
   const selectedPaymentAmount=selectedPaymentItems.reduce((n,item)=>n+(Number.isFinite(item.amount)?item.amount:0),0);
   const selectedPaymentAfter=selectedPaymentItems.reduce((n,item)=>n+item.after,0);
-  const totalIncome = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
-  const totalExpense = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
-  const opening = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="saldo_awal").reduce((a,x)=>a+Number(x.nominal),0);
-  const balance = opening + totalIncome - totalExpense;
-  const selectedFamily=families.find(x=>x.id_kk===selectedFamilyId)||null;
-  const selectedFamilyBills=bills.filter(b=>b.id_kk===selectedFamilyId).sort((a,b)=>b.id-a.id);
-  const selectedFamilyBillIds=new Set(selectedFamilyBills.map(b=>b.id));
-  const selectedFamilyPayments=payments.filter(p=>selectedFamilyBillIds.has(p.tagihan_iuran_id)).sort((a,b)=>b.tanggal_bayar.localeCompare(a.tanggal_bayar));
-  const selectedFamilyBilled=selectedFamilyBills.reduce((n,b)=>n+Number(b.nominal_tagihan),0);
-  const selectedFamilyPaid=selectedFamilyBills.reduce((n,b)=>n+(paidByBill[b.id]||0),0);
-  const selectedFamilyRemaining=Math.max(0,selectedFamilyBilled-selectedFamilyPaid);
-
-  const financeMonths = (() => {
-    const dates=cash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi).filter(Boolean).sort();
-    if(!dates.length)return [];
-    const latest=new Date(dates[dates.length-1]+"T00:00:00");
-    const end=new Date(latest.getFullYear(),latest.getMonth(),1);
-    return Array.from({length:6},(_,i)=>{const d=new Date(end.getFullYear(),end.getMonth()-(5-i),1);const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");const rows=cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi?.slice(0,7)===key);return {key,label:d.toLocaleDateString("id-ID",{month:"short"}),income:rows.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0),expense:rows.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0)};});
-  })();
-  const maxTrend=Math.max(1,...financeMonths.flatMap(x=>[x.income,x.expense]));
-  const incomeByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pemasukan"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
-  const expenseByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pengeluaran"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
+  const { totalIncome, totalExpense, opening, balance, financeMonths, maxTrend, incomeByCategory, expenseByCategory } = calculateFinanceOverview(cash, categories);
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const activeExceptionIds = new Set(exceptions.filter(x=>x.aktif&&x.berlaku_mulai<=jakartaToday&&(!x.berlaku_sampai||x.berlaku_sampai>=jakartaToday)).map(x=>x.id_kk));
   const filteredFamilies = families.filter(x=>{
