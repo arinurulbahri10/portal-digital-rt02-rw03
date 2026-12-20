@@ -39,6 +39,7 @@ import { addCashCategory, deleteCashCategory, setCashCategoryActive, updateCashC
 import { deleteDuesTypeRecord, fetchDuesTypeUsage, saveDuesTypeRecord, setDuesTypeActive } from "./services/duesTypeService";
 import { closePeriodRecord, deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, insertPeriodRecord, insertPeriodRecipients, issuePeriodRecord } from "./services/periodService";
 import { insertExceptionRecord, setExceptionActive } from "./services/exceptionService";
+import { saveRtSettingsAndOfficers } from "./services/settingsService";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -985,7 +986,7 @@ function App() {
       {jabatan:"Sekretaris",nama:officerForm.sekretaris}
     ];
     const db=supabase, settings={...settingsForm}, officers=[...p_pengurus];
-    requestConfirmation({title:"Simpan Pengaturan RT?",message:"Identitas RT dan susunan pengurus akan diperbarui sesuai data yang ditampilkan.",details:["Periksa kembali nama dan informasi pengurus.","Perubahan akan tersimpan sebagai pengaturan portal."],confirmLabel:"Ya, Simpan Pengaturan",tone:"primary",onConfirm:async()=>{const {error}=await db.rpc("simpan_pengaturan_rt_dan_pengurus",{p_pengaturan:settings,p_pengurus:officers});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}}});
+    requestConfirmation({title:"Simpan Pengaturan RT?",message:"Identitas RT dan susunan pengurus akan diperbarui sesuai data yang ditampilkan.",details:["Periksa kembali nama dan informasi pengurus.","Perubahan akan tersimpan sebagai pengaturan portal."],confirmLabel:"Ya, Simpan Pengaturan",tone:"primary",onConfirm:async()=>{const {error}=await saveRtSettingsAndOfficers(db,settings,officers);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}}});
   }
 
   function exportCashCSV() {
