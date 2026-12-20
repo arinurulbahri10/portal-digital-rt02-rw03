@@ -38,6 +38,7 @@ import { parseFamilyExcel } from "./utils/familyExcelParser";
 import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
 import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
 import { calculateFinanceOverview } from "./utils/financeOverview";
+import { calculatePaidByBill } from "./utils/paymentTotals";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -292,7 +293,7 @@ function App() {
   }
   async function signOut() { if (!supabase) return; const {error}=await supabase.auth.signOut({scope:"local"}); const missingSession=Boolean(error&&(error.name==="AuthSessionMissingError"||error.message?.toLowerCase().includes("auth session missing"))); if(error&&!missingSession){setNotice({type:"error",text:"Gagal mengakhiri sesi lokal: "+error.message});return;} setSignedIn(false); setRole(null); setPassword(""); setAccountName("Pengurus"); setProfileNameDraft(""); setAccountMenuOpen(false); setSidebarOpen(false); setActive("Dashboard"); setConfirmation(null); setNotice({type:"success",text:missingSession?"Sesi lokal sudah tidak tersedia. Anda telah keluar dari portal pada perangkat ini.":"Berhasil keluar dari akun pada perangkat ini."}); }
   function requestSignOut() { requestConfirmation({title:"Keluar dari akun?",message:"Apakah kamu yakin ingin keluar dari Portal Digital RT 02 / RW 03?",confirmLabel:"Ya, keluar",tone:"danger",onConfirm:signOut}); }
-  const paidByBill = useMemo(() => payments.filter(x=>x.status_pembayaran==="tercatat").reduce((a,x)=>({...a,[x.tagihan_iuran_id]:(a[x.tagihan_iuran_id]||0)+Number(x.nominal_bayar)}),{} as Record<number,number>),[payments]);
+  const paidByBill = useMemo(() => calculatePaidByBill(payments), [payments]);
   const selectedPaymentBills=selectedPaymentBillIds.map(id=>bills.find(x=>x.id===id)).filter((x):x is Bill=>Boolean(x));
   const selectedPaymentBill=selectedPaymentBills[0]||null;
   const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk):null;
