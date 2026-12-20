@@ -7,8 +7,8 @@ type FamilyPageToolbarProps = {
   onSearchChange: (value: string) => void;
   advancedOpen: boolean;
   onToggleAdvanced: () => void;
-  familyFilter: string;
-  onFamilyFilterChange: (value: string) => void;
+  familyFilter: "semua" | "aktif" | "pengecualian";
+  onFamilyFilterChange: (value: "semua" | "aktif" | "pengecualian") => void;
   housingFilter: string;
   onHousingFilterChange: (value: string) => void;
   onDownloadTemplate: () => void;
