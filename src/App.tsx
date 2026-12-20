@@ -30,6 +30,7 @@ import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Ex
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
+import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
@@ -86,8 +87,6 @@ function App() {
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState<Notice | null>(null);
   const [confirmation,setConfirmation]=useState<{title:string;message:string;details?:string[];confirmLabel:string;tone:"danger"|"warning"|"primary";onConfirm:()=>void}|null>(null);
-  const [cancelReasonPayment,setCancelReasonPayment]=useState<Payment|null>(null);
-  const [cancelReasonDraft,setCancelReasonDraft]=useState("");
   function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
   const [loading, setLoading] = useState(false);
   const [initialDataReady, setInitialDataReady] = useState(false);
@@ -108,19 +107,30 @@ function App() {
     importFileName, setImportFileName,
     importing, setImporting,
   } = useFamilyManagementState();
+  const {
+    cancelReasonPayment, setCancelReasonPayment,
+    cancelReasonDraft, setCancelReasonDraft,
+    paymentSearch, setPaymentSearch,
+    paymentMethodFilter, setPaymentMethodFilter,
+    paymentPeriodFilter, setPaymentPeriodFilter,
+    paymentTypeFilter, setPaymentTypeFilter,
+    paymentEntryTypeFilter, setPaymentEntryTypeFilter,
+    paymentFamilyPickerOpen, setPaymentFamilyPickerOpen,
+    paymentFamilySearch, setPaymentFamilySearch,
+    paymentForm, setPaymentForm,
+    selectedPaymentBillIds, setSelectedPaymentBillIds,
+    paymentAmounts, setPaymentAmounts,
+    paymentConfirmOpen, setPaymentConfirmOpen,
+    paymentSaving, setPaymentSaving,
+    receipt, setReceipt,
+    receiptOpen, setReceiptOpen,
+  } = usePaymentManagementState();
 
   const [search, setSearch] = useState("");
   const [expandedDuesActions, setExpandedDuesActions] = useState<number|null>(null);
   const [billSearch,setBillSearch]=useState("");
   const [billStatusFilter,setBillStatusFilter]=useState("semua");
   const [selectedBillingPeriodId,setSelectedBillingPeriodId]=useState<number|null>(null);
-  const [paymentSearch,setPaymentSearch]=useState("");
-  const [paymentMethodFilter,setPaymentMethodFilter]=useState("semua");
-  const [paymentPeriodFilter,setPaymentPeriodFilter]=useState("semua");
-  const [paymentTypeFilter,setPaymentTypeFilter]=useState("semua");
-  const [paymentEntryTypeFilter,setPaymentEntryTypeFilter]=useState("semua");
-  const [paymentFamilyPickerOpen,setPaymentFamilyPickerOpen]=useState(false);
-  const [paymentFamilySearch,setPaymentFamilySearch]=useState("");
   const [cashSearch,setCashSearch]=useState("");
   const [cashTypeFilter,setCashTypeFilter]=useState("semua");
   const [cashCategoryFilter,setCashCategoryFilter]=useState("semua");
@@ -151,13 +161,6 @@ function App() {
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
   const [adminForm,setAdminForm]=useState({nama_lengkap:"",email:"",password:""});
   const [adminBusy,setAdminBusy]=useState(false);
-  const [paymentForm, setPaymentForm] = useState({ billId:"", amount:"", method:"tunai", date:"2027-01-01", note:"" });
-  const [selectedPaymentBillIds,setSelectedPaymentBillIds]=useState<number[]>([]);
-  const [paymentAmounts,setPaymentAmounts]=useState<Record<number,string>>({});
-  const [paymentConfirmOpen,setPaymentConfirmOpen]=useState(false);
-  const [paymentSaving,setPaymentSaving]=useState(false);
-  const [receipt,setReceipt]=useState<Receipt|null>(null);
-  const [receiptOpen,setReceiptOpen]=useState(false);
   const [cashForm, setCashForm] = useState({ categoryId:"", amount:"", date:"2027-01-01", method:"tunai", note:"" });
   const [cashFormOpen,setCashFormOpen]=useState(false);
   const [cashFiltersOpen,setCashFiltersOpen]=useState(true);
