@@ -63,6 +63,7 @@ import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
 import { filterBills, filterCashTransactions, filterPayments } from "./utils/recordFilters";
 import { calculateBillingPeriodSelection } from "./utils/billingPeriodSelection";
+import { calculateSelectedFamilySummary } from "./utils/selectedFamilySummary";
 
 function App() {
   const {
@@ -301,13 +302,20 @@ function App() {
   const selectedPaymentRemaining=selectedPaymentCalculation.remaining;
   const selectedPaymentAmount=selectedPaymentCalculation.amount;
   const selectedPaymentAfter=selectedPaymentCalculation.after;
-  const selectedFamily=families.find(x=>x.id_kk===selectedFamilyId)||null;
-  const selectedFamilyBills=bills.filter(b=>b.id_kk===selectedFamilyId).sort((a,b)=>b.id-a.id);
-  const selectedFamilyBillIds=new Set(selectedFamilyBills.map(b=>b.id));
-  const selectedFamilyPayments=payments.filter(p=>selectedFamilyBillIds.has(p.tagihan_iuran_id)).sort((a,b)=>b.tanggal_bayar.localeCompare(a.tanggal_bayar));
-  const selectedFamilyBilled=selectedFamilyBills.reduce((n,b)=>n+Number(b.nominal_tagihan),0);
-  const selectedFamilyPaid=selectedFamilyBills.reduce((n,b)=>n+(paidByBill[b.id]||0),0);
-  const selectedFamilyRemaining=Math.max(0,selectedFamilyBilled-selectedFamilyPaid);
+  const {
+    selectedFamily,
+    selectedFamilyBills,
+    selectedFamilyPayments,
+    selectedFamilyBilled,
+    selectedFamilyPaid,
+    selectedFamilyRemaining,
+  } = calculateSelectedFamilySummary({
+    families,
+    bills,
+    payments,
+    paidByBill,
+    selectedFamilyId,
+  });
 
   const { totalIncome, totalExpense, opening, balance, financeMonths, maxTrend, incomeByCategory, expenseByCategory } = calculateFinanceOverview(cash, categories);
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
