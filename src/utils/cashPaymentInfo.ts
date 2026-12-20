@@ -49,3 +49,12 @@ export function getCashPaymentInfo(
   const summary = details.length === 1 ? details[0].label : details.length + " jenis iuran";
   return { family, details, summary, receipt: rows[0].payment.nomor_bukti || null };
 }
+export function getCashDisplayDescription(
+  item: Cash,
+  info: CashPaymentInfo | null,
+  categories: { id: number; nama_kategori: string }[]
+): string {
+  return info
+    ? info.family.nama_kepala_keluarga + " — " + info.summary
+    : item.keterangan || categories.find(category => category.id === item.kategori_id)?.nama_kategori || item.jenis_transaksi;
+}
