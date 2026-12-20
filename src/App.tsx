@@ -29,6 +29,7 @@ import { Topbar } from "./components/Topbar";
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
+import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
@@ -92,12 +93,23 @@ function App() {
   const [initialDataReady, setInitialDataReady] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
   const isOnline = useNetworkStatus();
+  const {
+    familyFilter, setFamilyFilter,
+    familyAdvancedOpen, setFamilyAdvancedOpen,
+    familyHousingFilter, setFamilyHousingFilter,
+    expandedFamilyActions, setExpandedFamilyActions,
+    selectedFamilyId, setSelectedFamilyId,
+    familyForm, setFamilyForm,
+    showFamilyForm, setShowFamilyForm,
+    editingFamilyId, setEditingFamilyId,
+    importRows, setImportRows,
+    importErrors, setImportErrors,
+    importDuplicateRows, setImportDuplicateRows,
+    importFileName, setImportFileName,
+    importing, setImporting,
+  } = useFamilyManagementState();
 
   const [search, setSearch] = useState("");
-  const [familyFilter, setFamilyFilter] = useState<"semua"|"aktif"|"pengecualian">("semua");
-  const [familyAdvancedOpen, setFamilyAdvancedOpen] = useState(false);
-  const [familyHousingFilter, setFamilyHousingFilter] = useState("semua");
-  const [expandedFamilyActions, setExpandedFamilyActions] = useState<string|null>(null);
   const [expandedDuesActions, setExpandedDuesActions] = useState<number|null>(null);
   const [billSearch,setBillSearch]=useState("");
   const [billStatusFilter,setBillStatusFilter]=useState("semua");
@@ -116,7 +128,6 @@ function App() {
   const [exceptionSearch,setExceptionSearch]=useState("");
   const [exceptionStatusFilter,setExceptionStatusFilter]=useState("semua");
   const [adminSearch,setAdminSearch]=useState("");
-  const [selectedFamilyId,setSelectedFamilyId]=useState<number|null>(null);
   const [families, setFamilies] = useState<Family[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);
   const [bills, setBills] = useState<Bill[]>([]);
@@ -140,14 +151,6 @@ function App() {
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
   const [adminForm,setAdminForm]=useState({nama_lengkap:"",email:"",password:""});
   const [adminBusy,setAdminBusy]=useState(false);
-  const [familyForm, setFamilyForm] = useState({ nama_kepala_keluarga:"", blok:"", no_rumah:"", no_hp:"", jenis_hunian:"tetap", jumlah_anggota:"1", catatan:"" });
-  const [showFamilyForm, setShowFamilyForm] = useState(false);
-  const [editingFamilyId,setEditingFamilyId]=useState<string|null>(null);
-  const [importRows, setImportRows] = useState<ImportRow[]>([]);
-  const [importErrors, setImportErrors] = useState<string[]>([]);
-  const [importDuplicateRows, setImportDuplicateRows] = useState<string[]>([]);
-  const [importFileName, setImportFileName] = useState("");
-  const [importing, setImporting] = useState(false);
   const [paymentForm, setPaymentForm] = useState({ billId:"", amount:"", method:"tunai", date:"2027-01-01", note:"" });
   const [selectedPaymentBillIds,setSelectedPaymentBillIds]=useState<number[]>([]);
   const [paymentAmounts,setPaymentAmounts]=useState<Record<number,string>>({});
