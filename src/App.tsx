@@ -331,7 +331,7 @@ function App() {
   const { reportMonths, reportCash, reportIncome, reportExpense, reportOpening, reportClosing } = calculateCashReport(cash, reportMonth, opening);
   const exportReportPdf = () => exportCashReportPdf({
     reportCash, reportMonth, reportOpening, reportIncome, reportExpense, reportClosing,
-    settings, officers, categories,
+    settings, officers, categories, cashDisplayDescription,
   });
 
   const filteredCash = filterCashTransactions(cash, categories, cashSearch, cashTypeFilter, cashCategoryFilter);
