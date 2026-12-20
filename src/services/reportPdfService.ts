@@ -1,7 +1,6 @@
 import { jsPDF } from "jspdf";
 import type { Cash, Category } from "../types";
 import { dateID, formatOfficialAddress, money } from "../utils/format";
-import { getCashDisplayDescription } from "../utils/cashPaymentInfo";
 import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "../constants/reports";
 
 type RtSettings = {
@@ -26,11 +25,12 @@ type ExportCashReportPdfInput = {
   settings: RtSettings;
   officers: RtOfficer[];
   categories: Category[];
+  cashDisplayDescription: (item: Cash) => string;
 };
 
 export async function exportCashReportPdf({
   reportCash, reportMonth, reportOpening, reportIncome, reportExpense,
-  reportClosing, settings, officers, categories,
+  reportClosing, settings, officers, categories, cashDisplayDescription,
 }: ExportCashReportPdfInput): Promise<void> {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const pageWidth = 210, pageHeight = 297, margin = 14, contentWidth = 182;
@@ -127,7 +127,7 @@ export async function exportCashReportPdf({
         const category = categories.find(c => c.id === item.kategori_id)?.nama_kategori || "—";
         const cells = [
           String(index + 1), dateID(item.tanggal_transaksi),
-          getCashDisplayDescription(item), category,
+          cashDisplayDescription(item), category,
           item.metode_pembayaran || "—", fmt(Number(item.nominal)),
         ];
         const wrapped = cells.map((cell, i) => doc.splitTextToSize(String(cell), widths[i] - 3));
