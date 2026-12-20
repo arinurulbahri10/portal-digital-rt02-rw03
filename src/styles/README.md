@@ -11,7 +11,7 @@ Style entry points are imported from `src/main.tsx`. The sequence is intentional
 - `billing-types.css`: Jenis Iuran form structure and shared billing-field refinements; imported immediately after typography.
 - `mobile-layout.css`: shared phone-viewport composition, page-specific mobile arrangement, and first-content surface treatment; imported after billing types.
 - `mobile-page-layout.css`: isolated, scoped mobile page compositions migrated from the legacy stylesheet; imported after desktop and billing-period layout layers.
-- `family-layout.css`: Data Keluarga page composition, including mobile toolbar, summary, resident cards, and scoped form refinements; imported after the shared mobile-page layer to keep page-specific rules isolated.
+- `family-layout.css`: Data Keluarga page composition, including mobile toolbar, summary, resident cards, scoped form refinements, and the family-detail mobile sheet/history; imported after the shared mobile-page layer to keep page-specific rules isolated.
 - `payment-layout.css`: payment entry, family picker, payment history, receipt actions, and their responsive viewport refinements; payment-only media blocks are kept in original source order and loaded after family layout.
 - `reports-layout.css`: report document screen/mobile composition and print-specific layout refinements; only report-owned selector groups are moved, after payment layout.
 - `billing-page-layout.css`: remaining responsive composition for billing page headings, active-period cards, summary cards, and period-list structures. Only selectors scoped to billing-owned classes/IDs are extracted; loaded after reports and before cash layout.
