@@ -63,10 +63,14 @@ const requiredOrder = [
   "./styles/shell-overrides.css",
   "./styles/design-tokens.css",
   "./styles/typography.css",
+  "./styles/mobile-layout.css",
+  "./styles/icons.css",
+  "./styles/billing-period-form.css",
+  "./styles/desktop-layout.css",
 ];
 const positions = requiredOrder.map((specifier) => imports.indexOf(specifier));
 if (positions.some((position) => position < 0) || positions.some((position, index) => index > 0 && position <= positions[index - 1])) {
-  errors.push("The foundational CSS import order in src/main.tsx has changed. Review cascade dependencies before changing it.");
+  errors.push("The protected CSS import order in src/main.tsx has changed. Review cascade dependencies before changing it.");
 }
 
 console.log(`CSS architecture audit: ${styleFiles.length + 1} stylesheets parsed, ${imports.length} CSS imports found.`);
