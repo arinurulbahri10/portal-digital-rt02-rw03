@@ -582,3 +582,13 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Deklarasi CSS dipertahankan; tidak ada perubahan JSX/TSX, state, alur pembayaran, data, perhitungan tagihan, Supabase, atau RLS.
 - File baru dimuat paling akhir setelah page layers dan ditambahkan ke kontrak audit urutan stylesheet.
 - Build dan preview wajib divalidasi pada commit hasil ekstraksi; kesetaraan visual tetap memerlukan pemeriksaan manual di mobile, tablet, dan desktop.
+
+## Tahap 9 — konsolidasi ownership footer pemilih keluarga pembayaran
+
+- Memindahkan aturan `.payment-family-picker-footer` dan state `.payment-family-picker-row:disabled` dari dua lokasi terpisah di `src/index.css` ke `src/styles/payment-layout.css`.
+- Kelompok ini hanya dimiliki oleh komponen pemilih keluarga pada alur pembayaran; aturan dasar footer, tombol, teks, dan disabled-row kini berada pada stylesheet halaman yang sama.
+- Urutan deklarasi efektif dipertahankan: aturan dasar footer lebih dahulu, lalu refinement footer dan state disabled yang sebelumnya muncul kemudian di legacy stylesheet.
+- Aturan responsive footer yang sudah berada di `payment-layout.css` tetap dipertahankan. Tidak ada breakpoint, nilai deklarasi, warna, ukuran, selector, JSX/TSX, state, atau perilaku yang diubah.
+- Aturan shared search/input pada media query legacy sengaja tidak dipindahkan karena juga dimiliki komponen lintas halaman.
+- Ini merupakan ekstraksi terbatas, bukan klaim bahwa seluruh `index.css` sudah bersih. Mixed shell dan shared responsive rules tetap menjadi legacy layer sampai ada bukti aman untuk migrasi.
+- Validasi build, audit stylesheet, dan preview wajib diperiksa pada commit hasil ekstraksi. Pemeriksaan visual manual lintas viewport tetap menjadi bagian tahap 10.
