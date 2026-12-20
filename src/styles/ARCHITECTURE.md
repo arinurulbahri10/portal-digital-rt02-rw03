@@ -573,3 +573,12 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Pemeriksaan ini mencegah perubahan urutan layer layout secara tidak sengaja saat file CSS ditambah atau dirapikan. Perubahan urutan tetap boleh dilakukan secara sengaja, tetapi harus disertai peninjauan cascade dan pembaruan kontrak audit.
 - Tidak ada deklarasi CSS, nilai visual, breakpoint, selector, komponen React, maupun logika aplikasi yang diubah pada tahap ini.
 - Validasi build dan preview wajib dilakukan pada commit hasil perubahan guard.
+
+
+## Audit tahap 33 — ekstraksi komponen pembayaran dan pengelompokan iuran
+
+- Aturan komponen `payment-batch-*`, `receipt-itemized-list`, `billing-month-fee-*`, dan `cancel-reason-dialog` dipindahkan dari bagian akhir `index.css` ke `src/styles/isolated-component-layout.css`.
+- Hanya selector terisolasi yang dipindahkan. Aturan footer pemilih keluarga serta aksi pembatalan yang memiliki selector overlap tetap berada di legacy layer untuk menghindari perubahan cascade.
+- Deklarasi CSS dipertahankan; tidak ada perubahan JSX/TSX, state, alur pembayaran, data, perhitungan tagihan, Supabase, atau RLS.
+- File baru dimuat paling akhir setelah page layers dan ditambahkan ke kontrak audit urutan stylesheet.
+- Build dan preview wajib divalidasi pada commit hasil ekstraksi; kesetaraan visual tetap memerlukan pemeriksaan manual di mobile, tablet, dan desktop.
