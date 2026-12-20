@@ -23,6 +23,7 @@ import { FamilyMobileSummary } from "./components/FamilyMobileSummary";
 import { FamilyEmptyState } from "./components/FamilyEmptyState";
 import { FamilyPageToolbar } from "./components/FamilyPageToolbar";
 import { FamilyDetailPanel } from "./components/FamilyDetailPanel";
+import { FamilyFormPanel } from "./components/FamilyFormPanel";
 import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
 import { DashboardFinanceCharts } from "./components/DashboardFinanceCharts";
 import { DashboardRecentActivity } from "./components/DashboardRecentActivity";
