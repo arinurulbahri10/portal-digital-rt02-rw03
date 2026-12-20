@@ -31,6 +31,7 @@ import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Ex
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useAuthSession } from "./hooks/useAuthSession";
+import { fetchPortalData } from "./services/portalDataService";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -164,29 +165,27 @@ function App() {
     const {data:roleData,error:roleError}=await supabase.rpc("get_my_role");
     if (!roleError && roleData) setRole(roleData as Role);
     else { setDatabaseConnected(false); setNotice({type:"error",text:"Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin."}); await supabase.auth.signOut({scope:"local"}); setSignedIn(false); setRole(null); setPassword(""); setAccountMenuOpen(false); return; }
-    const baseQueries = await Promise.all([
-      supabase.from("keluarga").select("id,id_kk,kode_kk,nama_kepala_keluarga,blok,no_rumah,no_hp,status_hunian,jenis_hunian,jumlah_anggota,catatan").order("id_kk"),
-      supabase.from("periode_iuran").select("id,jenis_iuran_id,kode_periode,nama_periode,nominal,tanggal_mulai,tanggal_akhir,tanggal_jatuh_tempo,target_penerima,status_periode").order("tanggal_mulai",{ascending:false}),
-      supabase.from("tagihan_iuran").select("id,periode_iuran_id,id_kk,nominal_tagihan,tanggal_jatuh_tempo,status_tagihan").order("id",{ascending:false}),
-      supabase.from("transaksi_kas").select("id,kategori_id,jenis_transaksi,tanggal_transaksi,nominal,metode_pembayaran,keterangan,status_transaksi,pembayaran_iuran_id,pembayaran_iuran_batch_id").order("tanggal_transaksi",{ascending:false}).order("id",{ascending:false}),
-      supabase.from("kategori_kas").select("id,kode_kategori,nama_kategori,jenis_transaksi,aktif").order("id"),
-      supabase.from("pembayaran_iuran").select("id,tagihan_iuran_id,tanggal_bayar,nominal_bayar,metode_pembayaran,status_pembayaran,nomor_bukti,catatan").order("tanggal_bayar",{ascending:false}),
-      supabase.from("pembayaran_iuran_batch_detail").select("id,pembayaran_batch_id,tagihan_iuran_id,nominal_bayar"),
-      supabase.from("pembayaran_iuran_batch").select("id,tanggal_bayar,metode_pembayaran,status_pembayaran,nomor_kwitansi"),
-      supabase.from("jenis_iuran").select("id,kode_iuran,nama_iuran,kategori,frekuensi,deskripsi,aktif,kategori_kas_id").order("id"),
-      supabase.from("pengaturan_rt").select("*").eq("id",1).maybeSingle(),
-      supabase.from("susunan_pengurus_rt").select("id,jabatan,nama_petugas,no_hp,aktif").eq("aktif",true).order("id"),
-      supabase.from("periode_iuran_penerima").select("periode_iuran_id,id_kk")
-    ]);
-    const [f,p,b,c,k,py,bd,pb,t,s,o,pr] = baseQueries;
-    const firstError = baseQueries.find(x=>x.error)?.error;
+    const data = await fetchPortalData(supabase, roleData as Role);
+    const {
+      families: f,
+      periods: p,
+      bills: b,
+      cash: c,
+      categories: k,
+      payments: py,
+      batchDetails: bd,
+      batches: pb,
+      types: t,
+      settings: s,
+      officers: o,
+      recipients: pr,
+    } = data;
+    const firstError = data.firstError;
     setDatabaseConnected(!firstError);
-    if (roleData==="super_admin") {
-      const ex=await supabase.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false});
-      if(ex.data) setExceptions(ex.data as Exception[]);
-      if(ex.error && !firstError) setNotice({type:"error",text:ex.error.message});
-    } else {
-      setExceptions([]);
+    if (data.exceptions?.data) setExceptions(data.exceptions.data as Exception[]);
+    else if (roleData !== "super_admin") setExceptions([]);
+    if (data.exceptions?.error && !firstError) {
+      setNotice({type:"error",text:data.exceptions.error.message});
     }
     if(firstError) setNotice({type:"error",text:firstError.message});
     if(f.data) setFamilies(assignFamilyDisplayCodes(f.data as Family[]));
