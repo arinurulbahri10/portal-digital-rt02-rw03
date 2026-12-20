@@ -12,8 +12,6 @@ type Props = {
   onClose: () => void;
   onConfirm: () => void;
   onToggleBill: (bill: Bill) => void;
-  familyName: (idKK: number) => string;
-  periodName: (periodId: number) => string;
   remainingAmount: (bill: Bill) => number;
   paymentStatus: (bill: Bill) => { label: string; className: string };
   isDisabled: (bill: Bill) => boolean;
@@ -21,8 +19,8 @@ type Props = {
 };
 
 export function PaymentFamilyPicker({
-  open, bills, families, periods, selectedBillIds, selectedBill, search,
-  onSearchChange, onClose, onConfirm, onToggleBill, familyName, periodName,
+  open, bills, families, periods, selectedBillIds, search,
+  onSearchChange, onClose, onConfirm, onToggleBill,
   remainingAmount, paymentStatus, isDisabled, formatMoney,
 }: Props) {
   if (!open) return null;
