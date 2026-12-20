@@ -518,3 +518,16 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - index.css tidak lagi menyimpan dua kelompok besar layout Pengaturan; sisa selector shared yang terkait tetap berada di legacy layer.
 - Build dan Preview perlu dijalankan ulang pada head terbaru.
 
+
+
+
+## Audit tahap 29 — pemisahan komponen Rincian Kas per Kategori
+
+- Styling accordion Rincian Kas per Kategori dipindahkan dari index.css ke src/styles/cash-category-breakdown.css.
+- Seluruh selector dalam bagian tersebut memiliki prefix cash-category dan dicocokkan dengan src/components/CashCategoryBreakdown.tsx.
+- Cakupan meliputi panel pembungkus, heading, trigger accordion, label jenis transaksi, total, detail rows, dan nilai nominal.
+- Urutan internal dipertahankan. Aturan Buku Kas umum dan final cash page refinements tetap berada pada cash-layout.css.
+- Tidak ada perubahan pada perhitungan agregasi kategori, state expand/collapse, atau data transaksi.
+- File baru dimuat setelah billing-page-layout.css dan sebelum feedback-state.css; tidak ada selector overlap dengan halaman lain.
+- Build dan Preview perlu diverifikasi ulang pada head terbaru.
+
