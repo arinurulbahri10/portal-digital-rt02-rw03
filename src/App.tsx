@@ -33,6 +33,7 @@ import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
+import { recordBatchPayment, fetchPaymentBatchReceipt, cancelPaymentRecord } from "./services/paymentService";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -673,9 +674,9 @@ function App() {
     if(invalid){setPaymentConfirmOpen(false);setNotice({type:"error",text:"Nominal pembayaran tidak valid untuk "+invalid.period+"."});return;}
     setPaymentSaving(true);
     const items=selectedPaymentItems.map(item=>({tagihan_iuran_id:item.bill.id,nominal_bayar:item.amount}));
-    const {data:batchId,error}=await supabase.rpc("catat_pembayaran_iuran_batch",{p_items:items,p_metode_pembayaran:paymentForm.method,p_catatan:paymentForm.note.trim()||null,p_tanggal_bayar:paymentForm.date});
+    const {data:batchId,error}=await recordBatchPayment(supabase,{items,method:paymentForm.method,note:paymentForm.note.trim()||null,date:paymentForm.date});
     if(error){setPaymentSaving(false);setNotice({type:"error",text:error.message});return;}
-    const {data:batch,error:batchError}=await supabase.from("pembayaran_iuran_batch").select("nomor_kwitansi,tanggal_bayar,total_nominal").eq("id",batchId).single();
+    const {data:batch,error:batchError}=await fetchPaymentBatchReceipt(supabase,batchId);
     const receiptItems=selectedPaymentItems.map(item=>({name:item.type+" · "+item.period,amount:item.amount,billTotal:Number(item.bill.nominal_tagihan),remaining:item.after,status:item.after<=0?"LUNAS":"PEMBAYARAN SEBAGIAN"}));
     const remaining=receiptItems.reduce((n,item)=>n+item.remaining,0),allPaid=receiptItems.every(item=>item.remaining<=0);
     const firstBill=selectedPaymentBill!;
@@ -759,9 +760,7 @@ function App() {
       tone:"danger",
       onConfirm:async()=>{
         if(!supabase)return;
-        const {error}=isBatch
-          ?await supabase.rpc("batalkan_pembayaran_iuran_batch",{p_batch_id:batchId,p_alasan:cleanReason})
-          :await supabase.rpc("batalkan_pembayaran_iuran",{p_pembayaran_id:p.id});
+        const {error}=await cancelPaymentRecord(supabase,{paymentId:p.id,batchId,reason:cleanReason});
         if(error){setNotice({type:"error",text:"Pembatalan gagal: "+error.message});return;}
         setNotice({type:"success",text:isBatch
           ?"Pembayaran gabungan berhasil dibatalkan. Buku Kas dan sisa tagihan diperbarui."
