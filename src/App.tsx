@@ -39,6 +39,7 @@ import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPayme
 import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
 import { calculateFinanceOverview } from "./utils/financeOverview";
 import { calculatePaidByBill } from "./utils/paymentTotals";
+import { buildCashCsvRows, buildFamilyCsvRows } from "./utils/exportRows";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -1049,16 +1050,10 @@ function App() {
   }
 
   function exportCashCSV() {
-    downloadCSV("buku-kas-rt-02-rw-03.csv",[
-      ["Tanggal","Kategori","Jenis","Keterangan","Nominal","Metode","Status"],
-      ...cash.map(x=>[x.tanggal_transaksi,categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"",x.jenis_transaksi,x.keterangan||"",String(x.nominal),x.metode_pembayaran||"",x.status_transaksi])
-    ]);
+    downloadCSV("buku-kas-rt-02-rw-03.csv", buildCashCsvRows(cash, categories));
   }
   function exportFamilyCSV() {
-    downloadCSV("data-keluarga-rt-02-rw-03.csv",[
-      ["Kode KK","Kepala Keluarga","Blok","Nomor Rumah","Nomor HP","Jenis Hunian","Jumlah Anggota","Status Hunian"],
-      ...filteredFamilies.map(x=>[x.kode_kk||"",x.nama_kepala_keluarga,x.blok||"",x.no_rumah||"",x.no_hp||"",x.jenis_hunian,String(x.jumlah_anggota),x.status_hunian])
-    ]);
+    downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
   async function closePeriod(id:number) {
     if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);
