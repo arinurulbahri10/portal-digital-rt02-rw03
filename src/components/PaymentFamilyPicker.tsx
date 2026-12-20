@@ -7,7 +7,6 @@ type Props = {
   families: Family[];
   periods: Period[];
   selectedBillIds: number[];
-  selectedBill: Bill | null;
   search: string;
   onSearchChange: (value: string) => void;
   onClose: () => void;
