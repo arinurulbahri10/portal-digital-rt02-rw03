@@ -35,6 +35,7 @@ import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
 import { downloadCSV } from "./utils/downloadCsv";
 import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
 import { parseFamilyExcel } from "./utils/familyExcelParser";
+import { getCashPaymentInfo } from "./utils/cashPaymentInfo";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -1124,23 +1125,7 @@ function App() {
 
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
-  const cashPaymentInfo = (item:Cash) => {
-    const linkedPayments=payments.filter(p=>item.pembayaran_iuran_id!=null?p.id===item.pembayaran_iuran_id:item.pembayaran_iuran_batch_id!=null&&p.batch_id===item.pembayaran_iuran_batch_id);
-    const uniquePayments=Array.from(new Map(linkedPayments.map(p=>[p.tagihan_iuran_id,p])).values());
-    const rows=uniquePayments.map(payment=>{
-      const bill=bills.find(x=>x.id===payment.tagihan_iuran_id);
-      const family=bill?families.find(x=>x.id_kk===bill.id_kk):undefined;
-      const period=bill?periods.find(x=>x.id===bill.periode_iuran_id):undefined;
-      const type=period?types.find(x=>x.id===period.jenis_iuran_id):undefined;
-      return {payment,bill,family,period,type};
-    }).filter((x): x is {payment:Payment;bill:Bill;family:Family;period:Period;type:any} => Boolean(x.bill&&x.family&&x.period&&x.type));
-    const familyIds=Array.from(new Set(rows.map(x=>x.bill!.id_kk)));
-    if(!rows.length||familyIds.length!==1) return null;
-    const family=rows[0].family!;
-    const details=rows.map(x=>({label:[x.type.nama_iuran,x.period.nama_periode].filter(Boolean).join(" · "),amount:Number(x.payment.nominal_bayar)||0,billAmount:Number(x.bill!.nominal_tagihan)||0}));
-    const summary=details.length===1?details[0].label:details.length+" jenis iuran";
-    return {family,details,summary,receipt:rows[0].payment.nomor_bukti||null};
-  };
+  const cashPaymentInfo = (item:Cash) => getCashPaymentInfo(item, payments, bills, families, periods, types);
   const cashDisplayDescription = (item:Cash) => {
     const info=cashPaymentInfo(item);
     return info?info.family.nama_kepala_keluarga+" — "+info.summary:item.keterangan||categories.find(c=>c.id===item.kategori_id)?.nama_kategori||item.jenis_transaksi;
