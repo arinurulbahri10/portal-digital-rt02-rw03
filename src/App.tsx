@@ -47,6 +47,7 @@ import { calculateSelectedPaymentItems } from "./utils/selectedPayment";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
 import { filterBills, filterCashTransactions, filterPayments } from "./utils/recordFilters";
+import { calculateBillingPeriodSelection } from "./utils/billingPeriodSelection";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -326,14 +327,15 @@ function App() {
   const remainingForBill = (b:Bill) => getBillRemaining(b, paidByBill[b.id] || 0);
   const billStatusLabel = (b:Bill) => getBillStatusLabel(b, paidByBill[b.id] || 0, jakartaToday);
   const billStatusClass = (b:Bill) => getBillStatusClass(b, paidByBill[b.id] || 0, jakartaToday);
-  const sortedBillingPeriods=[...periods].sort((a,b)=>String(a.tanggal_mulai||"").localeCompare(String(b.tanggal_mulai||""))||a.id-b.id);
-  const activeBillingPeriods=sortedBillingPeriods.filter(p=>p.status_periode==="diterbitkan"||p.status_periode==="aktif");
-  const defaultBillingPeriod=activeBillingPeriods[activeBillingPeriods.length-1]||[...sortedBillingPeriods].reverse().find(p=>p.status_periode!=="draft")||sortedBillingPeriods[sortedBillingPeriods.length-1]||null;
-  const selectedBillingPeriod=sortedBillingPeriods.find(p=>p.id===selectedBillingPeriodId)||defaultBillingPeriod;
-  const selectedBillingPeriodIndex=selectedBillingPeriod?sortedBillingPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
-  const selectedBillingMonthPeriods=selectedBillingPeriod?sortedBillingPeriods.filter(p=>String(p.tanggal_mulai||"").slice(0,7)===String(selectedBillingPeriod.tanggal_mulai||"").slice(0,7)):[];
-  const selectedBillingMonthLabel=selectedBillingPeriod?.tanggal_mulai?new Date(selectedBillingPeriod.tanggal_mulai+"T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"";
-  const selectedBillingMonthIndex=selectedBillingPeriod?selectedBillingMonthPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
+  const {
+    sortedPeriods: sortedBillingPeriods,
+    activePeriods: activeBillingPeriods,
+    selectedPeriod: selectedBillingPeriod,
+    selectedPeriodIndex: selectedBillingPeriodIndex,
+    selectedMonthPeriods: selectedBillingMonthPeriods,
+    selectedMonthLabel: selectedBillingMonthLabel,
+    selectedMonthIndex: selectedBillingMonthIndex,
+  } = calculateBillingPeriodSelection(periods, selectedBillingPeriodId);
   const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
   const { billSummary, openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
   const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
