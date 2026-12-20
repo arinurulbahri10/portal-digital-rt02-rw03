@@ -7684,94 +7684,8 @@ button { -webkit-tap-highlight-color: transparent; }
 
 
 
-/* Pembayaran gabungan: rincian per tagihan dan kwitansi. */
-.payment-batch-item-list{display:grid;gap:8px;margin-top:12px}.payment-batch-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,.42fr);gap:10px;align-items:center;padding:10px 12px;border:1px solid #e5edf6;border-radius:11px;background:#fff}.payment-batch-item>div{display:grid;gap:4px;min-width:0}.payment-batch-item>div b{font-size:12px;color:#1e3a5f}.payment-batch-item>div small{font-size:11px;color:#718096}.payment-batch-item label{display:grid;gap:4px;font-size:10px;color:#718096}.payment-batch-item input{width:100%;min-width:0;height:38px;padding:0 9px;border:1px solid #dbe5f0;border-radius:8px;font:600 12px var(--portal-font-family);color:#18345d;background:#f8fafc}.payment-batch-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:12px;border-radius:10px;background:#edf4ff;color:#475569;font-size:12px}.payment-batch-total b{font-size:16px;color:#18345d}.payment-batch-remaining{margin-top:10px}.payment-family-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}.payment-family-picker-footer span{font-size:12px;color:#64748b}.payment-family-picker-row:disabled{opacity:.42;cursor:not-allowed}.receipt-itemized-list{display:grid;gap:8px;margin:14px 0}.receipt-itemized-list>b{font-size:12px;color:#52647a}.receipt-itemized-list>div{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:9px;background:#f5f8fc}.receipt-itemized-list>div>span{display:grid;gap:3px;font-size:11px;color:#29476d}.receipt-itemized-list small{font-size:10px;color:#718096}.receipt-itemized-list>div>b{white-space:nowrap;font-size:12px;color:#18345d}
-
-
-/* Monthly grouping for separate fee-period records; no database or billing RPC changes. */
-.billing-month-fee-group {
-  display: grid;
-  gap: 9px;
-  margin: 12px 0 2px;
-  padding: 12px;
-  border: 1px solid #e1e9f3;
-  border-radius: 13px;
-  background: #f8fafd;
-}
-.billing-month-fee-group-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  color: #29476d;
-  font-size: 12px;
-}
-.billing-month-fee-group-heading span {
-  color: #7a8ba2;
-  font-size: 10px;
-  font-weight: 600;
-}
-.billing-month-fee-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.billing-month-fee-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-width: 0;
-  min-height: 58px;
-  padding: 9px 10px;
-  border: 1px solid #dce6f2;
-  border-radius: 10px;
-  background: #fff;
-  color: #29476d;
-  text-align: left;
-  font-family: var(--portal-font-family);
-  cursor: pointer;
-}
-.billing-month-fee-option.is-selected {
-  border-color: #9bd4ad;
-  background: #eaf7ee;
-  box-shadow: inset 0 0 0 1px rgba(22,131,74,.06);
-}
-.billing-month-fee-option.is-selected .billing-month-fee-option-copy strong,
-.billing-month-fee-option.is-selected .billing-month-fee-option-check {
-  color: #16834a;
-}
-.billing-month-fee-option-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.billing-month-fee-option-copy {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
-.billing-month-fee-option-copy strong {
-  overflow: hidden;
-  color: #1e3a5f;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-}
-.billing-month-fee-option-copy small {
-  color: #71839b;
-  font-size: 10px;
-  line-height: 1.3;
-}
-.billing-month-fee-option-check {
-  flex: 0 0 auto;
-  color: #3978c8;
-  font-size: 9px;
-  font-weight: 700;
-}
-
-
+/* Shared payment-family footer rules remain in the legacy layer. */
+.payment-family-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}.payment-family-picker-footer span{font-size:12px;color:#64748b}.payment-family-picker-row:disabled{opacity:.42;cursor:not-allowed}
 
 /* Aksi pembatalan pembayaran: aksen merah konsisten di desktop dan mobile. */
 .payment-history-panel .payment-receipt-actions .text-button.danger-text,
@@ -7785,15 +7699,6 @@ button { -webkit-tap-highlight-color: transparent; }
   color: #991b1b;
   background: #feecec;
 }
-
-
-/* Alasan pembatalan pembayaran — modal aplikasi, konsisten dengan konfirmasi Portal. */
-.cancel-reason-dialog .cancel-reason-label{display:block;margin:0 0 7px;color:#29476d;text-align:left;font-size:13px;font-weight:700}
-.cancel-reason-dialog .cancel-reason-input{box-sizing:border-box;display:block;width:100%;min-height:104px;margin:0;padding:12px 13px;border:1px solid #d9e3ef;border-radius:12px;outline:none;background:#f8fafd;color:#18345d;font:500 14px/1.55 'Plus Jakarta Sans',sans-serif;resize:vertical}
-.cancel-reason-dialog .cancel-reason-input:focus{border-color:#6da0e3;background:#fff;box-shadow:0 0 0 3px rgba(37,99,199,.10)}
-.cancel-reason-dialog .cancel-reason-counter{display:block;margin:6px 1px 18px;color:#8190a5;text-align:right;font-size:11px}
-.cancel-reason-dialog .action-confirm-submit:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.55)}
-
 
 
 /* Periode Tagihan — compact mobile form, mengikuti master control Data Keluarga. */
