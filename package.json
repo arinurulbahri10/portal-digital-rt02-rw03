@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audit:styles": "node scripts/audit-styles.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.89.0",
