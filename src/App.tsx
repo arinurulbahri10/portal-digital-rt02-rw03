@@ -30,6 +30,7 @@ import { Topbar } from "./components/Topbar";
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt, Notice } from "./types";
 import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
+import { useAuthSession } from "./hooks/useAuthSession";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -55,10 +56,15 @@ import { filterBills, filterCashTransactions, filterPayments } from "./utils/rec
 import { calculateBillingPeriodSelection } from "./utils/billingPeriodSelection";
 
 function App() {
-  const [sessionReady, setSessionReady] = useState(false);
-  const [signedIn, setSignedIn] = useState(false);
-  const [accountName,setAccountName]=useState("Pengurus");
-  const [profileNameDraft,setProfileNameDraft]=useState("");
+  const {
+    sessionReady,
+    signedIn,
+    setSignedIn,
+    accountName,
+    setAccountName,
+    profileNameDraft,
+    setProfileNameDraft,
+  } = useAuthSession();
   const [profileSaving,setProfileSaving]=useState(false);
   const [accountMenuOpen,setAccountMenuOpen]=useState(false);
   const [role, setRole] = useState<Role | null>(null);
@@ -147,27 +153,8 @@ function App() {
   const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
   useEffect(() => {
-    if (!supabase) { setSessionReady(true); return; }
-    const resolveAccountName=(user:any)=>{
-      const metadata=user?.user_metadata||{};
-      const name=metadata.full_name||metadata.name||metadata.nama_lengkap||metadata.display_name;
-      const emailName=user?.email?.split("@")[0]?.replace(/[._-]+/g," ");
-      const fallback=emailName?emailName.replace(/\b\w/g,(x:string)=>x.toUpperCase()):"Pengurus";
-      setAccountName(String(name||fallback));
-      setProfileNameDraft(String(name||fallback));
-    };
-    supabase.auth.getSession().then(({ data }) => {
-      setSignedIn(Boolean(data.session));
-      resolveAccountName(data.session?.user);
-      setSessionReady(true);
-    });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSignedIn(Boolean(session));
-      resolveAccountName(session?.user);
-      if (!session) setRole(null);
-    });
-    return () => listener.subscription.unsubscribe();
-  }, []);
+    if (!signedIn) setRole(null);
+  }, [signedIn]);
 
   async function loadData() {
     if (!supabase) { setDatabaseConnected(false); setInitialDataReady(true); return; }
