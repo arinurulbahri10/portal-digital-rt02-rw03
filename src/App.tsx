@@ -43,6 +43,7 @@ import { buildCashCsvRows, buildFamilyCsvRows } from "./utils/exportRows";
 import { calculateCashReport } from "./utils/cashReport";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { calculateBillingOverview } from "./utils/billingOverview";
+import { calculateSelectedPaymentItems } from "./utils/selectedPayment";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -302,10 +303,11 @@ function App() {
   const selectedPaymentBill=selectedPaymentBills[0]||null;
   const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk):null;
   const selectedPaymentPeriod=selectedPaymentBill?periods.find(x=>x.id===selectedPaymentBill.periode_iuran_id):null;
-  const selectedPaymentItems=selectedPaymentBills.map(bill=>{const paid=paidByBill[bill.id]||0;const remaining=Math.max(0,Number(bill.nominal_tagihan)-paid);const amount=Number(paymentAmounts[bill.id]??remaining);const period=periods.find(p=>p.id===bill.periode_iuran_id);const type=types.find(x=>x.id===period?.jenis_iuran_id)?.nama_iuran||"Iuran";return {bill,paid,remaining,amount,after:Math.max(0,remaining-amount),period:period?.nama_periode||"Periode",type};});
-  const selectedPaymentRemaining=selectedPaymentItems.reduce((n,item)=>n+item.remaining,0);
-  const selectedPaymentAmount=selectedPaymentItems.reduce((n,item)=>n+(Number.isFinite(item.amount)?item.amount:0),0);
-  const selectedPaymentAfter=selectedPaymentItems.reduce((n,item)=>n+item.after,0);
+  const selectedPaymentCalculation=calculateSelectedPaymentItems(selectedPaymentBills,paidByBill,paymentAmounts,periods,types);
+  const selectedPaymentItems=selectedPaymentCalculation.items;
+  const selectedPaymentRemaining=selectedPaymentCalculation.remaining;
+  const selectedPaymentAmount=selectedPaymentCalculation.amount;
+  const selectedPaymentAfter=selectedPaymentCalculation.after;
   const selectedFamily=families.find(x=>x.id_kk===selectedFamilyId)||null;
   const selectedFamilyBills=bills.filter(b=>b.id_kk===selectedFamilyId).sort((a,b)=>b.id-a.id);
   const selectedFamilyBillIds=new Set(selectedFamilyBills.map(b=>b.id));
