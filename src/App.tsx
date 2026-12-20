@@ -34,6 +34,7 @@ import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
 import { useCashManagementState } from "./hooks/useCashManagementState";
 import { useBillingManagementState } from "./hooks/useBillingManagementState";
 import { useExceptionManagementState } from "./hooks/useExceptionManagementState";
+import { useSettingsManagementState } from "./hooks/useSettingsManagementState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
@@ -171,8 +172,10 @@ function App() {
   const [exceptions, setExceptions] = useState<Exception[]>([]);
 
 
-  const [settingsForm, setSettingsForm] = useState({nomor_rt:"02",nomor_rw:"03",nama_kelurahan:"Pabuaran",nama_kecamatan:"Cibinong",nama_kabupaten_kota:"Bogor",nama_provinsi:"Jawa Barat",alamat_sekretariat:""});
-  const [officerForm, setOfficerForm] = useState({ketua:"",bendahara:"",sekretaris:""});
+  const {
+    settingsForm, setSettingsForm,
+    officerForm, setOfficerForm,
+  } = useSettingsManagementState();
   const [settings, setSettings] = useState<any>(null);
   const [officers, setOfficers] = useState<any[]>([]);
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
