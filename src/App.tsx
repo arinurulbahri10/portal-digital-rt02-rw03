@@ -46,6 +46,7 @@ import { calculateBillingOverview } from "./utils/billingOverview";
 import { calculateSelectedPaymentItems } from "./utils/selectedPayment";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
+import { filterBills, filterCashTransactions, filterPayments } from "./utils/recordFilters";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -544,36 +545,15 @@ function App() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   };
 
-  const filteredCash=cash.filter(x=>{
-    const category=categories.find(cat=>cat.id===x.kategori_id)?.nama_kategori||"";
-    const query=cashSearch.trim().toLowerCase();
-    const matchesSearch=!query||[category,x.keterangan,x.jenis_transaksi,x.metode_pembayaran].join(" ").toLowerCase().includes(query);
-    const matchesType=cashTypeFilter==="semua"||x.jenis_transaksi===cashTypeFilter;
-    const matchesCategory=cashCategoryFilter==="semua"||String(x.kategori_id)===cashCategoryFilter;
-    return matchesSearch&&matchesType&&matchesCategory;
-  });
-  const paymentCategoryForBill=(bill:Bill|undefined)=>getPaymentCategoryForBill(bill,periods,types);
-
-  const filteredPayments=payments.filter(p=>{
-    const bill=bills.find(b=>b.id===p.tagihan_iuran_id);
-    const family=families.find(f=>f.id_kk===bill?.id_kk);
-    const query=paymentSearch.trim().toLowerCase();
-    const period=periods.find(x=>x.id===bill?.periode_iuran_id)?.nama_periode||"";
-    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,period,p.nomor_bukti].join(" ").toLowerCase().includes(query);
-    const matchesMethod=paymentMethodFilter==="semua"||p.metode_pembayaran===paymentMethodFilter;
-    const matchesPeriod=paymentPeriodFilter==="semua"||String(bill?.periode_iuran_id)===paymentPeriodFilter;
-    const matchesType=paymentTypeFilter==="semua"||paymentCategoryForBill(bill)===paymentTypeFilter;
-    return matchesSearch&&matchesMethod&&matchesPeriod&&matchesType;
-  });
-  const filteredBills = selectedPeriodBills.filter(b=>{
-    const paid=paidByBill[b.id]||0;
-    const status=paid>=Number(b.nominal_tagihan)?"lunas":paid>0?"sebagian":"belum";
-    const family=families.find(f=>f.id_kk===b.id_kk);
-    const query=billSearch.trim().toLowerCase();
-    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,(periods.find(p=>p.id===b.periode_iuran_id)?.nama_periode||"Periode")].join(" ").toLowerCase().includes(query);
-    const matchesStatus=billStatusFilter==="semua"||status===billStatusFilter;
-    return matchesSearch&&matchesStatus;
-  });
+  const filteredCash = filterCashTransactions(cash, categories, cashSearch, cashTypeFilter, cashCategoryFilter);
+  const paymentCategoryForBill = (bill: Bill | undefined) => getPaymentCategoryForBill(bill, periods, types);
+  const filteredPayments = filterPayments(
+    payments, bills, families, periods, types,
+    paymentSearch, paymentMethodFilter, paymentPeriodFilter, paymentTypeFilter,
+  );
+  const filteredBills = filterBills(
+    selectedPeriodBills, families, periods, paidByBill, billSearch, billStatusFilter,
+  );
 
 
   function startEditFamily(family:Family) {
