@@ -532,3 +532,16 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - File baru dimuat setelah billing-page-layout.css dan sebelum feedback-state.css; tidak ada selector overlap dengan halaman lain.
 - Build dan Preview perlu diverifikasi ulang pada head terbaru.
 
+
+
+
+## Audit tahap 30 — konsolidasi aturan Menu Lainnya yang tersisa
+
+- Aturan layout Mobile More yang masih tersisa di index.css telah dipindahkan ke mobile-more-layout.css, termasuk visibilitas desktop, aturan fallback mobile, serta override ukuran kartu dan jarak.
+- Refinement heading yang spesifik Mobile More juga dikonsolidasikan di stylesheet halaman.
+- Selector master heading yang muncul sebagai bagian dari selector list bersama (Page Standard, Billing, Family, Report, dan Mobile More) sengaja tetap di index.css karena aturan tersebut dimiliki bersama, bukan eksklusif Mobile More.
+- Nilai min-height viewport Mobile More dipertahankan pada stylesheet halaman; nilai padding dan komposisi modern tetap menjadi refinement terakhir.
+- Selector khusus .mobile-more-* yang tersisa di index.css hanya bagian dari shared master heading typography/responsive rules.
+- Tidak ada perubahan JSX/TSX, state menu, navigasi, logout, atau modal.
+- Build dan Preview wajib diverifikasi pada commit hasil konsolidasi.
+
