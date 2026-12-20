@@ -16,6 +16,7 @@ Style entry points are imported from `src/main.tsx`. The sequence is intentional
 - `reports-layout.css`: report document screen/mobile composition and print-specific layout refinements; only report-owned selector groups are moved, after payment layout.
 - `billing-page-layout.css`: remaining responsive composition for billing page headings, active-period cards, summary cards, and period-list structures. Only selectors scoped to billing-owned classes/IDs are extracted; loaded after reports and before cash layout.
 - `category-management-layout.css`: complete base and mobile layout for `CategoryManagementPage`; selectors are verified against that component and remain isolated from Buku Kas.
+- `cash-category-breakdown.css`: accordion and row styling for the `CashCategoryBreakdown` component, isolated from the broader Buku Kas page layout.
 - `cash-layout.css`: Buku Kas page viewport composition, summary cards, ledger filters/list, transaction detail sheet, and final page spacing/amount refinements; loaded after category management to preserve the original cascade.
 - `feedback-state.css`: notice and action-confirmation dialogs plus branded portal loading state; selectors are shared by the NoticeToast, ActionDialogs, and app loading surfaces.
 - `dashboard-actions-layout.css`: mobile dashboard welcome actions and refresh-control composition; kept separate from the shared dashboard chart/card layer.
