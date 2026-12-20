@@ -42,6 +42,7 @@ import { calculatePaidByBill } from "./utils/paymentTotals";
 import { buildCashCsvRows, buildFamilyCsvRows } from "./utils/exportRows";
 import { calculateCashReport } from "./utils/cashReport";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
+import { calculateBillingOverview } from "./utils/billingOverview";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -337,16 +338,7 @@ function App() {
   const selectedBillingMonthLabel=selectedBillingPeriod?.tanggal_mulai?new Date(selectedBillingPeriod.tanggal_mulai+"T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"";
   const selectedBillingMonthIndex=selectedBillingPeriod?selectedBillingMonthPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
   const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
-  const overdueBills = selectedPeriodBills.filter(b=>remainingForBill(b)>0&&Boolean(b.tanggal_jatuh_tempo)&&b.tanggal_jatuh_tempo!<jakartaToday);
-  const billSummary = {
-    total: selectedPeriodBills.length,
-    paid: selectedPeriodBills.filter(b=>remainingForBill(b)===0).length,
-    partial: selectedPeriodBills.filter(b=>(paidByBill[b.id]||0)>0&&remainingForBill(b)>0).length,
-    unpaid: selectedPeriodBills.filter(b=>(paidByBill[b.id]||0)<=0).length,
-    remaining: selectedPeriodBills.reduce((n,b)=>n+remainingForBill(b),0),
-    overdueAmount: overdueBills.reduce((n,b)=>n+remainingForBill(b),0),
-    overdueCount: overdueBills.length
-  };
+  const { overdueBills, billSummary } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
   const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
   const filteredExceptions=exceptions.filter(x=>{
     const family=families.find(f=>f.id_kk===x.id_kk);
@@ -571,8 +563,7 @@ function App() {
     return matchesSearch&&matchesType&&matchesCategory;
   });
   const paymentCategoryForBill=(bill:Bill|undefined)=>{const name=types.find(t=>t.id===periods.find(x=>x.id===bill?.periode_iuran_id)?.jenis_iuran_id)?.nama_iuran||"";return /kas rt|bulanan/i.test(name)?"kas":"kegiatan";};
-  const openPaymentBills=bills.filter(b=>Number(b.nominal_tagihan)>(paidByBill[b.id]||0));
-  const paymentStats={count:payments.length,income:payments.filter(p=>p.status_pembayaran==="tercatat").reduce((sum,p)=>sum+Number(p.nominal_bayar),0),paid:bills.filter(b=>Number(b.nominal_tagihan)>0&&(paidByBill[b.id]||0)>=Number(b.nominal_tagihan)).length};
+  const { openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
   const filteredPayments=payments.filter(p=>{
     const bill=bills.find(b=>b.id===p.tagihan_iuran_id);
     const family=families.find(f=>f.id_kk===bill?.id_kk);
