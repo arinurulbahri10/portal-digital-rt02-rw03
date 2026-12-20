@@ -12,7 +12,7 @@ const tokenPath = path.join(stylesDir, "design-tokens.css");
 const errors = [];
 const warnings = [];
 const entry = fs.readFileSync(entryPath, "utf8");
-const importPattern = /import\\s+["']([^"']+\\.css)["'];?/g;
+const importPattern = /import\s+["']([^"']+\.css)["'];?/g;
 const imports = [...entry.matchAll(importPattern)].map((match) => match[1]);
 const resolvedImports = imports.map((specifier) => path.resolve(sourceDir, specifier));
 
@@ -47,12 +47,12 @@ for (const filePath of [...styleFiles, legacyPath]) {
 }
 
 const legacyCss = fs.readFileSync(legacyPath, "utf8");
-if (/--portal-[\\w-]+\\s*:/.test(legacyCss)) {
+if (/--portal-[\w-]+\s*:/.test(legacyCss)) {
   errors.push("Legacy src/index.css defines --portal-* tokens; move token ownership to src/styles/design-tokens.css.");
 }
 
 const tokenCss = fs.readFileSync(tokenPath, "utf8");
-if (!/--portal-font-family\\s*:/.test(tokenCss)) {
+if (!/--portal-font-family\s*:/.test(tokenCss)) {
   errors.push("The shared token file is missing the required --portal-font-family token.");
 }
 
