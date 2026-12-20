@@ -45,7 +45,7 @@ export function PaymentFamilyPicker({
             const selected = selectedBillIds.includes(bill.id);
             return (
               <button type="button" disabled={isDisabled(bill)} className={`payment-family-picker-row ${selected ? "is-selected" : ""}`} key={bill.id} onClick={() => onToggleBill(bill)}>
-                <span className="payment-family-picker-avatar">{selected ? <CheckCircle2 size={18}/> : ((family?.nama_kepala_keluarga || "K").trim().split(/\\s+/).slice(0, 2).map(value => value[0]).join("").toUpperCase())}</span>
+                <span className="payment-family-picker-avatar">{selected ? <CheckCircle2 size={18}/> : ((family?.nama_kepala_keluarga || "K").trim().split(/\s+/).slice(0, 2).map(value => value[0]).join("").toUpperCase())}</span>
                 <span className="payment-family-picker-info"><b>{family?.nama_kepala_keluarga || "Keluarga"}</b><small>{family?.kode_kk || "KK " + bill.id_kk} · {period?.nama_periode || "Periode"}</small><em className={status.className}>{status.label}</em></span>
                 <span className="payment-family-picker-amount"><b>{formatMoney(remainingAmount(bill))}</b><small>Sisa tagihan</small></span><ChevronRight size={17}/>
               </button>
