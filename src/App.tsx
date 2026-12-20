@@ -35,6 +35,7 @@ import { useCashManagementState } from "./hooks/useCashManagementState";
 import { useBillingManagementState } from "./hooks/useBillingManagementState";
 import { useExceptionManagementState } from "./hooks/useExceptionManagementState";
 import { useSettingsManagementState } from "./hooks/useSettingsManagementState";
+import { useAdminManagementState } from "./hooks/useAdminManagementState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
@@ -160,7 +161,11 @@ function App() {
     exceptionStatusFilter, setExceptionStatusFilter,
     exceptionForm, setExceptionForm,
   } = useExceptionManagementState();
-  const [adminSearch,setAdminSearch]=useState("");
+  const {
+    adminSearch, setAdminSearch,
+    adminForm, setAdminForm,
+    adminBusy, setAdminBusy,
+  } = useAdminManagementState();
   const [families, setFamilies] = useState<Family[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);
   const [bills, setBills] = useState<Bill[]>([]);
@@ -179,8 +184,7 @@ function App() {
   const [settings, setSettings] = useState<any>(null);
   const [officers, setOfficers] = useState<any[]>([]);
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
-  const [adminForm,setAdminForm]=useState({nama_lengkap:"",email:"",password:""});
-  const [adminBusy,setAdminBusy]=useState(false);
+
 
 
   const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
