@@ -11,11 +11,14 @@ type PeriodFeeRow = {
 };
 
 type PeriodForm = {
+  jenis_iuran_id: string;
+  kode_periode: string;
+  nama_periode: string;
+  nominal: string;
   tanggal_mulai: string;
   tanggal_akhir: string;
   tanggal_jatuh_tempo: string;
   target_penerima: string;
-  [key: string]: string;
 };
 
 type FeeType = {
