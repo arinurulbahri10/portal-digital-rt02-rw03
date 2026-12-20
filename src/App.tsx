@@ -36,6 +36,7 @@ import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCa
 import { recordBatchPayment, fetchPaymentBatchReceipt, cancelPaymentRecord } from "./services/paymentService";
 import { recordCashTransaction } from "./services/cashService";
 import { addCashCategory, deleteCashCategory, setCashCategoryActive, updateCashCategory } from "./services/cashCategoryService";
+import { deleteDuesTypeRecord, fetchDuesTypeUsage, saveDuesTypeRecord, setDuesTypeActive } from "./services/duesTypeService";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -845,9 +846,7 @@ function App() {
     if(types.some(x=>x.kode_iuran===kode_iuran&&x.id!==typeForm.editingId)){setNotice({type:"error",text:"Kode iuran sudah digunakan. Ubah nama jenis iuran agar kodenya berbeda."});return;}
     setDuesTypeSaving(true);
     const payload={nama_iuran,kode_iuran,kategori:typeForm.kategori,frekuensi:typeForm.frekuensi,kategori_kas_id,deskripsi:typeForm.deskripsi.trim()||null};
-    const query=typeForm.editingId
-      ? await supabase.from("jenis_iuran").update(payload).eq("id",typeForm.editingId)
-      : await supabase.from("jenis_iuran").insert({...payload,aktif:true});
+    const query=await saveDuesTypeRecord(supabase,payload,typeForm.editingId);
     setDuesTypeSaving(false);
     if(query.error){setNotice({type:"error",text:query.error.message});return;}
     setNotice({type:"success",text:typeForm.editingId?"Jenis iuran berhasil diperbarui.":"Jenis iuran berhasil ditambahkan."});
@@ -857,15 +856,15 @@ function App() {
   async function toggleDuesType(id:number,aktif:boolean) {
     if(!supabase||role!=="super_admin")return;const db=supabase;
     const item=types.find(x=>x.id===id);
-    requestConfirmation({title:aktif?"Nonaktifkan Jenis Tagihan?":"Aktifkan Jenis Tagihan?",message:"Jenis tagihan "+(item?.nama_iuran||"ini")+(aktif?" tidak akan tersedia untuk periode baru. Riwayat lama tetap dipertahankan.":" akan tersedia kembali untuk digunakan pada periode baru."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {error}=await db.from("jenis_iuran").update({aktif:!aktif}).eq("id",id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:aktif?"Jenis tagihan dinonaktifkan.":"Jenis tagihan diaktifkan kembali."});loadData();}});
+    requestConfirmation({title:aktif?"Nonaktifkan Jenis Tagihan?":"Aktifkan Jenis Tagihan?",message:"Jenis tagihan "+(item?.nama_iuran||"ini")+(aktif?" tidak akan tersedia untuk periode baru. Riwayat lama tetap dipertahankan.":" akan tersedia kembali untuk digunakan pada periode baru."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {error}=await setDuesTypeActive(db,id,!aktif);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:aktif?"Jenis tagihan dinonaktifkan.":"Jenis tagihan diaktifkan kembali."});loadData();}});
   }
   async function deleteDuesType(id:number,nama:string) {
     if(!supabase||role!=="super_admin")return;
-    const {data:used,error:checkError}=await supabase.from("periode_iuran").select("id").eq("jenis_iuran_id",id).limit(1);
+    const {data:used,error:checkError}=await fetchDuesTypeUsage(supabase,id);
     if(checkError){setNotice({type:"error",text:"Tidak dapat memeriksa riwayat penggunaan: "+checkError.message});return;}
     if(used&&used.length>0){setNotice({type:"error",text:"Jenis tagihan ‘"+nama+"’ sudah digunakan pada periode. Nonaktifkan saja agar riwayat tetap aman."});return;}
     const db=supabase;
-    requestConfirmation({title:"Hapus Jenis Tagihan?",message:"Jenis tagihan ‘"+nama+"’ akan dihapus. Tindakan ini hanya tersedia jika belum pernah digunakan.",confirmLabel:"Ya, Hapus",tone:"danger",onConfirm:async()=>{const {error}=await db.from("jenis_iuran").delete().eq("id",id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:"Jenis tagihan berhasil dihapus."});loadData();}});
+    requestConfirmation({title:"Hapus Jenis Tagihan?",message:"Jenis tagihan ‘"+nama+"’ akan dihapus. Tindakan ini hanya tersedia jika belum pernah digunakan.",confirmLabel:"Ya, Hapus",tone:"danger",onConfirm:async()=>{const {error}=await deleteDuesTypeRecord(db,id);if(error){setNotice({type:"error",text:error.message});return;}setNotice({type:"success",text:"Jenis tagihan berhasil dihapus."});loadData();}});
   }
 
   async function createPeriod(e:FormEvent) {
