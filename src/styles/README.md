@@ -60,7 +60,7 @@ Run `npm run audit:styles` before and after any CSS extraction. The audit:
 
 - parses every active stylesheet with PostCSS and reports syntax errors;
 - checks that CSS imports in `src/main.tsx` resolve and are not duplicated;
-- warns when a stylesheet in `src/styles/` is not imported;
+- fails when any active stylesheet in `src/styles/` is not imported, preventing orphaned CSS files from silently accumulating;
 - protects the foundational import order that the current cascade depends on;
 - checks that shared `--portal-*` tokens remain out of the legacy `src/index.css`.
 
