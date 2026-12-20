@@ -21,6 +21,7 @@ import "./styles/family-layout.css";
 import "./styles/payment-layout.css";
 import "./styles/reports-layout.css";
 import "./styles/billing-page-layout.css";
+import "./styles/cash-category-breakdown.css";
 import "./styles/feedback-state.css";
 import "./styles/dashboard-actions-layout.css";
 import "./styles/account-layout.css";
