@@ -19,6 +19,7 @@ Style entry points are imported from `src/main.tsx`. The sequence is intentional
 - `feedback-state.css`: notice and action-confirmation dialogs plus branded portal loading state; selectors are shared by the NoticeToast, ActionDialogs, and app loading surfaces.
 - `dashboard-actions-layout.css`: mobile dashboard welcome actions and refresh-control composition; kept separate from the shared dashboard chart/card layer.
 - `account-layout.css`: account dropdown, profile/access panels, and mobile avatar-anchored popover positioning shared by Topbar and account settings; loaded after feedback and dashboard actions.
+- `settings-layout.css`: Pengaturan accordion, nested forms, summary grids, table/mobile record spacing, and status indicators; all selectors are scoped to the settings accordion.
 - `login-layout.css`: responsive login-page composition (mobile, compact-phone, and desktop-height variants); imported last so the extracted login rules keep their original late cascade precedence.
 - `icons.css`: shared Lucide sizing and stroke weight.
 - `dashboard.css`: dashboard-only visual refinements.
