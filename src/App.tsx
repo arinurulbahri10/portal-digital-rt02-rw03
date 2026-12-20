@@ -45,6 +45,7 @@ import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./util
 import { calculateBillingOverview } from "./utils/billingOverview";
 import { calculateSelectedPaymentItems } from "./utils/selectedPayment";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
+import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -319,16 +320,8 @@ function App() {
 
   const { totalIncome, totalExpense, opening, balance, financeMonths, maxTrend, incomeByCategory, expenseByCategory } = calculateFinanceOverview(cash, categories);
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  const activeExceptionIds = new Set(exceptions.filter(x=>x.aktif&&x.berlaku_mulai<=jakartaToday&&(!x.berlaku_sampai||x.berlaku_sampai>=jakartaToday)).map(x=>x.id_kk));
-  const filteredFamilies = families.filter(x=>{
-    const queryMatch=[x.nama_kepala_keluarga,x.kode_kk,x.blok,x.no_rumah].join(" ").toLowerCase().includes(search.trim().toLowerCase());
-    const exceptionMatch=activeExceptionIds.has(x.id_kk);
-    const statusMatch=familyFilter==="semua"||(familyFilter==="aktif"?x.status_hunian==="aktif":exceptionMatch);
-    const housingMatch=familyHousingFilter==="semua"||x.jenis_hunian===familyHousingFilter;
-    return queryMatch&&statusMatch&&housingMatch;
-  });
-  const activeFamilyCount=families.filter(x=>x.status_hunian==="aktif").length;
-  const exceptionFamilyCount=families.filter(x=>activeExceptionIds.has(x.id_kk)).length;
+  const { activeExceptionIds, filteredFamilies, activeFamilyCount, exceptionFamilyCount } =
+    calculateFamilyFilters(families, exceptions, jakartaToday, search, familyFilter, familyHousingFilter);
   const remainingForBill = (b:Bill) => getBillRemaining(b, paidByBill[b.id] || 0);
   const billStatusLabel = (b:Bill) => getBillStatusLabel(b, paidByBill[b.id] || 0, jakartaToday);
   const billStatusClass = (b:Bill) => getBillStatusClass(b, paidByBill[b.id] || 0, jakartaToday);
@@ -343,13 +336,7 @@ function App() {
   const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
   const { billSummary, openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
   const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
-  const filteredExceptions=exceptions.filter(x=>{
-    const family=families.find(f=>f.id_kk===x.id_kk);
-    const query=exceptionSearch.trim().toLowerCase();
-    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,x.alasan,x.jenis_perlakuan].join(" ").toLowerCase().includes(query);
-    const matchesStatus=exceptionStatusFilter==="semua"||(exceptionStatusFilter==="aktif"?x.aktif:!x.aktif);
-    return matchesSearch&&matchesStatus;
-  });
+  const filteredExceptions = filterExceptions(exceptions, families, exceptionSearch, exceptionStatusFilter);
   const { reportMonths, reportCash, reportIncome, reportExpense, reportOpening, reportClosing } = calculateCashReport(cash, reportMonth, opening);
   const exportReportPdf = async () => {
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
