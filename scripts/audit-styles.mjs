@@ -33,7 +33,7 @@ const styleFiles = fs.readdirSync(stylesDir, { withFileTypes: true })
 
 for (const filePath of styleFiles) {
   if (!importedStyles.has(path.resolve(filePath))) {
-    warnings.push(`Stylesheet is not imported by src/main.tsx: ${path.relative(root, filePath)}`);
+    errors.push(`Stylesheet is not imported by src/main.tsx: ${path.relative(root, filePath)}`);
   }
 }
 
