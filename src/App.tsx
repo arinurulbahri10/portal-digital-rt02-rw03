@@ -1029,8 +1029,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
             setReceipt(null);
             setReceiptOpen(false);
           }}
-          familyName={familyName}
-          periodName={periodName}
           remainingAmount={bill => Math.max(0, Number(bill.nominal_tagihan) - (paidByBill[bill.id] || 0))}
           paymentStatus={bill => {
             const paid = paidByBill[bill.id] || 0;
