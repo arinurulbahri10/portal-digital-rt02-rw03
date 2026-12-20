@@ -31,6 +31,7 @@ import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
 import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
+import { useCashManagementState } from "./hooks/useCashManagementState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
@@ -131,10 +132,16 @@ function App() {
   const [billSearch,setBillSearch]=useState("");
   const [billStatusFilter,setBillStatusFilter]=useState("semua");
   const [selectedBillingPeriodId,setSelectedBillingPeriodId]=useState<number|null>(null);
-  const [cashSearch,setCashSearch]=useState("");
-  const [cashTypeFilter,setCashTypeFilter]=useState("semua");
-  const [cashCategoryFilter,setCashCategoryFilter]=useState("semua");
-  const [reportMonth,setReportMonth]=useState("semua");
+  const {
+    cashSearch, setCashSearch,
+    cashTypeFilter, setCashTypeFilter,
+    cashCategoryFilter, setCashCategoryFilter,
+    reportMonth, setReportMonth,
+    cashForm, setCashForm,
+    cashFormOpen, setCashFormOpen,
+    cashFiltersOpen, setCashFiltersOpen,
+    selectedCashId, setSelectedCashId,
+  } = useCashManagementState();
   const [exceptionSearch,setExceptionSearch]=useState("");
   const [exceptionStatusFilter,setExceptionStatusFilter]=useState("semua");
   const [adminSearch,setAdminSearch]=useState("");
@@ -161,10 +168,7 @@ function App() {
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
   const [adminForm,setAdminForm]=useState({nama_lengkap:"",email:"",password:""});
   const [adminBusy,setAdminBusy]=useState(false);
-  const [cashForm, setCashForm] = useState({ categoryId:"", amount:"", date:"2027-01-01", method:"tunai", note:"" });
-  const [cashFormOpen,setCashFormOpen]=useState(false);
-  const [cashFiltersOpen,setCashFiltersOpen]=useState(true);
-  const [selectedCashId,setSelectedCashId]=useState<number|null>(null);
+
   const [selectedBillId,setSelectedBillId]=useState<number|null>(null);
   const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
