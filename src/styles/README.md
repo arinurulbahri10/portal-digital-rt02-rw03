@@ -4,7 +4,7 @@ Style entry points are imported from `src/main.tsx`. The sequence is intentional
 
 - `shell-layout.css`: base application frame, sidebar, topbar, content frame, initial mobile/tablet breakpoints, desktop shell spacing, and mobile bottom-navigation foundation. It is intentionally imported before the legacy stylesheet so existing later overrides keep their precedence.
 - `shell-overrides.css`: isolated late mobile shell refinements (bottom navigation states, topbar stacking, and logout controls); imported immediately after `index.css`.
-- `mobile-more-layout.css`: dedicated responsive composition and heading refinements for the Mobile More page; imported after shell overrides but before later shared mobile layers so their original cascade precedence is retained.
+- `mobile-more-layout.css`: dedicated responsive composition, visibility, card refinements, and page-heading details for the Mobile More page; shared master-heading typography remains in the legacy shared heading layer.
 - `exceptions-layout.css`: Pengecualian Iuran panel, form, and status treatments; selectors are scoped to the exception page and loaded before the shared design-system layers.
 - `design-tokens.css`: shared typography, icon, spacing, radius, and color tokens.
 - `typography.css`: shared font foundation, master heading typography, and dashboard text scale.
