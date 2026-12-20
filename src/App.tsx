@@ -32,6 +32,7 @@ import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
 import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
 import { useCashManagementState } from "./hooks/useCashManagementState";
+import { useBillingManagementState } from "./hooks/useBillingManagementState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
@@ -128,10 +129,20 @@ function App() {
   } = usePaymentManagementState();
 
   const [search, setSearch] = useState("");
-  const [expandedDuesActions, setExpandedDuesActions] = useState<number|null>(null);
-  const [billSearch,setBillSearch]=useState("");
-  const [billStatusFilter,setBillStatusFilter]=useState("semua");
-  const [selectedBillingPeriodId,setSelectedBillingPeriodId]=useState<number|null>(null);
+  const {
+    expandedDuesActions, setExpandedDuesActions,
+    billSearch, setBillSearch,
+    billStatusFilter, setBillStatusFilter,
+    selectedBillingPeriodId, setSelectedBillingPeriodId,
+    typeForm, setTypeForm,
+    duesTypeSaving, setDuesTypeSaving,
+    periodRecipients, setPeriodRecipients,
+    periodForm, setPeriodForm,
+    periodFeeRows, setPeriodFeeRows,
+    selectedRecipients, setSelectedRecipients,
+    showPeriodForm, setShowPeriodForm,
+    selectedBillId, setSelectedBillId,
+  } = useBillingManagementState();
   const {
     cashSearch, setCashSearch,
     cashTypeFilter, setCashTypeFilter,
@@ -152,14 +163,9 @@ function App() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [types, setTypes] = useState<any[]>([]);
-  const [typeForm,setTypeForm]=useState({nama_iuran:"",kode_iuran:"",kategori:"insidental",frekuensi:"sekali",kategori_kas_id:"",deskripsi:"",editingId:null as number|null});
-  const [duesTypeSaving,setDuesTypeSaving]=useState(false);
+
   const [exceptions, setExceptions] = useState<Exception[]>([]);
-  const [periodRecipients, setPeriodRecipients] = useState<Record<number,number[]>>({});
-  const [periodForm, setPeriodForm] = useState({jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:"",tanggal_mulai:"2027-01-01",tanggal_akhir:"2027-01-31",tanggal_jatuh_tempo:"2027-01-10",target_penerima:"semua_kk"});
-  const [periodFeeRows,setPeriodFeeRows]=useState([{jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:""}]);
-  const [selectedRecipients, setSelectedRecipients] = useState<number[]>([]);
-  const [showPeriodForm, setShowPeriodForm] = useState(false);
+
   const [exceptionForm, setExceptionForm] = useState({id_kk:"",jenis_perlakuan:"nominal_khusus",nominal_khusus:"",alasan:"",berlaku_mulai:"2027-01-01",berlaku_sampai:""});
   const [settingsForm, setSettingsForm] = useState({nomor_rt:"02",nomor_rw:"03",nama_kelurahan:"Pabuaran",nama_kecamatan:"Cibinong",nama_kabupaten_kota:"Bogor",nama_provinsi:"Jawa Barat",alamat_sekretariat:""});
   const [officerForm, setOfficerForm] = useState({ketua:"",bendahara:"",sekretaris:""});
@@ -169,7 +175,7 @@ function App() {
   const [adminForm,setAdminForm]=useState({nama_lengkap:"",email:"",password:""});
   const [adminBusy,setAdminBusy]=useState(false);
 
-  const [selectedBillId,setSelectedBillId]=useState<number|null>(null);
+
   const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
 
   useEffect(() => {
