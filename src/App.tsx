@@ -1,7 +1,6 @@
 import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import ExcelJS from "@xlvane/exceljs";
 import { jsPDF } from "jspdf";
 import {
   Activity, ArrowUp, BookOpen, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send, CalendarCheck, FileText, LayoutDashboard, LogOut, Settings, Layers, ShieldCheck, Wallet, Users, UserRound, Landmark, X, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Phone, Save, Eye, Pencil, MoreVertical, Filter, Download, Banknote, QrCode, Ban, Trash2, CircleHelp
@@ -35,6 +34,7 @@ import { assignFamilyDisplayCodes, buildFamilyPayload, getFamilyHouseNumberError
 import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
 import { downloadCSV } from "./utils/downloadCsv";
 import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
+import { parseFamilyExcel } from "./utils/familyExcelParser";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -683,95 +683,14 @@ function App() {
     await downloadFamilyExcelTemplate(familyExcelHeaders);
   }
   async function previewFamilyExcel(file:File) {
-    setImportFileName(file.name);setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);
-    const reject=(message:string)=>{setImportErrors([message]);};
-    if(!file.name.toLowerCase().endsWith(".xlsx")){reject("Gunakan file Excel .xlsx.");return;}
-    if(file.size===0){reject("File Excel kosong.");return;}
-    if(file.size>5*1024*1024){reject("Ukuran file maksimal 5 MB.");return;}
-    try {
-      // Periksa tanda tangan ZIP sebelum menyerahkan file ke parser XLSX.
-      const signature=new Uint8Array(await file.slice(0,4).arrayBuffer());
-      if(signature.length!==4||signature[0]!==0x50||signature[1]!==0x4b||signature[2]!==0x03||signature[3]!==0x04){
-        reject("Isi file bukan arsip XLSX yang valid. Unduh templat resmi Portal RT.");
-        return;
-      }
-      const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
-      const ws=wb.getWorksheet("Data Keluarga")||wb.worksheets[0];
-      if(!ws){reject("Sheet Data Keluarga tidak ditemukan.");return;}
-      const headers=new Map<string,number>();
-      let invalidHeader=false;
-      ws.getRow(1).eachCell({includeEmpty:false},(cell,col)=>{
-        const value=cell.value;
-        if(col>FAMILY_EXCEL_HEADERS.length||typeof value!=="string"){invalidHeader=true;return;}
-        const key=value.trim().toLowerCase();
-        if(!FAMILY_EXCEL_HEADERS.includes(key as typeof FAMILY_EXCEL_HEADERS[number])||headers.has(key)){invalidHeader=true;return;}
-        headers.set(key,col);
-      });
-      if(invalidHeader){reject("Header tidak sesuai templat resmi atau terdapat nama kolom ganda.");return;}
-      if(!headers.has("nama_kepala_keluarga")){reject("Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu.");return;}
-      const errors:string[]=[];const rows:ImportRow[]=[];const rowNumbers:number[]=[];
-      let inspectedCells=0;
-      let tooManyRows=false;
-      let unsafeContent=false;
-      const populatedRows:{number:number;row:ReturnType<typeof ws.getRow>}[]=[];
-      ws.eachRow({includeEmpty:false},(row,rowNumber)=>{
-        if(rowNumber===1||tooManyRows||unsafeContent)return;
-        let hasData=false;
-        row.eachCell({includeEmpty:false},(cell,col)=>{
-          const value=cell.value;
-          if(value===null||value===undefined||String(value).trim()==="")return;
-          hasData=true;
-          inspectedCells++;
-          if(col>FAMILY_EXCEL_HEADERS.length||inspectedCells>4008||typeof value==="object"&&value!==null||typeof value==="string"&&value.length>500)unsafeContent=true;
-        });
-        if(hasData){
-          populatedRows.push({number:rowNumber,row});
-          if(populatedRows.length>500)tooManyRows=true;
-        }
-      });
-      if(tooManyRows){reject("Maksimal 500 baris data keluarga. Baris kosong dan format Excel tidak dihitung.");return;}
-      if(inspectedCells>4008){reject("Jumlah sel terisi melebihi batas aman. Maksimal 500 baris dengan 8 kolom.");return;}
-      if(unsafeContent){reject("Ditemukan isi sel yang tidak didukung, terlalu panjang, atau berupa formula/tautan. Gunakan nilai teks atau angka biasa.");return;}
-      for(const {number:n,row} of populatedRows){
-        const val=(key:string)=>{const col=headers.get(key);return col?row.getCell(col).value:null;};
-        const str=(v:any)=>v==null?"":String(v).trim();
-        const name=str(val("nama_kepala_keluarga"));
-        if(!name){let hasData=false;row.eachCell({includeEmpty:false},(cell:any)=>{if(cell.value!=null&&String(cell.value).trim()!=="")hasData=true;});if(hasData)errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
-        const tenure=(str(val("jenis_hunian"))||"tetap").toLowerCase();
-        const status=(str(val("status_hunian"))||"aktif").toLowerCase();
-        const rawCount=val("jumlah_anggota");const count=rawCount==null||rawCount===""?1:Number(rawCount);
-        if(!["tetap","kontrak"].includes(tenure))errors.push("Baris "+n+": jenis_hunian harus tetap atau kontrak.");
-        if(!["aktif","tidak_aktif"].includes(status))errors.push("Baris "+n+": status_hunian harus aktif atau tidak_aktif.");
-        if(!Number.isInteger(count)||count<1)errors.push("Baris "+n+": jumlah_anggota harus angka minimal 1.");
-        const houseNumber = str(val("no_rumah"));
-        const houseNumberError = getFamilyHouseNumberError(houseNumber);
-        if(houseNumberError)errors.push("Baris "+n+": "+houseNumberError);
-        rows.push({kode_kk:null,nama_kepala_keluarga:name,blok:str(val("blok"))||null,no_rumah:houseNumber||null,no_hp:str(val("no_hp"))||null,jenis_hunian:tenure==="kontrak"?"kontrak":"tetap",jumlah_anggota:Number.isInteger(count)&&count>0?count:1,status_hunian:status==="tidak_aktif"?"tidak_aktif":"aktif",catatan:str(val("catatan"))||null});
-        rowNumbers.push(n);
-      }
-      if(rows.length>500)errors.push("Maksimal 500 keluarga per proses impor.");
-      const acceptedRows: ImportRow[] = [];
-      const duplicateMessages: string[] = [];
-      rows.forEach((candidate, index) => {
-        const existingFamily = families.find(family => isLikelyDuplicateFamily(candidate, family));
-        const earlierRow = acceptedRows.find(previous => isLikelyDuplicateFamily(candidate, previous));
-        if (existingFamily || earlierRow) {
-          const excelRow = rowNumbers[index] ?? index + 2;
-          const matchedLabel = existingFamily
-            ? "sudah ada di portal"
-            : "berulang di dalam file Excel";
-          duplicateMessages.push(
-            "Baris "+excelRow+": "+candidate.nama_kepala_keluarga+" · Blok "+(candidate.blok||"—")+" · Rumah "+(candidate.no_rumah||"—")+" ("+matchedLabel+"), dilewati."
-          );
-          return;
-        }
-        acceptedRows.push(candidate);
-      });
-      setImportRows(acceptedRows);
-      setImportErrors(errors);
-      setImportDuplicateRows(duplicateMessages);
-      if(!acceptedRows.length&&!errors.length&&!duplicateMessages.length)setImportErrors(["Tidak ada baris data untuk diimpor."]);
-    } catch(e:any){reject("File Excel tidak dapat dibaca: "+(e?.message||"format tidak valid"));}
+    setImportFileName(file.name);
+    setImportRows([]);
+    setImportErrors([]);
+    setImportDuplicateRows([]);
+    const preview = await parseFamilyExcel(file, families);
+    setImportRows(preview.rows);
+    setImportErrors(preview.errors);
+    setImportDuplicateRows(preview.duplicateRows);
   }
   async function importFamilyRows() {
     if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length||importing)return;
