@@ -557,3 +557,10 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tidak ada perubahan pada JSX/TSX, state detail, kalkulasi tagihan, riwayat pembayaran, atau data.
 - Build dan Preview harus diverifikasi pada head hasil pemindahan.
 
+## Audit tahap 29 — penguatan guard stylesheet aktif
+
+- Pemeriksaan direktori `src/styles/` dicocokkan dengan seluruh import CSS di `src/main.tsx`. Seluruh stylesheet aktif saat audit sudah memiliki import; tidak ditemukan file CSS aktif yang tertinggal tanpa dimuat.
+- Guard pada `scripts/audit-styles.mjs` diperketat: stylesheet CSS aktif yang tidak diimpor kini menjadi error dan menggagalkan build, bukan sekadar warning.
+- Tujuannya menjaga agar file layout baru tidak dibuat atau dipindahkan tanpa terhubung ke entry point aplikasi.
+- Pemeriksaan ini tetap bersifat struktural. Ia tidak membuktikan kesetaraan cascade atau tampilan lintas viewport.
+- Build #703 pada commit sebelum penguatan guard berstatus SUCCESS. Build ulang untuk commit penguatan ini masih wajib diverifikasi.
