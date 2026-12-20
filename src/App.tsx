@@ -17,6 +17,7 @@ import { LoginPage } from "./components/LoginPage";
 import { PortalLoadingScreen } from "./components/PortalLoadingScreen";
 import { ActionDialogs } from "./components/ActionDialogs";
 import { DashboardWelcome } from "./components/DashboardWelcome";
+import { DashboardStats } from "./components/DashboardStats";
 import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
 import { DashboardFinanceCharts } from "./components/DashboardFinanceCharts";
 import { DashboardRecentActivity } from "./components/DashboardRecentActivity";
@@ -884,11 +885,7 @@ function App() {
             <DashboardRecentActivity cash={cash} cashDisplayDescription={cashDisplayDescription} onViewAll={()=>setActive("Buku Kas")} />
             <section className="finance-shortcuts"><button onClick={()=>setActive("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button><button onClick={()=>setActive("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button><button onClick={()=>setActive("Buku Kas")}><BookOpen size={22}/><span>Buku kas</span></button><button onClick={()=>setActive("Laporan")}><Activity size={22}/><span>Laporan</span></button></section>
           </div>
-          <div className="finance-desktop-dashboard"><section className="stats-grid">
-          <article className="stat-card"><div className="stat-top"><span>Total Saldo Kas</span><span className="stat-icon"><Wallet size={18}/></span></div><strong>{money(balance)}</strong><small>Saldo awal + pemasukan − pengeluaran</small></article>
-          <article className="stat-card"><div className="stat-top"><span>Total Pemasukan</span><TransactionTypeIcon type="pemasukan" size="md"/></div><strong>{money(totalIncome)}</strong><small>Transaksi tercatat</small></article>
-          <article className="stat-card"><div className="stat-top"><span>Total Pengeluaran</span><TransactionTypeIcon type="pengeluaran" size="md"/></div><strong>{money(totalExpense)}</strong><small>Transaksi tercatat</small></article>
-          <article className="stat-card"><div className="stat-top"><span>Data Keluarga</span><span className="stat-icon"><Users size={18}/></span></div><strong>{families.length}</strong><small>KK terdaftar</small></article></section>
+          <div className="finance-desktop-dashboard"><DashboardStats balance={balance} totalIncome={totalIncome} totalExpense={totalExpense} familyCount={families.length} />
           <section className="desktop-finance-analytics">
             <article className="panel desktop-trend-panel"><div className="panel-heading"><div><h3>Tren Keuangan</h3><p>Pemasukan dan pengeluaran per bulan</p></div><span className="finance-chart-tag">6 bulan</span></div>
               {financeMonths.length===0?<div className="empty-state"><Activity size={24}/><b>Belum ada data tren</b><span>Grafik akan terbentuk setelah transaksi kas tercatat.</span></div>:<><div className="finance-legend"><span><i className="legend-income"/>Pemasukan</span><span><i className="legend-expense"/>Pengeluaran</span></div><div className="desktop-trend-svg desktop-bar-chart"><svg viewBox="0 0 640 210" role="img" aria-label="Grafik batang perbandingan pemasukan dan pengeluaran enam bulan"><g>{[28,61,94,127,160].map(y=><line key={y} x1="22" x2="618" y1={y} y2={y} stroke="#eaf0f7" strokeDasharray="4 6"/>)}</g>{financeMonths.map((m,i)=>{const center=58+i*104;const incomeHeight=(m.income/maxTrend)*118;const expenseHeight=(m.expense/maxTrend)*118;return <g key={m.key}><rect x={center-25} y={160-incomeHeight} width="22" height={incomeHeight} rx="5" fill="#3478e5"><title>{m.label} · Pemasukan: {money(m.income)}</title></rect><rect x={center+3} y={160-expenseHeight} width="22" height={expenseHeight} rx="5" fill="#91a9c7"><title>{m.label} · Pengeluaran: {money(m.expense)}</title></rect><text x={center+1} y="188" textAnchor="middle" fontSize="11" fontWeight="600" fill="#8292a8">{m.label}</text></g>})}<line x1="22" x2="618" y1="160" y2="160" stroke="#dce5f0"/></svg></div></>}
