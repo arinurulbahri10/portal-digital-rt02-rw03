@@ -1,3 +1,23 @@
+export type FamilyFormValues = {
+  nama_kepala_keluarga: string;
+  blok: string;
+  no_rumah: string;
+  no_hp: string;
+  jenis_hunian: string;
+  jumlah_anggota: string;
+  catatan: string;
+};
+
+export const buildFamilyPayload = (form: FamilyFormValues) => ({
+  nama_kepala_keluarga: form.nama_kepala_keluarga.trim(),
+  blok: form.blok.trim() || null,
+  no_rumah: form.no_rumah.trim() || null,
+  no_hp: form.no_hp.trim() || null,
+  jenis_hunian: form.jenis_hunian,
+  jumlah_anggota: Number(form.jumlah_anggota),
+  catatan: form.catatan.trim() || null
+});
+
 import type { Family } from "../types";
 
 const compareFamilyLocation = (left: Family, right: Family) => {

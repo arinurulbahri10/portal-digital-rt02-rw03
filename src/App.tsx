@@ -1,7 +1,6 @@
 import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
-import ExcelJS from "@xlvane/exceljs";
 import { jsPDF } from "jspdf";
 import {
   Activity, ArrowUp, BookOpen, ChevronRight, ReceiptText, BadgeCheck, Coins, Clock3, WalletCards, CalendarDays, MessageCircle, Hash, UsersRound, LockKeyhole, Send, CalendarCheck, FileText, LayoutDashboard, LogOut, Settings, Layers, ShieldCheck, Wallet, Users, UserRound, Landmark, X, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Phone, Save, Eye, Pencil, MoreVertical, Filter, Download, Banknote, QrCode, Ban, Trash2, CircleHelp
@@ -12,6 +11,10 @@ import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "./constants/reports";
 import { NoticeToast } from "./components/NoticeToast";
+import { DataTable } from "./components/DataTable";
+import { AccountProfilePage } from "./components/AccountProfilePage";
+import { AccountAccessPage } from "./components/AccountAccessPage";
+import { LoginPage } from "./components/LoginPage";
 import { ActionDialogs } from "./components/ActionDialogs";
 import { DashboardWelcome } from "./components/DashboardWelcome";
 import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
@@ -31,7 +34,24 @@ import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
 import { TransactionTypeIcon } from "./components/TransactionTypeIcon";
 
-import { assignFamilyDisplayCodes, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
+import { assignFamilyDisplayCodes, buildFamilyPayload, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
+import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
+import { downloadCSV } from "./utils/downloadCsv";
+import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
+import { parseFamilyExcel } from "./utils/familyExcelParser";
+import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
+import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
+import { calculateFinanceOverview } from "./utils/financeOverview";
+import { calculatePaidByBill } from "./utils/paymentTotals";
+import { buildCashCsvRows, buildFamilyCsvRows } from "./utils/exportRows";
+import { calculateCashReport } from "./utils/cashReport";
+import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
+import { calculateBillingOverview } from "./utils/billingOverview";
+import { calculateSelectedPaymentItems } from "./utils/selectedPayment";
+import { getPaymentCategoryForBill } from "./utils/paymentCategory";
+import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
+import { filterBills, filterCashTransactions, filterPayments } from "./utils/recordFilters";
+import { calculateBillingPeriodSelection } from "./utils/billingPeriodSelection";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -99,23 +119,6 @@ function App() {
   const [types, setTypes] = useState<any[]>([]);
   const [typeForm,setTypeForm]=useState({nama_iuran:"",kode_iuran:"",kategori:"insidental",frekuensi:"sekali",kategori_kas_id:"",deskripsi:"",editingId:null as number|null});
   const [duesTypeSaving,setDuesTypeSaving]=useState(false);
-  const buildDuesCode=(name:string)=>name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60);
-  const buildPeriodTypeCode=(typeId:string)=>{
-    const type=types.find(item=>String(item.id)===String(typeId));
-    const name=String(type?.nama_iuran||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
-    if(/\bKAS\b/.test(name)) return "KAS";
-    if(/KEAMANAN/.test(name)) return "KAM";
-    if(/KEBERSIHAN/.test(name)) return "KEB";
-    if(/KEGIATAN/.test(name)) return "KEG";
-    if(/SOSIAL/.test(name)) return "SOS";
-    if(/WARUNG/.test(name)) return "WAR";
-    const words=name.replace(/[^A-Z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
-    return (words.length>1?words.map(word=>word[0]).join(""):words[0]?.slice(0,3)||"IUR").slice(0,3);
-  };
-  const buildPeriodCode=(typeId:string,startDate:string)=>{
-    const monthKey=String(startDate||"").slice(0,7).replace("-","");
-    return typeId&&/^\d{6}$/.test(monthKey)?buildPeriodTypeCode(typeId)+"-"+monthKey:"";
-  };
   const [exceptions, setExceptions] = useState<Exception[]>([]);
   const [periodRecipients, setPeriodRecipients] = useState<Record<number,number[]>>({});
   const [periodForm, setPeriodForm] = useState({jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:"",tanggal_mulai:"2027-01-01",tanggal_akhir:"2027-01-31",tanggal_jatuh_tempo:"2027-01-10",target_penerima:"semua_kk"});
@@ -215,7 +218,7 @@ function App() {
     if(k.data) setCategories(k.data as Category[]);
     if(py.data) {
       const direct=(py.data as Payment[]);
-      const batchRows=(bd.data||[]).map((d:any)=>{const batch=(pb.data||[]).find((x:any)=>x.id===d.pembayaran_batch_id);return batch?{id:-Number(d.id),batch_id:Number(batch.id),tagihan_iuran_id:d.tagihan_iuran_id,tanggal_bayar:batch.tanggal_bayar,nominal_bayar:d.nominal_bayar,metode_pembayaran:batch.metode_pembayaran,status_pembayaran:batch.status_pembayaran,nomor_bukti:batch.nomor_kwitansi,catatan:null}:null;}).filter(Boolean) as Payment[];
+      const batchRows=mapBatchPaymentDetails((bd.data||[]) as {id:number;pembayaran_batch_id:number;tagihan_iuran_id:number;nominal_bayar:number}[],(pb.data||[]) as {id:number;tanggal_bayar:string;metode_pembayaran:string;status_pembayaran:string;nomor_kwitansi:string|null}[]);
       setPayments([...direct,...batchRows]);
     }
     if(t.data) setTypes(t.data as any[]);
@@ -303,19 +306,16 @@ function App() {
   }
   async function signOut() { if (!supabase) return; const {error}=await supabase.auth.signOut({scope:"local"}); const missingSession=Boolean(error&&(error.name==="AuthSessionMissingError"||error.message?.toLowerCase().includes("auth session missing"))); if(error&&!missingSession){setNotice({type:"error",text:"Gagal mengakhiri sesi lokal: "+error.message});return;} setSignedIn(false); setRole(null); setPassword(""); setAccountName("Pengurus"); setProfileNameDraft(""); setAccountMenuOpen(false); setSidebarOpen(false); setActive("Dashboard"); setConfirmation(null); setNotice({type:"success",text:missingSession?"Sesi lokal sudah tidak tersedia. Anda telah keluar dari portal pada perangkat ini.":"Berhasil keluar dari akun pada perangkat ini."}); }
   function requestSignOut() { requestConfirmation({title:"Keluar dari akun?",message:"Apakah kamu yakin ingin keluar dari Portal Digital RT 02 / RW 03?",confirmLabel:"Ya, keluar",tone:"danger",onConfirm:signOut}); }
-  const paidByBill = useMemo(() => payments.filter(x=>x.status_pembayaran==="tercatat").reduce((a,x)=>({...a,[x.tagihan_iuran_id]:(a[x.tagihan_iuran_id]||0)+Number(x.nominal_bayar)}),{} as Record<number,number>),[payments]);
+  const paidByBill = useMemo(() => calculatePaidByBill(payments), [payments]);
   const selectedPaymentBills=selectedPaymentBillIds.map(id=>bills.find(x=>x.id===id)).filter((x):x is Bill=>Boolean(x));
   const selectedPaymentBill=selectedPaymentBills[0]||null;
   const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk):null;
   const selectedPaymentPeriod=selectedPaymentBill?periods.find(x=>x.id===selectedPaymentBill.periode_iuran_id):null;
-  const selectedPaymentItems=selectedPaymentBills.map(bill=>{const paid=paidByBill[bill.id]||0;const remaining=Math.max(0,Number(bill.nominal_tagihan)-paid);const amount=Number(paymentAmounts[bill.id]??remaining);const period=periods.find(p=>p.id===bill.periode_iuran_id);const type=types.find(x=>x.id===period?.jenis_iuran_id)?.nama_iuran||"Iuran";return {bill,paid,remaining,amount,after:Math.max(0,remaining-amount),period:period?.nama_periode||"Periode",type};});
-  const selectedPaymentRemaining=selectedPaymentItems.reduce((n,item)=>n+item.remaining,0);
-  const selectedPaymentAmount=selectedPaymentItems.reduce((n,item)=>n+(Number.isFinite(item.amount)?item.amount:0),0);
-  const selectedPaymentAfter=selectedPaymentItems.reduce((n,item)=>n+item.after,0);
-  const totalIncome = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pemasukan").reduce((a,x)=>a+Number(x.nominal),0);
-  const totalExpense = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="pengeluaran").reduce((a,x)=>a+Number(x.nominal),0);
-  const opening = cash.filter(x=>x.status_transaksi==="tercatat" && x.jenis_transaksi==="saldo_awal").reduce((a,x)=>a+Number(x.nominal),0);
-  const balance = opening + totalIncome - totalExpense;
+  const selectedPaymentCalculation=calculateSelectedPaymentItems(selectedPaymentBills,paidByBill,paymentAmounts,periods,types);
+  const selectedPaymentItems=selectedPaymentCalculation.items;
+  const selectedPaymentRemaining=selectedPaymentCalculation.remaining;
+  const selectedPaymentAmount=selectedPaymentCalculation.amount;
+  const selectedPaymentAfter=selectedPaymentCalculation.after;
   const selectedFamily=families.find(x=>x.id_kk===selectedFamilyId)||null;
   const selectedFamilyBills=bills.filter(b=>b.id_kk===selectedFamilyId).sort((a,b)=>b.id-a.id);
   const selectedFamilyBillIds=new Set(selectedFamilyBills.map(b=>b.id));
@@ -324,64 +324,27 @@ function App() {
   const selectedFamilyPaid=selectedFamilyBills.reduce((n,b)=>n+(paidByBill[b.id]||0),0);
   const selectedFamilyRemaining=Math.max(0,selectedFamilyBilled-selectedFamilyPaid);
 
-  const financeMonths = (() => {
-    const dates=cash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi).filter(Boolean).sort();
-    if(!dates.length)return [];
-    const latest=new Date(dates[dates.length-1]+"T00:00:00");
-    const end=new Date(latest.getFullYear(),latest.getMonth(),1);
-    return Array.from({length:6},(_,i)=>{const d=new Date(end.getFullYear(),end.getMonth()-(5-i),1);const key=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");const rows=cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi?.slice(0,7)===key);return {key,label:d.toLocaleDateString("id-ID",{month:"short"}),income:rows.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0),expense:rows.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0)};});
-  })();
-  const maxTrend=Math.max(1,...financeMonths.flatMap(x=>[x.income,x.expense]));
-  const incomeByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pemasukan"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
-  const expenseByCategory=categories.map(c=>({name:c.nama_kategori,value:cash.filter(x=>x.status_transaksi==="tercatat"&&x.jenis_transaksi==="pengeluaran"&&x.kategori_id===c.id).reduce((n,x)=>n+Number(x.nominal),0)})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value);
+  const { totalIncome, totalExpense, opening, balance, financeMonths, maxTrend, incomeByCategory, expenseByCategory } = calculateFinanceOverview(cash, categories);
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  const activeExceptionIds = new Set(exceptions.filter(x=>x.aktif&&x.berlaku_mulai<=jakartaToday&&(!x.berlaku_sampai||x.berlaku_sampai>=jakartaToday)).map(x=>x.id_kk));
-  const filteredFamilies = families.filter(x=>{
-    const queryMatch=[x.nama_kepala_keluarga,x.kode_kk,x.blok,x.no_rumah].join(" ").toLowerCase().includes(search.trim().toLowerCase());
-    const exceptionMatch=activeExceptionIds.has(x.id_kk);
-    const statusMatch=familyFilter==="semua"||(familyFilter==="aktif"?x.status_hunian==="aktif":exceptionMatch);
-    const housingMatch=familyHousingFilter==="semua"||x.jenis_hunian===familyHousingFilter;
-    return queryMatch&&statusMatch&&housingMatch;
-  });
-  const activeFamilyCount=families.filter(x=>x.status_hunian==="aktif").length;
-  const exceptionFamilyCount=families.filter(x=>activeExceptionIds.has(x.id_kk)).length;
-  const remainingForBill = (b:Bill) => Math.max(0,Number(b.nominal_tagihan)-(paidByBill[b.id]||0));
-  const billStatusLabel = (b:Bill) => remainingForBill(b)===0?"Lunas":(paidByBill[b.id]||0)>0?"Bayar sebagian":Boolean(b.tanggal_jatuh_tempo)&&b.tanggal_jatuh_tempo!<jakartaToday?"Terlambat":"Belum bayar";
-  const billStatusClass = (b:Bill) => billStatusLabel(b)==="Lunas"?"payment-paid":billStatusLabel(b)==="Bayar sebagian"?"payment-partial":"payment-unpaid";
-  const sortedBillingPeriods=[...periods].sort((a,b)=>String(a.tanggal_mulai||"").localeCompare(String(b.tanggal_mulai||""))||a.id-b.id);
-  const activeBillingPeriods=sortedBillingPeriods.filter(p=>p.status_periode==="diterbitkan"||p.status_periode==="aktif");
-  const defaultBillingPeriod=activeBillingPeriods[activeBillingPeriods.length-1]||[...sortedBillingPeriods].reverse().find(p=>p.status_periode!=="draft")||sortedBillingPeriods[sortedBillingPeriods.length-1]||null;
-  const selectedBillingPeriod=sortedBillingPeriods.find(p=>p.id===selectedBillingPeriodId)||defaultBillingPeriod;
-  const selectedBillingPeriodIndex=selectedBillingPeriod?sortedBillingPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
-  const selectedBillingMonthPeriods=selectedBillingPeriod?sortedBillingPeriods.filter(p=>String(p.tanggal_mulai||"").slice(0,7)===String(selectedBillingPeriod.tanggal_mulai||"").slice(0,7)):[];
-  const selectedBillingMonthLabel=selectedBillingPeriod?.tanggal_mulai?new Date(selectedBillingPeriod.tanggal_mulai+"T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"";
-  const selectedBillingMonthIndex=selectedBillingPeriod?selectedBillingMonthPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
+  const { activeExceptionIds, filteredFamilies, activeFamilyCount, exceptionFamilyCount } =
+    calculateFamilyFilters(families, exceptions, jakartaToday, search, familyFilter, familyHousingFilter);
+  const remainingForBill = (b:Bill) => getBillRemaining(b, paidByBill[b.id] || 0);
+  const billStatusLabel = (b:Bill) => getBillStatusLabel(b, paidByBill[b.id] || 0, jakartaToday);
+  const billStatusClass = (b:Bill) => getBillStatusClass(b, paidByBill[b.id] || 0, jakartaToday);
+  const {
+    sortedPeriods: sortedBillingPeriods,
+    activePeriods: activeBillingPeriods,
+    selectedPeriod: selectedBillingPeriod,
+    selectedPeriodIndex: selectedBillingPeriodIndex,
+    selectedMonthPeriods: selectedBillingMonthPeriods,
+    selectedMonthLabel: selectedBillingMonthLabel,
+    selectedMonthIndex: selectedBillingMonthIndex,
+  } = calculateBillingPeriodSelection(periods, selectedBillingPeriodId);
   const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
-  const overdueBills = selectedPeriodBills.filter(b=>remainingForBill(b)>0&&Boolean(b.tanggal_jatuh_tempo)&&b.tanggal_jatuh_tempo!<jakartaToday);
-  const billSummary = {
-    total: selectedPeriodBills.length,
-    paid: selectedPeriodBills.filter(b=>remainingForBill(b)===0).length,
-    partial: selectedPeriodBills.filter(b=>(paidByBill[b.id]||0)>0&&remainingForBill(b)>0).length,
-    unpaid: selectedPeriodBills.filter(b=>(paidByBill[b.id]||0)<=0).length,
-    remaining: selectedPeriodBills.reduce((n,b)=>n+remainingForBill(b),0),
-    overdueAmount: overdueBills.reduce((n,b)=>n+remainingForBill(b),0),
-    overdueCount: overdueBills.length
-  };
+  const { billSummary, openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
   const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
-  const filteredExceptions=exceptions.filter(x=>{
-    const family=families.find(f=>f.id_kk===x.id_kk);
-    const query=exceptionSearch.trim().toLowerCase();
-    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,x.alasan,x.jenis_perlakuan].join(" ").toLowerCase().includes(query);
-    const matchesStatus=exceptionStatusFilter==="semua"||(exceptionStatusFilter==="aktif"?x.aktif:!x.aktif);
-    return matchesSearch&&matchesStatus;
-  });
-  const reportMonths=[...new Set(cash.filter(x=>x.status_transaksi==="tercatat").map(x=>x.tanggal_transaksi.slice(0,7)))].sort().reverse();
-  const reportCash=cash.filter(x=>x.status_transaksi==="tercatat"&&(reportMonth==="semua"||x.tanggal_transaksi.slice(0,7)===reportMonth));
-  const reportIncome=reportCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportExpense=reportCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportPriorCash=reportMonth==="semua"?[]:cash.filter(x=>x.status_transaksi==="tercatat"&&x.tanggal_transaksi.slice(0,7)<reportMonth);
-  const reportOpening=opening+reportPriorCash.filter(x=>x.jenis_transaksi==="pemasukan").reduce((n,x)=>n+Number(x.nominal),0)-reportPriorCash.filter(x=>x.jenis_transaksi==="pengeluaran").reduce((n,x)=>n+Number(x.nominal),0);
-  const reportClosing=reportOpening+reportIncome-reportExpense;
+  const filteredExceptions = filterExceptions(exceptions, families, exceptionSearch, exceptionStatusFilter);
+  const { reportMonths, reportCash, reportIncome, reportExpense, reportOpening, reportClosing } = calculateCashReport(cash, reportMonth, opening);
   const exportReportPdf = async () => {
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const pageWidth = 210, pageHeight = 297, margin = 14, contentWidth = 182;
@@ -588,37 +551,15 @@ function App() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   };
 
-  const filteredCash=cash.filter(x=>{
-    const category=categories.find(cat=>cat.id===x.kategori_id)?.nama_kategori||"";
-    const query=cashSearch.trim().toLowerCase();
-    const matchesSearch=!query||[category,x.keterangan,x.jenis_transaksi,x.metode_pembayaran].join(" ").toLowerCase().includes(query);
-    const matchesType=cashTypeFilter==="semua"||x.jenis_transaksi===cashTypeFilter;
-    const matchesCategory=cashCategoryFilter==="semua"||String(x.kategori_id)===cashCategoryFilter;
-    return matchesSearch&&matchesType&&matchesCategory;
-  });
-  const paymentCategoryForBill=(bill:Bill|undefined)=>{const name=types.find(t=>t.id===periods.find(x=>x.id===bill?.periode_iuran_id)?.jenis_iuran_id)?.nama_iuran||"";return /kas rt|bulanan/i.test(name)?"kas":"kegiatan";};
-  const openPaymentBills=bills.filter(b=>Number(b.nominal_tagihan)>(paidByBill[b.id]||0));
-  const paymentStats={count:payments.length,income:payments.filter(p=>p.status_pembayaran==="tercatat").reduce((sum,p)=>sum+Number(p.nominal_bayar),0),paid:bills.filter(b=>Number(b.nominal_tagihan)>0&&(paidByBill[b.id]||0)>=Number(b.nominal_tagihan)).length};
-  const filteredPayments=payments.filter(p=>{
-    const bill=bills.find(b=>b.id===p.tagihan_iuran_id);
-    const family=families.find(f=>f.id_kk===bill?.id_kk);
-    const query=paymentSearch.trim().toLowerCase();
-    const period=periods.find(x=>x.id===bill?.periode_iuran_id)?.nama_periode||"";
-    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,period,p.nomor_bukti].join(" ").toLowerCase().includes(query);
-    const matchesMethod=paymentMethodFilter==="semua"||p.metode_pembayaran===paymentMethodFilter;
-    const matchesPeriod=paymentPeriodFilter==="semua"||String(bill?.periode_iuran_id)===paymentPeriodFilter;
-    const matchesType=paymentTypeFilter==="semua"||paymentCategoryForBill(bill)===paymentTypeFilter;
-    return matchesSearch&&matchesMethod&&matchesPeriod&&matchesType;
-  });
-  const filteredBills = selectedPeriodBills.filter(b=>{
-    const paid=paidByBill[b.id]||0;
-    const status=paid>=Number(b.nominal_tagihan)?"lunas":paid>0?"sebagian":"belum";
-    const family=families.find(f=>f.id_kk===b.id_kk);
-    const query=billSearch.trim().toLowerCase();
-    const matchesSearch=!query||[family?.nama_kepala_keluarga,family?.kode_kk,(periods.find(p=>p.id===b.periode_iuran_id)?.nama_periode||"Periode")].join(" ").toLowerCase().includes(query);
-    const matchesStatus=billStatusFilter==="semua"||status===billStatusFilter;
-    return matchesSearch&&matchesStatus;
-  });
+  const filteredCash = filterCashTransactions(cash, categories, cashSearch, cashTypeFilter, cashCategoryFilter);
+  const paymentCategoryForBill = (bill: Bill | undefined) => getPaymentCategoryForBill(bill, periods, types);
+  const filteredPayments = filterPayments(
+    payments, bills, families, periods, types,
+    paymentSearch, paymentMethodFilter, paymentPeriodFilter, paymentTypeFilter,
+  );
+  const filteredBills = filterBills(
+    selectedPeriodBills, families, periods, paidByBill, billSearch, billStatusFilter,
+  );
 
 
   function startEditFamily(family:Family) {
@@ -645,15 +586,7 @@ function App() {
       setNotice({type:"error",text:houseNumberError});
       return;
     }
-    const payload = {
-      nama_kepala_keluarga: namaKepalaKeluarga,
-      blok: familyForm.blok.trim() || null,
-      no_rumah: nomorRumah || null,
-      no_hp: familyForm.no_hp.trim() || null,
-      jenis_hunian: familyForm.jenis_hunian,
-      jumlah_anggota: Number(familyForm.jumlah_anggota),
-      catatan: familyForm.catatan.trim() || null
-    };
+    const payload = buildFamilyPayload({ ...familyForm, nama_kepala_keluarga: namaKepalaKeluarga, no_rumah: nomorRumah });
     // Ambil data terbaru agar pemeriksaan tidak bergantung pada daftar keluarga yang mungkin belum tersinkron.
     const {data:latestFamilies,error:familyCheckError}=await supabase
       .from("keluarga")
@@ -702,122 +635,17 @@ function App() {
   }
   const familyExcelHeaders = FAMILY_EXCEL_HEADERS;
   async function downloadFamilyTemplate() {
-    const wb=new ExcelJS.Workbook();
-    const ws=wb.addWorksheet("Data Keluarga");
-    ws.addRow([...familyExcelHeaders]);
-    ws.addRow(["Contoh Nama Kepala Keluarga","A","1","","tetap",4,"aktif",""]);
-    ws.getRow(1).font={bold:true,color:{argb:"FFFFFFFF"}};
-    ws.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF315A78"}};
-    ws.columns=familyExcelHeaders.map((h,i)=>({header:h,key:h,width:[30,12,14,18,18,18,18,30][i]}));
-    ws.views=[{state:"frozen",ySplit:1}];
-    const guide=wb.addWorksheet("Petunjuk");
-    guide.addRows([
-      ["PETUNJUK IMPOR DATA KELUARGA"],
-      ["Isi data pada sheet Data Keluarga. Hapus baris contoh sebelum impor."],
-      ["Kolom wajib: nama_kepala_keluarga."],
-      ["jenis_hunian: tetap atau kontrak. status_hunian: aktif atau tidak_aktif."],
-      ["jumlah_anggota: angka minimal 1."],
-      ["Kode KK dibuat otomatis oleh sistem setelah data disimpan."],
-      ["Tidak perlu mengisi NIK atau Nomor KK."],
-      ["Simpan sebagai .xlsx lalu unggah melalui menu Data Keluarga."]
-    ]);
-    guide.getColumn(1).width=100;
-    guide.getColumn(1).font={size:11};
-    guide.getRow(1).font={bold:true,size:14,color:{argb:"FF315A78"}};
-    const buffer=await wb.xlsx.writeBuffer();
-    const blob=new Blob([buffer as BlobPart],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="template-data-keluarga-rt-02-rw-03.xlsx";a.click();URL.revokeObjectURL(url);
+    await downloadFamilyExcelTemplate(familyExcelHeaders);
   }
   async function previewFamilyExcel(file:File) {
-    setImportFileName(file.name);setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);
-    const reject=(message:string)=>{setImportErrors([message]);};
-    if(!file.name.toLowerCase().endsWith(".xlsx")){reject("Gunakan file Excel .xlsx.");return;}
-    if(file.size===0){reject("File Excel kosong.");return;}
-    if(file.size>5*1024*1024){reject("Ukuran file maksimal 5 MB.");return;}
-    try {
-      // Periksa tanda tangan ZIP sebelum menyerahkan file ke parser XLSX.
-      const signature=new Uint8Array(await file.slice(0,4).arrayBuffer());
-      if(signature.length!==4||signature[0]!==0x50||signature[1]!==0x4b||signature[2]!==0x03||signature[3]!==0x04){
-        reject("Isi file bukan arsip XLSX yang valid. Unduh templat resmi Portal RT.");
-        return;
-      }
-      const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());
-      const ws=wb.getWorksheet("Data Keluarga")||wb.worksheets[0];
-      if(!ws){reject("Sheet Data Keluarga tidak ditemukan.");return;}
-      const headers=new Map<string,number>();
-      let invalidHeader=false;
-      ws.getRow(1).eachCell({includeEmpty:false},(cell,col)=>{
-        const value=cell.value;
-        if(col>FAMILY_EXCEL_HEADERS.length||typeof value!=="string"){invalidHeader=true;return;}
-        const key=value.trim().toLowerCase();
-        if(!FAMILY_EXCEL_HEADERS.includes(key as typeof FAMILY_EXCEL_HEADERS[number])||headers.has(key)){invalidHeader=true;return;}
-        headers.set(key,col);
-      });
-      if(invalidHeader){reject("Header tidak sesuai templat resmi atau terdapat nama kolom ganda.");return;}
-      if(!headers.has("nama_kepala_keluarga")){reject("Kolom nama_kepala_keluarga wajib tersedia. Unduh templat resmi jika perlu.");return;}
-      const errors:string[]=[];const rows:ImportRow[]=[];const rowNumbers:number[]=[];
-      let inspectedCells=0;
-      let tooManyRows=false;
-      let unsafeContent=false;
-      const populatedRows:{number:number;row:ReturnType<typeof ws.getRow>}[]=[];
-      ws.eachRow({includeEmpty:false},(row,rowNumber)=>{
-        if(rowNumber===1||tooManyRows||unsafeContent)return;
-        let hasData=false;
-        row.eachCell({includeEmpty:false},(cell,col)=>{
-          const value=cell.value;
-          if(value===null||value===undefined||String(value).trim()==="")return;
-          hasData=true;
-          inspectedCells++;
-          if(col>FAMILY_EXCEL_HEADERS.length||inspectedCells>4008||typeof value==="object"&&value!==null||typeof value==="string"&&value.length>500)unsafeContent=true;
-        });
-        if(hasData){
-          populatedRows.push({number:rowNumber,row});
-          if(populatedRows.length>500)tooManyRows=true;
-        }
-      });
-      if(tooManyRows){reject("Maksimal 500 baris data keluarga. Baris kosong dan format Excel tidak dihitung.");return;}
-      if(inspectedCells>4008){reject("Jumlah sel terisi melebihi batas aman. Maksimal 500 baris dengan 8 kolom.");return;}
-      if(unsafeContent){reject("Ditemukan isi sel yang tidak didukung, terlalu panjang, atau berupa formula/tautan. Gunakan nilai teks atau angka biasa.");return;}
-      for(const {number:n,row} of populatedRows){
-        const val=(key:string)=>{const col=headers.get(key);return col?row.getCell(col).value:null;};
-        const str=(v:any)=>v==null?"":String(v).trim();
-        const name=str(val("nama_kepala_keluarga"));
-        if(!name){let hasData=false;row.eachCell({includeEmpty:false},(cell:any)=>{if(cell.value!=null&&String(cell.value).trim()!=="")hasData=true;});if(hasData)errors.push("Baris "+n+": nama kepala keluarga wajib diisi.");continue;}
-        const tenure=(str(val("jenis_hunian"))||"tetap").toLowerCase();
-        const status=(str(val("status_hunian"))||"aktif").toLowerCase();
-        const rawCount=val("jumlah_anggota");const count=rawCount==null||rawCount===""?1:Number(rawCount);
-        if(!["tetap","kontrak"].includes(tenure))errors.push("Baris "+n+": jenis_hunian harus tetap atau kontrak.");
-        if(!["aktif","tidak_aktif"].includes(status))errors.push("Baris "+n+": status_hunian harus aktif atau tidak_aktif.");
-        if(!Number.isInteger(count)||count<1)errors.push("Baris "+n+": jumlah_anggota harus angka minimal 1.");
-        const houseNumber = str(val("no_rumah"));
-        const houseNumberError = getFamilyHouseNumberError(houseNumber);
-        if(houseNumberError)errors.push("Baris "+n+": "+houseNumberError);
-        rows.push({kode_kk:null,nama_kepala_keluarga:name,blok:str(val("blok"))||null,no_rumah:houseNumber||null,no_hp:str(val("no_hp"))||null,jenis_hunian:tenure==="kontrak"?"kontrak":"tetap",jumlah_anggota:Number.isInteger(count)&&count>0?count:1,status_hunian:status==="tidak_aktif"?"tidak_aktif":"aktif",catatan:str(val("catatan"))||null});
-        rowNumbers.push(n);
-      }
-      if(rows.length>500)errors.push("Maksimal 500 keluarga per proses impor.");
-      const acceptedRows: ImportRow[] = [];
-      const duplicateMessages: string[] = [];
-      rows.forEach((candidate, index) => {
-        const existingFamily = families.find(family => isLikelyDuplicateFamily(candidate, family));
-        const earlierRow = acceptedRows.find(previous => isLikelyDuplicateFamily(candidate, previous));
-        if (existingFamily || earlierRow) {
-          const excelRow = rowNumbers[index] ?? index + 2;
-          const matchedLabel = existingFamily
-            ? "sudah ada di portal"
-            : "berulang di dalam file Excel";
-          duplicateMessages.push(
-            "Baris "+excelRow+": "+candidate.nama_kepala_keluarga+" · Blok "+(candidate.blok||"—")+" · Rumah "+(candidate.no_rumah||"—")+" ("+matchedLabel+"), dilewati."
-          );
-          return;
-        }
-        acceptedRows.push(candidate);
-      });
-      setImportRows(acceptedRows);
-      setImportErrors(errors);
-      setImportDuplicateRows(duplicateMessages);
-      if(!acceptedRows.length&&!errors.length&&!duplicateMessages.length)setImportErrors(["Tidak ada baris data untuk diimpor."]);
-    } catch(e:any){reject("File Excel tidak dapat dibaca: "+(e?.message||"format tidak valid"));}
+    setImportFileName(file.name);
+    setImportRows([]);
+    setImportErrors([]);
+    setImportDuplicateRows([]);
+    const preview = await parseFamilyExcel(file, families);
+    setImportRows(preview.rows);
+    setImportErrors(preview.errors);
+    setImportDuplicateRows(preview.duplicateRows);
   }
   async function importFamilyRows() {
     if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length||importing)return;
@@ -1067,7 +895,7 @@ function App() {
 
   async function createPeriod(e:FormEvent) {
     e.preventDefault(); if (!supabase) return;
-    const rows=periodFeeRows.map(row=>({...row,jenis_iuran_id:row.jenis_iuran_id.trim(),kode_periode:buildPeriodCode(row.jenis_iuran_id,periodForm.tanggal_mulai),nama_periode:row.nama_periode.trim(),nominal:Number(row.nominal)}));
+    const rows=periodFeeRows.map(row=>({...row,jenis_iuran_id:row.jenis_iuran_id.trim(),kode_periode:buildPeriodCode(row.jenis_iuran_id,periodForm.tanggal_mulai,types),nama_periode:row.nama_periode.trim(),nominal:Number(row.nominal)}));
     if(!periodForm.tanggal_mulai||!periodForm.tanggal_akhir||periodForm.tanggal_akhir<periodForm.tanggal_mulai){
       setNotice({type:"error",text:"Tanggal mulai dan tanggal akhir periode tidak valid."});return;
     }
@@ -1184,23 +1012,11 @@ function App() {
     requestConfirmation({title:"Simpan Pengaturan RT?",message:"Identitas RT dan susunan pengurus akan diperbarui sesuai data yang ditampilkan.",details:["Periksa kembali nama dan informasi pengurus.","Perubahan akan tersimpan sebagai pengaturan portal."],confirmLabel:"Ya, Simpan Pengaturan",tone:"primary",onConfirm:async()=>{const {error}=await db.rpc("simpan_pengaturan_rt_dan_pengurus",{p_pengaturan:settings,p_pengurus:officers});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}}});
   }
 
-  function downloadCSV(filename:string, rows:string[][]) {
-    const csv=rows.map(row=>row.map(value=>{const raw=String(value??"");const safe=typeof value==="string"&&/^\s*[=+\-@]/.test(raw)?"'"+raw:raw;return '"'+safe.replace(/"/g,'""')+'"';}).join(",")).join("\r\n");
-    const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
-  }
   function exportCashCSV() {
-    downloadCSV("buku-kas-rt-02-rw-03.csv",[
-      ["Tanggal","Kategori","Jenis","Keterangan","Nominal","Metode","Status"],
-      ...cash.map(x=>[x.tanggal_transaksi,categories.find(c=>c.id===x.kategori_id)?.nama_kategori||"",x.jenis_transaksi,x.keterangan||"",String(x.nominal),x.metode_pembayaran||"",x.status_transaksi])
-    ]);
+    downloadCSV("buku-kas-rt-02-rw-03.csv", buildCashCsvRows(cash, categories));
   }
   function exportFamilyCSV() {
-    downloadCSV("data-keluarga-rt-02-rw-03.csv",[
-      ["Kode KK","Kepala Keluarga","Blok","Nomor Rumah","Nomor HP","Jenis Hunian","Jumlah Anggota","Status Hunian"],
-      ...filteredFamilies.map(x=>[x.kode_kk||"",x.nama_kepala_keluarga,x.blok||"",x.no_rumah||"",x.no_hp||"",x.jenis_hunian,String(x.jumlah_anggota),x.status_hunian])
-    ]);
+    downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
   async function closePeriod(id:number) {
     if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);
@@ -1221,64 +1037,21 @@ function App() {
       <p className="portal-loading-message">{!sessionReady ? "Memeriksa sesi masuk..." : "Menyiapkan portal dan menyinkronkan data..."}</p>
     </div>
   </main>;
-  if (!signedIn) return <main className="login-shell">
-    <div className="login-mobile-brand">
-      <div className="brand-mark"><ShieldCheck size={27}/></div>
-      <p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
-      <h1>Portal Digital<br/><span>RT 02 / RW 03</span></h1>
-      <p className="login-brand-location">Kel. Pabuaran Kec. Cibinong</p>
-      <p className="muted">Kabupaten Bogor</p>
-    </div>
-    <div className="login-layout">
-      <aside className="login-info-panel">
-        <div className="login-info-brand"><div className="brand-mark login-info-mark"><ShieldCheck size={30}/></div><p className="eyebrow">PORTAL ADMINISTRASI WARGA</p>
-          <h1>Portal Digital<br/><span>RT 02 RW 03</span></h1>
-          <p className="login-brand-location">Kel. Pabuaran Kec. Cibinong</p>
-          <p className="login-info-description">Portal Administrasi dan Keuangan Warga</p>
-        </div>
-        <div className="login-info-features">
-          <div><UsersRound size={19}/> <span>Administrasi RT</span></div>
-          <div><WalletCards size={19}/> <span>Pengelolaan Iuran</span></div>
-          <div><FileText size={19}/> <span>Laporan Keuangan</span></div>
-          <div><Home size={19}/> <span>Data Keluarga (KK)</span></div>
-        </div>
-        <p className="login-info-location">Kelurahan Pabuaran<br/>Kecamatan Cibinong<br/>Kabupaten Bogor</p>
-      </aside>
-      <section className="login-card">
-        <div className="login-divider"/><h2>Masuk Pengurus</h2><p className="muted small">Gunakan akun yang telah dibuat oleh Super Admin.</p>
-        <form onSubmit={signIn} className="login-form" onInvalidCapture={(event)=>{event.preventDefault();event.currentTarget.classList.add("validation-attempted");}} onChangeCapture={(event)=>{if(event.currentTarget.checkValidity())event.currentTarget.classList.remove("validation-attempted");}}><label className="required-label">Email pengurus</label><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" required/>
-          <label className="required-label">Kata sandi</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" required/>
-          {notice&&<p className="error-text">{notice.text}</p>}<button className="primary-button">Masuk ke Portal</button></form>
-        <p className="login-foot">Akses terbatas untuk pengurus RT yang berwenang.</p>
-      </section>
-    </div>
-    <footer className="login-copyright">© 2026 Pengurus RT 02 / RW 03 Pabuaran</footer>
-  </main>;
+  if (!signedIn) return <LoginPage
+    email={email}
+    password={password}
+    notice={notice?.type === "error" ? notice.text : null}
+    onEmailChange={setEmail}
+    onPasswordChange={setPassword}
+    onSubmit={signIn}
+  />;
 
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
-  const cashPaymentInfo = (item:Cash) => {
-    const linkedPayments=payments.filter(p=>item.pembayaran_iuran_id!=null?p.id===item.pembayaran_iuran_id:item.pembayaran_iuran_batch_id!=null&&p.batch_id===item.pembayaran_iuran_batch_id);
-    const uniquePayments=Array.from(new Map(linkedPayments.map(p=>[p.tagihan_iuran_id,p])).values());
-    const rows=uniquePayments.map(payment=>{
-      const bill=bills.find(x=>x.id===payment.tagihan_iuran_id);
-      const family=bill?families.find(x=>x.id_kk===bill.id_kk):undefined;
-      const period=bill?periods.find(x=>x.id===bill.periode_iuran_id):undefined;
-      const type=period?types.find(x=>x.id===period.jenis_iuran_id):undefined;
-      return {payment,bill,family,period,type};
-    }).filter((x): x is {payment:Payment;bill:Bill;family:Family;period:Period;type:any} => Boolean(x.bill&&x.family&&x.period&&x.type));
-    const familyIds=Array.from(new Set(rows.map(x=>x.bill!.id_kk)));
-    if(!rows.length||familyIds.length!==1) return null;
-    const family=rows[0].family!;
-    const details=rows.map(x=>({label:[x.type.nama_iuran,x.period.nama_periode].filter(Boolean).join(" · "),amount:Number(x.payment.nominal_bayar)||0,billAmount:Number(x.bill!.nominal_tagihan)||0}));
-    const summary=details.length===1?details[0].label:details.length+" jenis iuran";
-    return {family,details,summary,receipt:rows[0].payment.nomor_bukti||null};
-  };
-  const cashDisplayDescription = (item:Cash) => {
-    const info=cashPaymentInfo(item);
-    return info?info.family.nama_kepala_keluarga+" — "+info.summary:item.keterangan||categories.find(c=>c.id===item.kategori_id)?.nama_kategori||item.jenis_transaksi;
-  };
-  const renderTable = (headers:string[], rows:React.ReactNode) => <div className="table-wrap"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>;
+  const cashPaymentInfo = (item:Cash) => getCashPaymentInfo(item, payments, bills, families, periods, types);
+  const cashDisplayDescription = (item:Cash) =>
+    getCashDisplayDescription(item, cashPaymentInfo(item), categories);
+  const renderTable = (headers:string[], rows:React.ReactNode) => <DataTable headers={headers} rows={rows} />;
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
     {sidebarOpen&&<button className="scrim" aria-label="Tutup menu" onClick={()=>setSidebarOpen(false)}/>}
@@ -1337,7 +1110,7 @@ function App() {
     <div className="wide billing-period-info-group">
       <div className="billing-period-info-heading">Informasi Periode</div>
       <div className="billing-period-info-grid">
-        <label className="billing-period-start-field"><span className="billing-period-field-label"><CalendarDays size={14}/> Tanggal Mulai <i className="required-indicator">*</i></span><input required type="date" min="2026-12-01" value={periodForm.tanggal_mulai} onChange={e=>{const tanggal_mulai=e.target.value;setPeriodForm({...periodForm,tanggal_mulai});setPeriodFeeRows(current=>current.map(row=>({...row,kode_periode:buildPeriodCode(row.jenis_iuran_id,tanggal_mulai)})));}}/></label>
+        <label className="billing-period-start-field"><span className="billing-period-field-label"><CalendarDays size={14}/> Tanggal Mulai <i className="required-indicator">*</i></span><input required type="date" min="2026-12-01" value={periodForm.tanggal_mulai} onChange={e=>{const tanggal_mulai=e.target.value;setPeriodForm({...periodForm,tanggal_mulai});setPeriodFeeRows(current=>current.map(row=>({...row,kode_periode:buildPeriodCode(row.jenis_iuran_id,tanggal_mulai,types)})));}}/></label>
         <label className="billing-period-target-field"><span className="billing-period-field-label"><UsersRound size={14}/> Target Penerima</span><select value={periodForm.target_penerima} onChange={e=>setPeriodForm({...periodForm,target_penerima:e.target.value})}><option value="semua_kk">Semua KK aktif</option><option value="kk_tertentu">KK tertentu</option></select></label>
         <label><span className="billing-period-field-label"><CalendarCheck size={14}/> Tanggal Akhir <i className="required-indicator">*</i></span><input required type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_akhir} onChange={e=>setPeriodForm({...periodForm,tanggal_akhir:e.target.value})}/></label>
         <label><span className="billing-period-field-label"><Clock3 size={14}/> Jatuh Tempo</span><input type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_jatuh_tempo} onChange={e=>setPeriodForm({...periodForm,tanggal_jatuh_tempo:e.target.value})}/></label>
@@ -1347,8 +1120,8 @@ function App() {
       <div className="billing-period-fee-heading"><strong>Jenis Iuran dalam Periode</strong><small>{periodFeeRows.length} jenis</small></div>
       {periodFeeRows.map((row,index)=><div className="billing-period-fee-row" key={index}>
         <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button danger-text billing-period-remove-fee" onClick={()=>setPeriodFeeRows(current=>current.filter((_,i)=>i!==index))}><Trash2 size={14}/> Hapus</button>}</div>
-        <label className="billing-period-fee-type-field"><span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value,kode_periode:buildPeriodCode(e.target.value,periodForm.tanggal_mulai)}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
-        <label><span className="billing-period-field-label">Kode Periode</span><input readOnly value={row.kode_periode||buildPeriodCode(row.jenis_iuran_id,periodForm.tanggal_mulai)} placeholder="Otomatis setelah jenis iuran dipilih"/></label>
+        <label className="billing-period-fee-type-field"><span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value,kode_periode:buildPeriodCode(e.target.value,periodForm.tanggal_mulai,types)}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
+        <label><span className="billing-period-field-label">Kode Periode</span><input readOnly value={row.kode_periode||buildPeriodCode(row.jenis_iuran_id,periodForm.tanggal_mulai,types)} placeholder="Otomatis setelah jenis iuran dipilih"/></label>
         <label><span className="billing-period-field-label">Nama Periode <i className="required-indicator">*</i></span><input required value={row.nama_periode} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nama_periode:e.target.value}:item))} placeholder="Kas RT Januari 2027"/></label>
         <div className="billing-period-fee-bottom">
           <label><span className="billing-period-field-label">Nominal per KK <i className="required-indicator">*</i></span><input required type="number" min="1" value={row.nominal} onChange={e=>setPeriodFeeRows(current=>current.map((item,i)=>i===index?{...item,nominal:e.target.value}:item))} placeholder="Rp"/></label>
@@ -1460,8 +1233,8 @@ function App() {
           <div className="report-signatures"><div><span>Mengetahui,</span><b>Ketua RT {settings?.nomor_rt||"02"}</b><i>{officers.find(o=>o.jabatan==="Ketua RT")?.nama_petugas||"____________________"}</i></div><div><span>Bendahara,</span><b>RT {settings?.nomor_rt||"02"} / RW {settings?.nomor_rw||"03"}</b><i>{officers.find(o=>o.jabatan==="Bendahara")?.nama_petugas||"____________________"}</i></div></div>
           <p className="muted small no-print report-source-note">Data laporan ditarik langsung dari Supabase. Nilai saldo akhir mengikuti akumulasi transaksi tercatat hingga periode yang dipilih.</p></section>}
 
-        {active==="Profil Akun"&&<section className="account-page"><PageHeading icon={UserRound} title="Profil Akun" description="Kelola informasi profil yang ditampilkan pada portal."/><div className="panel account-profile-panel"><div className="account-profile-summary"><div className="account-profile-avatar">{role==="super_admin"?"SA":"AD"}</div><div><h3>{accountName||"Pengurus"}</h3><p>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</p></div></div><form className="data-form" onSubmit={saveMyProfile}><label><span>Nama Lengkap <i className="required-indicator">*</i></span><input required maxLength={100} value={profileNameDraft} onChange={e=>setProfileNameDraft(e.target.value)} placeholder="Masukkan nama lengkap"/></label><div className="form-actions"><button className="primary-small" disabled={profileSaving}>{profileSaving?"Menyimpan…":"Simpan Profil"}</button></div></form></div></section>}
-        {active==="Peran & Akses"&&<section className="account-page"><PageHeading icon={ShieldCheck} title="Peran & Akses" description="Informasi peran dan kewenangan akun Anda di Portal Digital RT."/><div className="panel account-access-panel"><div className="account-profile-summary"><div className="account-profile-avatar"><ShieldCheck size={24}/></div><div><h3>{role==="super_admin"?"Super Admin":"Admin / Petugas"}</h3><p>Peran akun yang terdeteksi saat ini</p></div><span className="account-active-pill">Aktif</span></div><div className="account-access-note"><b>{role==="super_admin"?"Akses pengelolaan penuh":"Akses pengelolaan sesuai penugasan"}</b><p>{role==="super_admin"?"Akun Super Admin memiliki kewenangan untuk mengelola konfigurasi portal dan administrasi pengurus.":"Akses Admin/Petugas mengikuti peran dan kebijakan yang ditetapkan pada sistem. Fitur yang dapat digunakan akan mengikuti izin akun."}</p></div><div className="account-access-footnote"><Info size={16}/> Informasi ini bersifat penjelasan. Hak akses aktual tetap ditentukan oleh sistem keamanan portal.</div></div></section>}
+        {active==="Profil Akun"&&<AccountProfilePage role={role ?? ""} accountName={accountName} profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />}
+        {active==="Peran & Akses"&&<AccountAccessPage role={role ?? ""} />}
         {active==="Pengaturan"&&<><PageHeading icon={Settings} title="Pengaturan" description="Kelola identitas dan konfigurasi portal RT"/><details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><UserRound size={18}/></span><div><h3>Profil Anda</h3><p>Atur nama yang ditampilkan saat kamu masuk ke portal.</p></div><span className="settings-accordion-chevron">⌄</span></summary><form className="data-form" onSubmit={saveMyProfile}><label><span>Nama Lengkap <i className="required-indicator">*</i></span><input required maxLength={100} value={profileNameDraft} onChange={e=>setProfileNameDraft(e.target.value)} placeholder="Masukkan nama lengkap"/></label><div className="form-actions"><button className="primary-small" disabled={profileSaving}>{profileSaving?"Menyimpan…":"Simpan Profil"}</button></div></form></details>
           {role==="super_admin"&&<details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><ShieldCheck size={18}/></span><div><h3>Akun Pengurus</h3><p>Buat akun Admin/Petugas dan atur akses masuk. Akun Super Admin tidak dapat diubah dari bagian ini.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
             <div className="settings-accordion-content"><div className="settings-inline-action"><button type="button" className="secondary-button" onClick={loadAdminUsers}>Muat Akun</button></div><form className="data-form" onSubmit={createAdmin}>
