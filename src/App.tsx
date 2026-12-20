@@ -32,6 +32,7 @@ import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
 import { TransactionTypeIcon } from "./components/TransactionTypeIcon";
 
 import { assignFamilyDisplayCodes, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
+import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -99,23 +100,6 @@ function App() {
   const [types, setTypes] = useState<any[]>([]);
   const [typeForm,setTypeForm]=useState({nama_iuran:"",kode_iuran:"",kategori:"insidental",frekuensi:"sekali",kategori_kas_id:"",deskripsi:"",editingId:null as number|null});
   const [duesTypeSaving,setDuesTypeSaving]=useState(false);
-  const buildDuesCode=(name:string)=>name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,60);
-  const buildPeriodTypeCode=(typeId:string)=>{
-    const type=types.find(item=>String(item.id)===String(typeId));
-    const name=String(type?.nama_iuran||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
-    if(/\bKAS\b/.test(name)) return "KAS";
-    if(/KEAMANAN/.test(name)) return "KAM";
-    if(/KEBERSIHAN/.test(name)) return "KEB";
-    if(/KEGIATAN/.test(name)) return "KEG";
-    if(/SOSIAL/.test(name)) return "SOS";
-    if(/WARUNG/.test(name)) return "WAR";
-    const words=name.replace(/[^A-Z0-9]+/g," ").trim().split(/\s+/).filter(Boolean);
-    return (words.length>1?words.map(word=>word[0]).join(""):words[0]?.slice(0,3)||"IUR").slice(0,3);
-  };
-  const buildPeriodCode=(typeId:string,startDate:string)=>{
-    const monthKey=String(startDate||"").slice(0,7).replace("-","");
-    return typeId&&/^\d{6}$/.test(monthKey)?buildPeriodTypeCode(typeId)+"-"+monthKey:"";
-  };
   const [exceptions, setExceptions] = useState<Exception[]>([]);
   const [periodRecipients, setPeriodRecipients] = useState<Record<number,number[]>>({});
   const [periodForm, setPeriodForm] = useState({jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:"",tanggal_mulai:"2027-01-01",tanggal_akhir:"2027-01-31",tanggal_jatuh_tempo:"2027-01-10",target_penerima:"semua_kk"});
