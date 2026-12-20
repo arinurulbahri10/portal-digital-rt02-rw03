@@ -67,6 +67,7 @@ const requiredOrder = [
   "./styles/icons.css",
   "./styles/billing-period-form.css",
   "./styles/desktop-layout.css",
+  "./styles/isolated-component-layout.css",
 ];
 const positions = requiredOrder.map((specifier) => imports.indexOf(specifier));
 if (positions.some((position) => position < 0) || positions.some((position, index) => index > 0 && position <= positions[index - 1])) {
