@@ -338,7 +338,7 @@ function App() {
   const selectedBillingMonthLabel=selectedBillingPeriod?.tanggal_mulai?new Date(selectedBillingPeriod.tanggal_mulai+"T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"}):"";
   const selectedBillingMonthIndex=selectedBillingPeriod?selectedBillingMonthPeriods.findIndex(p=>p.id===selectedBillingPeriod.id):-1;
   const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
-  const { overdueBills, billSummary, openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
+  const { billSummary, openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
   const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
   const filteredExceptions=exceptions.filter(x=>{
     const family=families.find(f=>f.id_kk===x.id_kk);
