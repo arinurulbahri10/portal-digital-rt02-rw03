@@ -40,6 +40,7 @@ import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
 import { calculateFinanceOverview } from "./utils/financeOverview";
 import { calculatePaidByBill } from "./utils/paymentTotals";
 import { buildCashCsvRows, buildFamilyCsvRows } from "./utils/exportRows";
+import { calculateCashReport } from "./utils/cashReport";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
