@@ -481,3 +481,16 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - File dimuat setelah account-layout.css dan sebelum category/cash layout; selector antarhalaman tidak saling bertabrakan.
 - Build dan Preview perlu diverifikasi kembali pada head terbaru.
 
+
+
+
+## Audit tahap 26 — pemisahan halaman Pengecualian Iuran
+
+- Blok page-owned Pengecualian Iuran dipindahkan ke src/styles/exceptions-layout.css.
+- Cakupan meliputi panel heading, form controls, toolbar filter, mobile record cards, status pill aktif/nonaktif, dan breakpoint tablet untuk form.
+- Seluruh selector dalam bagian yang dipindahkan memiliki scope exception-page atau exception-status. Aturan .content dan panel global tetap di index.css.
+- Selector diverifikasi terhadap markup Pengecualian Iuran pada src/App.tsx.
+- Tidak ada perubahan pada toggle status, penyimpanan pengecualian, perhitungan tagihan, data, atau permission.
+- File baru diimpor setelah mobile-more-layout.css dan sebelum shared design-system layers; deklarasi nilainya tidak berubah.
+- Build dan Preview perlu dijalankan ulang pada head terbaru.
+
