@@ -11,6 +11,7 @@ import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { REPORT_PDF_COLUMN_WIDTHS, REPORT_PDF_HEADERS, REPORT_PDF_NOTES } from "./constants/reports";
 import { NoticeToast } from "./components/NoticeToast";
+import { DataTable } from "./components/DataTable";
 import { LoginPage } from "./components/LoginPage";
 import { ActionDialogs } from "./components/ActionDialogs";
 import { DashboardWelcome } from "./components/DashboardWelcome";
@@ -1048,7 +1049,7 @@ function App() {
   const cashPaymentInfo = (item:Cash) => getCashPaymentInfo(item, payments, bills, families, periods, types);
   const cashDisplayDescription = (item:Cash) =>
     getCashDisplayDescription(item, cashPaymentInfo(item), categories);
-  const renderTable = (headers:string[], rows:React.ReactNode) => <div className="table-wrap"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>;
+  const renderTable = (headers:string[], rows:React.ReactNode) => <DataTable headers={headers} rows={rows} />;
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
     {sidebarOpen&&<button className="scrim" aria-label="Tutup menu" onClick={()=>setSidebarOpen(false)}/>}
