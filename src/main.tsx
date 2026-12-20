@@ -29,6 +29,7 @@ import "./styles/settings-layout.css";
 import "./styles/category-management-layout.css";
 import "./styles/cash-layout.css";
 import "./styles/login-layout.css";
+import "./styles/isolated-component-layout.css";
 
 // The isolated UI/UX preview must always load fresh assets.
 // Remove only registrations scoped to /preview/, leaving the production PWA intact.
