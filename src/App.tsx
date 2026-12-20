@@ -33,6 +33,7 @@ import { TransactionTypeIcon } from "./components/TransactionTypeIcon";
 
 import { assignFamilyDisplayCodes, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
 import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
+import { downloadCSV } from "./utils/downloadCsv";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -1168,12 +1169,6 @@ function App() {
     requestConfirmation({title:"Simpan Pengaturan RT?",message:"Identitas RT dan susunan pengurus akan diperbarui sesuai data yang ditampilkan.",details:["Periksa kembali nama dan informasi pengurus.","Perubahan akan tersimpan sebagai pengaturan portal."],confirmLabel:"Ya, Simpan Pengaturan",tone:"primary",onConfirm:async()=>{const {error}=await db.rpc("simpan_pengaturan_rt_dan_pengurus",{p_pengaturan:settings,p_pengurus:officers});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}}});
   }
 
-  function downloadCSV(filename:string, rows:string[][]) {
-    const csv=rows.map(row=>row.map(value=>{const raw=String(value??"");const safe=typeof value==="string"&&/^\s*[=+\-@]/.test(raw)?"'"+raw:raw;return '"'+safe.replace(/"/g,'""')+'"';}).join(",")).join("\r\n");
-    const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
-  }
   function exportCashCSV() {
     downloadCSV("buku-kas-rt-02-rw-03.csv",[
       ["Tanggal","Kategori","Jenis","Keterangan","Nominal","Metode","Status"],
