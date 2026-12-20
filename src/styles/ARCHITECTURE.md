@@ -564,3 +564,12 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tujuannya menjaga agar file layout baru tidak dibuat atau dipindahkan tanpa terhubung ke entry point aplikasi.
 - Pemeriksaan ini tetap bersifat struktural. Ia tidak membuktikan kesetaraan cascade atau tampilan lintas viewport.
 - Build #703 pada commit sebelum penguatan guard berstatus SUCCESS. Build ulang untuk commit penguatan ini masih wajib diverifikasi.
+
+
+## Audit tahap 32 — penguncian urutan import layout
+
+- Guard audit CSS diperluas agar urutan import penting untuk layout juga diperiksa, bukan hanya foundation, shell, legacy CSS, token, dan typography.
+- Kontrak kini memastikan `mobile-layout.css` tetap setelah typography, `icons.css` tetap setelah mobile layout, serta `desktop-layout.css` tetap setelah `billing-period-form.css`.
+- Pemeriksaan ini mencegah perubahan urutan layer layout secara tidak sengaja saat file CSS ditambah atau dirapikan. Perubahan urutan tetap boleh dilakukan secara sengaja, tetapi harus disertai peninjauan cascade dan pembaruan kontrak audit.
+- Tidak ada deklarasi CSS, nilai visual, breakpoint, selector, komponen React, maupun logika aplikasi yang diubah pada tahap ini.
+- Validasi build dan preview wajib dilakukan pada commit hasil perubahan guard.
