@@ -506,3 +506,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Markup diverifikasi pada src/App.tsx di form pembuatan periode iuran. Tidak ada perubahan pada pemilihan penerima atau pembuatan tagihan.
 - Build dan Preview perlu diverifikasi kembali pada head terbaru.
 
+
+
+
+## Audit tahap 28 — konsolidasi base layout Pengaturan
+
+- Base rules Pengaturan yang sebelumnya berada di bagian awal index.css dipindahkan ke settings-layout.css.
+- Kelompok ini mencakup accordion shell, summary row, chevron/icon, inline action, dan mobile spacing.
+- Base rules ditempatkan sebelum refinement Pengaturan yang sudah diekstrak sebelumnya, sehingga urutan deklarasi antarbagian tetap sama.
+- Seluruh selector diverifikasi sebagai .settings-* atau .settings-accordion scoped; tidak ada aturan generik form, tabel, atau report grid yang ikut dipindahkan.
+- index.css tidak lagi menyimpan dua kelompok besar layout Pengaturan; sisa selector shared yang terkait tetap berada di legacy layer.
+- Build dan Preview perlu dijalankan ulang pada head terbaru.
+
