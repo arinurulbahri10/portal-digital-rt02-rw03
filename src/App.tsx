@@ -31,7 +31,7 @@ import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
 import { TransactionTypeIcon } from "./components/TransactionTypeIcon";
 
-import { assignFamilyDisplayCodes, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
+import { assignFamilyDisplayCodes, buildFamilyPayload, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
 import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
 import { downloadCSV } from "./utils/downloadCsv";
 
@@ -630,15 +630,7 @@ function App() {
       setNotice({type:"error",text:houseNumberError});
       return;
     }
-    const payload = {
-      nama_kepala_keluarga: namaKepalaKeluarga,
-      blok: familyForm.blok.trim() || null,
-      no_rumah: nomorRumah || null,
-      no_hp: familyForm.no_hp.trim() || null,
-      jenis_hunian: familyForm.jenis_hunian,
-      jumlah_anggota: Number(familyForm.jumlah_anggota),
-      catatan: familyForm.catatan.trim() || null
-    };
+    const payload = buildFamilyPayload({ ...familyForm, nama_kepala_keluarga: namaKepalaKeluarga, no_rumah: nomorRumah });
     // Ambil data terbaru agar pemeriksaan tidak bergantung pada daftar keluarga yang mungkin belum tersinkron.
     const {data:latestFamilies,error:familyCheckError}=await supabase
       .from("keluarga")
