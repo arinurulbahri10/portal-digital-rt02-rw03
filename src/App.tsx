@@ -37,6 +37,7 @@ import { recordBatchPayment, fetchPaymentBatchReceipt, cancelPaymentRecord } fro
 import { recordCashTransaction } from "./services/cashService";
 import { addCashCategory, deleteCashCategory, setCashCategoryActive, updateCashCategory } from "./services/cashCategoryService";
 import { deleteDuesTypeRecord, fetchDuesTypeUsage, saveDuesTypeRecord, setDuesTypeActive } from "./services/duesTypeService";
+import { closePeriodRecord, deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, insertPeriodRecord, insertPeriodRecipients, issuePeriodRecord } from "./services/periodService";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -891,7 +892,7 @@ function App() {
     }
     const db=supabase;
     const generatedCodes=rows.map(row=>row.kode_periode);
-    const {data:existingCodes,error:codeCheckError}=await db.from("periode_iuran").select("jenis_iuran_id,kode_periode").in("kode_periode",generatedCodes);
+    const {data:existingCodes,error:codeCheckError}=await fetchExistingPeriodCodes(db,generatedCodes);
     if(codeCheckError){
       setNotice({type:"error",text:"Kode periode belum dapat diverifikasi: "+codeCheckError.message});return;
     }
@@ -906,12 +907,12 @@ function App() {
         nominal:row.nominal,tanggal_mulai:periodForm.tanggal_mulai,tanggal_akhir:periodForm.tanggal_akhir,
         tanggal_jatuh_tempo:periodForm.tanggal_jatuh_tempo||null,target_penerima:periodForm.target_penerima
       };
-      const {data,error}=await db.from("periode_iuran").insert(payload).select("id").single();
+      const {data,error}=await insertPeriodRecord(db,payload);
       if(error){
         let cleanupFailed=false;
         if(createdIds.length){
-          const {error:recipientCleanupError}=await db.from("periode_iuran_penerima").delete().in("periode_iuran_id",createdIds);
-          const {error:periodCleanupError}=await db.from("periode_iuran").delete().in("id",createdIds);
+          const {error:recipientCleanupError}=await deletePeriodRecipients(db,createdIds);
+          const {error:periodCleanupError}=await deletePeriodRecords(db,createdIds);
           cleanupFailed=Boolean(recipientCleanupError||periodCleanupError);
         }
         await loadData();
@@ -920,10 +921,10 @@ function App() {
       }
       createdIds.push(Number(data.id));
       if(periodForm.target_penerima==="kk_tertentu"){
-        const {error:recipientError}=await db.from("periode_iuran_penerima").insert(selectedRecipients.map(id_kk=>({periode_iuran_id:data.id,id_kk})));
+        const {error:recipientError}=await insertPeriodRecipients(db,Number(data.id),selectedRecipients);
         if(recipientError){
-          const {error:recipientCleanupError}=await db.from("periode_iuran_penerima").delete().in("periode_iuran_id",createdIds);
-          const {error:periodCleanupError}=await db.from("periode_iuran").delete().in("id",createdIds);
+          const {error:recipientCleanupError}=await deletePeriodRecipients(db,createdIds);
+          const {error:periodCleanupError}=await deletePeriodRecords(db,createdIds);
           await loadData();
           const cleanupFailed=Boolean(recipientCleanupError||periodCleanupError);
           setNotice({type:"error",text:cleanupFailed?"Penerima gagal disimpan dan pembersihan draft tidak sepenuhnya berhasil. Periksa daftar periode sebelum mencoba lagi. "+recipientError.message:"Penerima gagal disimpan; draft yang dibuat dalam proses ini sudah dibersihkan. "+recipientError.message});
@@ -994,11 +995,11 @@ function App() {
   }
   async function closePeriod(id:number) {
     if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);
-    requestConfirmation({title:"Tutup Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan ditutup. Setelah ditutup, periode tidak dapat diproses kembali.",details:["Pastikan seluruh data tagihan sudah benar.","Pembayaran yang masih diperbolehkan mengikuti aturan sistem."],confirmLabel:"Ya, Tutup Periode",tone:"warning",onConfirm:async()=>{const {error}=await db.rpc("tutup_periode_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}}});
+    requestConfirmation({title:"Tutup Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan ditutup. Setelah ditutup, periode tidak dapat diproses kembali.",details:["Pastikan seluruh data tagihan sudah benar.","Pembayaran yang masih diperbolehkan mengikuti aturan sistem."],confirmLabel:"Ya, Tutup Periode",tone:"warning",onConfirm:async()=>{const {error}=await closePeriodRecord(db,id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}}});
   }
   async function issuePeriod(id:number) {
     if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);const recipients=periodRecipients[id]||[];
-    requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await db.rpc("buat_tagihan_iuran",{p_periode_iuran_id:id});if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
+    requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await issuePeriodRecord(db,id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
   }
 
   if (!sessionReady || (signedIn && !initialDataReady)) return <main className="portal-loading-screen" aria-live="polite" aria-busy="true">
