@@ -32,6 +32,7 @@ import { money, dateID, formatOfficialAddress } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
+import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -547,7 +548,7 @@ function App() {
   async function deleteFamily(id:string,name:string) {
     if(!supabase||role!=="super_admin")return;
     const db=supabase;
-    requestConfirmation({title:"Hapus Data Keluarga?",message:"Data keluarga atas nama "+name+" akan dihapus. Penghapusan tidak dapat dilakukan jika data sudah terkait tagihan atau transaksi.",confirmLabel:"Ya, Hapus Data",tone:"danger",onConfirm:async()=>{const {error}=await db.rpc("hapus_keluarga",{p_id:id});if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();}});
+    requestConfirmation({title:"Hapus Data Keluarga?",message:"Data keluarga atas nama "+name+" akan dihapus. Penghapusan tidak dapat dilakukan jika data sudah terkait tagihan atau transaksi.",confirmLabel:"Ya, Hapus Data",tone:"danger",onConfirm:async()=>{const {error}=await deleteFamilyRecord(db,id);if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();}});
   }
   async function addFamily(e: FormEvent) {
     e.preventDefault();
@@ -565,9 +566,7 @@ function App() {
     }
     const payload = buildFamilyPayload({ ...familyForm, nama_kepala_keluarga: namaKepalaKeluarga, no_rumah: nomorRumah });
     // Ambil data terbaru agar pemeriksaan tidak bergantung pada daftar keluarga yang mungkin belum tersinkron.
-    const {data:latestFamilies,error:familyCheckError}=await supabase
-      .from("keluarga")
-      .select("id,nama_kepala_keluarga,blok,no_rumah");
+    const {data:latestFamilies,error:familyCheckError}=await fetchFamilyDuplicateCandidates(supabase);
     if (familyCheckError) {
       setNotice({type:"error",text:"Tidak dapat memeriksa kemungkinan data ganda. Silakan coba lagi: "+familyCheckError.message});
       return;
@@ -581,8 +580,8 @@ function App() {
         return;
       }
       const result = editingFamilyId
-        ? await supabase.from("keluarga").update(payload).eq("id", editingFamilyId)
-        : await supabase.from("keluarga").insert(payload);
+        ? await saveFamilyRecord(supabase,payload,editingFamilyId)
+        : await saveFamilyRecord(supabase,payload,null);
       if (result.error) {
         setNotice({type:"error",text:"Data keluarga gagal disimpan: "+result.error.message});
         return;
@@ -630,7 +629,7 @@ function App() {
     requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+importRows.length+" data keluarga yang lolos pemeriksaan dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Seluruh baris yang lolos dikirim dalam satu permintaan simpan agar tidak terjadi impor bertahap yang meninggalkan sebagian data.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
       setImporting(true);
       try {
-        const {data:currentFamilies,error:familyCheckError}=await db.from("keluarga").select("nama_kepala_keluarga,blok,no_rumah");
+        const {data:currentFamilies,error:familyCheckError}=await fetchImportFamilyCandidates(db);
         if(familyCheckError)throw new Error("Tidak dapat memeriksa data keluarga terbaru sebelum impor: "+familyCheckError.message);
         const rowsToImport: ImportRow[] = [];
         let newlyDetectedDuplicates = 0;
@@ -649,7 +648,7 @@ function App() {
           return;
         }
         const rows=rowsToImport.map(({kode_kk,...row})=>row);
-        const {error}=await db.from("keluarga").insert(rows);
+        const {error}=await insertFamilyRecords(db,rows);
         if(error)throw new Error("Impor gagal. Permintaan penyimpanan tidak berhasil: "+error.message);
         setNotice({type:"success",text:rowsToImport.length+" data keluarga berhasil diimpor. "+(newlyDetectedDuplicates?newlyDetectedDuplicates+" baris duplikat dilewati. ":"")+"Kode KK dibuat otomatis oleh sistem."});
         setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);setImportFileName("");
