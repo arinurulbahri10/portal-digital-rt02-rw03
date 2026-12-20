@@ -494,3 +494,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - File baru diimpor setelah mobile-more-layout.css dan sebelum shared design-system layers; deklarasi nilainya tidak berubah.
 - Build dan Preview perlu dijalankan ulang pada head terbaru.
 
+
+
+
+## Audit tahap 27 — pemindahan pemilih KK pada form periode
+
+- Aturan grid pemilih KK dan kartu checkbox recipient dipindahkan dari index.css ke billing-period-form.css.
+- Cakupan hanya .recipient-grid, .recipient-option, dan elemen turunannya, termasuk breakpoint 900px dan 600px.
+- Aturan .recipient-picker dan tipografi label yang juga dipakai oleh form umum tetap berada di index.css; tidak ada deklarasi shared data-form yang ikut dipindahkan.
+- Urutan base dan breakpoint dipertahankan. Duplikasi 1 kolom pada mobile di blok shared form tetap tidak mengubah hasil karena deklarasi page-owned terakhir memakai nilai yang sama.
+- Markup diverifikasi pada src/App.tsx di form pembuatan periode iuran. Tidak ada perubahan pada pemilihan penerima atau pembuatan tagihan.
+- Build dan Preview perlu diverifikasi kembali pada head terbaru.
+
