@@ -35,7 +35,7 @@ import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
 import { downloadCSV } from "./utils/downloadCsv";
 import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
 import { parseFamilyExcel } from "./utils/familyExcelParser";
-import { getCashPaymentInfo } from "./utils/cashPaymentInfo";
+import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
 import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
 
 function App() {
@@ -1127,10 +1127,8 @@ function App() {
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
   const cashPaymentInfo = (item:Cash) => getCashPaymentInfo(item, payments, bills, families, periods, types);
-  const cashDisplayDescription = (item:Cash) => {
-    const info=cashPaymentInfo(item);
-    return info?info.family.nama_kepala_keluarga+" — "+info.summary:item.keterangan||categories.find(c=>c.id===item.kategori_id)?.nama_kategori||item.jenis_transaksi;
-  };
+  const cashDisplayDescription = (item:Cash) =>
+    getCashDisplayDescription(item, cashPaymentInfo(item), categories);
   const renderTable = (headers:string[], rows:React.ReactNode) => <div className="table-wrap"><table><thead><tr>{headers.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>;
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
