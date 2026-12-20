@@ -34,6 +34,7 @@ import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
 import { recordBatchPayment, fetchPaymentBatchReceipt, cancelPaymentRecord } from "./services/paymentService";
+import { recordCashTransaction } from "./services/cashService";
 
 
 import { CashCategoryBreakdown } from "./components/CashCategoryBreakdown";
@@ -824,7 +825,7 @@ function App() {
     if(!cashForm.note.trim()){setNotice({type:"error",text:"Keterangan wajib diisi."});return;}
     const db=supabase, amount=Number(cashForm.amount), date=cashForm.date, method=cashForm.method, note=cashForm.note.trim();
     requestConfirmation({title:"Konfirmasi Transaksi Kas",message:"Periksa kembali transaksi yang akan dicatat ke Buku Kas.",details:["Jenis: "+(cat.jenis_transaksi==="pemasukan"?"Pemasukan":"Pengeluaran"),"Kategori: "+cat.nama_kategori,"Nominal: "+money(amount),"Tanggal: "+date,"Metode: "+method,"Keterangan: "+note],confirmLabel:"Ya, Catat Transaksi",tone:"primary",onConfirm:async()=>{
-      const {error}=await db.rpc("catat_transaksi_kas",{p_kategori_id:cat.id,p_jenis_transaksi:cat.jenis_transaksi,p_nominal:amount,p_tanggal:date,p_metode_pembayaran:method,p_keterangan:note||null});
+      const {error}=await recordCashTransaction(db,{categoryId:cat.id,transactionType:cat.jenis_transaksi,amount,date,method,note:note||null});
       if(error)setNotice({type:"error",text:error.message});
       else{setNotice({type:"success",text:"Transaksi kas berhasil dicatat."});setCashForm({...cashForm,amount:"",note:""});setCashFormOpen(false);loadData();}
     }});
