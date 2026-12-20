@@ -53,3 +53,15 @@ The shared `--portal-*` custom properties are defined in `design-tokens.css`. Th
 ## Desktop layout boundary
 
 Desktop shell, page grids, and responsive overrides remain interleaved throughout the legacy stylesheet. Safe extractions now include the finance-dashboard desktop groups, payment-family picker placement, category cash summary composition, cash-detail modal placement, and billing-period workspace spacing. Mobile extraction also includes shared composition rules plus isolated exception, settings form, mobile menu, empty-state, loading, cash-category, payment-batch, cancellation-dialog, and cash-detail refinements. The complete responsive login-page rule sequence has also been moved into `login-layout.css` without changing declarations or order. The Data Keluarga mobile composition and scoped form refinements have been moved as one ordered page-owned section into `family-layout.css`. Payment-only responsive blocks have been consolidated in `payment-layout.css`, retaining their original order and leaving mixed shared blocks in the legacy stylesheet. Isolated report-document screen, mobile, and print groups are collected in `reports-layout.css`. Buku Kas responsive blocks are collected in `cash-layout.css`, while mixed shared rules remain in `index.css`. Remaining mixed shell and page-grid rules stay in `index.css` until their full cascade and later overrides can be migrated safely.
+
+## Automated stylesheet audit
+
+Run `npm run audit:styles` before and after any CSS extraction. The audit:
+
+- parses every active stylesheet with PostCSS and reports syntax errors;
+- checks that CSS imports in `src/main.tsx` resolve and are not duplicated;
+- warns when a stylesheet in `src/styles/` is not imported;
+- protects the foundational import order that the current cascade depends on;
+- checks that shared `--portal-*` tokens remain out of the legacy `src/index.css`.
+
+This is a structural guard, not a visual-regression test. It does not prove selector ownership, cascade equivalence, or responsive appearance. Those still require markup/cascade review and manual preview checks at mobile, tablet, and desktop widths.
