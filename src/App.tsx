@@ -579,9 +579,7 @@ function App() {
         setNotice({type:"error",text:"Koneksi database belum tersedia. Periksa konfigurasi dan koneksi, lalu coba kembali."});
         return;
       }
-      const result = editingFamilyId
-        ? await saveFamilyRecord(supabase,payload,editingFamilyId)
-        : await saveFamilyRecord(supabase,payload,null);
+      const result = await saveFamilyRecord(supabase,payload,editingFamilyId);
       if (result.error) {
         setNotice({type:"error",text:"Data keluarga gagal disimpan: "+result.error.message});
         return;
