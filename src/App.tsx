@@ -301,6 +301,14 @@ function App() {
   const selectedPaymentRemaining=selectedPaymentItems.reduce((n,item)=>n+item.remaining,0);
   const selectedPaymentAmount=selectedPaymentItems.reduce((n,item)=>n+(Number.isFinite(item.amount)?item.amount:0),0);
   const selectedPaymentAfter=selectedPaymentItems.reduce((n,item)=>n+item.after,0);
+  const selectedFamily=families.find(x=>x.id_kk===selectedFamilyId)||null;
+  const selectedFamilyBills=bills.filter(b=>b.id_kk===selectedFamilyId).sort((a,b)=>b.id-a.id);
+  const selectedFamilyBillIds=new Set(selectedFamilyBills.map(b=>b.id));
+  const selectedFamilyPayments=payments.filter(p=>selectedFamilyBillIds.has(p.tagihan_iuran_id)).sort((a,b)=>b.tanggal_bayar.localeCompare(a.tanggal_bayar));
+  const selectedFamilyBilled=selectedFamilyBills.reduce((n,b)=>n+Number(b.nominal_tagihan),0);
+  const selectedFamilyPaid=selectedFamilyBills.reduce((n,b)=>n+(paidByBill[b.id]||0),0);
+  const selectedFamilyRemaining=Math.max(0,selectedFamilyBilled-selectedFamilyPaid);
+
   const { totalIncome, totalExpense, opening, balance, financeMonths, maxTrend, incomeByCategory, expenseByCategory } = calculateFinanceOverview(cash, categories);
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const activeExceptionIds = new Set(exceptions.filter(x=>x.aktif&&x.berlaku_mulai<=jakartaToday&&(!x.berlaku_sampai||x.berlaku_sampai>=jakartaToday)).map(x=>x.id_kk));
