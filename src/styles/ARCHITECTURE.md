@@ -545,3 +545,15 @@ Pisahkan terlebih dahulu kontrak **layout vs visual state** untuk navigasi bawah
 - Tidak ada perubahan JSX/TSX, state menu, navigasi, logout, atau modal.
 - Build dan Preview wajib diverifikasi pada commit hasil konsolidasi.
 
+
+
+
+## Audit tahap 31 — pemisahan detail keluarga mobile
+
+- Satu blok responsif yang khusus mengatur sheet detail keluarga dan riwayat tagihan/pembayaran dipindahkan ke family-layout.css.
+- Semua selector di dalam blok memiliki scope family-detail atau family-code di dalam family-detail-panel; tidak ada selector form, table, atau panel global yang dipindahkan.
+- Urutan deklarasi internal dipertahankan. Aturan penempatan modal yang lebih spesifik tetap berada pada shared viewport layer dan tidak diubah.
+- family-layout.css sudah menjadi pemilik komposisi Data Keluarga, sehingga aturan detail keluarga kini berada bersama aturan toolbar, kartu keluarga, dan form.
+- Tidak ada perubahan pada JSX/TSX, state detail, kalkulasi tagihan, riwayat pembayaran, atau data.
+- Build dan Preview harus diverifikasi pada head hasil pemindahan.
+
