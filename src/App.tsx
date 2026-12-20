@@ -36,6 +36,7 @@ import { useBillingManagementState } from "./hooks/useBillingManagementState";
 import { useExceptionManagementState } from "./hooks/useExceptionManagementState";
 import { useSettingsManagementState } from "./hooks/useSettingsManagementState";
 import { useAdminManagementState } from "./hooks/useAdminManagementState";
+import { useAppShellState } from "./hooks/useAppShellState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
@@ -82,20 +83,25 @@ function App() {
     profileNameDraft,
     setProfileNameDraft,
   } = useAuthSession();
-  const [profileSaving,setProfileSaving]=useState(false);
-  const [accountMenuOpen,setAccountMenuOpen]=useState(false);
-  const [role, setRole] = useState<Role | null>(null);
-  const [active, setActive] = useState("Dashboard");
-  const [billingTab, setBillingTab] = useState<"periode" | "jenis">("periode");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [notice, setNotice] = useState<Notice | null>(null);
-  const [confirmation,setConfirmation]=useState<{title:string;message:string;details?:string[];confirmLabel:string;tone:"danger"|"warning"|"primary";onConfirm:()=>void}|null>(null);
+  const {
+    profileSaving, setProfileSaving,
+    accountMenuOpen, setAccountMenuOpen,
+    role, setRole,
+    active, setActive,
+    billingTab, setBillingTab,
+    sidebarOpen, setSidebarOpen,
+    email, setEmail,
+    password, setPassword,
+    notice, setNotice,
+    confirmation, setConfirmation,
+    loading, setLoading,
+    initialDataReady, setInitialDataReady,
+    databaseConnected, setDatabaseConnected,
+    search, setSearch,
+    categoryForm, setCategoryForm,
+  } = useAppShellState();
   function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
-  const [loading, setLoading] = useState(false);
-  const [initialDataReady, setInitialDataReady] = useState(false);
-  const [databaseConnected, setDatabaseConnected] = useState(false);
+
   const isOnline = useNetworkStatus();
   const {
     familyFilter, setFamilyFilter,
@@ -131,7 +137,7 @@ function App() {
     receiptOpen, setReceiptOpen,
   } = usePaymentManagementState();
 
-  const [search, setSearch] = useState("");
+
   const {
     expandedDuesActions, setExpandedDuesActions,
     billSearch, setBillSearch,
@@ -187,7 +193,7 @@ function App() {
 
 
 
-  const [categoryForm,setCategoryForm]=useState({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
+
 
   useEffect(() => {
     if (!signedIn) setRole(null);
