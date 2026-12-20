@@ -44,6 +44,7 @@ import { calculateCashReport } from "./utils/cashReport";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { calculateBillingOverview } from "./utils/billingOverview";
 import { calculateSelectedPaymentItems } from "./utils/selectedPayment";
+import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 
 function App() {
   const [sessionReady, setSessionReady] = useState(false);
@@ -564,7 +565,7 @@ function App() {
     const matchesCategory=cashCategoryFilter==="semua"||String(x.kategori_id)===cashCategoryFilter;
     return matchesSearch&&matchesType&&matchesCategory;
   });
-  const paymentCategoryForBill=(bill:Bill|undefined)=>{const name=types.find(t=>t.id===periods.find(x=>x.id===bill?.periode_iuran_id)?.jenis_iuran_id)?.nama_iuran||"";return /kas rt|bulanan/i.test(name)?"kas":"kegiatan";};
+  const paymentCategoryForBill=(bill:Bill|undefined)=>getPaymentCategoryForBill(bill,periods,types);
 
   const filteredPayments=payments.filter(p=>{
     const bill=bills.find(b=>b.id===p.tagihan_iuran_id);
