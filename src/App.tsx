@@ -47,7 +47,7 @@ import { useAdminManagementState } from "./hooks/useAdminManagementState";
 import { useAppShellState } from "./hooks/useAppShellState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
-import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
+import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, saveFamilyRecord } from "./services/familyService";
 import { recordBatchPayment, fetchPaymentBatchReceipt } from "./services/paymentService";
 
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
@@ -57,6 +57,7 @@ import { deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, 
 import { useExceptionManagement } from "./hooks/useExceptionManagement";
 import { useCashTransaction } from "./hooks/useCashTransaction";
 import { usePeriodActions } from "./hooks/usePeriodActions";
+import { useFamilyImport } from "./hooks/useFamilyImport";
 import { saveRtSettingsAndOfficers } from "./services/settingsService";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
@@ -506,44 +507,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     setImportErrors(preview.errors);
     setImportDuplicateRows(preview.duplicateRows);
   }
-  async function importFamilyRows() {
-    if(!supabase||role!=="super_admin"||!importRows.length||importErrors.length||importing)return;
-    const db=supabase;
-    requestConfirmation({title:"Impor Data Keluarga?",message:"Sistem akan menambahkan "+importRows.length+" data keluarga yang lolos pemeriksaan dari file "+(importFileName||"Excel")+" ke portal.",details:["Pastikan data dan format sudah diperiksa.","Seluruh baris yang lolos dikirim dalam satu permintaan simpan agar tidak terjadi impor bertahap yang meninggalkan sebagian data.","Kode KK dibuat otomatis oleh sistem."],confirmLabel:"Ya, Impor Data",tone:"primary",onConfirm:async()=>{
-      setImporting(true);
-      try {
-        const {data:currentFamilies,error:familyCheckError}=await fetchImportFamilyCandidates(db);
-        if(familyCheckError)throw new Error("Tidak dapat memeriksa data keluarga terbaru sebelum impor: "+familyCheckError.message);
-        const rowsToImport: ImportRow[] = [];
-        let newlyDetectedDuplicates = 0;
-        for (const candidate of importRows) {
-          const existsInDatabase = (currentFamilies||[]).some((family:any)=>isLikelyDuplicateFamily(candidate,family));
-          const existsInBatch = rowsToImport.some(previous=>isLikelyDuplicateFamily(candidate,previous));
-          if (existsInDatabase || existsInBatch) {
-            newlyDetectedDuplicates++;
-            continue;
-          }
-          rowsToImport.push(candidate);
-        }
-        if (!rowsToImport.length) {
-          setNotice({type:"warning",text:"Tidak ada data baru untuk diimpor. "+newlyDetectedDuplicates+" baris terdeteksi sebagai kemungkinan duplikat dan dilewati."});
-          await loadData();
-          return;
-        }
-        const rows=rowsToImport.map(({kode_kk,...row})=>row);
-        const {error}=await insertFamilyRecords(db,rows);
-        if(error)throw new Error("Impor gagal. Permintaan penyimpanan tidak berhasil: "+error.message);
-        setNotice({type:"success",text:rowsToImport.length+" data keluarga berhasil diimpor. "+(newlyDetectedDuplicates?newlyDetectedDuplicates+" baris duplikat dilewati. ":"")+"Kode KK dibuat otomatis oleh sistem."});
-        setImportRows([]);setImportErrors([]);setImportDuplicateRows([]);setImportFileName("");
-        await loadData();
-      } catch(error:any) {
-        setNotice({type:"error",text:error?.message||"Impor gagal. Silakan periksa koneksi dan coba kembali."});
-      } finally {
-        setImporting(false);
-      }
-    }});
-  }
-
   function reviewPayment(e: FormEvent) {
     e.preventDefault();
     if(!selectedPaymentItems.length){setNotice({type:"error",text:"Pilih minimal satu tagihan."});return;}
@@ -702,6 +665,22 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
+  const { importFamilyRows } = useFamilyImport({
+    role,
+    importRows,
+    importErrors,
+    importFileName,
+    importing,
+    setImporting,
+    setImportRows,
+    setImportErrors,
+    setImportDuplicateRows,
+    setImportFileName,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
+
   const { closePeriod, issuePeriod } = usePeriodActions({
     periods,
     periodRecipients,
