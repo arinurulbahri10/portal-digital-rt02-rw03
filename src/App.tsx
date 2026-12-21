@@ -51,7 +51,7 @@ import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
 import { recordBatchPayment, fetchPaymentBatchReceipt } from "./services/paymentService";
 import { recordCashTransaction } from "./services/cashService";
-import { addCashCategory, deleteCashCategory, setCashCategoryActive, updateCashCategory } from "./services/cashCategoryService";
+import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
 import { deleteDuesTypeRecord, fetchDuesTypeUsage, saveDuesTypeRecord, setDuesTypeActive } from "./services/duesTypeService";
 import { closePeriodRecord, deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, insertPeriodRecord, insertPeriodRecipients, issuePeriodRecord } from "./services/periodService";
 import { insertExceptionRecord, setExceptionActive } from "./services/exceptionService";
@@ -295,6 +295,16 @@ function App() {
 
   useEffect(() => { if (signedIn) loadData(); }, [signedIn]);
   useEffect(() => { if (signedIn && role==="super_admin" && active==="Pengaturan") loadAdminUsers(); }, [signedIn,role,active]);
+
+  const { addCategory, toggleCategory, updateCategory, deleteCategory } = useCashCategoryManagement({
+    role,
+    categories,
+    categoryForm,
+    setCategoryForm,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
 
 
   async function manageAdminUsers(action:string,payload:Record<string,unknown>={}) {
@@ -732,28 +742,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   async function toggleException(id:number,aktif:boolean) {
     if(!supabase||role!=="super_admin")return;const db=supabase;const exception=exceptions.find(x=>x.id===id);
     requestConfirmation({title:aktif?"Nonaktifkan Pengecualian Iuran?":"Aktifkan Pengecualian Iuran?",message:"Status pengecualian untuk "+(exception?familyName(exception.id_kk):"keluarga ini")+(aktif?" akan dinonaktifkan.":" akan diaktifkan kembali."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {data:{user}}=await db.auth.getUser();if(!user){setNotice({type:"error",text:"Sesi pengguna tidak ditemukan. Silakan masuk kembali."});return;}const {error}=await setExceptionActive(db,id,!aktif,user.id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status pengecualian diperbarui."});loadData();}}});
-  }
-  async function addCategory(e:FormEvent) {
-    e.preventDefault();if(!supabase||role!=="super_admin")return;
-    const kode=categoryForm.kode_kategori.trim().toUpperCase(),nama=categoryForm.nama_kategori.trim();
-    if(!kode||!nama){setNotice({type:"error",text:"Kode dan Nama Kategori wajib diisi."});return;}
-    const payload={kode_kategori:kode,nama_kategori:nama,jenis_transaksi:categoryForm.jenis_transaksi,aktif:true};
-    const {error}=await addCashCategory(supabase,payload);
-    if(error)setNotice({type:"error",text:error.message});
-    else{setNotice({type:"success",text:"Kategori kas berhasil ditambahkan."});setCategoryForm({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});loadData();}
-  }
-  async function toggleCategory(id:number,aktif:boolean) {
-    if(!supabase||role!=="super_admin")return;const db=supabase;const category=categories.find(x=>x.id===id);
-    requestConfirmation({title:aktif?"Nonaktifkan Kategori Kas?":"Aktifkan Kategori Kas?",message:"Kategori "+(category?.nama_kategori||"ini")+(aktif?" tidak akan tersedia untuk transaksi baru. Riwayat transaksi tetap dipertahankan.":" akan tersedia kembali untuk transaksi baru."),confirmLabel:aktif?"Ya, Nonaktifkan":"Ya, Aktifkan",tone:aktif?"warning":"primary",onConfirm:async()=>{const {error}=await setCashCategoryActive(db,id,!aktif);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Status kategori diperbarui."});loadData();}}});
-  }
-  async function updateCategory(id:number,payload:{kode_kategori:string;nama_kategori:string;jenis_transaksi:string}) {
-    if(!supabase||role!=="super_admin")return;
-    const {error}=await updateCashCategory(supabase,id,{kode_kategori:payload.kode_kategori.trim().toUpperCase(),nama_kategori:payload.nama_kategori.trim(),jenis_transaksi:payload.jenis_transaksi});
-    if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Kategori kas berhasil diperbarui."});loadData();}
-  }
-  function deleteCategory(id:number,nama:string) {
-    if(!supabase||role!=="super_admin")return;const db=supabase;
-    requestConfirmation({title:"Hapus Kategori Kas?",message:"Kategori "+nama+" akan dihapus. Hanya kategori yang belum digunakan transaksi yang dapat dihapus.",confirmLabel:"Ya, Hapus",tone:"danger",onConfirm:async()=>{const {error}=await deleteCashCategory(db,id);if(error)setNotice({type:"error",text:"Kategori tidak dapat dihapus karena mungkin sudah digunakan transaksi."});else{setNotice({type:"success",text:"Kategori kas berhasil dihapus."});loadData();}}});
   }
 
   async function saveSettings(e:FormEvent) {
