@@ -1,4 +1,6 @@
+import { ChevronRight } from "lucide-react";
 import type { Bill } from "../types";
+import { money } from "../utils/format";
 
 type Props = {
   bill: Bill;
@@ -49,12 +51,12 @@ export function BillingInvoiceCard({
           </div>
         </div>
         <span className={"status-pill " + statusClass}>{statusLabel}</span>
-        <span className="billing-invoice-open" aria-hidden="true"><span className="billing-invoice-chevron">›</span></span>
+        <span className="billing-invoice-open" aria-hidden="true"><ChevronRight size={16}/></span>
       </div>
       <div className="billing-card-grid billing-invoice-grid">
-        <div><small>Nominal Tagihan</small><b>{bill.nominal_tagihan.toLocaleString("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 })}</b></div>
-        <div><small>Terbayar</small><b className="payment-paid-text">{paid.toLocaleString("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 })}</b></div>
-        <div><small>Sisa Tagihan</small><b className={remaining > 0 ? "payment-unpaid-text" : ""}>{remaining.toLocaleString("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 })}</b></div>
+        <div><small>Nominal Tagihan</small><b>{money(bill.nominal_tagihan)}</b></div>
+        <div><small>Terbayar</small><b className="payment-paid-text">{money(paid)}</b></div>
+        <div><small>Sisa Tagihan</small><b className={remaining > 0 ? "payment-unpaid-text" : ""}>{money(remaining)}</b></div>
       </div>
     </article>
   );
