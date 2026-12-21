@@ -5,7 +5,6 @@ import {
 WalletCards, CalendarDays, Plus
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
-import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
 import { signInWithPassword, signOutLocal, updateAccountProfile } from "./services/authService";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { NoticeToast } from "./components/NoticeToast";
@@ -52,6 +51,7 @@ import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCa
 import { recordBatchPayment, fetchPaymentBatchReceipt } from "./services/paymentService";
 import { recordCashTransaction } from "./services/cashService";
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
+import { useAdminAccountManagement } from "./hooks/useAdminAccountManagement";
 import { deleteDuesTypeRecord, fetchDuesTypeUsage, saveDuesTypeRecord, setDuesTypeActive } from "./services/duesTypeService";
 import { closePeriodRecord, deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, insertPeriodRecord, insertPeriodRecipients, issuePeriodRecord } from "./services/periodService";
 import { insertExceptionRecord, setExceptionActive } from "./services/exceptionService";
@@ -211,6 +211,16 @@ function App() {
   const [settings, setSettings] = useState<any>(null);
   const [officers, setOfficers] = useState<any[]>([]);
   const [adminUsers,setAdminUsers]=useState<any[]>([]);
+  const { loadAdminUsers, createAdmin, resetAdminPassword, toggleAdminUser } = useAdminAccountManagement({
+    role,
+    adminForm,
+    setAdminForm,
+    adminBusy,
+    setAdminBusy,
+    setAdminUsers,
+    setNotice,
+    requestConfirmation,
+  });
 
 
 
@@ -306,35 +316,6 @@ function App() {
     loadData,
   });
 
-
-  async function manageAdminUsers(action:string,payload:Record<string,unknown>={}) {
-    if(!supabase||role!=="super_admin")return null;
-    const {data,error}=await (action==="list" ? listAdminAccounts(supabase) : action==="create" ? createAdminAccount(supabase, payload as {nama:string;email:string;password:string}) : action==="update_password" ? updateAdminAccountPassword(supabase, payload as {id:string;password:string}) : setAdminAccountActive(supabase, String(payload.id||""), action==="enable"));
-    if(error){setNotice({type:"error",text:data?.error||error.message||"Permintaan pengelolaan akun gagal."});return null;}
-    if(data?.error){setNotice({type:"error",text:data.error});return null;}
-    return data;
-  }
-  async function loadAdminUsers() {
-    const data=await manageAdminUsers("list");
-    if(data?.users)setAdminUsers(data.users);
-  }
-  async function createAdmin(e:FormEvent) {
-    e.preventDefault();if(adminBusy)return;
-    setAdminBusy(true);
-    const data=await manageAdminUsers("create",{nama:adminForm.nama_lengkap,email:adminForm.email,password:adminForm.password});
-    if(data?.success){setNotice({type:"success",text:"Akun Admin berhasil dibuat."});setAdminForm({nama_lengkap:"",email:"",password:""});await loadAdminUsers();}
-    setAdminBusy(false);
-  }
-  async function resetAdminPassword(userId:string) {
-    const password=window.prompt("Masukkan kata sandi baru (minimal 8 karakter):");
-    if(password===null)return;
-    if(password.length<8){setNotice({type:"error",text:"Kata sandi minimal 8 karakter."});return;}
-    const data=await manageAdminUsers("update_password",{id:userId,password});
-    if(data?.success)setNotice({type:"success",text:"Kata sandi Admin berhasil diperbarui."});
-  }
-  async function toggleAdminUser(userId:string,active:boolean) {
-    requestConfirmation({title:active?"Aktifkan Akun Admin?":"Nonaktifkan Akun Admin?",message:active?"Akun ini akan dapat digunakan kembali untuk masuk ke portal.":"Akun ini tidak dapat digunakan untuk masuk sampai diaktifkan kembali.",confirmLabel:active?"Ya, Aktifkan":"Ya, Nonaktifkan",tone:active?"primary":"warning",onConfirm:async()=>{const data=await manageAdminUsers(active?"enable":"disable",{id:userId});if(data?.success){setNotice({type:"success",text:active?"Akun Admin diaktifkan.":"Akun Admin dinonaktifkan."});await loadAdminUsers();}}});
-  }
 
   async function signIn(e: FormEvent) {
     e.preventDefault(); setNotice(null);
