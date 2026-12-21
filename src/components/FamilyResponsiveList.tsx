@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Building2, Eye, Home, MoreVertical, Pencil, Trash2, Users } from "lucide-react";
 import type { Family, Role } from "../types";
 import { FamilyEmptyState } from "./FamilyEmptyState";
+import { FamilyMobileSummary } from "./FamilyMobileSummary";
 
 type Props = {
   families: Family[];
@@ -62,11 +63,7 @@ export function FamilyResponsiveList({
               )),
             )}
       </div>
-      <div className="family-mobile-summary">
-        <div><span>Total Keluarga</span><b>{families.length} KK</b></div>
-        <div><span>KK Aktif</span><b>{activeFamilyCount} KK</b></div>
-        {role === "super_admin" && <div><span>Pengecualian</span><b>{exceptionFamilyCount} KK</b></div>}
-      </div>
+      <FamilyMobileSummary totalFamilies={families.length} activeFamilies={activeFamilyCount} exceptionFamilies={exceptionFamilyCount} role={role} />
       <div className="family-cards-mobile">
         {filteredFamilies.length === 0
           ? <FamilyEmptyState
