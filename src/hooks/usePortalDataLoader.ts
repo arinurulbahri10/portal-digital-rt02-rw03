@@ -1,11 +1,10 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Role, Family, Period, Bill, Cash, Category, Payment, Exception } from "../types";
+import type { Role, Family, Period, Bill, Cash, Category, Payment, Exception, Notice } from "../types";
 import { assignFamilyDisplayCodes } from "../utils/family";
 import { mapBatchPaymentDetails } from "../utils/batchPaymentMapper";
 import { fetchPortalData } from "../services/portalDataService";
 
-type Notice = { type: "success" | "error" | "info"; text: string };
 
 interface UsePortalDataLoaderOptions {
   supabase: SupabaseClient | null;
