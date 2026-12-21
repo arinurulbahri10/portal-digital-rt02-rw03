@@ -2,7 +2,7 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  Activity, BookOpen, ChevronRight, ReceiptText, Coins, Clock3, WalletCards, CalendarDays, UsersRound, LockKeyhole, Send, FileText, LogOut, Settings, Layers, Users, Plus, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, MoreVertical, Ban, Trash2, CircleHelp
+  Activity, BookOpen, ChevronRight, ReceiptText, Coins, Clock3, WalletCards, CalendarDays, UsersRound, LockKeyhole, Send, LogOut, Settings, Layers, Users, Plus, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, MoreVertical, Ban, Trash2, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
@@ -30,7 +30,6 @@ import { BillingListToolbar } from "./components/BillingListToolbar";
 import { PaymentHistoryToolbar } from "./components/PaymentHistoryToolbar";
 import { PaymentReceiptModal } from "./components/PaymentReceiptModal";
 import { PaymentConfirmationModal } from "./components/PaymentConfirmationModal";
-import { PaymentMethodSelector } from "./components/PaymentMethodSelector";
 import { PaymentFamilyPicker } from "./components/PaymentFamilyPicker";
 import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
 import { DashboardFinanceCharts } from "./components/DashboardFinanceCharts";
@@ -971,8 +970,8 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           paymentForm={paymentForm}
           selectedPaymentBill={selectedPaymentBill}
           selectedPaymentBills={selectedPaymentBills}
-          selectedPaymentFamily={selectedPaymentFamily}
-          selectedPaymentPeriod={selectedPaymentPeriod}
+          selectedPaymentFamily={selectedPaymentFamily ?? null}
+          selectedPaymentPeriod={selectedPaymentPeriod ?? null}
           selectedPaymentItems={selectedPaymentItems}
           paymentAmounts={paymentAmounts}
           selectedPaymentAmount={selectedPaymentAmount}
