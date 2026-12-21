@@ -390,7 +390,6 @@ function App() {
     selectedPeriodIndex: selectedBillingPeriodIndex,
     selectedMonthPeriods: selectedBillingMonthPeriods,
     selectedMonthLabel: selectedBillingMonthLabel,
-    selectedPeriodBills,
     billSummary,
     openPaymentBills,
     paymentStats,
