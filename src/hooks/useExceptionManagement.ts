@@ -97,7 +97,7 @@ export function useExceptionManagement({
       confirmLabel: aktif ? "Ya, Nonaktifkan" : "Ya, Aktifkan",
       tone: aktif ? "warning" : "primary",
       onConfirm: async () => {
-        const { data: { user } } = await supabase.auth.getUser();
+        const { data: { user } } = await client.auth.getUser();
         if (!user) {
           setNotice({ type: "error", text: "Sesi pengguna tidak ditemukan. Silakan masuk kembali." });
           return;
