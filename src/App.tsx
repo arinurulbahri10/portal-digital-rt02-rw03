@@ -33,7 +33,7 @@ import { MobileBottomNav } from "./components/MobileBottomNav";
 import { MobileMoreMenu } from "./components/MobileMoreMenu";
 import { Topbar } from "./components/Topbar";
 
-import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt } from "./types";
+import type { Role, Family, Period, Bill, Cash, Category, Payment, Exception, Receipt } from "./types";
 import { money, dateID } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
