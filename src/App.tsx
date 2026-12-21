@@ -70,7 +70,8 @@ import { exportCashReportPdf } from "./services/reportPdfService";
 
 import { CashDetailModal } from "./components/CashDetailModal";
 import { BillingDetailModal } from "./components/BillingDetailModal";
-import { BillingPeriodForm } from "./components/BillingPeriodForm";\nimport { BillingPeriodWorkspace } from "./components/BillingPeriodWorkspace";
+import { BillingPeriodForm } from "./components/BillingPeriodForm";
+import { BillingPeriodWorkspace } from "./components/BillingPeriodWorkspace";
 import { FinancialReportPage } from "./components/FinancialReportPage";
 import { SettingsProfilePanel } from "./components/SettingsProfilePanel";
 import { AdminAccountsPanel } from "./components/AdminAccountsPanel";
