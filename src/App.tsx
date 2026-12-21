@@ -2,7 +2,7 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  ChevronRight, ReceiptText, WalletCards, CalendarDays, LogOut, Layers, Plus, Ban, CircleHelp
+  ChevronRight, ReceiptText, WalletCards, CalendarDays, LogOut, Plus, Ban, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
@@ -21,6 +21,7 @@ import { DashboardPage } from "./components/DashboardPage";
 import { SettingsPage } from "./components/SettingsPage";
 import { PaymentOverviewCards } from "./components/PaymentOverviewCards";
 import { BillingOverviewCards } from "./components/BillingOverviewCards";
+import { BillingPageHeader } from "./components/BillingPageHeader";
 import { BillingListToolbar } from "./components/BillingListToolbar";
 import { PaymentHistoryToolbar } from "./components/PaymentHistoryToolbar";
 import { PaymentReceiptModal } from "./components/PaymentReceiptModal";
@@ -962,10 +963,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           remainingForBill={remainingForBill}
           onCloseDetail={() => setSelectedFamilyId(null)}
         />}
-        {active==="Iuran & Tagihan"&&<><header className="billing-page-heading page-standard-heading"><div className="billing-page-heading-icon"><ReceiptText size={22}/></div><div className="billing-page-heading-copy"><h2>Iuran &amp; Tagihan</h2><p>Kelola periode tagihan dan jenis iuran warga</p></div></header><div className="billing-tabs-shell"><nav className="billing-mobile-tabs billing-mobile-tabs-equal" aria-label="Navigasi iuran">
-          <button type="button" className={billingTab==="periode"?"active":""} aria-current={billingTab==="periode"?"page":undefined} onClick={()=>setBillingTab("periode")}><CalendarDays size={17}/>Periode Tagihan</button>
-          <button type="button" className={billingTab==="jenis"?"active":""} aria-current={billingTab==="jenis"?"page":undefined} onClick={()=>setBillingTab("jenis")}><Layers size={17}/>Jenis Iuran</button>
-        </nav></div>
+        {active==="Iuran & Tagihan"&&<><BillingPageHeader activeTab={billingTab} onTabChange={setBillingTab} />
         {billingTab==="periode"&&<>
 <section className="billing-period-workspace" aria-label="Pengelolaan periode tagihan">
   <div className="billing-period-workspace-heading">
