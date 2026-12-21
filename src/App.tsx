@@ -33,7 +33,7 @@ import { MobileBottomNav } from "./components/MobileBottomNav";
 import { MobileMoreMenu } from "./components/MobileMoreMenu";
 import { Topbar } from "./components/Topbar";
 
-import type { Role, Family, Period, Bill, Cash, Category, Payment, Exception } from "./types";
+import type { Family, Period, Bill, Cash, Category, Payment, Exception } from "./types";
 import { money, dateID } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
@@ -158,7 +158,6 @@ function App() {
     receipt, setReceipt,
     receiptOpen, setReceiptOpen,
   } = usePaymentManagementState();
-  const { cancelReasonPayment, setCancelReasonPayment, cancelReasonDraft, setCancelReasonDraft, requestCancelPayment, submitCancelReason } = usePaymentCancellation({ supabase, role, setNotice, requestConfirmation, loadData });
 
 
   const {
@@ -203,33 +202,10 @@ function App() {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [types, setTypes] = useState<any[]>([]);
 
-  const { saveDuesType, toggleDuesType, deleteDuesType } = useDuesTypeManagement({
-    role, types, categories, typeForm, setTypeForm, duesTypeSaving, setDuesTypeSaving,
-    setNotice, requestConfirmation, loadData,
-  });
 
   const [exceptions, setExceptions] = useState<Exception[]>([]);
 
-  const { saveException, toggleException } = useExceptionManagement({
-    role,
-    exceptions,
-    families,
-    exceptionForm,
-    setExceptionForm,
-    setNotice,
-    requestConfirmation,
-    loadData,
-  });
 
-  const { recordCash } = useCashTransaction({
-    categories,
-    cashForm,
-    setCashForm,
-    setCashFormOpen,
-    setNotice,
-    requestConfirmation,
-    loadData,
-  });
 
 
   const {
@@ -281,6 +257,31 @@ function App() {
     setSignedIn,
     setPassword,
     setAccountMenuOpen,
+  });
+
+  const { cancelReasonPayment, setCancelReasonPayment, cancelReasonDraft, setCancelReasonDraft, requestCancelPayment, submitCancelReason } = usePaymentCancellation({ supabase, role, setNotice, requestConfirmation, loadData });
+  const { saveDuesType, toggleDuesType, deleteDuesType } = useDuesTypeManagement({
+    role, types, categories, typeForm, setTypeForm, duesTypeSaving, setDuesTypeSaving,
+    setNotice, requestConfirmation, loadData,
+  });
+  const { saveException, toggleException } = useExceptionManagement({
+    role,
+    exceptions,
+    families,
+    exceptionForm,
+    setExceptionForm,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
+  const { recordCash } = useCashTransaction({
+    categories,
+    cashForm,
+    setCashForm,
+    setCashFormOpen,
+    setNotice,
+    requestConfirmation,
+    loadData,
   });
 
   useEffect(() => { if (signedIn) loadData(); }, [signedIn]);
