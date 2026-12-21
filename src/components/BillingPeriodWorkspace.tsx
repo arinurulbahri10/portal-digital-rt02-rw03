@@ -26,7 +26,7 @@ type Props = {
   onCreatePeriod: () => void;
   onIssuePeriod: (id: number) => void;
   onClosePeriod: (id: number) => void;
-  formatMoney: (value: number | string) => string;
+  formatMoney: (value: number) => string;
   formatDate: (value: string | null | undefined) => string;
 };
 
