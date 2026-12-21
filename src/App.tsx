@@ -49,12 +49,13 @@ import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
 import { recordBatchPayment, fetchPaymentBatchReceipt } from "./services/paymentService";
-import { recordCashTransaction } from "./services/cashService";
+
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
 import { useAdminAccountManagement } from "./hooks/useAdminAccountManagement";
 import { useDuesTypeManagement } from "./hooks/useDuesTypeManagement";
 import { closePeriodRecord, deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, insertPeriodRecord, insertPeriodRecipients, issuePeriodRecord } from "./services/periodService";
 import { useExceptionManagement } from "./hooks/useExceptionManagement";
+import { useCashTransaction } from "./hooks/useCashTransaction";
 import { saveRtSettingsAndOfficers } from "./services/settingsService";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
@@ -214,6 +215,16 @@ function App() {
     families,
     exceptionForm,
     setExceptionForm,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
+
+  const { recordCash } = useCashTransaction({
+    categories,
+    cashForm,
+    setCashForm,
+    setCashFormOpen,
     setNotice,
     requestConfirmation,
     loadData,
@@ -606,20 +617,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     setReceipt({batchId:Math.abs(p.id),number:p.nomor_bukti||("KWT-"+Math.abs(p.id)),date:p.tanggal_bayar,family:familyName(bill.id_kk),code:fam?.kode_kk||String(bill.id_kk),period:receiptItems.map(item=>item.name).join(", "),amount,method:p.metode_pembayaran,status:"TERCATAT",billStatus:allPaid?"LUNAS":"PEMBAYARAN SEBAGIAN",remaining,billTotal:receiptItems.reduce((sum,item)=>sum+item.billTotal,0),items:receiptItems});
     setReceiptOpen(true);
   }
-  async function recordCash(e: FormEvent) {
-    e.preventDefault(); if (!supabase) return;
-    const cat = categories.find(x=>x.id===Number(cashForm.categoryId));
-    if(!cat){setNotice({type:"error",text:"Kategori wajib dipilih."});return;}
-    if(!Number.isFinite(Number(cashForm.amount))||Number(cashForm.amount)<=0){setNotice({type:"error",text:"Nominal wajib diisi dengan angka lebih dari 0."});return;}
-    if(!cashForm.date){setNotice({type:"error",text:"Tanggal wajib diisi."});return;}
-    if(!cashForm.note.trim()){setNotice({type:"error",text:"Keterangan wajib diisi."});return;}
-    const db=supabase, amount=Number(cashForm.amount), date=cashForm.date, method=cashForm.method, note=cashForm.note.trim();
-    requestConfirmation({title:"Konfirmasi Transaksi Kas",message:"Periksa kembali transaksi yang akan dicatat ke Buku Kas.",details:["Jenis: "+(cat.jenis_transaksi==="pemasukan"?"Pemasukan":"Pengeluaran"),"Kategori: "+cat.nama_kategori,"Nominal: "+money(amount),"Tanggal: "+date,"Metode: "+method,"Keterangan: "+note],confirmLabel:"Ya, Catat Transaksi",tone:"primary",onConfirm:async()=>{
-      const {error}=await recordCashTransaction(db,{categoryId:cat.id,transactionType:cat.jenis_transaksi,amount,date,method,note:note||null});
-      if(error)setNotice({type:"error",text:error.message});
-      else{setNotice({type:"success",text:"Transaksi kas berhasil dicatat."});setCashForm({...cashForm,amount:"",note:""});setCashFormOpen(false);loadData();}
-    }});
-  }
+
 
 
   async function createPeriod(e:FormEvent) {
