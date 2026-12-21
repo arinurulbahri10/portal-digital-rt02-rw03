@@ -1,3 +1,4 @@
+import { ShieldCheck } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import { ExceptionForm } from "./ExceptionForm";
 import type { Exception, Family, Role } from "../types";
@@ -25,7 +26,7 @@ export function ExceptionManagementPage({
   onStatusFilterChange, onToggle, renderTable,
 }: Props) {
   return <>
-    <PageHeading icon={undefined as never} title="Pengecualian Iuran" description="Kelola pengecualian tagihan iuran per KK" />
+    <PageHeading icon={ShieldCheck} title="Pengecualian Iuran" description="Kelola pengecualian tagihan iuran per KK" />
     <section className="panel exception-page-panel">
       {role === "super_admin" && <ExceptionForm value={exceptionForm} families={families} onChange={onFormChange} onSubmit={onSave} />}
       <div className="cash-filter-toolbar">
