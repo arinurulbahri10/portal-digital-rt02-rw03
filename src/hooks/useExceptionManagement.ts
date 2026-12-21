@@ -44,7 +44,8 @@ export function useExceptionManagement({
 }: UseExceptionManagementInput) {
   async function saveException(event: FormEvent) {
     event.preventDefault();
-    if (!supabase || role !== "super_admin") return;
+    const client = supabase;
+    if (!client || role !== "super_admin") return;
 
     if (!exceptionForm.id_kk || !exceptionForm.berlaku_mulai) {
       setNotice({ type: "error", text: "Kepala Keluarga dan tanggal mulai wajib diisi." });
@@ -58,7 +59,7 @@ export function useExceptionManagement({
       return;
     }
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const { data: { user } } = await client.auth.getUser();
     if (!user) {
       setNotice({ type: "error", text: "Sesi pengguna tidak ditemukan. Silakan masuk kembali." });
       return;
@@ -74,7 +75,7 @@ export function useExceptionManagement({
       aktif: true,
       created_by: user.id,
     };
-    const { error } = await insertExceptionRecord(supabase, payload);
+    const { error } = await insertExceptionRecord(client, payload);
     if (error) {
       setNotice({ type: "error", text: error.message });
     } else {
@@ -85,7 +86,8 @@ export function useExceptionManagement({
   }
 
   async function toggleException(id: number, aktif: boolean) {
-    if (!supabase || role !== "super_admin") return;
+    const client = supabase;
+    if (!client || role !== "super_admin") return;
     const exception = exceptions.find(item => item.id === id);
     const familyName = families.find(item => item.id_kk === exception?.id_kk)?.nama_kepala_keluarga || "keluarga ini";
 
@@ -100,7 +102,7 @@ export function useExceptionManagement({
           setNotice({ type: "error", text: "Sesi pengguna tidak ditemukan. Silakan masuk kembali." });
           return;
         }
-        const { error } = await setExceptionActive(supabase, id, !aktif, user.id);
+        const { error } = await setExceptionActive(client, id, !aktif, user.id);
         if (error) {
           setNotice({ type: "error", text: error.message });
         } else {
