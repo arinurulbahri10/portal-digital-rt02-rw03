@@ -18,12 +18,8 @@ import { PortalLoadingScreen } from "./components/PortalLoadingScreen";
 import { ActionDialogs } from "./components/ActionDialogs";
 import { DashboardWelcome } from "./components/DashboardWelcome";
 import { DashboardStats } from "./components/DashboardStats";
+import { FamilyManagementPage } from "./components/FamilyManagementPage";
 import { DashboardActivityAndShortcuts } from "./components/DashboardActivityAndShortcuts";
-import { FamilyPageToolbar } from "./components/FamilyPageToolbar";
-import { FamilyDetailPanel } from "./components/FamilyDetailPanel";
-import { FamilyFormPanel } from "./components/FamilyFormPanel";
-import { FamilyImportPreviewPanel } from "./components/FamilyImportPreviewPanel";
-import { FamilyResponsiveList } from "./components/FamilyResponsiveList";
 import { PaymentOverviewCards } from "./components/PaymentOverviewCards";
 import { BillingOverviewCards } from "./components/BillingOverviewCards";
 import { BillingListToolbar } from "./components/BillingListToolbar";
@@ -913,35 +909,61 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           <DashboardDesktopAnalytics financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} />
           <DashboardActivityAndShortcuts cash={cash} cashDisplayDescription={cashDisplayDescription} onViewCash={() => setActive("Buku Kas")} onNavigate={setActive} /></div></>}
 
-        {active==="Data Keluarga"&&<section className="panel"><FamilyPageToolbar role={role} search={search} onSearchChange={setSearch} advancedOpen={familyAdvancedOpen} onToggleAdvanced={() => setFamilyAdvancedOpen(v => !v)} familyFilter={familyFilter} onFamilyFilterChange={setFamilyFilter} housingFilter={familyHousingFilter} onHousingFilterChange={setFamilyHousingFilter} onDownloadTemplate={downloadFamilyTemplate} onPreviewImport={previewFamilyExcel} onExport={exportFamilyCSV} onAdd={() => { setEditingFamilyId(null); setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""}); setShowFamilyForm(!showFamilyForm); }} />         {role==="super_admin"&&importFileName&&<FamilyImportPreviewPanel
-            fileName={importFileName}
-            rows={importRows}
-            errors={importErrors}
-            duplicateRows={importDuplicateRows}
-            importing={importing}
-            onClose={() => { setImportRows([]); setImportErrors([]); setImportDuplicateRows([]); setImportFileName(""); }}
-            onImport={importFamilyRows}
-            renderTable={renderTable}
-          />}
-          {showFamilyForm && <FamilyFormPanel editing={editingFamilyId !== null} values={familyForm} onFieldChange={(field, value) => setFamilyForm(current => ({ ...current, [field]: value }))} onSubmit={addFamily} onCancel={() => { setShowFamilyForm(false); setEditingFamilyId(null); }} />}<FamilyResponsiveList
-            families={families}
-            filteredFamilies={filteredFamilies}
-            role={role}
-            activeExceptionIds={activeExceptionIds}
-            expandedFamilyActions={expandedFamilyActions}
-            onExpandedFamilyActionsChange={setExpandedFamilyActions}
-            onSelectFamily={setSelectedFamilyId}
-            onEditFamily={startEditFamily}
-            onDeleteFamily={deleteFamily}
-            onAddFamily={addFamilyFromEmptyState}
-            onResetFilters={resetFamilyFilters}
-            activeFamilyCount={activeFamilyCount}
-            exceptionFamilyCount={exceptionFamilyCount}
-            renderTable={renderTable}
-          />
-        </section>}
-          {selectedFamily && <FamilyDetailPanel family={selectedFamily} bills={selectedFamilyBills} payments={selectedFamilyPayments} totalBilled={selectedFamilyBilled} totalPaid={selectedFamilyPaid} remaining={selectedFamilyRemaining} paidByBill={paidByBill} periodName={periodName} remainingForBill={remainingForBill} onClose={() => setSelectedFamilyId(null)} />}
-
+        {active==="Data Keluarga"&&<FamilyManagementPage
+          role={role}
+          search={search}
+          onSearchChange={setSearch}
+          advancedOpen={familyAdvancedOpen}
+          onToggleAdvanced={() => setFamilyAdvancedOpen(value => !value)}
+          familyFilter={familyFilter}
+          onFamilyFilterChange={setFamilyFilter}
+          housingFilter={familyHousingFilter}
+          onHousingFilterChange={setFamilyHousingFilter}
+          onDownloadTemplate={downloadFamilyTemplate}
+          onPreviewImport={previewFamilyExcel}
+          onExport={exportFamilyCSV}
+          onAdd={() => {
+            setEditingFamilyId(null);
+            setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});
+            setShowFamilyForm(!showFamilyForm);
+          }}
+          importFileName={importFileName}
+          importRows={importRows}
+          importErrors={importErrors}
+          importDuplicateRows={importDuplicateRows}
+          importing={importing}
+          onCloseImport={() => { setImportRows([]); setImportErrors([]); setImportDuplicateRows([]); setImportFileName(""); }}
+          onImport={importFamilyRows}
+          renderTable={renderTable}
+          showFamilyForm={showFamilyForm}
+          editingFamily={editingFamilyId !== null}
+          familyForm={familyForm}
+          onFamilyFieldChange={(field, value) => setFamilyForm(current => ({...current,[field]:value}))}
+          onFamilySubmit={addFamily}
+          onFamilyCancel={() => { setShowFamilyForm(false); setEditingFamilyId(null); }}
+          families={families}
+          filteredFamilies={filteredFamilies}
+          activeExceptionIds={activeExceptionIds}
+          expandedFamilyActions={expandedFamilyActions}
+          onExpandedFamilyActionsChange={setExpandedFamilyActions}
+          onSelectFamily={setSelectedFamilyId}
+          onEditFamily={startEditFamily}
+          onDeleteFamily={deleteFamily}
+          onAddFamily={addFamilyFromEmptyState}
+          onResetFilters={resetFamilyFilters}
+          activeFamilyCount={activeFamilyCount}
+          exceptionFamilyCount={exceptionFamilyCount}
+          selectedFamily={selectedFamily}
+          selectedFamilyBills={selectedFamilyBills}
+          selectedFamilyPayments={selectedFamilyPayments}
+          selectedFamilyBilled={selectedFamilyBilled}
+          selectedFamilyPaid={selectedFamilyPaid}
+          selectedFamilyRemaining={selectedFamilyRemaining}
+          paidByBill={paidByBill}
+          periodName={periodName}
+          remainingForBill={remainingForBill}
+          onCloseDetail={() => setSelectedFamilyId(null)}
+        />}
         {active==="Iuran & Tagihan"&&<><header className="billing-page-heading page-standard-heading"><div className="billing-page-heading-icon"><ReceiptText size={22}/></div><div className="billing-page-heading-copy"><h2>Iuran &amp; Tagihan</h2><p>Kelola periode tagihan dan jenis iuran warga</p></div></header><div className="billing-tabs-shell"><nav className="billing-mobile-tabs billing-mobile-tabs-equal" aria-label="Navigasi iuran">
           <button type="button" className={billingTab==="periode"?"active":""} aria-current={billingTab==="periode"?"page":undefined} onClick={()=>setBillingTab("periode")}><CalendarDays size={17}/>Periode Tagihan</button>
           <button type="button" className={billingTab==="jenis"?"active":""} aria-current={billingTab==="jenis"?"page":undefined} onClick={()=>setBillingTab("jenis")}><Layers size={17}/>Jenis Iuran</button>
