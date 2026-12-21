@@ -4,10 +4,10 @@ import { supabase } from "../lib/supabase";
 import { deleteDuesTypeRecord, fetchDuesTypeUsage, saveDuesTypeRecord, setDuesTypeActive } from "../services/duesTypeService";
 import { buildDuesCode } from "../utils/billingCodes";
 
-type SupabaseClient = NonNullable<typeof supabase>;
 type DuesType = { id: number; kode_iuran: string; nama_iuran: string };
 type DuesTypeForm = {
   nama_iuran: string;
+  kode_iuran: string;
   kategori: string;
   frekuensi: string;
   kategori_kas_id: string;
@@ -42,7 +42,8 @@ export function useDuesTypeManagement({
 }: UseDuesTypeManagementInput) {
   async function saveDuesType(event: FormEvent) {
     event.preventDefault();
-    if (!supabase || role !== "super_admin" || duesTypeSaving) return;
+    const client = supabase;
+    if (!client || role !== "super_admin" || duesTypeSaving) return;
 
     const nama_iuran = typeForm.nama_iuran.trim();
     const kode_iuran = buildDuesCode(nama_iuran);
@@ -64,7 +65,7 @@ export function useDuesTypeManagement({
       nama_iuran, kode_iuran, kategori: typeForm.kategori, frekuensi: typeForm.frekuensi,
       kategori_kas_id, deskripsi: typeForm.deskripsi.trim() || null,
     };
-    const result = await saveDuesTypeRecord(supabase, payload, typeForm.editingId);
+    const result = await saveDuesTypeRecord(client, payload, typeForm.editingId);
     setDuesTypeSaving(false);
     if (result.error) { setNotice({ type: "error", text: result.error.message }); return; }
 
@@ -74,7 +75,8 @@ export function useDuesTypeManagement({
   }
 
   async function toggleDuesType(id: number, aktif: boolean) {
-    if (!supabase || role !== "super_admin") return;
+    const client = supabase;
+    if (!client || role !== "super_admin") return;
     const item = types.find(type => type.id === id);
     requestConfirmation({
       title: aktif ? "Nonaktifkan Jenis Tagihan?" : "Aktifkan Jenis Tagihan?",
@@ -82,7 +84,7 @@ export function useDuesTypeManagement({
       confirmLabel: aktif ? "Ya, Nonaktifkan" : "Ya, Aktifkan",
       tone: aktif ? "warning" : "primary",
       onConfirm: async () => {
-        const { error } = await setDuesTypeActive(supabase, id, !aktif);
+        const { error } = await setDuesTypeActive(client, id, !aktif);
         if (error) { setNotice({ type: "error", text: error.message }); return; }
         setNotice({ type: "success", text: aktif ? "Jenis tagihan dinonaktifkan." : "Jenis tagihan diaktifkan kembali." });
         await loadData();
@@ -91,8 +93,9 @@ export function useDuesTypeManagement({
   }
 
   async function deleteDuesType(id: number, nama: string) {
-    if (!supabase || role !== "super_admin") return;
-    const { data: used, error: checkError } = await fetchDuesTypeUsage(supabase, id);
+    const client = supabase;
+    if (!client || role !== "super_admin") return;
+    const { data: used, error: checkError } = await fetchDuesTypeUsage(client, id);
     if (checkError) { setNotice({ type: "error", text: "Tidak dapat memeriksa riwayat penggunaan: " + checkError.message }); return; }
     if (used && used.length > 0) {
       setNotice({ type: "error", text: "Jenis tagihan ‘" + nama + "’ sudah digunakan pada periode. Nonaktifkan saja agar riwayat tetap aman." });
@@ -104,7 +107,7 @@ export function useDuesTypeManagement({
       confirmLabel: "Ya, Hapus",
       tone: "danger",
       onConfirm: async () => {
-        const { error } = await deleteDuesTypeRecord(supabase, id);
+        const { error } = await deleteDuesTypeRecord(client, id);
         if (error) { setNotice({ type: "error", text: error.message }); return; }
         setNotice({ type: "success", text: "Jenis iuran berhasil dihapus." });
         await loadData();
