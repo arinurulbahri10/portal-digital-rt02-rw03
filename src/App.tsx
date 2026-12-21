@@ -70,7 +70,7 @@ import { exportCashReportPdf } from "./services/reportPdfService";
 
 import { CashDetailModal } from "./components/CashDetailModal";
 import { BillingDetailModal } from "./components/BillingDetailModal";
-import { BillingPeriodForm } from "./components/BillingPeriodForm";
+import { BillingPeriodForm } from "./components/BillingPeriodForm";\nimport { BillingPeriodWorkspace } from "./components/BillingPeriodWorkspace";
 import { FinancialReportPage } from "./components/FinancialReportPage";
 import { SettingsProfilePanel } from "./components/SettingsProfilePanel";
 import { AdminAccountsPanel } from "./components/AdminAccountsPanel";
@@ -927,36 +927,24 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     {role&&<button type="button" className="primary-small billing-create-period" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={16}/> Buat Periode</button>}
   </div>
   <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={()=>setShowPeriodForm(false)} />
-  {selectedBillingPeriod?<div className="billing-selected-period-card">
-    <div className="billing-selected-period-switcher">
-      <button type="button" aria-label="Periode sebelumnya" disabled={selectedBillingPeriodIndex<=0} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex-1]?.id??null)}><ChevronLeft size={21}/></button>
-      <div className="billing-selected-period-name"><small>Periode Terpilih</small><h2>{selectedBillingPeriod.nama_periode}</h2><span className={"billing-active-period-status "+(selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"is-active":selectedBillingPeriod.status_periode==="ditutup"?"is-closed":"is-draft")}>{selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif"?"Diterbitkan":selectedBillingPeriod.status_periode==="ditutup"?"Ditutup":"Draft"}</span></div>
-      <button type="button" aria-label="Periode berikutnya" disabled={selectedBillingPeriodIndex<0||selectedBillingPeriodIndex>=sortedBillingPeriods.length-1} onClick={()=>setSelectedBillingPeriodId(sortedBillingPeriods[selectedBillingPeriodIndex+1]?.id??null)}><ChevronRight size={21}/></button>
-    </div>
-    <div className="billing-selected-period-dates"><CalendarDays size={17}/><span>{dateID(selectedBillingPeriod.tanggal_mulai)} – {dateID(selectedBillingPeriod.tanggal_akhir)}</span><span className="billing-period-count">{selectedBillingMonthLabel} · {selectedBillingMonthPeriods.length} jenis iuran</span></div>
-    <div className="billing-month-fee-group" aria-label={"Jenis iuran pada "+selectedBillingMonthLabel}>
-      <div className="billing-month-fee-group-heading"><strong>Pilih Jenis Iuran</strong><span>Menampilkan {selectedBillingMonthIndex+1} dari {selectedBillingMonthPeriods.length} jenis iuran</span></div>
-      <div className="billing-month-fee-options">{selectedBillingMonthPeriods.map(period=>{
-        const feeType=types.find(type=>Number(type.id)===Number(period.jenis_iuran_id));
-        const isSelected=period.id===selectedBillingPeriod.id;
-        const status=period.status_periode==="diterbitkan"||period.status_periode==="aktif"?"Diterbitkan":period.status_periode==="ditutup"?"Ditutup":"Draft";
-        return <button type="button" key={period.id} className={"billing-month-fee-option"+(isSelected?" is-selected":"")} aria-pressed={isSelected} onClick={()=>setSelectedBillingPeriodId(period.id)}>
-          <span className="billing-month-fee-option-copy"><strong>{feeType?.nama_iuran||period.nama_periode}</strong><small>{status} · {money(period.nominal)} / KK</small></span>
-          <span className="billing-month-fee-option-check">{isSelected?<><CheckCircle2 size={16}/> Terpilih</>:"Lihat"}</span>
-        </button>;
-      })}</div>
-    </div>
-    <div className="billing-selected-period-details">
-      <div><small><Coins size={14}/> Nominal / KK</small><strong>{money(selectedBillingPeriod.nominal)}</strong></div>
-      <div><small><CalendarDays size={14}/> Tanggal Mulai</small><strong>{dateID(selectedBillingPeriod.tanggal_mulai)}</strong></div>
-      <div><small><Clock3 size={14}/> Jatuh Tempo</small><strong>{dateID(selectedBillingPeriod.tanggal_jatuh_tempo)}</strong></div>
-      <div className="billing-selected-period-recipient">
-        <div className="billing-selected-period-recipient-copy"><small><UsersRound size={14}/> Penerima</small><strong>{selectedBillingPeriod.target_penerima==="semua_kk"?"Semua KK aktif":(periodRecipients[selectedBillingPeriod.id]||[]).length+" KK dipilih"}</strong></div>
-        {(selectedBillingPeriod.status_periode==="draft"||selectedBillingPeriod.status_periode==="diterbitkan"||selectedBillingPeriod.status_periode==="aktif")&&(selectedBillingPeriod.status_periode==="draft"?<button type="button" className="primary-small" onClick={()=>issuePeriod(selectedBillingPeriod.id)}><Send size={15}/> Terbitkan Tagihan</button>:<button type="button" className="secondary-button billing-close-period" onClick={()=>closePeriod(selectedBillingPeriod.id)}><LockKeyhole size={15}/> Tutup Periode</button>)}
-      </div>
-    </div>
-  </div>:<div className="billing-selected-period-empty"><CalendarDays size={25}/><strong>Belum ada periode tagihan</strong><span>Buat periode baru untuk mulai menerbitkan tagihan warga.</span>{role&&<button type="button" className="primary-small" onClick={()=>setShowPeriodForm(true)}><Plus size={15}/> Buat Periode</button>}</div>}
-  {!activeBillingPeriods.length&&periods.length>0&&<div className="billing-no-active-period"><Info size={15}/><div><strong>Tidak ada periode aktif</strong><small>Belum ada periode iuran yang diterbitkan untuk saat ini.</small></div></div>}
+  <BillingPeriodWorkspace
+    role={role}
+    selectedPeriod={selectedBillingPeriod}
+    selectedPeriodIndex={selectedBillingPeriodIndex}
+    sortedPeriods={sortedBillingPeriods}
+    selectedMonthLabel={selectedBillingMonthLabel}
+    selectedMonthPeriods={selectedBillingMonthPeriods}
+    types={types}
+    periodRecipients={periodRecipients}
+    activePeriodCount={activeBillingPeriods.length}
+    totalPeriodCount={periods.length}
+    onSelectPeriod={setSelectedBillingPeriodId}
+    onCreatePeriod={() => setShowPeriodForm(true)}
+    onIssuePeriod={issuePeriod}
+    onClosePeriod={closePeriod}
+    formatMoney={money}
+    formatDate={dateID}
+  />
 </section>
 <BillingOverviewCards summary={billSummary} />
 <section id="billing-list-anchor" className="panel billing-list-panel"><BillingListToolbar search={billSearch} onSearchChange={setBillSearch} statusFilter={billStatusFilter} onStatusFilterChange={setBillStatusFilter} /><div className="billing-table-desktop">{filteredBills.length===0?<div className="empty-state billing-empty-state"><span className="billing-empty-icon"><ReceiptText size={28}/></span><b>{bills.length===0?"Belum Ada Tagihan":"Tagihan Tidak Ditemukan"}</b><span>{bills.length===0?"Tagihan belum tersedia untuk periode yang dipilih. Periksa periode iuran atau buat periode baru.":"Tidak ada tagihan yang cocok dengan pencarian atau filter status."}</span>{bills.length>0?<button type="button" className="secondary-button" onClick={()=>{setBillSearch("");setBillStatusFilter("semua");}}>Reset Pencarian & Filter</button>:null}</div>:renderTable(["Periode","Kode KK","Nama Keluarga","Nominal","Terbayar","Sisa","Status"],filteredBills.map(b=>{const paid=paidByBill[b.id]||0;return <tr key={b.id}><td>{periodName(b.periode_iuran_id)}</td><td>{families.find(f=>f.id_kk===b.id_kk)?.kode_kk||b.id_kk}</td><td>{familyName(b.id_kk)}</td><td>{money(b.nominal_tagihan)}</td><td>{money(paid)}</td><td>{money(Math.max(0,Number(b.nominal_tagihan)-paid))}</td><td><span className={"status-pill "+billStatusClass(b)}>{billStatusLabel(b)}</span></td></tr>}))}</div><div className="billing-cards-mobile">{filteredBills.length===0?<div className="empty-state billing-empty-state"><span className="billing-empty-icon"><ReceiptText size={28}/></span><b>{bills.length===0?"Belum Ada Tagihan":"Tagihan Tidak Ditemukan"}</b><span>{bills.length===0?"Tagihan belum tersedia untuk periode yang dipilih. Periksa periode iuran atau buat periode baru.":"Tidak ada tagihan yang cocok dengan pencarian atau filter status."}</span>{bills.length>0?<button type="button" className="secondary-button" onClick={()=>{setBillSearch("");setBillStatusFilter("semua");}}>Reset Pencarian & Filter</button>:null}</div>:filteredBills.map(b=>{const paid=paidByBill[b.id]||0;return <article className="billing-card billing-invoice-card" key={b.id} role="button" tabIndex={0} aria-label="Lihat detail tagihan" onClick={()=>setSelectedBillId(b.id)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSelectedBillId(b.id);}}}><div className="billing-card-head"><div className="billing-invoice-family"><span className="billing-family-avatar">{familyName(b.id_kk).trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span><div><b>{familyName(b.id_kk)}</b><small>{families.find(f=>f.id_kk===b.id_kk)?.kode_kk||"KK "+b.id_kk} · {periodName(b.periode_iuran_id)}</small></div></div><span className={"status-pill "+billStatusClass(b)}>{billStatusLabel(b)}</span><span className="billing-invoice-open" aria-hidden="true"><ChevronRight size={16}/></span></div><div className="billing-card-grid billing-invoice-grid"><div><small>Nominal Tagihan</small><b>{money(b.nominal_tagihan)}</b></div><div><small>Terbayar</small><b className="payment-paid-text">{money(paid)}</b></div><div><small>Sisa Tagihan</small><b className={remainingForBill(b)>0?"payment-unpaid-text":""}>{money(remainingForBill(b))}</b></div></div></article>})}</div></section>
