@@ -1,5 +1,6 @@
 import type { FormEvent } from "react";
 import { Landmark } from "lucide-react";
+import { DataTable } from "./DataTable";
 
 type SettingsForm = {
   nomor_rt: string;
@@ -79,20 +80,16 @@ export function RtIdentitySettingsPanel({
           ))}
         </div>
         <h4>Susunan Pengurus</h4>
-        <div className="table-wrap">
-          <table>
-            <thead><tr><th>Jabatan</th><th>Nama</th><th>No. HP</th></tr></thead>
-            <tbody>
-              {officers.map((officer) => (
-                <tr key={officer.id}>
-                  <td>{officer.jabatan}</td>
-                  <td>{officer.nama_petugas}</td>
-                  <td>{officer.no_hp || "—"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable
+          headers={["Jabatan", "Nama", "No. HP"]}
+          rows={officers.map((officer) => (
+            <tr key={officer.id}>
+              <td>{officer.jabatan}</td>
+              <td>{officer.nama_petugas}</td>
+              <td>{officer.no_hp || "—"}</td>
+            </tr>
+          ))}
+        />
       </div>
       {role === "super_admin" && (
         <>
