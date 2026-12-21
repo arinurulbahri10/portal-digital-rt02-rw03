@@ -19,8 +19,6 @@ import { ActionDialogs } from "./components/ActionDialogs";
 import { DashboardWelcome } from "./components/DashboardWelcome";
 import { DashboardStats } from "./components/DashboardStats";
 import { DashboardActivityAndShortcuts } from "./components/DashboardActivityAndShortcuts";
-import { FamilyMobileSummary } from "./components/FamilyMobileSummary";
-import { FamilyEmptyState } from "./components/FamilyEmptyState";
 import { FamilyPageToolbar } from "./components/FamilyPageToolbar";
 import { FamilyDetailPanel } from "./components/FamilyDetailPanel";
 import { FamilyFormPanel } from "./components/FamilyFormPanel";
