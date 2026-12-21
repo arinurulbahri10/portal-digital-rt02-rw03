@@ -7,7 +7,7 @@ import { RtIdentitySettingsPanel } from "./RtIdentitySettingsPanel";
 import type { Role } from "../types";
 
 type Props = {
-  role: Role;
+  role: Role | null;
   profile: ComponentProps<typeof SettingsProfilePanel>;
   admin: ComponentProps<typeof AdminAccountsPanel>;
   identity: ComponentProps<typeof RtIdentitySettingsPanel>;
