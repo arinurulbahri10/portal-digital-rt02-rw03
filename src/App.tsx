@@ -47,7 +47,7 @@ import { useAdminManagementState } from "./hooks/useAdminManagementState";
 import { useAppShellState } from "./hooks/useAppShellState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
-import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, saveFamilyRecord } from "./services/familyService";
+
 import { recordBatchPayment, fetchPaymentBatchReceipt } from "./services/paymentService";
 
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
@@ -58,6 +58,7 @@ import { useExceptionManagement } from "./hooks/useExceptionManagement";
 import { useCashTransaction } from "./hooks/useCashTransaction";
 import { usePeriodActions } from "./hooks/usePeriodActions";
 import { useFamilyImport } from "./hooks/useFamilyImport";
+import { useFamilyManagementActions } from "./hooks/useFamilyManagementActions";
 import { saveRtSettingsAndOfficers } from "./services/settingsService";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
@@ -78,7 +79,7 @@ import { DuesTypeManagementPanel } from "./components/DuesTypeManagementPanel";
 import { ExceptionManagementPage } from "./components/ExceptionManagementPage";
 import { CashManagementPage } from "./components/CashManagementPage";
 
-import { assignFamilyDisplayCodes, buildFamilyPayload, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
+import { assignFamilyDisplayCodes } from "./utils/family";
 import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
 import { downloadCSV } from "./utils/downloadCsv";
 import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
@@ -425,74 +426,7 @@ function App() {
 
 
 const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setFamilyHousingFilter("semua"); };
-  const addFamilyFromEmptyState = () => { setEditingFamilyId(null); setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""}); setShowFamilyForm(true); };
-  function startEditFamily(family:Family) {
-    setEditingFamilyId(family.id);
-    setFamilyForm({nama_kepala_keluarga:family.nama_kepala_keluarga,blok:family.blok||"",no_rumah:family.no_rumah||"",no_hp:family.no_hp||"",jenis_hunian:family.jenis_hunian,jumlah_anggota:String(family.jumlah_anggota),catatan:family.catatan||""});
-    setShowFamilyForm(true);
-  }
-  async function deleteFamily(id:string,name:string) {
-    if(!supabase||role!=="super_admin")return;
-    const db=supabase;
-    requestConfirmation({title:"Hapus Data Keluarga?",message:"Data keluarga atas nama "+name+" akan dihapus. Penghapusan tidak dapat dilakukan jika data sudah terkait tagihan atau transaksi.",confirmLabel:"Ya, Hapus Data",tone:"danger",onConfirm:async()=>{const {error}=await deleteFamilyRecord(db,id);if(error){setNotice({type:"error",text:"Data tidak dapat dihapus: "+error.message});return;}setNotice({type:"success",text:"Data keluarga berhasil dihapus."});loadData();}});
-  }
-  async function addFamily(e: FormEvent) {
-    e.preventDefault();
-    if (!supabase) return;
-    const namaKepalaKeluarga = familyForm.nama_kepala_keluarga.trim();
-    if (!namaKepalaKeluarga) {
-      setNotice({type:"error",text:"Nama Kepala Keluarga wajib diisi."});
-      return;
-    }
-    const nomorRumah = familyForm.no_rumah.trim();
-    const houseNumberError = getFamilyHouseNumberError(nomorRumah);
-    if (houseNumberError) {
-      setNotice({type:"error",text:houseNumberError});
-      return;
-    }
-    const payload = buildFamilyPayload({ ...familyForm, nama_kepala_keluarga: namaKepalaKeluarga, no_rumah: nomorRumah });
-    // Ambil data terbaru agar pemeriksaan tidak bergantung pada daftar keluarga yang mungkin belum tersinkron.
-    const {data:latestFamilies,error:familyCheckError}=await fetchFamilyDuplicateCandidates(supabase);
-    if (familyCheckError) {
-      setNotice({type:"error",text:"Tidak dapat memeriksa kemungkinan data ganda. Silakan coba lagi: "+familyCheckError.message});
-      return;
-    }
-    const possibleDuplicate = (latestFamilies || []).find(family =>
-      family.id !== editingFamilyId && isLikelyDuplicateFamily(payload, family)
-    );
-    const saveFamily = async () => {
-      if (!supabase) {
-        setNotice({type:"error",text:"Koneksi database belum tersedia. Periksa konfigurasi dan koneksi, lalu coba kembali."});
-        return;
-      }
-      const result = await saveFamilyRecord(supabase,payload,editingFamilyId);
-      if (result.error) {
-        setNotice({type:"error",text:"Data keluarga gagal disimpan: "+result.error.message});
-        return;
-      }
-      setNotice({type:"success",text:editingFamilyId?"Data keluarga berhasil diperbarui.":"Data keluarga berhasil ditambahkan."});
-      setShowFamilyForm(false);
-      setEditingFamilyId(null);
-      setFamilyForm({nama_kepala_keluarga:"",blok:"",no_rumah:"",no_hp:"",jenis_hunian:"tetap",jumlah_anggota:"1",catatan:""});
-      loadData();
-    };
-    if (possibleDuplicate) {
-      requestConfirmation({
-        title:"Periksa Kemungkinan Data Keluarga Ganda",
-        message:"Nama kepala keluarga, blok, dan nomor rumah cocok dengan data yang sudah terdaftar.",
-        details:[
-          "Data terdaftar: "+possibleDuplicate.nama_kepala_keluarga+" · Blok "+(possibleDuplicate.blok||"—")+" · Rumah "+(possibleDuplicate.no_rumah||"—"),
-          "Periksa apakah ini keluarga yang sama sebelum menyimpan.",
-          "Jika memang keluarga berbeda yang tinggal di alamat tersebut, Anda dapat melanjutkan."
-        ],
-        confirmLabel:"Tetap Simpan",
-        tone:"warning",
-        onConfirm:saveFamily
-      });
-      return;
-    }
-    await saveFamily();
-  }
+  const addFamilyFromEmptyState = resetFamilyForm;
   const familyExcelHeaders = FAMILY_EXCEL_HEADERS;
   async function downloadFamilyTemplate() {
     await downloadFamilyExcelTemplate(familyExcelHeaders);
@@ -665,6 +599,18 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
+  const { startEditFamily, deleteFamily, addFamily, resetFamilyForm } = useFamilyManagementActions({
+    role,
+    familyForm,
+    setFamilyForm,
+    editingFamilyId,
+    setEditingFamilyId,
+    setShowFamilyForm,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
+
   const { importFamilyRows } = useFamilyImport({
     role,
     importRows,
