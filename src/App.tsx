@@ -47,6 +47,7 @@ import { useAdminManagementState } from "./hooks/useAdminManagementState";
 import { useAppShellState } from "./hooks/useAppShellState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { usePortalDataLoader } from "./hooks/usePortalDataLoader";
+import { useSaveRtSettings } from "./hooks/useSaveRtSettings";
 
 import { useRecordPayment } from "./hooks/useRecordPayment";
 import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
@@ -60,7 +61,6 @@ import { usePeriodActions } from "./hooks/usePeriodActions";
 import { useFamilyImport } from "./hooks/useFamilyImport";
 import { useFamilyManagementActions } from "./hooks/useFamilyManagementActions";
 import { useCreatePeriod } from "./hooks/useCreatePeriod";
-import { saveRtSettingsAndOfficers } from "./services/settingsService";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
 
@@ -442,20 +442,20 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     if(!paymentForm.date){setNotice({type:"error",text:"Tanggal pembayaran wajib diisi."});return;}
     setPaymentConfirmOpen(true);
   }
-  async function saveSettings(e:FormEvent) {
-    e.preventDefault(); if(!supabase||role!=="super_admin")return;
-    const p_pengurus=[
-      {jabatan:"Ketua RT",nama:officerForm.ketua},
-      {jabatan:"Bendahara",nama:officerForm.bendahara},
-      {jabatan:"Sekretaris",nama:officerForm.sekretaris}
-    ];
-    const db=supabase, settings={...settingsForm}, officers=[...p_pengurus];
-    requestConfirmation({title:"Simpan Pengaturan RT?",message:"Identitas RT dan susunan pengurus akan diperbarui sesuai data yang ditampilkan.",details:["Periksa kembali nama dan informasi pengurus.","Perubahan akan tersimpan sebagai pengaturan portal."],confirmLabel:"Ya, Simpan Pengaturan",tone:"primary",onConfirm:async()=>{const {error}=await saveRtSettingsAndOfficers(db,settings,officers);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}}});
-  }
 
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
+  const { saveSettings } = useSaveRtSettings({
+    supabase,
+    role,
+    settingsForm,
+    officerForm,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
+
   const { importFamilyRows } = useFamilyImport({
     role,
     importRows,
