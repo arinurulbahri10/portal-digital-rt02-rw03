@@ -16,10 +16,8 @@ import { AccountAccessPage } from "./components/AccountAccessPage";
 import { LoginPage } from "./components/LoginPage";
 import { PortalLoadingScreen } from "./components/PortalLoadingScreen";
 import { ActionDialogs } from "./components/ActionDialogs";
-import { DashboardWelcome } from "./components/DashboardWelcome";
-import { DashboardStats } from "./components/DashboardStats";
 import { FamilyManagementPage } from "./components/FamilyManagementPage";
-import { DashboardActivityAndShortcuts } from "./components/DashboardActivityAndShortcuts";
+import { DashboardPage } from "./components/DashboardPage";
 import { PaymentOverviewCards } from "./components/PaymentOverviewCards";
 import { BillingOverviewCards } from "./components/BillingOverviewCards";
 import { BillingListToolbar } from "./components/BillingListToolbar";
@@ -27,10 +25,6 @@ import { PaymentHistoryToolbar } from "./components/PaymentHistoryToolbar";
 import { PaymentReceiptModal } from "./components/PaymentReceiptModal";
 import { PaymentConfirmationModal } from "./components/PaymentConfirmationModal";
 import { PaymentFamilyPicker } from "./components/PaymentFamilyPicker";
-import { MobileFinanceSummary } from "./components/MobileFinanceSummary";
-import { DashboardFinanceCharts } from "./components/DashboardFinanceCharts";
-import { DashboardRecentActivity } from "./components/DashboardRecentActivity";
-import { DashboardDesktopAnalytics } from "./components/DashboardDesktopAnalytics";
 import { PaymentHistoryPanel } from "./components/PaymentHistoryPanel";
 import { PaymentEntryPanel } from "./components/PaymentEntryPanel";
 import { PageHeading } from "./components/PageHeading";
@@ -896,19 +890,25 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         <ActionDialogs cancelReasonPayment={cancelReasonPayment} cancelReasonDraft={cancelReasonDraft} onCancelReasonChange={setCancelReasonDraft} onCancelReasonClose={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}} onSubmitCancelReason={submitCancelReason} confirmation={confirmation} onCloseConfirmation={()=>setConfirmation(null)} onConfirmAction={(action)=>{setConfirmation(null);void action();}} />
         {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
-        {active==="Dashboard"&&<DashboardWelcome accountName={accountName} isOnline={isOnline} loading={loading} onRefresh={loadData} />}
-
-        {active==="Dashboard"&&<>
-          <div className="finance-mobile-dashboard">
-            <MobileFinanceSummary balance={balance} loading={loading} databaseConnected={databaseConnected} totalIncome={totalIncome} totalExpense={totalExpense} />
-            <DashboardFinanceCharts financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} totalIncome={totalIncome} totalExpense={totalExpense} />
-            <DashboardRecentActivity cash={cash} cashDisplayDescription={cashDisplayDescription} onViewAll={()=>setActive("Buku Kas")} />
-            <section className="finance-shortcuts"><button onClick={()=>setActive("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button><button onClick={()=>setActive("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button><button onClick={()=>setActive("Buku Kas")}><BookOpen size={22}/><span>Buku kas</span></button><button onClick={()=>setActive("Laporan")}><Activity size={22}/><span>Laporan</span></button></section>
-          </div>
-          <div className="finance-desktop-dashboard"><DashboardStats balance={balance} totalIncome={totalIncome} totalExpense={totalExpense} familyCount={families.length} />
-          <DashboardDesktopAnalytics financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} />
-          <DashboardActivityAndShortcuts cash={cash} cashDisplayDescription={cashDisplayDescription} onViewCash={() => setActive("Buku Kas")} onNavigate={setActive} /></div></>}
-
+        {active==="Dashboard"&&<DashboardPage
+          accountName={accountName}
+          isOnline={isOnline}
+          loading={loading}
+          onRefresh={loadData}
+          balance={balance}
+          totalIncome={totalIncome}
+          totalExpense={totalExpense}
+          familyCount={families.length}
+          databaseConnected={databaseConnected}
+          financeMonths={financeMonths}
+          maxTrend={maxTrend}
+          incomeByCategory={incomeByCategory}
+          expenseByCategory={expenseByCategory}
+          cash={cash}
+          cashDisplayDescription={cashDisplayDescription}
+          onViewCash={()=>setActive("Buku Kas")}
+          onNavigate={setActive}
+        />}
         {active==="Data Keluarga"&&<FamilyManagementPage
           role={role}
           search={search}
