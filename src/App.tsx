@@ -86,7 +86,7 @@ import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPayme
 import { mapBatchPaymentDetails } from "./utils/batchPaymentMapper";
 import { calculateFinanceOverview } from "./utils/financeOverview";
 import { calculatePaidByBill } from "./utils/paymentTotals";
-import { buildCashCsvRows, buildFamilyCsvRows } from "./utils/exportRows";
+import { buildFamilyCsvRows } from "./utils/exportRows";
 import { calculateCashReport } from "./utils/cashReport";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { calculateBillingOverview } from "./utils/billingOverview";
