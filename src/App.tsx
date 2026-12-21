@@ -49,6 +49,7 @@ import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 
 import { useRecordPayment } from "./hooks/useRecordPayment";
+import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
 
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
 import { useAdminAccountManagement } from "./hooks/useAdminAccountManagement";
@@ -63,7 +64,6 @@ import { saveRtSettingsAndOfficers } from "./services/settingsService";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
 
-import { buildReceiptBlob, buildReceiptShareMessage } from "./utils/receiptExport";
 import { SelectedCashDetailOverlay } from "./components/SelectedCashDetailOverlay";
 import { SelectedBillDetailOverlay } from "./components/SelectedBillDetailOverlay";
 import { BillingPeriodForm } from "./components/BillingPeriodForm";
@@ -393,6 +393,17 @@ function App() {
     familyName: (id) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga",
     loadData,
   });
+  const { downloadReceiptPNG, shareReceiptWhatsApp, openPaymentReceipt } = usePaymentReceiptActions({
+    receipt,
+    setReceipt,
+    setReceiptOpen,
+    setNotice,
+    payments,
+    bills,
+    families,
+    periods,
+    types,
+  });
   const {
     selectedFamily,
     selectedFamilyBills,
@@ -480,51 +491,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     if(!paymentForm.date){setNotice({type:"error",text:"Tanggal pembayaran wajib diisi."});return;}
     setPaymentConfirmOpen(true);
   }
-  async function downloadReceiptPNG() {
-    if(!receipt)return;
-    const blob=await buildReceiptBlob(receipt);if(!blob){setNotice({type:"error",text:"Gagal membuat gambar kwitansi."});return;}
-    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=receipt.number+".png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-  }
-  async function shareReceiptWhatsApp() {
-    if(!receipt)return;
-    const msg=buildReceiptShareMessage(receipt);
-    const blob=await buildReceiptBlob(receipt);
-    if(blob){
-      const file=new File([blob],receipt.number+".png",{type:"image/png"});
-      if(navigator.share&&navigator.canShare?.({files:[file]})){
-        try{await navigator.share({files:[file],title:"Kwitansi "+receipt.number,text:msg});return;}
-        catch(err){if((err as Error).name==="AbortError")return;}
-      }
-    }
-    window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
-    setNotice({type:"success",text:"WhatsApp dibuka dengan rincian pembayaran. Jika gambar tidak ikut terlampir, unduh PNG kwitansi lalu lampirkan di WhatsApp."});
-  }
-  function openPaymentReceipt(p:Payment) {
-    if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat") {
-      setNotice({type:"error",text:"Transaksi ini sudah dibatalkan dan tidak dapat dibuka sebagai kwitansi pembayaran sah."});
-      return;
-    }
-    const bill=bills.find(x=>x.id===p.tagihan_iuran_id);if(!bill)return;
-    const fam=families.find(x=>x.id_kk===bill.id_kk);
-    const sameReceipt=p.nomor_bukti?payments.filter(x=>x.nomor_bukti===p.nomor_bukti&&String(x.status_pembayaran||"").toLowerCase()==="tercatat"):[p];
-    const receiptItems=sameReceipt.map(row=>{
-      const rowBill=bills.find(x=>x.id===row.tagihan_iuran_id);if(!rowBill)return null;
-      const cumulative=payments.filter(x=>x.tagihan_iuran_id===rowBill.id&&String(x.status_pembayaran||"").toLowerCase()==="tercatat"&&(x.tanggal_bayar<row.tanggal_bayar||(x.tanggal_bayar===row.tanggal_bayar&&x.id<=row.id))).reduce((sum,x)=>sum+Number(x.nominal_bayar||0),0);
-      const total=Number(rowBill.nominal_tagihan),period=periods.find(x=>x.id===rowBill.periode_iuran_id),type=types.find(x=>x.id===period?.jenis_iuran_id)?.nama_iuran||"Iuran";
-      const remaining=Math.max(0,total-cumulative);
-      return {name:type+" · "+(period?.nama_periode||"Periode"),amount:Number(row.nominal_bayar),billTotal:total,remaining,status:remaining<=0?"LUNAS":"PEMBAYARAN SEBAGIAN"};
-    }).filter(Boolean) as NonNullable<Receipt["items"]>;
-    if(!receiptItems.length) {
-      setNotice({type:"error",text:"Tidak ada rincian pembayaran aktif pada kwitansi ini."});
-      return;
-    }
-    const amount=receiptItems.reduce((sum,item)=>sum+item.amount,0),remaining=receiptItems.reduce((sum,item)=>sum+item.remaining,0),allPaid=receiptItems.every(item=>item.remaining<=0);
-    setReceipt({batchId:Math.abs(p.id),number:p.nomor_bukti||("KWT-"+Math.abs(p.id)),date:p.tanggal_bayar,family:familyName(bill.id_kk),code:fam?.kode_kk||String(bill.id_kk),period:receiptItems.map(item=>item.name).join(", "),amount,method:p.metode_pembayaran,status:"TERCATAT",billStatus:allPaid?"LUNAS":"PEMBAYARAN SEBAGIAN",remaining,billTotal:receiptItems.reduce((sum,item)=>sum+item.billTotal,0),items:receiptItems});
-    setReceiptOpen(true);
-  }
-
-
-
   async function saveSettings(e:FormEvent) {
     e.preventDefault(); if(!supabase||role!=="super_admin")return;
     const p_pengurus=[
