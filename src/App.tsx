@@ -1,6 +1,5 @@
 import {
   useEffect, useMemo, useState } from "react";
-import type { FormEvent } from "react";
 import {
 WalletCards, CalendarDays, Plus
 } from "lucide-react";
