@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { Bill, Family, Notice, Receipt } from "../types";
+import type { Bill, Family, Notice } from "../types";
 import type { Receipt as ReceiptData } from "../types";
 import { supabase } from "../lib/supabase";
 import { recordBatchPayment, fetchPaymentBatchReceipt } from "../services/paymentService";
