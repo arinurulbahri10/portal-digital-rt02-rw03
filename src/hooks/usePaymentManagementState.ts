@@ -1,13 +1,11 @@
 import { useState } from "react";
-import type { Payment, Receipt } from "../types";
+import type { Receipt } from "../types";
 
 /**
  * Owns payment workflow filters, form state, batch selection and receipt UI state.
  * Payment validation and database operations remain in their existing layers.
  */
 export function usePaymentManagementState() {
-  const [cancelReasonPayment, setCancelReasonPayment] = useState<Payment | null>(null);
-  const [cancelReasonDraft, setCancelReasonDraft] = useState("");
   const [paymentSearch, setPaymentSearch] = useState("");
   const [paymentMethodFilter, setPaymentMethodFilter] = useState("semua");
   const [paymentPeriodFilter, setPaymentPeriodFilter] = useState("semua");
@@ -30,8 +28,6 @@ export function usePaymentManagementState() {
   const [receiptOpen, setReceiptOpen] = useState(false);
 
   return {
-    cancelReasonPayment, setCancelReasonPayment,
-    cancelReasonDraft, setCancelReasonDraft,
     paymentSearch, setPaymentSearch,
     paymentMethodFilter, setPaymentMethodFilter,
     paymentPeriodFilter, setPaymentPeriodFilter,
