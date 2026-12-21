@@ -43,7 +43,7 @@ import { SidebarShell } from "./components/SidebarShell";
 import { Topbar } from "./components/Topbar";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt } from "./types";
-import { money, dateID, formatOfficialAddress } from "./utils/format";
+import { money, dateID } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
 import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
