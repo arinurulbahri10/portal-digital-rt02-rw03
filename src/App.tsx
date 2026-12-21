@@ -2,7 +2,7 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  Activity, BookOpen, ChevronRight, ReceiptText, Coins, Clock3, WalletCards, CalendarDays, UsersRound, LockKeyhole, Send, FileText, LogOut, Settings, Layers, ShieldCheck, Wallet, Users, X, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, MoreVertical, Filter, Download, Ban, Trash2, CircleHelp
+  Activity, BookOpen, ChevronRight, ReceiptText, Coins, Clock3, WalletCards, CalendarDays, UsersRound, LockKeyhole, Send, FileText, LogOut, Settings, Layers, Wallet, Users, X, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, MoreVertical, Filter, Download, Ban, Trash2, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
@@ -72,7 +72,6 @@ import { CashDetailModal } from "./components/CashDetailModal";
 import { BillingDetailModal } from "./components/BillingDetailModal";
 import { BillingPeriodForm } from "./components/BillingPeriodForm";
 import { CashEntryForm } from "./components/CashEntryForm";
-import { ExceptionForm } from "./components/ExceptionForm";
 import { FinancialReportPage } from "./components/FinancialReportPage";
 import { SettingsProfilePanel } from "./components/SettingsProfilePanel";
 import { AdminAccountsPanel } from "./components/AdminAccountsPanel";
