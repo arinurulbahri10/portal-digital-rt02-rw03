@@ -2,12 +2,11 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-WalletCards, CalendarDays, LogOut, Plus, CircleHelp
+WalletCards, CalendarDays, Plus
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
 import { signInWithPassword, signOutLocal, updateAccountProfile } from "./services/authService";
-import { nav } from "./constants/navigation";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { NoticeToast } from "./components/NoticeToast";
 import { DataTable } from "./components/DataTable";
@@ -33,7 +32,6 @@ import { PageHeading } from "./components/PageHeading";
 import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import { MobileBottomNav } from "./components/MobileBottomNav";
 import { MobileMoreMenu } from "./components/MobileMoreMenu";
-import { SidebarShell } from "./components/SidebarShell";
 import { Topbar } from "./components/Topbar";
 
 import type { Role, Family, Period, Bill, Cash, Category, Payment, ImportRow, Exception, Receipt } from "./types";
@@ -69,6 +67,7 @@ import { BillingInvoiceCard } from "./components/BillingInvoiceCard";
 import { BillingEmptyState } from "./components/BillingEmptyState";
 import { PaymentHistoryMobileCard } from "./components/PaymentHistoryMobileCard";
 import { PaymentHistoryDesktopRow } from "./components/PaymentHistoryDesktopRow";
+import { PortalSidebar } from "./components/PortalSidebar";
 import { FinancialReportPage } from "./components/FinancialReportPage";
 import { DuesTypeManagementPanel } from "./components/DuesTypeManagementPanel";
 import { ExceptionManagementPage } from "./components/ExceptionManagementPage";
@@ -882,10 +881,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
     {sidebarOpen&&<button className="scrim" aria-label="Tutup menu" onClick={()=>setSidebarOpen(false)}/>}
-    <SidebarShell open={sidebarOpen} onClose={()=>setSidebarOpen(false)}>
-      <p className="nav-caption">MENU UTAMA</p><nav>{nav.filter(([label])=>label!=="Pengecualian Iuran"||role==="super_admin").map(([label,Icon])=><button key={label} className={`nav-item ${active===label?"active":""}`} onClick={()=>{setActive(label);setSearch("");setSidebarOpen(false);}}><Icon size={18}/><span>{label}</span></button>)}</nav>
-      <div className="sidebar-bottom"><div className="help-card"><CircleHelp size={18}/><div><b>Portal Pengurus</b><span>Administrasi dan keuangan RT.</span></div></div><button className="nav-item logout" onClick={requestSignOut}><LogOut size={18}/> Keluar</button></div>
-    </SidebarShell>
+    <PortalSidebar open={sidebarOpen} active={active} role={role} onClose={()=>setSidebarOpen(false)} onNavigate={target=>{setActive(target);setSearch("");setSidebarOpen(false);}} onSignOut={requestSignOut} />
     <main className="main-area">
       <Topbar active={active} loading={loading} databaseConnected={databaseConnected} noticeType={notice?.type} accountMenuOpen={accountMenuOpen} accountName={accountName} role={role} onOpenSidebar={()=>setSidebarOpen(true)} onRefresh={loadData} onToggleAccountMenu={()=>setAccountMenuOpen(value=>!value)} onNavigate={(target)=>{setActive(target);setAccountMenuOpen(false);}} onSignOut={requestSignOut} />
       <div className="content">
