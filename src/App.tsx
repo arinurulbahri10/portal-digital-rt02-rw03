@@ -50,6 +50,7 @@ import { useReviewPayment } from "./hooks/useReviewPayment";
 
 import { useRecordPayment } from "./hooks/useRecordPayment";
 import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
+import { useSelectedPayment } from "./hooks/useSelectedPayment";
 
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
 import { useAdminAccountManagement } from "./hooks/useAdminAccountManagement";
@@ -88,7 +89,6 @@ import { buildFamilyCsvRows } from "./utils/exportRows";
 import { calculateCashReport } from "./utils/cashReport";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { calculateBillingOverview } from "./utils/billingOverview";
-import { calculateSelectedPaymentItems } from "./utils/selectedPayment";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
 import { filterBills, filterCashTransactions, filterPayments } from "./utils/recordFilters";
@@ -314,15 +314,24 @@ function App() {
     requestConfirmation,
   });
   const paidByBill = useMemo(() => calculatePaidByBill(payments), [payments]);
-  const selectedPaymentBills=selectedPaymentBillIds.map(id=>bills.find(x=>x.id===id)).filter((x):x is Bill=>Boolean(x));
-  const selectedPaymentBill=selectedPaymentBills[0]||null;
-  const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk)||null:null;
-  const selectedPaymentPeriod=selectedPaymentBill?periods.find(x=>x.id===selectedPaymentBill.periode_iuran_id):null;
-  const selectedPaymentCalculation=calculateSelectedPaymentItems(selectedPaymentBills,paidByBill,paymentAmounts,periods,types);
-  const selectedPaymentItems=selectedPaymentCalculation.items;
-  const selectedPaymentRemaining=selectedPaymentCalculation.remaining;
-  const selectedPaymentAmount=selectedPaymentCalculation.amount;
-  const selectedPaymentAfter=selectedPaymentCalculation.after;
+  const {
+    selectedBills: selectedPaymentBills,
+    selectedBill: selectedPaymentBill,
+    selectedFamily: selectedPaymentFamily,
+    selectedPeriod: selectedPaymentPeriod,
+    selectedItems: selectedPaymentItems,
+    selectedRemaining: selectedPaymentRemaining,
+    selectedAmount: selectedPaymentAmount,
+    selectedAfter: selectedPaymentAfter,
+  } = useSelectedPayment({
+    selectedBillIds: selectedPaymentBillIds,
+    bills,
+    families,
+    periods,
+    paidByBill,
+    paymentAmounts,
+    types,
+  });
 
   const { recordPayment } = useRecordPayment({
     selectedPaymentItems,
