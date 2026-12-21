@@ -51,6 +51,7 @@ import { useReviewPayment } from "./hooks/useReviewPayment";
 import { useRecordPayment } from "./hooks/useRecordPayment";
 import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
 import { useSelectedPayment } from "./hooks/useSelectedPayment";
+import { useBillingPageData } from "./hooks/useBillingPageData";
 
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
 import { useAdminAccountManagement } from "./hooks/useAdminAccountManagement";
@@ -88,11 +89,9 @@ import { calculatePaidByBill } from "./utils/paymentTotals";
 import { buildFamilyCsvRows } from "./utils/exportRows";
 import { calculateCashReport } from "./utils/cashReport";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
-import { calculateBillingOverview } from "./utils/billingOverview";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
-import { filterBills, filterCashTransactions, filterPayments } from "./utils/recordFilters";
-import { calculateBillingPeriodSelection } from "./utils/billingPeriodSelection";
+import { filterCashTransactions, filterPayments } from "./utils/recordFilters";
 import { calculateSelectedFamilySummary } from "./utils/selectedFamilySummary";
 
 function App() {
@@ -391,9 +390,22 @@ function App() {
     selectedPeriodIndex: selectedBillingPeriodIndex,
     selectedMonthPeriods: selectedBillingMonthPeriods,
     selectedMonthLabel: selectedBillingMonthLabel,
-  } = calculateBillingPeriodSelection(periods, selectedBillingPeriodId);
-  const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
-  const { billSummary, openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
+    selectedPeriodBills,
+    billSummary,
+    openPaymentBills,
+    paymentStats,
+    filteredBills,
+  } = useBillingPageData({
+    periods,
+    selectedPeriodId: selectedBillingPeriodId,
+    bills,
+    payments,
+    families,
+    paidByBill,
+    today: jakartaToday,
+    billSearch,
+    billStatusFilter,
+  });
   const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
   const filteredExceptions = filterExceptions(exceptions, families, exceptionSearch, exceptionStatusFilter);
   const { reportMonths, reportCash, reportIncome, reportExpense, reportOpening, reportClosing } = calculateCashReport(cash, reportMonth, opening);
@@ -407,9 +419,6 @@ function App() {
   const filteredPayments = filterPayments(
     payments, bills, families, periods, types,
     paymentSearch, paymentMethodFilter, paymentPeriodFilter, paymentTypeFilter,
-  );
-  const filteredBills = filterBills(
-    selectedPeriodBills, families, periods, paidByBill, billSearch, billStatusFilter,
   );
 
 
