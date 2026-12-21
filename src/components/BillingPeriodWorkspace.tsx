@@ -1,6 +1,4 @@
-import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coins, Info, LockKeyhole, Plus, Send } from "lucide-react";
-import type { ReactNode } from "react";
-
+import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coins, Info, LockKeyhole, Plus, Send, UsersRound } from "lucide-react";
 type BillingPeriod = {
   id: number;
   nama_periode: string;
@@ -63,7 +61,7 @@ export function BillingPeriodWorkspace({
           <div><small><CalendarDays size={14}/> Tanggal Mulai</small><strong>{formatDate(selectedPeriod.tanggal_mulai)}</strong></div>
           <div><small><Clock3 size={14}/> Jatuh Tempo</small><strong>{formatDate(selectedPeriod.tanggal_jatuh_tempo)}</strong></div>
           <div className="billing-selected-period-recipient">
-            <div className="billing-selected-period-recipient-copy"><small><UsersRoundFallback/> Penerima</small><strong>{selectedPeriod.target_penerima === "semua_kk" ? "Semua KK aktif" : (periodRecipients[selectedPeriod.id] || []).length + " KK dipilih"}</strong></div>
+            <div className="billing-selected-period-recipient-copy"><small><UsersRound size={14}/> Penerima</small><strong>{selectedPeriod.target_penerima === "semua_kk" ? "Semua KK aktif" : (periodRecipients[selectedPeriod.id] || []).length + " KK dipilih"}</strong></div>
             {(selectedPeriod.status_periode === "draft" || selectedPeriod.status_periode === "diterbitkan" || selectedPeriod.status_periode === "aktif") && (selectedPeriod.status_periode === "draft" ? <button type="button" className="primary-small" onClick={() => onIssuePeriod(selectedPeriod.id)}><Send size={15}/> Terbitkan Tagihan</button> : <button type="button" className="secondary-button billing-close-period" onClick={() => onClosePeriod(selectedPeriod.id)}><LockKeyhole size={15}/> Tutup Periode</button>)}
           </div>
         </div>
@@ -73,6 +71,3 @@ export function BillingPeriodWorkspace({
   );
 }
 
-function UsersRoundFallback() {
-  return <span aria-hidden="true">👥</span>;
-}
