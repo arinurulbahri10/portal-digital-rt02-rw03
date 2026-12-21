@@ -53,9 +53,10 @@ import { recordBatchPayment, fetchPaymentBatchReceipt } from "./services/payment
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
 import { useAdminAccountManagement } from "./hooks/useAdminAccountManagement";
 import { useDuesTypeManagement } from "./hooks/useDuesTypeManagement";
-import { closePeriodRecord, deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, insertPeriodRecord, insertPeriodRecipients, issuePeriodRecord } from "./services/periodService";
+import { deletePeriodRecipients, deletePeriodRecords, fetchExistingPeriodCodes, insertPeriodRecord, insertPeriodRecipients } from "./services/periodService";
 import { useExceptionManagement } from "./hooks/useExceptionManagement";
 import { useCashTransaction } from "./hooks/useCashTransaction";
+import { usePeriodActions } from "./hooks/usePeriodActions";
 import { saveRtSettingsAndOfficers } from "./services/settingsService";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
@@ -701,14 +702,13 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
-  async function closePeriod(id:number) {
-    if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);
-    requestConfirmation({title:"Tutup Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan ditutup. Setelah ditutup, periode tidak dapat diproses kembali.",details:["Pastikan seluruh data tagihan sudah benar.","Pembayaran yang masih diperbolehkan mengikuti aturan sistem."],confirmLabel:"Ya, Tutup Periode",tone:"warning",onConfirm:async()=>{const {error}=await closePeriodRecord(db,id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Periode berhasil ditutup."});loadData();}}});
-  }
-  async function issuePeriod(id:number) {
-    if(!supabase)return;const db=supabase;const period=periods.find(x=>x.id===id);const recipients=periodRecipients[id]||[];
-    requestConfirmation({title:"Terbitkan Periode Iuran?",message:"Periode "+(period?.nama_periode||"ini")+" akan diterbitkan menjadi tagihan.",details:["Nominal: "+money(Number(period?.nominal||0)),"Penerima terpilih: "+recipients.length+" KK","Daftar penerima dan nominal akan dikunci setelah diterbitkan."],confirmLabel:"Ya, Terbitkan",tone:"primary",onConfirm:async()=>{const {error}=await issuePeriodRecord(db,id);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Tagihan berhasil diterbitkan."});loadData();}}});
-  }
+  const { closePeriod, issuePeriod } = usePeriodActions({
+    periods,
+    periodRecipients,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
 
   if (!sessionReady || (signedIn && !initialDataReady)) return <PortalLoadingScreen message={!sessionReady ? "Memeriksa sesi masuk..." : "Menyiapkan portal dan menyinkronkan data..."} />;
   if (!signedIn) return <LoginPage
