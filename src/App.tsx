@@ -367,7 +367,7 @@ function App() {
   const paidByBill = useMemo(() => calculatePaidByBill(payments), [payments]);
   const selectedPaymentBills=selectedPaymentBillIds.map(id=>bills.find(x=>x.id===id)).filter((x):x is Bill=>Boolean(x));
   const selectedPaymentBill=selectedPaymentBills[0]||null;
-  const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk):null;
+  const selectedPaymentFamily=selectedPaymentBill?families.find(x=>x.id_kk===selectedPaymentBill.id_kk)||null:null;
   const selectedPaymentPeriod=selectedPaymentBill?periods.find(x=>x.id===selectedPaymentBill.periode_iuran_id):null;
   const selectedPaymentCalculation=calculateSelectedPaymentItems(selectedPaymentBills,paidByBill,paymentAmounts,periods,types);
   const selectedPaymentItems=selectedPaymentCalculation.items;
@@ -390,7 +390,7 @@ function App() {
     setReceipt,
     setReceiptOpen,
     setNotice,
-    familyName,
+    familyName: (id) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga",
     loadData,
   });
   const {
