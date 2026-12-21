@@ -425,6 +425,18 @@ function App() {
   );
 
 
+  const { startEditFamily, deleteFamily, addFamily, resetFamilyForm } = useFamilyManagementActions({
+    role,
+    familyForm,
+    setFamilyForm,
+    editingFamilyId,
+    setEditingFamilyId,
+    setShowFamilyForm,
+    setNotice,
+    requestConfirmation,
+    loadData,
+  });
+
 const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setFamilyHousingFilter("semua"); };
   const addFamilyFromEmptyState = resetFamilyForm;
   const familyExcelHeaders = FAMILY_EXCEL_HEADERS;
@@ -599,18 +611,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
-  const { startEditFamily, deleteFamily, addFamily, resetFamilyForm } = useFamilyManagementActions({
-    role,
-    familyForm,
-    setFamilyForm,
-    editingFamilyId,
-    setEditingFamilyId,
-    setShowFamilyForm,
-    setNotice,
-    requestConfirmation,
-    loadData,
-  });
-
   const { importFamilyRows } = useFamilyImport({
     role,
     importRows,
