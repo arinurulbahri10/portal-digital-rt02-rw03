@@ -74,6 +74,7 @@ import { BillingPeriodForm } from "./components/BillingPeriodForm";
 import { CashEntryForm } from "./components/CashEntryForm";
 import { ExceptionForm } from "./components/ExceptionForm";
 import { FinancialReportPage } from "./components/FinancialReportPage";
+import { SettingsProfilePanel } from "./components/SettingsProfilePanel";
 
 import { assignFamilyDisplayCodes, buildFamilyPayload, getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./utils/family";
 import { buildDuesCode, buildPeriodCode } from "./utils/billingCodes";
@@ -1047,7 +1048,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 
         {active==="Profil Akun"&&<AccountProfilePage role={role ?? ""} accountName={accountName} profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />}
         {active==="Peran & Akses"&&<AccountAccessPage role={role ?? ""} />}
-        {active==="Pengaturan"&&<><PageHeading icon={Settings} title="Pengaturan" description="Kelola identitas dan konfigurasi portal RT"/><details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><UserRound size={18}/></span><div><h3>Profil Anda</h3><p>Atur nama yang ditampilkan saat kamu masuk ke portal.</p></div><span className="settings-accordion-chevron">⌄</span></summary><form className="data-form" onSubmit={saveMyProfile}><label><span>Nama Lengkap <i className="required-indicator">*</i></span><input required maxLength={100} value={profileNameDraft} onChange={e=>setProfileNameDraft(e.target.value)} placeholder="Masukkan nama lengkap"/></label><div className="form-actions"><button className="primary-small" disabled={profileSaving}>{profileSaving?"Menyimpan…":"Simpan Profil"}</button></div></form></details>
+        {active==="Pengaturan"&&<><PageHeading icon={Settings} title="Pengaturan" description="Kelola identitas dan konfigurasi portal RT"/><SettingsProfilePanel profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />
           {role==="super_admin"&&<details className="panel settings-accordion"><summary className="settings-accordion-head"><span className="settings-accordion-icon"><ShieldCheck size={18}/></span><div><h3>Akun Pengurus</h3><p>Buat akun Admin/Petugas dan atur akses masuk. Akun Super Admin tidak dapat diubah dari bagian ini.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
             <div className="settings-accordion-content"><div className="settings-inline-action"><button type="button" className="secondary-button" onClick={loadAdminUsers}>Muat Akun</button></div><form className="data-form" onSubmit={createAdmin}>
               <label><span>Nama Lengkap <i className="required-indicator">*</i></span><input required value={adminForm.nama_lengkap} onChange={e=>setAdminForm({...adminForm,nama_lengkap:e.target.value})} placeholder="Nama petugas"/></label>
