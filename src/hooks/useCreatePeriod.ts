@@ -12,6 +12,7 @@ import {
 } from "../services/periodService";
 
 type PeriodForm = {
+  jenis_iuran_id: string;
   tanggal_mulai: string;
   tanggal_akhir: string;
   tanggal_jatuh_tempo: string;
