@@ -2,7 +2,7 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  ChevronRight, ReceiptText, WalletCards, CalendarDays, LogOut, Settings, Layers, Plus, Ban, CircleHelp
+  ChevronRight, ReceiptText, WalletCards, CalendarDays, LogOut, Layers, Plus, Ban, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
