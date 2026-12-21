@@ -1,4 +1,5 @@
 import type { FormEvent } from "react";
+import { Landmark } from "lucide-react";
 
 type SettingsForm = {
   nomor_rt: string;
@@ -52,7 +53,7 @@ export function RtIdentitySettingsPanel({
   return (
     <details className="panel settings-accordion">
       <summary className="settings-accordion-head">
-        <span className="settings-accordion-icon"><span aria-hidden="true">▣</span></span>
+        <span className="settings-accordion-icon"><Landmark size={18} /></span>
         <div>
           <h3>Identitas RT &amp; Pengurus</h3>
           <p>Informasi wilayah dan susunan pengurus RT. Super Admin dapat mengubah data di bagian ini.</p>
