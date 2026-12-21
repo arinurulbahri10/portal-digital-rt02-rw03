@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { Role } from "../types";
+import type { Notice, Role } from "../types";
 import { supabase } from "../lib/supabase";
 import {
   createAdminAccount,
@@ -14,7 +14,6 @@ type AdminForm = {
   password: string;
 };
 
-type Notice = { type: "success" | "error"; text: string };
 type ConfirmationConfig = {
   title: string;
   message: string;
