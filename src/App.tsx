@@ -48,6 +48,7 @@ import { useAppShellState } from "./hooks/useAppShellState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { usePortalDataLoader } from "./hooks/usePortalDataLoader";
 import { useSaveRtSettings } from "./hooks/useSaveRtSettings";
+import { useReviewPayment } from "./hooks/useReviewPayment";
 
 import { useRecordPayment } from "./hooks/useRecordPayment";
 import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
@@ -434,18 +435,17 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     setImportErrors(preview.errors);
     setImportDuplicateRows(preview.duplicateRows);
   }
-  function reviewPayment(e: FormEvent) {
-    e.preventDefault();
-    if(!selectedPaymentItems.length){setNotice({type:"error",text:"Pilih minimal satu tagihan."});return;}
-    const invalid=selectedPaymentItems.find(item=>!Number.isFinite(item.amount)||item.amount<=0||item.amount>item.remaining);
-    if(invalid){setNotice({type:"error",text:"Periksa nominal "+invalid.type+" · "+invalid.period+". Nominal harus lebih dari nol dan tidak melebihi sisa tagihan."});return;}
-    if(!paymentForm.date){setNotice({type:"error",text:"Tanggal pembayaran wajib diisi."});return;}
-    setPaymentConfirmOpen(true);
-  }
 
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
+  const { reviewPayment } = useReviewPayment({
+    selectedPaymentItems,
+    paymentDate: paymentForm.date,
+    setNotice,
+    setPaymentConfirmOpen,
+  });
+
   const { saveSettings } = useSaveRtSettings({
     supabase,
     role,
