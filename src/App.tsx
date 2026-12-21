@@ -18,6 +18,7 @@ import { PortalLoadingScreen } from "./components/PortalLoadingScreen";
 import { ActionDialogs } from "./components/ActionDialogs";
 import { FamilyManagementPage } from "./components/FamilyManagementPage";
 import { DashboardPage } from "./components/DashboardPage";
+import { SettingsPage } from "./components/SettingsPage";
 import { PaymentOverviewCards } from "./components/PaymentOverviewCards";
 import { BillingOverviewCards } from "./components/BillingOverviewCards";
 import { BillingListToolbar } from "./components/BillingListToolbar";
@@ -64,9 +65,6 @@ import { BillingPeriodForm } from "./components/BillingPeriodForm";
 import { BillingPeriodWorkspace } from "./components/BillingPeriodWorkspace";
 import { BillingListPanel } from "./components/BillingListPanel";
 import { FinancialReportPage } from "./components/FinancialReportPage";
-import { SettingsProfilePanel } from "./components/SettingsProfilePanel";
-import { AdminAccountsPanel } from "./components/AdminAccountsPanel";
-import { RtIdentitySettingsPanel } from "./components/RtIdentitySettingsPanel";
 import { DuesTypeManagementPanel } from "./components/DuesTypeManagementPanel";
 import { ExceptionManagementPage } from "./components/ExceptionManagementPage";
 import { CashManagementPage } from "./components/CashManagementPage";
@@ -1065,9 +1063,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 
         {active==="Profil Akun"&&<AccountProfilePage role={role ?? ""} accountName={accountName} profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />}
         {active==="Peran & Akses"&&<AccountAccessPage role={role ?? ""} />}
-        {active==="Pengaturan"&&<><PageHeading icon={Settings} title="Pengaturan" description="Kelola identitas dan konfigurasi portal RT"/><SettingsProfilePanel profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />
-          {role==="super_admin"&&<AdminAccountsPanel adminForm={adminForm} adminBusy={adminBusy} adminSearch={adminSearch} adminUsers={adminUsers} filteredAdminUsers={filteredAdminUsers} onAdminFormChange={setAdminForm} onAdminSearchChange={setAdminSearch} onCreate={createAdmin} onLoad={loadAdminUsers} onResetPassword={resetAdminPassword} onToggleActive={toggleAdminUser} />}
-          <RtIdentitySettingsPanel role={role} settings={settings} officers={officers} settingsForm={settingsForm} officerForm={officerForm} onSettingsFormChange={setSettingsForm} onOfficerFormChange={setOfficerForm} onSubmit={saveSettings} /></> }
+        {active==="Pengaturan"&&<SettingsPage role={role} profile={{profileNameDraft,profileSaving,onProfileNameChange:setProfileNameDraft,onSubmit:saveMyProfile}} admin={{adminForm,adminBusy,adminSearch,adminUsers,filteredAdminUsers,onAdminFormChange:setAdminForm,onAdminSearchChange:setAdminSearch,onCreate:createAdmin,onLoad:loadAdminUsers,onResetPassword:resetAdminPassword,onToggleActive:toggleAdminUser}} identity={{role,settings,officers,settingsForm,officerForm,onSettingsFormChange:setSettingsForm,onOfficerFormChange:setOfficerForm,onSubmit:saveSettings}} />}
         {selectedBillId!==null&&(()=>{const item=bills.find(b=>b.id===selectedBillId);if(!item)return null;const period=periods.find(p=>p.id===item.periode_iuran_id);const family=families.find(f=>f.id_kk===item.id_kk);const paid=paidByBill[item.id]||0;const remaining=remainingForBill(item);const isOverdue=remaining>0&&Boolean(item.tanggal_jatuh_tempo)&&item.tanggal_jatuh_tempo!<jakartaToday;const status=remaining===0?"Lunas":paid>0?"Bayar sebagian":isOverdue?"Terlambat":"Belum bayar";const history=payments.filter(p=>p.tagihan_iuran_id===item.id).sort((a,b)=>b.tanggal_bayar.localeCompare(a.tanggal_bayar));return <BillingDetailModal bill={item} period={period} family={family} paid={paid} remaining={remaining} status={status} history={history} onClose={()=>setSelectedBillId(null)} onDownloadReceipt={openPaymentReceipt}/>;})()}<CashDetailModal cash={cash.find(item=>item.id===selectedCashId)||null} categoryName={categories.find(category=>category.id===cash.find(item=>item.id===selectedCashId)?.kategori_id)?.nama_kategori||"—"} paymentInfo={cash.find(item=>item.id===selectedCashId)?cashPaymentInfo(cash.find(item=>item.id===selectedCashId)!):null} onClose={()=>setSelectedCashId(null)} /><footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
     </main>
