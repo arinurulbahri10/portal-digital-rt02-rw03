@@ -2,7 +2,7 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  Activity, BookOpen, ChevronRight, ReceiptText, Coins, Clock3, WalletCards, CalendarDays, UsersRound, LockKeyhole, Send, FileText, LogOut, Settings, Layers, Wallet, Users, X, Plus, Search, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, MoreVertical, Filter, Download, Ban, Trash2, CircleHelp
+  Activity, BookOpen, ChevronRight, ReceiptText, Coins, Clock3, WalletCards, CalendarDays, UsersRound, LockKeyhole, Send, FileText, LogOut, Settings, Layers, Users, Plus, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, MoreVertical, Ban, Trash2, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
@@ -855,9 +855,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     requestConfirmation({title:"Simpan Pengaturan RT?",message:"Identitas RT dan susunan pengurus akan diperbarui sesuai data yang ditampilkan.",details:["Periksa kembali nama dan informasi pengurus.","Perubahan akan tersimpan sebagai pengaturan portal."],confirmLabel:"Ya, Simpan Pengaturan",tone:"primary",onConfirm:async()=>{const {error}=await saveRtSettingsAndOfficers(db,settings,officers);if(error)setNotice({type:"error",text:error.message});else{setNotice({type:"success",text:"Identitas RT dan susunan pengurus berhasil diperbarui."});loadData();}}});
   }
 
-  function exportCashCSV() {
-    downloadCSV("buku-kas-rt-02-rw-03.csv", buildCashCsvRows(cash, categories));
-  }
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
   }
