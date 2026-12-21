@@ -39,6 +39,7 @@ import { money, dateID } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
 import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
+import { usePaymentCancellation } from "./hooks/usePaymentCancellation";
 import { useCashManagementState } from "./hooks/useCashManagementState";
 import { useBillingManagementState } from "./hooks/useBillingManagementState";
 import { useExceptionManagementState } from "./hooks/useExceptionManagementState";
@@ -48,7 +49,7 @@ import { useAppShellState } from "./hooks/useAppShellState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { fetchPortalData } from "./services/portalDataService";
 import { deleteFamilyRecord, fetchFamilyDuplicateCandidates, fetchImportFamilyCandidates, insertFamilyRecords, saveFamilyRecord } from "./services/familyService";
-import { recordBatchPayment, fetchPaymentBatchReceipt, cancelPaymentRecord } from "./services/paymentService";
+import { recordBatchPayment, fetchPaymentBatchReceipt } from "./services/paymentService";
 import { recordCashTransaction } from "./services/cashService";
 import { addCashCategory, deleteCashCategory, setCashCategoryActive, updateCashCategory } from "./services/cashCategoryService";
 import { deleteDuesTypeRecord, fetchDuesTypeUsage, saveDuesTypeRecord, setDuesTypeActive } from "./services/duesTypeService";
@@ -140,8 +141,6 @@ function App() {
     importing, setImporting,
   } = useFamilyManagementState();
   const {
-    cancelReasonPayment, setCancelReasonPayment,
-    cancelReasonDraft, setCancelReasonDraft,
     paymentSearch, setPaymentSearch,
     paymentMethodFilter, setPaymentMethodFilter,
     paymentPeriodFilter, setPaymentPeriodFilter,
@@ -157,6 +156,7 @@ function App() {
     receipt, setReceipt,
     receiptOpen, setReceiptOpen,
   } = usePaymentManagementState();
+  const { cancelReasonPayment, setCancelReasonPayment, cancelReasonDraft, setCancelReasonDraft, requestCancelPayment, submitCancelReason } = usePaymentCancellation({ supabase, role, setNotice, requestConfirmation, loadData });
 
 
   const {
@@ -576,55 +576,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
     setNotice({type:"success",text:"WhatsApp dibuka dengan rincian pembayaran. Jika gambar tidak ikut terlampir, unduh PNG kwitansi lalu lampirkan di WhatsApp."});
   }
-  function confirmCancelPayment(p:Payment,cleanReason="") {
-    const batchId=(p as Payment & {batch_id?:number}).batch_id;
-    const isBatch=Boolean(batchId);
-    requestConfirmation({
-      title:"Batalkan Pembayaran?",
-      message:isBatch
-        ?"Pembatalan akan menonaktifkan seluruh rincian dalam satu kwitansi gabungan dan mengoreksi transaksi terkait di Buku Kas."
-        :"Pembayaran tunggal ini akan dibatalkan dan transaksi terkait di Buku Kas akan dikoreksi.",
-      details:[
-        "Kwitansi: "+(p.nomor_bukti||"—"),
-        "Nominal: "+money(p.nominal_bayar),
-        ...(isBatch?[ "Alasan: "+cleanReason ]:[])
-      ],
-      confirmLabel:"Ya, Batalkan Pembayaran",
-      tone:"danger",
-      onConfirm:async()=>{
-        if(!supabase)return;
-        const {error}=await cancelPaymentRecord(supabase,{paymentId:p.id,batchId,reason:cleanReason});
-        if(error){setNotice({type:"error",text:"Pembatalan gagal: "+error.message});return;}
-        setNotice({type:"success",text:isBatch
-          ?"Pembayaran gabungan berhasil dibatalkan. Buku Kas dan sisa tagihan diperbarui."
-          :"Pembayaran tunggal berhasil dibatalkan. Buku Kas dan sisa tagihan diperbarui."});
-        await loadData();
-      }
-    });
-  }
-
-  function requestCancelPayment(p:Payment) {
-    if(role!=="super_admin"){setNotice({type:"error",text:"Hanya Super Admin yang dapat membatalkan pembayaran."});return;}
-    if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat"){setNotice({type:"error",text:"Pembayaran ini sudah dibatalkan atau tidak aktif."});return;}
-    const isBatch=Boolean((p as Payment & {batch_id?:number}).batch_id);
-    if(isBatch){
-      setCancelReasonPayment(p);
-      setCancelReasonDraft("");
-      return;
-    }
-    confirmCancelPayment(p);
-  }
-
-  function submitCancelReason() {
-    if(!cancelReasonPayment)return;
-    const reason=cancelReasonDraft.trim();
-    if(reason.length<5){setNotice({type:"error",text:"Alasan pembatalan wajib diisi minimal 5 karakter."});return;}
-    const payment=cancelReasonPayment;
-    setCancelReasonPayment(null);
-    setCancelReasonDraft("");
-    confirmCancelPayment(payment,reason);
-  }
-
   function openPaymentReceipt(p:Payment) {
     if(String(p.status_pembayaran||"").toLowerCase()!=="tercatat") {
       setNotice({type:"error",text:"Transaksi ini sudah dibatalkan dan tidak dapat dibuka sebagai kwitansi pembayaran sah."});
