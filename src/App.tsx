@@ -5,7 +5,7 @@ import {
 WalletCards, CalendarDays, Plus
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
-import { signInWithPassword, signOutLocal, updateAccountProfile } from "./services/authService";
+import { useAccountActions } from "./hooks/useAccountActions";
 import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { NoticeToast } from "./components/NoticeToast";
 import { DataTable } from "./components/DataTable";
@@ -344,26 +344,23 @@ function App() {
   });
 
 
-  async function signIn(e: FormEvent) {
-    e.preventDefault(); setNotice(null);
-    if (!supabase) { setNotice({type:"error",text:"Konfigurasi Supabase belum tersedia."}); return; }
-    const { error } = await signInWithPassword(supabase, email, password);
-    if (error) setNotice({type:"error",text:error.message});
-  }
-  async function saveMyProfile(e:FormEvent) {
-    e.preventDefault();
-    if(!supabase) return;
-    const cleanName=profileNameDraft.trim();
-    if(!cleanName){setNotice({type:"error",text:"Nama lengkap tidak boleh kosong."});return;}
-    setProfileSaving(true);
-    const {error}=await updateAccountProfile(supabase,cleanName);
-    setProfileSaving(false);
-    if(error){setNotice({type:"error",text:"Gagal menyimpan profil: "+error.message});return;}
-    setAccountName(cleanName);
-    setNotice({type:"success",text:"Nama profil berhasil diperbarui."});
-  }
-  async function signOut() { if (!supabase) return; const {error}=await signOutLocal(supabase); const missingSession=Boolean(error&&(error.name==="AuthSessionMissingError"||error.message?.toLowerCase().includes("auth session missing"))); if(error&&!missingSession){setNotice({type:"error",text:"Gagal mengakhiri sesi lokal: "+error.message});return;} setSignedIn(false); setRole(null); setPassword(""); setAccountName("Pengurus"); setProfileNameDraft(""); setAccountMenuOpen(false); setSidebarOpen(false); setActive("Dashboard"); setConfirmation(null); setNotice({type:"success",text:missingSession?"Sesi lokal sudah tidak tersedia. Anda telah keluar dari portal pada perangkat ini.":"Berhasil keluar dari akun pada perangkat ini."}); }
-  function requestSignOut() { requestConfirmation({title:"Keluar dari akun?",message:"Apakah kamu yakin ingin keluar dari Portal Digital RT 02 / RW 03?",confirmLabel:"Ya, keluar",tone:"danger",onConfirm:signOut}); }
+  const { signIn, saveMyProfile, requestSignOut } = useAccountActions({
+    email,
+    password,
+    profileNameDraft,
+    setProfileSaving,
+    setNotice,
+    setSignedIn,
+    setRole,
+    setPassword,
+    setAccountName,
+    setProfileNameDraft,
+    setAccountMenuOpen,
+    setSidebarOpen,
+    setActive,
+    setConfirmation,
+    requestConfirmation,
+  });
   const paidByBill = useMemo(() => calculatePaidByBill(payments), [payments]);
   const selectedPaymentBills=selectedPaymentBillIds.map(id=>bills.find(x=>x.id===id)).filter((x):x is Bill=>Boolean(x));
   const selectedPaymentBill=selectedPaymentBills[0]||null;
