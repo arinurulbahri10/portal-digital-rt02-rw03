@@ -1,3 +1,4 @@
+import { Activity, BookOpen, ReceiptText, Users } from "lucide-react";
 import type { Cash } from "../types";
 import type { CategoryTotal, FinanceMonth } from "../utils/financeOverview";
 import { DashboardWelcome } from "./DashboardWelcome";
@@ -55,10 +56,10 @@ export function DashboardPage({
         <DashboardFinanceCharts financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} totalIncome={totalIncome} totalExpense={totalExpense} />
         <DashboardRecentActivity cash={cash} cashDisplayDescription={cashDisplayDescription} onViewAll={onViewCash} />
         <section className="finance-shortcuts">
-          <button onClick={() => onNavigate("Data Keluarga")}><span>Data keluarga</span></button>
-          <button onClick={() => onNavigate("Pembayaran")}><span>Pembayaran</span></button>
-          <button onClick={() => onNavigate("Buku Kas")}><span>Buku kas</span></button>
-          <button onClick={() => onNavigate("Laporan")}><span>Laporan</span></button>
+          <button onClick={() => onNavigate("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button>
+          <button onClick={() => onNavigate("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button>
+          <button onClick={() => onNavigate("Buku Kas")}><BookOpen size={22}/><span>Buku kas</span></button>
+          <button onClick={() => onNavigate("Laporan")}><Activity size={22}/><span>Laporan</span></button>
         </section>
       </div>
       <div className="finance-desktop-dashboard">
