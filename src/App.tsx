@@ -2,7 +2,7 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  Activity, BookOpen, ChevronRight, ReceiptText, Coins, Clock3, WalletCards, CalendarDays, UsersRound, LockKeyhole, Send, LogOut, Settings, Layers, Users, Plus, CheckCircle2, Info, ChevronLeft, Home, Building2, Eye, Pencil, MoreVertical, Ban, Trash2, CircleHelp
+  Activity, BookOpen, ChevronRight, ReceiptText, WalletCards, CalendarDays, LogOut, Settings, Layers, Users, Plus, Home, Building2, Eye, Pencil, MoreVertical, Ban, Trash2, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
@@ -391,7 +391,6 @@ function App() {
     selectedPeriodIndex: selectedBillingPeriodIndex,
     selectedMonthPeriods: selectedBillingMonthPeriods,
     selectedMonthLabel: selectedBillingMonthLabel,
-    selectedMonthIndex: selectedBillingMonthIndex,
   } = calculateBillingPeriodSelection(periods, selectedBillingPeriodId);
   const selectedPeriodBills=selectedBillingPeriod?bills.filter(b=>b.periode_iuran_id===selectedBillingPeriod.id):[];
   const { billSummary, openPaymentBills, paymentStats } = calculateBillingOverview(selectedPeriodBills, bills, payments, paidByBill, jakartaToday);
