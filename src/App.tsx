@@ -25,6 +25,7 @@ import { FamilyPageToolbar } from "./components/FamilyPageToolbar";
 import { FamilyDetailPanel } from "./components/FamilyDetailPanel";
 import { FamilyFormPanel } from "./components/FamilyFormPanel";
 import { FamilyImportPreviewPanel } from "./components/FamilyImportPreviewPanel";
+import { FamilyResponsiveList } from "./components/FamilyResponsiveList";
 import { PaymentOverviewCards } from "./components/PaymentOverviewCards";
 import { BillingOverviewCards } from "./components/BillingOverviewCards";
 import { BillingListToolbar } from "./components/BillingListToolbar";
@@ -924,7 +925,23 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
             onImport={importFamilyRows}
             renderTable={renderTable}
           />}
-          {showFamilyForm && <FamilyFormPanel editing={editingFamilyId !== null} values={familyForm} onFieldChange={(field, value) => setFamilyForm(current => ({ ...current, [field]: value }))} onSubmit={addFamily} onCancel={() => { setShowFamilyForm(false); setEditingFamilyId(null); }} />}<div className="family-table-desktop">{filteredFamilies.length===0?<FamilyEmptyState hasFamilies={families.length>0} description={families.length===0?"Data keluarga RT 02/RW 03 belum tersedia. Mulai dengan menambahkan data kepala keluarga.":"Tidak ada keluarga yang cocok dengan pencarian atau filter saat ini."} onAdd={addFamilyFromEmptyState} onReset={resetFamilyFilters} />:renderTable(role==="super_admin"?["Kode KK","Kepala Keluarga","Blok / Rumah","Anggota","Hunian","Status","Aksi"]:["Kode KK","Kepala Keluarga","Blok / Rumah","Anggota","Hunian","Status"],filteredFamilies.map(x=><tr key={x.id}><td><b>{x.kode_kk}</b></td><td><button className="family-detail-link" onClick={()=>setSelectedFamilyId(x.id_kk)}>{x.nama_kepala_keluarga}</button></td><td>{[x.blok,x.no_rumah].filter(Boolean).join(" / ")||"—"}</td><td>{x.jumlah_anggota}</td><td>{x.jenis_hunian==="kontrak"?"Kontrak":"Tetap"}</td><td><span className="status-pill">{x.status_hunian}</span></td>{role==="super_admin"&&<td><button className="text-button" onClick={()=>startEditFamily(x)}>Edit</button><button className="text-button danger-text" onClick={()=>deleteFamily(x.id,x.nama_kepala_keluarga)}>Hapus</button></td>}</tr>))}</div><FamilyMobileSummary totalFamilies={families.length} activeFamilies={activeFamilyCount} exceptionFamilies={exceptionFamilyCount} role={role} /><div className="family-cards-mobile">{filteredFamilies.length===0?<FamilyEmptyState hasFamilies={families.length>0} description={families.length===0?"Data keluarga RT 02/RW 03 belum tersedia. Mulai dengan menambahkan data kepala keluarga.":"Coba ubah kata kunci pencarian atau filter yang digunakan."} onAdd={addFamilyFromEmptyState} onReset={resetFamilyFilters} />:filteredFamilies.map(x=><article className="family-card" key={x.id}><div className="family-card-main"><span className="family-home-icon"><Home size={25}/></span><div className="family-card-identity"><h4>{x.nama_kepala_keluarga}</h4></div><span className={`status-pill ${activeExceptionIds.has(x.id_kk)?"family-status-exception":x.status_hunian==="aktif"?"family-status-active status-active":"family-status-inactive"}` }>{activeExceptionIds.has(x.id_kk)?"Pengecualian":x.status_hunian==="aktif"?"Aktif":"Tidak aktif"}</span><button type="button" className={`family-actions-toggle ${expandedFamilyActions===String(x.id_kk)?"active":""}`} aria-label={`Tampilkan tindakan ${x.nama_kepala_keluarga}`} aria-expanded={expandedFamilyActions===String(x.id_kk)} aria-haspopup="true" onClick={()=>setExpandedFamilyActions(current=>current===String(x.id_kk)?null:String(x.id_kk))}><MoreVertical size={19}/></button></div><div className="family-card-details">{(x.blok||x.no_rumah)&&<div title="Blok / No. Rumah"><Home size={14}/><b>{[x.blok?`Blok ${x.blok}`:"",x.no_rumah?`No. ${x.no_rumah}`:""].filter(Boolean).join(" / ")}</b></div>}<div title="Jumlah Anggota"><Users size={14}/><b>{x.jumlah_anggota} orang</b></div><div title="Jenis Hunian"><Building2 size={14}/><b>{x.jenis_hunian==="kontrak"?"Kontrak":"Tetap"}</b></div></div><div className={`family-card-actions ${expandedFamilyActions===String(x.id_kk)?"is-expanded":""}`}><button type="button" className="text-button" onClick={()=>{setExpandedFamilyActions(null);setSelectedFamilyId(x.id_kk);}}><Eye size={15}/>Detail</button>{role==="super_admin"&&<><button type="button" className="text-button" onClick={()=>{setExpandedFamilyActions(null);startEditFamily(x);}}><Pencil size={14}/>Edit</button><button type="button" className="text-button danger-text" onClick={()=>{setExpandedFamilyActions(null);deleteFamily(x.id,x.nama_kepala_keluarga);}}><Trash2 size={14}/>Hapus</button></>}</div></article>)}</div></section>}
+          {showFamilyForm && <FamilyFormPanel editing={editingFamilyId !== null} values={familyForm} onFieldChange={(field, value) => setFamilyForm(current => ({ ...current, [field]: value }))} onSubmit={addFamily} onCancel={() => { setShowFamilyForm(false); setEditingFamilyId(null); }} />}<FamilyResponsiveList
+            families={families}
+            filteredFamilies={filteredFamilies}
+            role={role}
+            activeExceptionIds={activeExceptionIds}
+            expandedFamilyActions={expandedFamilyActions}
+            onExpandedFamilyActionsChange={setExpandedFamilyActions}
+            onSelectFamily={setSelectedFamilyId}
+            onEditFamily={startEditFamily}
+            onDeleteFamily={deleteFamily}
+            onAddFamily={addFamilyFromEmptyState}
+            onResetFilters={resetFamilyFilters}
+            activeFamilyCount={activeFamilyCount}
+            exceptionFamilyCount={exceptionFamilyCount}
+            renderTable={renderTable}
+          />
+        </section>}
           {selectedFamily && <FamilyDetailPanel family={selectedFamily} bills={selectedFamilyBills} payments={selectedFamilyPayments} totalBilled={selectedFamilyBilled} totalPaid={selectedFamilyPaid} remaining={selectedFamilyRemaining} paidByBill={paidByBill} periodName={periodName} remainingForBill={remainingForBill} onClose={() => setSelectedFamilyId(null)} />}
 
         {active==="Iuran & Tagihan"&&<><header className="billing-page-heading page-standard-heading"><div className="billing-page-heading-icon"><ReceiptText size={22}/></div><div className="billing-page-heading-copy"><h2>Iuran &amp; Tagihan</h2><p>Kelola periode tagihan dan jenis iuran warga</p></div></header><div className="billing-tabs-shell"><nav className="billing-mobile-tabs billing-mobile-tabs-equal" aria-label="Navigasi iuran">
