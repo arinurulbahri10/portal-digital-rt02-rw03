@@ -111,8 +111,7 @@ export function FamilyManagementPage({
 }: Props) {
   return (
     <>
-      {role && (
-        <section className="panel">
+      <section className="panel">
           <FamilyPageToolbar
             role={role}
             search={search}
@@ -165,8 +164,7 @@ export function FamilyManagementPage({
             exceptionFamilyCount={exceptionFamilyCount}
             renderTable={renderTable}
           />
-        </section>
-      )}
+      </section>
       {selectedFamily && (
         <FamilyDetailPanel
           family={selectedFamily}
