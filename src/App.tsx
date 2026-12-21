@@ -2,7 +2,7 @@ import {
   useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-WalletCards, CalendarDays, LogOut, Plus, Ban, CircleHelp
+WalletCards, CalendarDays, LogOut, Plus, CircleHelp
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { createAdminAccount, listAdminAccounts, setAdminAccountActive, updateAdminAccountPassword } from "./services/adminService";
@@ -68,6 +68,7 @@ import { BillingListPanel } from "./components/BillingListPanel";
 import { BillingInvoiceCard } from "./components/BillingInvoiceCard";
 import { BillingEmptyState } from "./components/BillingEmptyState";
 import { PaymentHistoryMobileCard } from "./components/PaymentHistoryMobileCard";
+import { PaymentHistoryDesktopRow } from "./components/PaymentHistoryDesktopRow";
 import { FinancialReportPage } from "./components/FinancialReportPage";
 import { DuesTypeManagementPanel } from "./components/DuesTypeManagementPanel";
 import { ExceptionManagementPage } from "./components/ExceptionManagementPage";
@@ -1053,7 +1054,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           formatMoney={money}
         /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} /><PaymentHistoryPanel
           toolbar={<PaymentHistoryToolbar filteredCount={filteredPayments.length} totalCount={payments.length} paymentTypeFilter={paymentTypeFilter} onPaymentTypeFilterChange={setPaymentTypeFilter} paymentSearch={paymentSearch} onPaymentSearchChange={setPaymentSearch} paymentPeriodFilter={paymentPeriodFilter} onPaymentPeriodFilterChange={setPaymentPeriodFilter} paymentMethodFilter={paymentMethodFilter} onPaymentMethodFilterChange={setPaymentMethodFilter} periods={periods} />}
-          desktopContent={renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status","Kwitansi"],filteredPayments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <tr key={p.id}><td>{dateID(p.tanggal_bayar)}</td><td>{bill?familyName(bill.id_kk):"—"}</td><td>{bill?periodName(bill.periode_iuran_id):"—"}</td><td>{money(p.nominal_bayar)}</td><td>{p.metode_pembayaran}</td><td><span className={`status-pill ${/belum|sebagian|parsial/i.test(p.status_pembayaran)?"payment-unpaid":/lunas|tercatat/i.test(p.status_pembayaran)?"payment-paid":""}`}>{p.status_pembayaran}</span></td><td><div className="payment-receipt-actions"><button type="button" className="text-button" onClick={()=>openPaymentReceipt(p)}>Lihat / Unduh</button>{role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"&&<button type="button" className="text-button danger-text" onClick={()=>requestCancelPayment(p)}><Ban size={14}/> Batalkan</button>}</div></td></tr>}))}
+          desktopContent={renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status","Kwitansi"],filteredPayments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <PaymentHistoryDesktopRow key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"—"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />}))}
           mobileContent={filteredPayments.length===0?<p className="muted small">Tidak ada pembayaran yang cocok dengan pencarian atau metode.</p>:filteredPayments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <PaymentHistoryMobileCard key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"Keluarga"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />})}
         /></>}
 
