@@ -5,7 +5,6 @@ WalletCards, CalendarDays, Plus
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { useAccountActions } from "./hooks/useAccountActions";
-import { FAMILY_EXCEL_HEADERS } from "./constants/imports";
 import { NoticeToast } from "./components/NoticeToast";
 import { DataTable } from "./components/DataTable";
 import { AccountProfilePage } from "./components/AccountProfilePage";
@@ -59,6 +58,7 @@ import { useExceptionManagement } from "./hooks/useExceptionManagement";
 import { useCashTransaction } from "./hooks/useCashTransaction";
 import { usePeriodActions } from "./hooks/usePeriodActions";
 import { useFamilyImport } from "./hooks/useFamilyImport";
+import { useFamilyImportPreview } from "./hooks/useFamilyImportPreview";
 import { useFamilyManagementActions } from "./hooks/useFamilyManagementActions";
 import { useCreatePeriod } from "./hooks/useCreatePeriod";
 import { exportCashReportPdf } from "./services/reportPdfService";
@@ -81,8 +81,6 @@ import { CashManagementPage } from "./components/CashManagementPage";
 
 import { buildDuesCode } from "./utils/billingCodes";
 import { downloadCSV } from "./utils/downloadCsv";
-import { downloadFamilyExcelTemplate } from "./utils/familyExcelTemplate";
-import { parseFamilyExcel } from "./utils/familyExcelParser";
 import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
 import { calculateFinanceOverview } from "./utils/financeOverview";
 import { calculatePaidByBill } from "./utils/paymentTotals";
@@ -420,20 +418,6 @@ function App() {
 
 const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setFamilyHousingFilter("semua"); };
   const addFamilyFromEmptyState = resetFamilyForm;
-  const familyExcelHeaders = FAMILY_EXCEL_HEADERS;
-  async function downloadFamilyTemplate() {
-    await downloadFamilyExcelTemplate(familyExcelHeaders);
-  }
-  async function previewFamilyExcel(file:File) {
-    setImportFileName(file.name);
-    setImportRows([]);
-    setImportErrors([]);
-    setImportDuplicateRows([]);
-    const preview = await parseFamilyExcel(file, families);
-    setImportRows(preview.rows);
-    setImportErrors(preview.errors);
-    setImportDuplicateRows(preview.duplicateRows);
-  }
 
   function exportFamilyCSV() {
     downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
@@ -453,6 +437,14 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     setNotice,
     requestConfirmation,
     loadData,
+  });
+
+  const { downloadFamilyTemplate, previewFamilyExcel } = useFamilyImportPreview({
+    families,
+    setImportFileName,
+    setImportRows,
+    setImportErrors,
+    setImportDuplicateRows,
   });
 
   const { importFamilyRows } = useFamilyImport({
