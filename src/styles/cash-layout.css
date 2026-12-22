@@ -472,3 +472,13 @@
   font-size: 10px;
   letter-spacing: -.4px;
 }
+
+/* PR #88 — Cash entry form column contract.
+   Keep the transaction fields in two balanced columns on desktop/tablet;
+   let the existing mobile breakpoint collapse them to one column. */
+.cash-entry-panel .data-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cash-entry-panel .data-form > .wide {
+  grid-column: 1 / -1;
+}
