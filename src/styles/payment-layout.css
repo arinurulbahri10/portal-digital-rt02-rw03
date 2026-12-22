@@ -1329,7 +1329,14 @@
 
 @media (max-width: 600px) {
   .payment-form .payment-field input,
-  .payment-form .payment-field select,
+  .payment-form .payment-field select {
+    min-height: var(--portal-control-height-compact) !important;
+    height: var(--portal-control-height-compact) !important;
+    padding: 0 11px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+  }
   .payment-form .payment-family-picker-trigger {
     min-height: 42px !important;
     height: 42px !important;
