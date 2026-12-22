@@ -299,3 +299,114 @@
     font-size: 16px;
   }
 }
+
+
+/* RT identity form — match the Family Form master structure and typography. */
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .rt-identity-form-heading {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 8px;
+  text-align: left;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form .rt-identity-form-title-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #e6f2ff;
+  color: #0875df;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form .rt-identity-form-title-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  gap: 3px;
+  text-align: left;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form .rt-identity-form-title-copy h3 {
+  width: 100%;
+  margin: 0;
+  color: #172f59;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 750;
+  text-align: left;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form .rt-identity-form-title-copy p {
+  width: 100%;
+  margin: 0;
+  color: #7185a3;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  text-align: left;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > .family-field-control {
+  color: #2878d7;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > .family-field-control > svg {
+  color: #2878d7;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > .family-field-control:focus-within {
+  border-color: #2878e5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > .family-field-control > input {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #1b2f50;
+  font: inherit;
+  font-size: 15px;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > .family-field-control > input:focus {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .form-actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .rt-identity-form-heading {
+    margin-bottom: 8px;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form .rt-identity-form-title-copy p {
+    font-size: 12px;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > .family-field-control > input {
+    font-size: 16px;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .form-actions > button {
+    width: 100%;
+    min-height: 46px;
+    font-size: 13px;
+  }
+}
