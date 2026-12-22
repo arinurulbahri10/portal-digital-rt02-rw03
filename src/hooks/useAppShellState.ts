@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Notice, Role } from "../types";
+import type { ConfirmationState } from "../utils/confirmation";
 
 export function useAppShellState() {
   const [profileSaving, setProfileSaving] = useState(false);
@@ -11,14 +12,7 @@ export function useAppShellState() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [notice, setNotice] = useState<Notice | null>(null);
-  const [confirmation, setConfirmation] = useState<{
-    title: string;
-    message: string;
-    details?: string[];
-    confirmLabel: string;
-    tone: "danger" | "warning" | "primary";
-    onConfirm: () => void;
-  } | null>(null);
+  const [confirmation, setConfirmation] = useState<ConfirmationState | null>(null);
   const [loading, setLoading] = useState(false);
   const [initialDataReady, setInitialDataReady] = useState(false);
   const [databaseConnected, setDatabaseConnected] = useState(false);
