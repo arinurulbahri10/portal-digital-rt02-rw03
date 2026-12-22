@@ -75,15 +75,28 @@ export function useRecordPayment({
       tagihan_iuran_id: item.bill.id,
       nominal_bayar: item.amount,
     }));
-    const { data: batchId, error } = await recordBatchPayment(client, {
-      items,
-      method: paymentForm.method,
-      note: paymentForm.note.trim() || null,
-      date: paymentForm.date,
-    });
-    if (error) {
+    let batchId: number | null = null;
+    try {
+      const { data, error } = await recordBatchPayment(client, {
+        items,
+        method: paymentForm.method,
+        note: paymentForm.note.trim() || null,
+        date: paymentForm.date,
+      });
+      if (error) {
+        setPaymentSaving(false);
+        setNotice({ type: "error", text: error.message });
+        return;
+      }
+      batchId = data;
+    } catch (error) {
       setPaymentSaving(false);
-      setNotice({ type: "error", text: error.message });
+      setNotice({
+        type: "error",
+        text: error instanceof Error
+          ? "Gagal mencatat pembayaran: " + error.message
+          : "Terjadi kesalahan saat mencatat pembayaran.",
+      });
       return;
     }
 
