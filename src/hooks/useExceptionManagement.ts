@@ -59,29 +59,38 @@ export function useExceptionManagement({
       return;
     }
 
-    const { data: { user } } = await client.auth.getUser();
-    if (!user) {
-      setNotice({ type: "error", text: "Sesi pengguna tidak ditemukan. Silakan masuk kembali." });
-      return;
-    }
+    try {
+      const { data: { user } } = await client.auth.getUser();
+      if (!user) {
+        setNotice({ type: "error", text: "Sesi pengguna tidak ditemukan. Silakan masuk kembali." });
+        return;
+      }
 
-    const payload = {
-      id_kk: Number(exceptionForm.id_kk),
-      jenis_perlakuan: exceptionForm.jenis_perlakuan,
-      nominal_khusus: exceptionForm.jenis_perlakuan === "nominal_khusus" ? Number(exceptionForm.nominal_khusus) : null,
-      alasan: exceptionForm.alasan || null,
-      berlaku_mulai: exceptionForm.berlaku_mulai,
-      berlaku_sampai: exceptionForm.berlaku_sampai || null,
-      aktif: true,
-      created_by: user.id,
-    };
-    const { error } = await insertExceptionRecord(client, payload);
-    if (error) {
-      setNotice({ type: "error", text: error.message });
-    } else {
-      setNotice({ type: "success", text: "Pengecualian iuran berhasil disimpan." });
-      setExceptionForm({ ...exceptionForm, id_kk: "", nominal_khusus: "", alasan: "" });
-      await loadData();
+      const payload = {
+        id_kk: Number(exceptionForm.id_kk),
+        jenis_perlakuan: exceptionForm.jenis_perlakuan,
+        nominal_khusus: exceptionForm.jenis_perlakuan === "nominal_khusus" ? Number(exceptionForm.nominal_khusus) : null,
+        alasan: exceptionForm.alasan || null,
+        berlaku_mulai: exceptionForm.berlaku_mulai,
+        berlaku_sampai: exceptionForm.berlaku_sampai || null,
+        aktif: true,
+        created_by: user.id,
+      };
+      const { error } = await insertExceptionRecord(client, payload);
+      if (error) {
+        setNotice({ type: "error", text: error.message });
+      } else {
+        setNotice({ type: "success", text: "Pengecualian iuran berhasil disimpan." });
+        setExceptionForm({ ...exceptionForm, id_kk: "", nominal_khusus: "", alasan: "" });
+        await loadData();
+      }
+    } catch (error) {
+      setNotice({
+        type: "error",
+        text: error instanceof Error
+          ? "Gagal menyimpan pengecualian iuran: " + error.message
+          : "Terjadi kesalahan saat menyimpan pengecualian iuran. Silakan coba lagi.",
+      });
     }
   }
 
