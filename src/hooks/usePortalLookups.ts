@@ -13,8 +13,8 @@ export function usePortalLookups(families: Family[], periods: Period[]) {
 
   const familyName = (id: number) =>
     familyById.get(id)?.nama_kepala_keluarga || "Keluarga";
-  const familyCode = (id: number) =>
-    familyById.get(id)?.kode_kk || `KK ${id}`;
+  const familyCode = (id: number, fallback = `KK ${id}`) =>
+    familyById.get(id)?.kode_kk || fallback;
   const periodName = (id: number) =>
     periodById.get(id)?.nama_periode || "Periode";
 
