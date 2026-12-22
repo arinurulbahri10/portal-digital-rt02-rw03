@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { Landmark } from "lucide-react";
+import { Building2, Hash, Landmark, MapPin, MapPinned, UsersRound, UserRound } from "lucide-react";
 import { DataTable } from "./DataTable";
 
 type SettingsForm = {
@@ -93,19 +93,25 @@ export function RtIdentitySettingsPanel({
       </div>
       {role === "super_admin" && (
         <>
-          <div className="settings-accordion-content"><h4>Edit Informasi</h4></div>
           <form className="data-form portal-form-system rt-identity-edit-form" onSubmit={onSubmit}>
-            <label><span>Nomor RT <i className="required-indicator">*</i></span><input required value={settingsForm.nomor_rt} onChange={(event) => updateSettings("nomor_rt", event.target.value)} /></label>
-            <label><span>Nomor RW <i className="required-indicator">*</i></span><input required value={settingsForm.nomor_rw} onChange={(event) => updateSettings("nomor_rw", event.target.value)} /></label>
-            <label><span>Kelurahan <i className="required-indicator">*</i></span><input required value={settingsForm.nama_kelurahan} onChange={(event) => updateSettings("nama_kelurahan", event.target.value)} /></label>
-            <label><span>Kecamatan <i className="required-indicator">*</i></span><input required value={settingsForm.nama_kecamatan} onChange={(event) => updateSettings("nama_kecamatan", event.target.value)} /></label>
-            <label><span>Kabupaten/Kota <i className="required-indicator">*</i></span><input required value={settingsForm.nama_kabupaten_kota} onChange={(event) => updateSettings("nama_kabupaten_kota", event.target.value)} /></label>
-            <label><span>Provinsi <i className="required-indicator">*</i></span><input required value={settingsForm.nama_provinsi} onChange={(event) => updateSettings("nama_provinsi", event.target.value)} /></label>
-            <label className="wide">Alamat Sekretariat<input value={settingsForm.alamat_sekretariat} onChange={(event) => updateSettings("alamat_sekretariat", event.target.value)} /></label>
-            <label>Ketua RT<input value={officerForm.ketua} onChange={(event) => updateOfficer("ketua", event.target.value)} /></label>
-            <label>Bendahara<input value={officerForm.bendahara} onChange={(event) => updateOfficer("bendahara", event.target.value)} /></label>
-            <label>Sekretaris<input value={officerForm.sekretaris} onChange={(event) => updateOfficer("sekretaris", event.target.value)} /></label>
-            <div className="form-actions"><button className="primary-small">Simpan Pengaturan</button></div>
+            <div className="rt-identity-form-heading wide">
+              <span className="rt-identity-form-title-icon"><Landmark size={22} /></span>
+              <div className="rt-identity-form-title-copy">
+                <h3>Edit Informasi RT</h3>
+                <p>Perbarui informasi wilayah dan susunan pengurus RT.</p>
+              </div>
+            </div>
+            <label><span className="family-field-label">Nomor RT <i className="required-indicator">*</i></span><span className="family-field-control"><Hash size={18} /><input required value={settingsForm.nomor_rt} onChange={(event) => updateSettings("nomor_rt", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Nomor RW <i className="required-indicator">*</i></span><span className="family-field-control"><Hash size={18} /><input required value={settingsForm.nomor_rw} onChange={(event) => updateSettings("nomor_rw", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Kelurahan <i className="required-indicator">*</i></span><span className="family-field-control"><MapPin size={18} /><input required value={settingsForm.nama_kelurahan} onChange={(event) => updateSettings("nama_kelurahan", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Kecamatan <i className="required-indicator">*</i></span><span className="family-field-control"><MapPinned size={18} /><input required value={settingsForm.nama_kecamatan} onChange={(event) => updateSettings("nama_kecamatan", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Kabupaten/Kota <i className="required-indicator">*</i></span><span className="family-field-control"><Building2 size={18} /><input required value={settingsForm.nama_kabupaten_kota} onChange={(event) => updateSettings("nama_kabupaten_kota", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Provinsi <i className="required-indicator">*</i></span><span className="family-field-control"><MapPin size={18} /><input required value={settingsForm.nama_provinsi} onChange={(event) => updateSettings("nama_provinsi", event.target.value)} /></span></label>
+            <label className="wide"><span className="family-field-label">Alamat Sekretariat</span><span className="family-field-control"><MapPin size={18} /><input value={settingsForm.alamat_sekretariat} onChange={(event) => updateSettings("alamat_sekretariat", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Ketua RT</span><span className="family-field-control"><UserRound size={18} /><input value={officerForm.ketua} onChange={(event) => updateOfficer("ketua", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Bendahara</span><span className="family-field-control"><UserRound size={18} /><input value={officerForm.bendahara} onChange={(event) => updateOfficer("bendahara", event.target.value)} /></span></label>
+            <label><span className="family-field-label">Sekretaris</span><span className="family-field-control"><UsersRound size={18} /><input value={officerForm.sekretaris} onChange={(event) => updateOfficer("sekretaris", event.target.value)} /></span></label>
+            <div className="form-actions"><button className="primary-small"><Landmark size={16} />Simpan Pengaturan</button></div>
           </form>
         </>
       )}
