@@ -93,6 +93,7 @@ import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { useFamilyPageData } from "./hooks/useFamilyPageData";
 import { usePaymentHistoryData } from "./hooks/usePaymentHistoryData";
 import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
+import { usePortalLookups } from "./hooks/usePortalLookups";
 
 function App() {
   const {
@@ -561,8 +562,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     onSubmit={signIn}
   />;
 
-  const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
-  const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
+  const { familyName, familyCode, periodName } = usePortalLookups(families, periods);
   const renderTable = (headers:string[], rows:React.ReactNode) => <DataTable headers={headers} rows={rows} />;
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
@@ -677,7 +677,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   />
 </section>
 <BillingOverviewCards summary={billSummary} />
-<BillingListPanel><BillingListToolbar search={billSearch} onSearchChange={setBillSearch} statusFilter={billStatusFilter} onStatusFilterChange={setBillStatusFilter} /><div className="billing-table-desktop">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:renderTable(["Periode","Kode KK","Nama Keluarga","Nominal","Terbayar","Sisa","Status"],filteredBills.map(b=>{const paid=paidByBill[b.id]||0;return <tr key={b.id}><td>{periodName(b.periode_iuran_id)}</td><td>{families.find(f=>f.id_kk===b.id_kk)?.kode_kk||b.id_kk}</td><td>{familyName(b.id_kk)}</td><td>{money(b.nominal_tagihan)}</td><td>{money(paid)}</td><td>{money(Math.max(0,Number(b.nominal_tagihan)-paid))}</td><td><span className={"status-pill "+billStatusClass(b)}>{billStatusLabel(b)}</span></td></tr>}))}</div><div className="billing-cards-mobile">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:filteredBills.map(b=>{const paid=paidByBill[b.id]||0;return <BillingInvoiceCard key={b.id} bill={b} familyName={familyName(b.id_kk)} familyCode={families.find(f=>f.id_kk===b.id_kk)?.kode_kk||"KK "+b.id_kk} periodName={periodName(b.periode_iuran_id)} paid={paid} remaining={remainingForBill(b)} statusClass={billStatusClass(b)} statusLabel={billStatusLabel(b)} onOpen={()=>setSelectedBillId(b.id)} />})}</div></BillingListPanel>
+<BillingListPanel><BillingListToolbar search={billSearch} onSearchChange={setBillSearch} statusFilter={billStatusFilter} onStatusFilterChange={setBillStatusFilter} /><div className="billing-table-desktop">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:renderTable(["Periode","Kode KK","Nama Keluarga","Nominal","Terbayar","Sisa","Status"],filteredBills.map(b=>{const paid=paidByBill[b.id]||0;return <tr key={b.id}><td>{periodName(b.periode_iuran_id)}</td><td>{familyCode(b.id_kk)}</td><td>{familyName(b.id_kk)}</td><td>{money(b.nominal_tagihan)}</td><td>{money(paid)}</td><td>{money(Math.max(0,Number(b.nominal_tagihan)-paid))}</td><td><span className={"status-pill "+billStatusClass(b)}>{billStatusLabel(b)}</span></td></tr>}))}</div><div className="billing-cards-mobile">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:filteredBills.map(b=>{const paid=paidByBill[b.id]||0;return <BillingInvoiceCard key={b.id} bill={b} familyName={familyName(b.id_kk)} familyCode={familyCode(b.id_kk)} periodName={periodName(b.periode_iuran_id)} paid={paid} remaining={remainingForBill(b)} statusClass={billStatusClass(b)} statusLabel={billStatusLabel(b)} onOpen={()=>setSelectedBillId(b.id)} />})}</div></BillingListPanel>
 </>}
 {billingTab==="jenis"&&<>
 <DuesTypeManagementPanel role={role} typeForm={typeForm} types={types} categories={categories} periods={periods} duesTypeSaving={duesTypeSaving} expandedDuesActions={expandedDuesActions} onTypeFormChange={setTypeForm} onExpandedActionsChange={setExpandedDuesActions} onSubmit={saveDuesType} onToggle={toggleDuesType} onDelete={deleteDuesType} buildCode={buildDuesCode} renderTable={renderTable} />
@@ -701,7 +701,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onSubmit={reviewPayment}
         /><PaymentFamilyPicker
           open={paymentFamilyPickerOpen}
-          bills={openPaymentBills.filter(bill => (paymentEntryTypeFilter === "semua" || paymentCategoryForBill(bill) === paymentEntryTypeFilter) && [familyName(bill.id_kk), families.find(family => family.id_kk === bill.id_kk)?.kode_kk || "", periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
+          bills={openPaymentBills.filter(bill => (paymentEntryTypeFilter === "semua" || paymentCategoryForBill(bill) === paymentEntryTypeFilter) && [familyName(bill.id_kk), familyCode(bill.id_kk), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
           families={families}
           periods={periods}
           selectedBillIds={selectedPaymentBillIds}
