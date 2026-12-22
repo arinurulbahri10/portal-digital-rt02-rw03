@@ -51,6 +51,7 @@ import { useReviewPayment } from "./hooks/useReviewPayment";
 import { useRecordPayment } from "./hooks/useRecordPayment";
 import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
 import { useSelectedPayment } from "./hooks/useSelectedPayment";
+import { usePaymentFamilySelection } from "./hooks/usePaymentFamilySelection";
 import { useBillingPageData } from "./hooks/useBillingPageData";
 import { useCashPageData } from "./hooks/useCashPageData";
 
@@ -329,6 +330,16 @@ function App() {
     paidByBill,
     paymentAmounts,
     types,
+  });
+
+  const onTogglePaymentBill = usePaymentFamilySelection({
+    selectedBillIds: selectedPaymentBillIds,
+    setSelectedBillIds: setSelectedPaymentBillIds,
+    setPaymentAmounts,
+    setPaymentForm,
+    setReceipt,
+    setReceiptOpen,
+    paidByBill,
   });
 
   const { recordPayment } = useRecordPayment({
@@ -675,23 +686,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onSearchChange={setPaymentFamilySearch}
           onClose={() => setPaymentFamilyPickerOpen(false)}
           onConfirm={() => setPaymentFamilyPickerOpen(false)}
-          onToggleBill={bill => {
-            const paid = paidByBill[bill.id] || 0;
-            const remaining = Math.max(0, Number(bill.nominal_tagihan) - paid);
-            setSelectedPaymentBillIds(current => {
-              const next = current.includes(bill.id) ? current.filter(id => id !== bill.id) : [...current, bill.id];
-              setPaymentAmounts(currentAmounts => {
-                const updated = { ...currentAmounts };
-                if (next.includes(bill.id) && updated[bill.id] === undefined) updated[bill.id] = String(remaining);
-                if (!next.includes(bill.id)) delete updated[bill.id];
-                return updated;
-              });
-              setPaymentForm(form => ({ ...form, billId: String(next[0] || ""), amount: "" }));
-              return next;
-            });
-            setReceipt(null);
-            setReceiptOpen(false);
-          }}
+          onToggleBill={onTogglePaymentBill}
           remainingAmount={bill => Math.max(0, Number(bill.nominal_tagihan) - (paidByBill[bill.id] || 0))}
           paymentStatus={bill => {
             const paid = paidByBill[bill.id] || 0;
