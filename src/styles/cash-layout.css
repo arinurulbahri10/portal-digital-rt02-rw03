@@ -649,3 +649,77 @@
     justify-content: center;
   }
 }
+
+
+/* PR #88 — mobile-only correction based on iPhone preview review.
+   Keep the Buku Kas form inside its panel and neutralize inherited action-row
+   decoration; do not alter desktop/tablet proportions or shared form tokens. */
+@media (max-width: 600px) {
+  .cash-entry-panel,
+  .cash-entry-panel .cash-entry-form,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cash-entry-panel .cash-entry-form {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .cash-entry-panel .cash-entry-form > .cash-entry-field input,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cash-entry-panel .cash-entry-form input[type="date"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: left;
+  }
+
+  .cash-entry-panel .cash-entry-form input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+
+  .cash-entry-panel .cash-entry-form > .form-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    box-sizing: border-box;
+  }
+
+  .cash-entry-panel .cash-entry-form > .form-actions > button {
+    display: inline-flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  .cash-entry-panel .cash-entry-form:has(.required-indicator)::after {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+  }
+}
