@@ -7934,3 +7934,64 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* Mobile logout actions — unified soft-red danger treatment. */
 
+
+
+/* Cash entry — transaction type selector follows the existing ledger color identity. */
+.cash-entry-type-picker{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  min-width:0;
+}
+.cash-entry-type-picker.has-opening-type{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cash-entry-type-card{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  min-height:82px;
+  padding:10px;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  background:#fff;
+  color:#1e293b;
+  text-align:left;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.cash-entry-type-card:hover{border-color:#cbd5e1}
+.cash-entry-type-card.is-selected{box-shadow:0 0 0 1px currentColor inset}
+.cash-entry-type-card.is-income{color:#16834f}
+.cash-entry-type-card.is-income.is-selected{border-color:#16834f;background:#f7fcf8}
+.cash-entry-type-card.is-expense{color:#cf4c43}
+.cash-entry-type-card.is-expense.is-selected{border-color:#cf4c43;background:#fff9f8}
+.cash-entry-type-card.is-opening{color:#286bc9}
+.cash-entry-type-card.is-opening.is-selected{border-color:#286bc9;background:#f7faff}
+.cash-entry-type-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+}
+.cash-entry-type-card.is-income .cash-entry-type-icon{background:#e7f7ed;color:#16834f}
+.cash-entry-type-card.is-expense .cash-entry-type-icon{background:#fff0ee;color:#cf4c43}
+.cash-entry-type-card.is-opening .cash-entry-type-icon{background:#eaf2ff;color:#286bc9}
+.cash-entry-type-icon .transaction-type-icon{display:grid;place-items:center;width:100%;height:100%}
+.cash-entry-type-icon .transaction-type-icon svg{width:20px;height:20px;padding:0;background:transparent;color:currentColor;stroke-width:2.5}
+.cash-entry-type-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cash-entry-type-copy strong{color:#243b5b;font-size:13px;font-weight:800;line-height:1.25}
+.cash-entry-type-copy small{color:#71839b;font-size:10px;font-weight:550;line-height:1.25}
+@media(max-width:600px){
+  .cash-entry-type-card{min-height:80px;padding:9px;gap:8px}
+  .cash-entry-type-icon{flex-basis:40px;width:40px;height:40px}
+  .cash-entry-type-copy strong{font-size:12px}
+  .cash-entry-type-copy small{font-size:9px}
+}
+@media(max-width:390px){
+  .cash-entry-type-picker.has-opening-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cash-entry-type-picker.has-opening-type .cash-entry-type-card:last-child{grid-column:1/-1}
+}
