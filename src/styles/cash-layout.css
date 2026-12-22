@@ -565,3 +565,87 @@
     justify-content: center;
   }
 }
+
+
+/* PR #88 — explicit field proportions for the Buku Kas transaction form.
+   Field sizing is page-scoped; shared Design System controls remain unchanged. */
+.cash-entry-panel .cash-entry-form {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 14px;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+.cash-entry-panel .cash-entry-form > .cash-entry-field {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.cash-entry-panel .cash-entry-form > .cash-entry-field--category {
+  grid-column: span 7;
+}
+
+.cash-entry-panel .cash-entry-form > .cash-entry-field--amount {
+  grid-column: span 5;
+}
+
+.cash-entry-panel .cash-entry-form > .cash-entry-field--date,
+.cash-entry-panel .cash-entry-form > .cash-entry-field--method {
+  grid-column: span 6;
+}
+
+.cash-entry-panel .cash-entry-form > .cash-entry-field--note {
+  grid-column: 1 / -1;
+}
+
+.cash-entry-panel .cash-entry-form > .cash-entry-field input,
+.cash-entry-panel .cash-entry-form > .cash-entry-field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.cash-entry-panel .cash-entry-form > .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .cash-entry-panel .cash-entry-form {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+    column-gap: 0;
+    max-width: none;
+  }
+
+  .cash-entry-panel .cash-entry-form > .cash-entry-field,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--category,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--amount,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--date,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--method,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--note {
+    grid-column: 1 / -1;
+  }
+
+  .cash-entry-panel .cash-entry-form > .form-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cash-entry-panel .cash-entry-form > .form-actions > button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+}
