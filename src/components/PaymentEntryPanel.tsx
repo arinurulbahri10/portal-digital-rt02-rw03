@@ -1,0 +1,110 @@
+import { CalendarDays, CheckCircle2, ChevronRight, FileText, ReceiptText, WalletCards } from "lucide-react";
+import type { Bill, Family, Period } from "../types";
+import { money } from "../utils/format";
+import { PaymentMethodSelector } from "./PaymentMethodSelector";
+
+export type PaymentEntryFormValues = {
+  billId: string;
+  amount: string;
+  method: string;
+  date: string;
+  note: string;
+};
+
+type SelectedPaymentItem = {
+  bill: Bill;
+  type: string;
+  period: string;
+  remaining: number;
+};
+
+type Props = {
+  paymentEntryTypeFilter: string;
+  paymentForm: PaymentEntryFormValues;
+  selectedPaymentBill: Bill | null;
+  selectedPaymentBills: Bill[];
+  selectedPaymentFamily: Family | null;
+  selectedPaymentPeriod: Period | null;
+  selectedPaymentItems: SelectedPaymentItem[];
+  paymentAmounts: Record<number, string>;
+  selectedPaymentAmount: number;
+  selectedPaymentRemaining: number;
+  onTypeFilterChange: (value: string) => void;
+  onPaymentFormChange: (value: PaymentEntryFormValues) => void;
+  onOpenFamilyPicker: () => void;
+  onPaymentAmountChange: (billId: number, value: string) => void;
+  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+};
+
+export function PaymentEntryPanel({
+  paymentEntryTypeFilter, paymentForm, selectedPaymentBill, selectedPaymentBills,
+  selectedPaymentFamily, selectedPaymentPeriod, selectedPaymentItems, paymentAmounts,
+  selectedPaymentAmount, selectedPaymentRemaining, onTypeFilterChange,
+  onPaymentFormChange, onOpenFamilyPicker, onPaymentAmountChange, onSubmit,
+}: Props) {
+  return (
+    <section className="panel payment-entry-panel">
+      <div className="panel-heading payment-entry-heading">
+        <div className="payment-entry-title">
+          <span className="payment-entry-icon"><WalletCards size={21}/></span>
+          <div><h3>Form Pembayaran Iuran</h3><p>Catat pembayaran iuran warga</p></div>
+        </div>
+      </div>
+      <form className="data-form payment-form" onSubmit={onSubmit}>
+        <label className="payment-field">
+          <span><ReceiptText size={15}/> Jenis Tagihan</span>
+          <select value={paymentEntryTypeFilter} onChange={event => {
+            onTypeFilterChange(event.target.value);
+            onPaymentFormChange({ ...paymentForm, billId: "", amount: "" });
+          }}>
+            <option value="semua">Semua Jenis</option>
+            <option value="kas">Kas RT Bulanan</option>
+            <option value="kegiatan">Iuran Kegiatan</option>
+          </select>
+        </label>
+        <div className="payment-field payment-family-picker-field" aria-required="true">
+          <span><ReceiptText size={15}/> Pilih Keluarga / Tagihan <i className="required-indicator">*</i></span>
+          <button type="button" className={`payment-family-picker-trigger ${selectedPaymentBill ? "has-selection" : ""}`} onClick={onOpenFamilyPicker}>
+            <span>{selectedPaymentBill ? <>
+              <b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b>
+              <small>{selectedPaymentFamily?.kode_kk || "KK " + selectedPaymentBill.id_kk} · {selectedPaymentBills.length} tagihan dipilih</small>
+            </> : "Pilih keluarga yang membayar"}</span>
+            <span className="payment-family-picker-action">{selectedPaymentBill ? "Ubah pilihan" : "Lihat daftar"} <ChevronRight size={16}/></span>
+          </button>
+        </div>
+        {selectedPaymentBill && <div className="payment-auto-summary">
+          <div className="payment-summary-heading">
+            <span><ReceiptText size={16}/> Ringkasan Tagihan</span>
+            <span className="payment-summary-live"><CheckCircle2 size={12}/> Otomatis</span>
+          </div>
+          <div className="payment-summary-person">
+            <span className="payment-summary-avatar">{(selectedPaymentFamily?.nama_kepala_keluarga || "K").trim().split(/\s+/).slice(0, 2).map(value => value[0]).join("").toUpperCase()}</span>
+            <div><b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk || "KK " + selectedPaymentBill.id_kk} · {selectedPaymentPeriod?.nama_periode || "Periode"}</small></div>
+          </div>
+          <div className="payment-batch-item-list">
+            {selectedPaymentItems.map(item => <div className="payment-batch-item" key={item.bill.id}>
+              <div><b>{item.type}</b><small>{item.period} · Sisa {money(item.remaining)}</small></div>
+              <label><span>Nominal bayar</span><input type="number" min="1" max={item.remaining} value={paymentAmounts[item.bill.id] ?? String(item.remaining)} onChange={event => onPaymentAmountChange(item.bill.id, event.target.value)}/></label>
+            </div>)}
+          </div>
+          <div className="payment-batch-total"><span>Total dibayarkan</span><b>{money(selectedPaymentAmount)}</b></div>
+        </div>}
+        <div className="payment-remaining-card payment-batch-remaining"><small>Total sisa tagihan terpilih</small><b>{money(selectedPaymentRemaining)}</b></div>
+        <small className="payment-field-hint payment-amount-hint">Atur nominal pada setiap tagihan. Satu kwitansi hanya untuk satu KK.</small>
+        <label className="payment-field">
+          <span><CalendarDays size={15}/> Tanggal Pembayaran <i className="required-indicator">*</i></span>
+          <input required type="date" min="2026-12-01" value={paymentForm.date} onChange={event => onPaymentFormChange({ ...paymentForm, date: event.target.value })}/>
+        </label>
+        <div className="payment-field payment-method-field">
+          <span><WalletCards size={15}/> Metode Pembayaran</span>
+          <PaymentMethodSelector value={paymentForm.method} onChange={method => onPaymentFormChange({ ...paymentForm, method })}/>
+        </div>
+        <label className="payment-field">
+          <span><FileText size={15}/> Keterangan <small>(opsional)</small></span>
+          <input type="text" maxLength={180} value={paymentForm.note} placeholder="Contoh: Pembayaran iuran Januari 2027" onChange={event => onPaymentFormChange({ ...paymentForm, note: event.target.value })}/>
+        </label>
+        <div className="form-actions payment-form-actions"><button type="submit" className="primary-small"><CheckCircle2 size={16}/> Lanjutkan ke Konfirmasi</button></div>
+      </form>
+    </section>
+  );
+}

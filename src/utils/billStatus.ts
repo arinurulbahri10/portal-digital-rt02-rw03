@@ -26,3 +26,20 @@ export function getBillStatusClass(
   if (status === "Bayar sebagian") return "payment-partial";
   return "payment-unpaid";
 }
+
+export function getPaymentPickerStatus(
+  bill: Bill,
+  paidAmount: number,
+  today: string,
+): { label: string; className: string } {
+  const label = getBillStatusLabel(bill, paidAmount, today);
+  const className = label === "Bayar sebagian"
+    ? "is-partial"
+    : label === "Terlambat"
+      ? "is-overdue"
+      : label === "Lunas"
+        ? "is-paid"
+        : "is-unpaid";
+
+  return { label, className };
+}
