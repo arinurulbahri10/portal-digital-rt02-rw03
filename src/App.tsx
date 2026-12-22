@@ -1,5 +1,5 @@
 import {
-  useEffect, useMemo, useState } from "react";
+  useEffect, useMemo } from "react";
 import {
 WalletCards, CalendarDays, Plus
 } from "lucide-react";
@@ -45,6 +45,7 @@ import { useAdminManagementState } from "./hooks/useAdminManagementState";
 import { useAppShellState } from "./hooks/useAppShellState";
 import { useAuthSession } from "./hooks/useAuthSession";
 import { usePortalDataLoader } from "./hooks/usePortalDataLoader";
+import { usePortalDataState } from "./hooks/usePortalDataState";
 import { useSaveRtSettings } from "./hooks/useSaveRtSettings";
 import { useReviewPayment } from "./hooks/useReviewPayment";
 
@@ -196,28 +197,25 @@ function App() {
     adminForm, setAdminForm,
     adminBusy, setAdminBusy,
   } = useAdminManagementState();
-  const [families, setFamilies] = useState<Family[]>([]);
-  const [periods, setPeriods] = useState<Period[]>([]);
-  const [bills, setBills] = useState<Bill[]>([]);
+  const {
+    families, setFamilies,
+    periods, setPeriods,
+    bills, setBills,
+    cash, setCash,
+    categories, setCategories,
+    payments, setPayments,
+    types, setTypes,
+    exceptions, setExceptions,
+    settings, setSettings,
+    officers, setOfficers,
+    adminUsers, setAdminUsers,
+  } = usePortalDataState();
   const { familyName, familyCode, periodName, billForPayment } = usePortalLookups(families, periods, bills);
-  const [cash, setCash] = useState<Cash[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [payments, setPayments] = useState<Payment[]>([]);
-  const [types, setTypes] = useState<any[]>([]);
-
-
-  const [exceptions, setExceptions] = useState<Exception[]>([]);
-
-
-
 
   const {
     settingsForm, setSettingsForm,
     officerForm, setOfficerForm,
   } = useSettingsManagementState();
-  const [settings, setSettings] = useState<any>(null);
-  const [officers, setOfficers] = useState<any[]>([]);
-  const [adminUsers,setAdminUsers]=useState<any[]>([]);
   const { loadAdminUsers, createAdmin, resetAdminPassword, toggleAdminUser } = useAdminAccountManagement({
     role,
     adminForm,
