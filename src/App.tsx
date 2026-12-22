@@ -91,7 +91,7 @@ import { calculatePaidByBill } from "./utils/paymentTotals";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { useFamilyPageData } from "./hooks/useFamilyPageData";
-import { filterPayments } from "./utils/recordFilters";
+import { usePaymentHistoryData } from "./hooks/usePaymentHistoryData";
 import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 
 function App() {
@@ -458,10 +458,17 @@ function App() {
   });
 
   const paymentCategoryForBill = (bill: Bill | undefined) => getPaymentCategoryForBill(bill, periods, types);
-  const filteredPayments = filterPayments(
-    payments, bills, families, periods, types,
-    paymentSearch, paymentMethodFilter, paymentPeriodFilter, paymentTypeFilter,
-  );
+  const filteredPayments = usePaymentHistoryData({
+    payments,
+    bills,
+    families,
+    periods,
+    types,
+    search: paymentSearch,
+    methodFilter: paymentMethodFilter,
+    periodFilter: paymentPeriodFilter,
+    typeFilter: paymentTypeFilter,
+  });
 
 
   const { startEditFamily, deleteFamily, addFamily, resetFamilyForm } = useFamilyManagementActions({
