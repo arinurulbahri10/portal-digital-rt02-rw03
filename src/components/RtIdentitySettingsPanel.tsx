@@ -142,7 +142,7 @@ export function RtIdentitySettingsPanel({
               </label>
               <label className="wide">
                 <span className="family-field-label">Alamat Sekretariat</span>
-                <span className="family-field-control"><MapPin size={18} /><input value={settingsForm.alamat_sekretariat} onChange={(event) => updateSettings("alamat_sekretariat", event.target.value)} /></span>
+                <span className="family-field-control"><MapPin size={18} /><textarea rows={2} value={settingsForm.alamat_sekretariat} onChange={(event) => updateSettings("alamat_sekretariat", event.target.value)} /></span>
               </label>
               <label>
                 <span className="family-field-label">Ketua RT</span>
