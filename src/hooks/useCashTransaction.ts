@@ -5,6 +5,7 @@ import { recordCashTransaction } from "../services/cashService";
 import { money } from "../utils/format";
 
 type CashForm = {
+  transactionType: "pemasukan" | "pengeluaran" | "saldo_awal";
   categoryId: string;
   amount: string;
   date: string;
@@ -47,7 +48,11 @@ export function useCashTransaction({
 
     const category = categories.find(item => item.id === Number(cashForm.categoryId));
     if (!category) {
-      setNotice({ type: "error", text: "Kategori wajib dipilih." });
+      setNotice({ type: "error", text: "Kategori wajib dipilih sesuai jenis transaksi." });
+      return;
+    }
+    if (category.jenis_transaksi !== cashForm.transactionType) {
+      setNotice({ type: "error", text: "Kategori tidak sesuai dengan jenis transaksi yang dipilih." });
       return;
     }
     if (!Number.isFinite(Number(cashForm.amount)) || Number(cashForm.amount) <= 0) {
@@ -72,7 +77,7 @@ export function useCashTransaction({
       title: "Konfirmasi Transaksi Kas",
       message: "Periksa kembali transaksi yang akan dicatat ke Buku Kas.",
       details: [
-        "Jenis: " + (category.jenis_transaksi === "pemasukan" ? "Pemasukan" : "Pengeluaran"),
+        "Jenis: " + (category.jenis_transaksi === "pemasukan" ? "Pemasukan" : category.jenis_transaksi === "pengeluaran" ? "Pengeluaran" : "Saldo Awal"),
         "Kategori: " + category.nama_kategori,
         "Nominal: " + money(amount),
         "Tanggal: " + date,
