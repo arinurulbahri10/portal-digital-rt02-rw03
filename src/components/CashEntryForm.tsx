@@ -1,4 +1,4 @@
-import { Banknote, CalendarDays, CheckCircle2, FileText, Tags, Wallet } from "lucide-react";
+import { Banknote, CalendarDays, Check, CheckCircle2, FileText, Tags, Wallet } from "lucide-react";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
 import type { FormEvent } from "react";
 import type { Category, Role } from "../types";
@@ -31,11 +31,11 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
         <div className={`cash-entry-type-picker ${role === "super_admin" ? "has-opening-type" : ""}`} role="group" aria-label="Jenis transaksi">
           <button type="button" className={`cash-entry-type-card is-income ${value.transactionType === "pemasukan" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "pemasukan"} onClick={() => onChange({ ...value, transactionType: "pemasukan", categoryId: "" })}>
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pemasukan" size="sm"/></span>
-            <span className="cash-entry-type-copy"><strong>Pemasukan</strong><small>Dana masuk ke kas</small></span>
+            <span className="cash-entry-type-copy"><strong>Pemasukan</strong></span>{value.transactionType === "pemasukan" && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
           </button>
           <button type="button" className={`cash-entry-type-card is-expense ${value.transactionType === "pengeluaran" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "pengeluaran"} onClick={() => onChange({ ...value, transactionType: "pengeluaran", categoryId: "" })}>
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pengeluaran" size="sm"/></span>
-            <span className="cash-entry-type-copy"><strong>Pengeluaran</strong><small>Dana keluar dari kas</small></span>
+            <span className="cash-entry-type-copy"><strong>Pengeluaran</strong></span>{value.transactionType === "pengeluaran" && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
           </button>
           {role === "super_admin" && <button type="button" className={`cash-entry-opening-action ${value.transactionType === "saldo_awal" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "saldo_awal"} onClick={() => onChange({ ...value, transactionType: "saldo_awal", categoryId: "" })}><Wallet size={15}/> Catat Saldo Awal</button>}
         </div>
