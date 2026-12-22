@@ -9,9 +9,12 @@ export function filterCashTransactions(
   categoryFilter: string,
 ) {
   const query = search.trim().toLowerCase();
+  const categoryNameById = new Map(
+    categories.map((category) => [category.id, category.nama_kategori]),
+  );
+
   return cash.filter((item) => {
-    const category =
-      categories.find((candidate) => candidate.id === item.kategori_id)?.nama_kategori || "";
+    const category = categoryNameById.get(item.kategori_id) || "";
     const matchesSearch =
       !query ||
       [category, item.keterangan, item.jenis_transaksi, item.metode_pembayaran]
@@ -37,10 +40,14 @@ export function filterPayments(
   typeFilter: string,
 ) {
   const query = search.trim().toLowerCase();
+  const billById = new Map(bills.map((bill) => [bill.id, bill]));
+  const familyById = new Map(families.map((family) => [family.id_kk, family]));
+  const periodById = new Map(periods.map((period) => [period.id, period]));
+
   return payments.filter((payment) => {
-    const bill = bills.find((item) => item.id === payment.tagihan_iuran_id);
-    const family = families.find((item) => item.id_kk === bill?.id_kk);
-    const period = periods.find((item) => item.id === bill?.periode_iuran_id)?.nama_periode || "";
+    const bill = billById.get(payment.tagihan_iuran_id);
+    const family = bill ? familyById.get(bill.id_kk) : undefined;
+    const period = periodById.get(bill?.periode_iuran_id ?? -1)?.nama_periode || "";
     const matchesSearch =
       !query ||
       [family?.nama_kepala_keluarga, family?.kode_kk, period, payment.nomor_bukti]
@@ -67,13 +74,15 @@ export function filterBills(
   statusFilter: string,
 ) {
   const query = search.trim().toLowerCase();
+  const familyById = new Map(families.map((family) => [family.id_kk, family]));
+  const periodById = new Map(periods.map((period) => [period.id, period]));
+
   return bills.filter((bill) => {
     const paid = paidByBill[bill.id] || 0;
     const status =
       paid >= Number(bill.nominal_tagihan) ? "lunas" : paid > 0 ? "sebagian" : "belum";
-    const family = families.find((item) => item.id_kk === bill.id_kk);
-    const period =
-      periods.find((item) => item.id === bill.periode_iuran_id)?.nama_periode || "Periode";
+    const family = familyById.get(bill.id_kk);
+    const period = periodById.get(bill.periode_iuran_id)?.nama_periode || "Periode";
     const matchesSearch =
       !query ||
       [family?.nama_kepala_keluarga, family?.kode_kk, period]
