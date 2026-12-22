@@ -138,3 +138,55 @@ A focused value-frequency check was performed on the active legacy stylesheet an
 The first low-risk code slice should be limited to a compact control height token if a final usage review confirms that the 42px rules represent the same compact input/select/filter-control role. Keep 46px form controls separate. Reuse the existing --portal-radius-control token rather than introducing another radius alias.
 
 This remains an implementation recommendation, not a CSS change in PR #84. Any actual token addition and selector migration should be isolated in the next implementation PR, preserve computed dimensions, and pass npm run audit:styles, npm run build, plus visual comparison across the viewport matrix.
+
+
+## PR #86 — Focused Design System gap review (after PR #85)
+
+Status: inventory-only; no runtime or visual changes are included in this step.
+Baseline: `main` after PR #85. This section updates the earlier candidate list rather than repeating the PR #84 audit.
+
+### Closed item from the earlier inventory
+
+- **Compact control height (42px): resolved for the first verified slice.** PR #85 introduced `--portal-control-height-compact: 42px` and applied it to the selected Payment and Settings input/select controls.
+- **46px controls remain a distinct size.** They are still used in other form/action contexts and must not be normalized to 42px.
+- **Control radius:** `--portal-radius-control: 10px` remains the existing shared token; no alias is needed.
+
+### Current gap findings
+
+| Area | Current evidence | Decision for this step | Follow-up condition |
+|---|---|---|---|
+| Surface/background roles | Shared tokens do not yet define a complete semantic surface scale. Page styles contain white, pale-blue, pale-neutral, and status surfaces, including gradients. | Keep current values; do not create a generic surface token from color frequency alone. | Add semantic surface roles only after confirming the same meaning and state across at least two shared components/pages. |
+| Border roles | `--portal-border-content` exists, while form, table, divider, and status borders use several nearby but non-identical values. | Existing content-border token stays; no broad border normalization. | Map border purpose (content, control, subtle divider, focus, status) to actual shared component usage before adding tokens. |
+| Elevation/shadows | Shadows occur in shell, dialogs, cards, and page-specific elements with different blur, opacity, and interaction intent. | No shared elevation scale is justified yet. | Revisit only if the same elevation role is repeated by shared components and computed appearance can be preserved. |
+| Typography weights/line heights | Shared master heading typography is centralized, but local page/component rules still define weights and line heights. Values vary by hierarchy and density. | Do not centralize raw numeric values by frequency. | Identify stable semantic text roles (page title, section title, body, metadata, action) and compare markup usage before introducing tokens. |
+| Control dimensions | The 42px compact token now exists; 46px and smaller specialized controls remain in use. | Treat dimensions as role-specific; PR #85's token is not a universal control height. | Inventory shared button/input/select variants and document their intended size roles before migrating more selectors. |
+| Layering/z-index | Shell, dialog, and loading surfaces use explicit stacking values; ownership spans separate UI layers. | Do not introduce a global z-index scale from isolated values. | Map stacking contexts and overlay relationships (sidebar, drawer/scrim, popover, dialog, loading) before defining semantic layer tokens. |
+| Breakpoints | Responsive rules remain in layout stylesheets and page-owned styles. | Keep breakpoints in layout ownership; CSS custom properties are not a substitute for media-query constants. | Document breakpoint usage and exceptions when a layout change touches the relevant viewport range. |
+
+### Shared-component inventory and extraction gates
+
+| Candidate | Existing evidence | Decision |
+|---|---|---|
+| Page heading | `PageHeading` is used by Payment, Cash, Reports and Settings-related pages; specialized heading markup remains on Data Keluarga and Iuran & Tagihan. | Existing shared heading foundation is valid. Do not force specialized page structures into one component without behavior/markup review. |
+| Lucide icon treatment | `icons.css` centralizes base sizing, role-based sizes, stroke, and master heading icon treatment. | Already centralized; no duplicate icon primitive or token. |
+| Feedback dialogs | `feedback-state.css` owns NoticeToast/ActionDialogs feedback surfaces and reduced-motion handling. | Existing shared ownership; no new dialog system. |
+| Form controls | Similar controls appear in payment, settings, billing, and legacy styles, but dimensions and visual states differ. | Candidate for a later shared component only after JSX/TSX usage, validation/error/disabled states, and keyboard behavior are mapped. |
+| Summary cards | Similar card shapes appear across Dashboard, Buku Kas, Iuran, and reports, but content density and responsive composition differ. | Do not unify by appearance alone. First separate shared visual primitive from page-specific composition. |
+| Buttons/actions | Shared icon sizing exists, but button classes include primary, secondary, text, danger, compact, and page-owned variants. | No blanket button extraction; preserve semantic variants and page-specific exceptions. |
+
+### Next implementation slice
+
+PR #86 closes as a focused inventory update. It does not add speculative tokens or refactor components. The next code change should be selected from evidence in a separate, narrowly scoped PR:
+
+1. Map repeated form-control variants and their JSX/TSX call sites.
+2. Confirm whether a shared control primitive can preserve current 42px, 46px, and specialized sizes and all interaction states.
+3. If confirmed, implement one representative shared-control slice with unchanged computed appearance.
+4. Run `npm run audit:styles`, `npm run build`, and visual checks across the existing viewport matrix.
+
+### Explicit non-goals
+
+- No Tailwind CSS V4 migration.
+- No global CSS value replacement or removal of legacy rules.
+- No redesign, color change, spacing change, or layout change.
+- No database, Supabase, RLS, authentication, billing, or payment changes.
+- No re-audit of the completed PR #80–#85 scopes unless new code changes create new evidence.
