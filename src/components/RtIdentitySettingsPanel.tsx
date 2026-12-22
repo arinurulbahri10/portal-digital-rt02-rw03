@@ -94,7 +94,7 @@ export function RtIdentitySettingsPanel({
       {role === "super_admin" && (
         <>
           <div className="settings-accordion-content"><h4>Edit Informasi</h4></div>
-          <form className="data-form portal-form-system" onSubmit={onSubmit}>
+          <form className="data-form portal-form-system rt-identity-edit-form" onSubmit={onSubmit}>
             <label><span>Nomor RT <i className="required-indicator">*</i></span><input required value={settingsForm.nomor_rt} onChange={(event) => updateSettings("nomor_rt", event.target.value)} /></label>
             <label><span>Nomor RW <i className="required-indicator">*</i></span><input required value={settingsForm.nomor_rw} onChange={(event) => updateSettings("nomor_rw", event.target.value)} /></label>
             <label><span>Kelurahan <i className="required-indicator">*</i></span><input required value={settingsForm.nama_kelurahan} onChange={(event) => updateSettings("nama_kelurahan", event.target.value)} /></label>
