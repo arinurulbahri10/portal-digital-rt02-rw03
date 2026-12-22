@@ -229,3 +229,73 @@
     font-size: 16px;
   }
 }
+
+
+/* Admin account creation — shared form primitives with scoped composition.
+   Desktop/tablet: balanced two-column grid; mobile: single-column stack. */
+.settings-accordion > .admin-account-create-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--portal-form-grid-gap);
+  padding: var(--portal-form-desktop-padding);
+}
+.settings-accordion > .admin-account-create-form > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--portal-form-label-control-gap);
+  min-width: 0;
+  color: var(--portal-form-label);
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: var(--portal-form-label-size);
+  font-weight: var(--portal-form-label-weight);
+  line-height: 1.35;
+}
+.settings-accordion > .admin-account-create-form > label > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--portal-form-control-height);
+  min-height: var(--portal-form-control-height);
+  padding: 0 var(--portal-form-control-padding-x);
+  border: 1px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+.settings-accordion > .admin-account-create-form > label > input:focus {
+  border-color: #2878e5;
+  outline: 0;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
+}
+.settings-accordion > .admin-account-create-form > .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.settings-accordion > .admin-account-create-form > .form-actions > button {
+  min-height: 42px;
+  padding-inline: 16px;
+}
+@media (max-width: 600px) {
+  .settings-accordion > .admin-account-create-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: var(--portal-form-mobile-padding);
+  }
+  .settings-accordion > .admin-account-create-form > .form-actions {
+    justify-content: stretch;
+  }
+  .settings-accordion > .admin-account-create-form > .form-actions > button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .settings-accordion > .admin-account-create-form > label > input {
+    height: 42px;
+    min-height: 42px;
+    font-size: 16px;
+  }
+}
