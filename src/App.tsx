@@ -542,6 +542,15 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     setNotice, loadData,
   });
 
+  const { cashPaymentInfo, cashDisplayDescription } = useCashPaymentDisplay({
+    payments,
+    bills,
+    families,
+    periods,
+    types,
+    categories,
+  });
+
   if (!sessionReady || (signedIn && !initialDataReady)) return <PortalLoadingScreen message={!sessionReady ? "Memeriksa sesi masuk..." : "Menyiapkan portal dan menyinkronkan data..."} />;
   if (!signedIn) return <LoginPage
     email={email}
@@ -554,14 +563,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
-  const { cashPaymentInfo, cashDisplayDescription } = useCashPaymentDisplay({
-    payments,
-    bills,
-    families,
-    periods,
-    types,
-    categories,
-  });
   const renderTable = (headers:string[], rows:React.ReactNode) => <DataTable headers={headers} rows={rows} />;
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
