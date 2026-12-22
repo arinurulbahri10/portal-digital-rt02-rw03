@@ -75,7 +75,7 @@ export function useRecordPayment({
       tagihan_iuran_id: item.bill.id,
       nominal_bayar: item.amount,
     }));
-    let batchId: number | null = null;
+    let batchId: number;
     try {
       const { data, error } = await recordBatchPayment(client, {
         items,
@@ -86,6 +86,11 @@ export function useRecordPayment({
       if (error) {
         setPaymentSaving(false);
         setNotice({ type: "error", text: error.message });
+        return;
+      }
+      if (data === null) {
+        setPaymentSaving(false);
+        setNotice({ type: "error", text: "ID pembayaran tidak diterima dari server." });
         return;
       }
       batchId = data;
