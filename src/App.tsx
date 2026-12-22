@@ -88,7 +88,7 @@ import { CashManagementPage } from "./components/CashManagementPage";
 import { buildDuesCode } from "./utils/billingCodes";
 import { useCashPaymentDisplay } from "./hooks/useCashPaymentDisplay";
 import { calculatePaidByBill } from "./utils/paymentTotals";
-import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
+import { getBillRemaining, getBillStatusClass, getBillStatusLabel, getPaymentPickerStatus } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { useFamilyPageData } from "./hooks/useFamilyPageData";
 import { usePaymentHistoryData } from "./hooks/usePaymentHistoryData";
@@ -710,12 +710,8 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onClose={() => setPaymentFamilyPickerOpen(false)}
           onConfirm={() => setPaymentFamilyPickerOpen(false)}
           onToggleBill={onTogglePaymentBill}
-          remainingAmount={bill => Math.max(0, Number(bill.nominal_tagihan) - (paidByBill[bill.id] || 0))}
-          paymentStatus={bill => {
-            const paid = paidByBill[bill.id] || 0;
-            const label = paid > 0 ? "Bayar sebagian" : Boolean(bill.tanggal_jatuh_tempo) && bill.tanggal_jatuh_tempo! < jakartaToday ? "Terlambat" : "Belum bayar";
-            return { label, className: paid > 0 ? "is-partial" : label === "Terlambat" ? "is-overdue" : "is-unpaid" };
-          }}
+          remainingAmount={remainingForBill}
+          paymentStatus={bill => getPaymentPickerStatus(bill, paidByBill[bill.id] || 0, jakartaToday)}
           isDisabled={bill => selectedPaymentBills.length > 0 && selectedPaymentBills[0].id_kk !== bill.id_kk && !selectedPaymentBillIds.includes(bill.id)}
           formatMoney={money}
         /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} /><PaymentHistoryPanel
