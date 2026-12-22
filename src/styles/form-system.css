@@ -7,13 +7,13 @@
   --portal-form-border: #cbd5e1;
   --portal-form-text: #0f172a;
   --portal-form-label: #1e3a8a;
-  --portal-form-label-size: 13px;
+  --portal-form-label-size: 12px;
   --portal-form-label-weight: 750;
   --portal-form-label-control-gap: 5px;
   --portal-form-control-height: 42px;
   --portal-form-control-radius: 11px;
   --portal-form-control-padding-x: 11px;
-  --portal-form-control-font-size: 14px;
+  --portal-form-control-font-size: 15px;
   --portal-form-icon-size: 18px;
   --portal-form-grid-gap: 12px;
   --portal-form-mobile-padding: 14px;
@@ -105,15 +105,16 @@
   }
   .portal-form-system .family-field-control,
   .portal-form-system .cash-entry-field-control {
-    min-height: 44px;
+    min-height: 42px;
+    height: 42px;
   }
   .portal-form-system .family-field-control input,
   .portal-form-system .family-field-control select,
   .portal-form-system .cash-entry-field-control input,
   .portal-form-system .cash-entry-field-control select {
-    min-height: 41px;
-    height: 41px;
-    font-size: 14px;
+    min-height: 39px;
+    height: 39px;
+    font-size: 15px;
   }
 }
 
