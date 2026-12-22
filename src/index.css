@@ -7995,3 +7995,61 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-entry-type-picker.has-opening-type{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cash-entry-type-picker.has-opening-type .cash-entry-type-card:last-child{grid-column:1/-1}
 }
+
+
+/* Cash entry selector refinement: two compact solid actions; opening balance stays separate. */
+.cash-entry-type-picker{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch}
+.cash-entry-type-card{
+  box-sizing:border-box;
+  justify-content:center;
+  min-height:54px!important;
+  height:54px;
+  padding:9px 12px!important;
+  gap:8px!important;
+  border:2px solid transparent!important;
+  border-radius:11px!important;
+  color:#fff!important;
+  text-align:center!important;
+}
+.cash-entry-type-card.is-income{background:#16a765!important}
+.cash-entry-type-card.is-expense{background:#ef4444!important}
+.cash-entry-type-card.is-income:not(.is-selected),
+.cash-entry-type-card.is-expense:not(.is-selected){opacity:.88}
+.cash-entry-type-card.is-income.is-selected,
+.cash-entry-type-card.is-expense.is-selected{
+  opacity:1;
+  border-color:#fff!important;
+  box-shadow:0 0 0 2px currentColor!important;
+}
+.cash-entry-type-card .cash-entry-type-icon{display:none!important}
+.cash-entry-type-copy{display:block!important}
+.cash-entry-type-copy strong{
+  color:#fff!important;
+  font-size:13px!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+}
+.cash-entry-type-copy small{display:none!important}
+.cash-entry-opening-action{
+  grid-column:1/-1;
+  justify-self:start;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:30px;
+  padding:3px 2px;
+  border:0;
+  background:transparent;
+  color:#286bc9;
+  font:700 11px/1.3 'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;
+}
+.cash-entry-opening-action.is-selected{
+  color:#174a91;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+@media(max-width:600px){
+  .cash-entry-type-card{height:52px;min-height:52px!important}
+  .cash-entry-type-copy strong{font-size:12px!important}
+}
