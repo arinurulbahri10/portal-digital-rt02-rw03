@@ -40,7 +40,7 @@ export function AdminAccountsPanel({
       <summary className="settings-accordion-head"><span className="settings-accordion-icon"><ShieldCheck size={18}/></span><div><h3>Akun Pengurus</h3><p>Buat akun Admin/Petugas dan atur akses masuk. Akun Super Admin tidak dapat diubah dari bagian ini.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
       <div className="settings-accordion-content">
         <div className="settings-inline-action"><button type="button" className="secondary-button" onClick={onLoad}>Muat Akun</button></div>
-        <form className="data-form" onSubmit={onCreate}>
+        <form className="data-form portal-form-system admin-account-create-form" onSubmit={onCreate}>
           <label><span>Nama Lengkap <i className="required-indicator">*</i></span><input required value={adminForm.nama_lengkap} onChange={e=>onAdminFormChange({...adminForm,nama_lengkap:e.target.value})} placeholder="Nama petugas"/></label>
           <label><span>Email Login <i className="required-indicator">*</i></span><input required type="email" value={adminForm.email} onChange={e=>onAdminFormChange({...adminForm,email:e.target.value})} placeholder="petugas@email.com"/></label>
           <label><span>Kata Sandi Awal <i className="required-indicator">*</i></span><input required type="password" minLength={8} value={adminForm.password} onChange={e=>onAdminFormChange({...adminForm,password:e.target.value})} placeholder="Minimal 8 karakter"/></label>
