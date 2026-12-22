@@ -57,7 +57,7 @@ export function BillingPeriodForm({
   if (!open) return null;
 
   return (
-    <form className="data-form billing-period-form portal-form-system" onSubmit={onSubmit}>
+    <form className="data-form billing-period-form" onSubmit={onSubmit}>
       <div className="wide billing-period-info-group">
         <div className="billing-period-info-heading">Informasi Periode</div>
         <div className="billing-period-info-grid">
