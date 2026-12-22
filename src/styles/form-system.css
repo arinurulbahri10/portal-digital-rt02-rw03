@@ -154,3 +154,78 @@
   outline: 0;
   box-shadow: 0 0 0 3px rgba(59,130,246,.11);
 }
+
+/* RT identity settings form — explicit composition override.
+   Desktop/tablet: balanced two-column grid. Mobile: single-column stack.
+   Scoped to Edit Informasi RT; does not affect specialized Iuran/Pembayaran forms. */
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  padding: var(--portal-form-desktop-padding);
+  margin: 14px 18px 18px;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--portal-form-label-control-gap);
+  min-width: 0;
+  color: var(--portal-form-label);
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: var(--portal-form-label-size);
+  font-weight: var(--portal-form-label-weight);
+  line-height: 1.35;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > input {
+  width: 100%;
+  min-width: 0;
+  height: var(--portal-form-control-height);
+  min-height: var(--portal-form-control-height);
+  padding: 0 var(--portal-form-control-padding-x);
+  border: 1px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > input:focus {
+  border-color: #2878e5;
+  outline: 0;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label.wide {
+  grid-column: 1 / -1;
+}
+.settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: var(--portal-form-mobile-padding);
+    margin: 12px 10px 14px;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label.wide,
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .form-actions {
+    grid-column: 1;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .form-actions {
+    justify-content: stretch;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .form-actions button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label > input {
+    height: 42px;
+    min-height: 42px;
+    font-size: 16px;
+  }
+}
