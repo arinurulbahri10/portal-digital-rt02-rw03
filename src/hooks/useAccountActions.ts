@@ -59,14 +59,24 @@ export function useAccountActions({
       return;
     }
     setProfileSaving(true);
-    const { error } = await updateAccountProfile(supabase, cleanName);
-    setProfileSaving(false);
-    if (error) {
-      setNotice({ type: "error", text: "Gagal menyimpan profil: " + error.message });
-      return;
+    try {
+      const { error } = await updateAccountProfile(supabase, cleanName);
+      if (error) {
+        setNotice({ type: "error", text: "Gagal menyimpan profil: " + error.message });
+        return;
+      }
+      setAccountName(cleanName);
+      setNotice({ type: "success", text: "Nama profil berhasil diperbarui." });
+    } catch (error) {
+      setNotice({
+        type: "error",
+        text: error instanceof Error
+          ? "Gagal menyimpan profil: " + error.message
+          : "Terjadi kesalahan saat menyimpan profil.",
+      });
+    } finally {
+      setProfileSaving(false);
     }
-    setAccountName(cleanName);
-    setNotice({ type: "success", text: "Nama profil berhasil diperbarui." });
   }
 
   async function signOut() {
