@@ -21,7 +21,7 @@ export function SettingsProfilePanel({
         <div><h3>Profil Anda</h3><p>Atur nama yang ditampilkan saat kamu masuk ke portal.</p></div>
         <span className="settings-accordion-chevron">⌄</span>
       </summary>
-      <form className="data-form" onSubmit={onSubmit}>
+      <form className="data-form portal-form-system" onSubmit={onSubmit}>
         <label>
           <span>Nama Lengkap <i className="required-indicator">*</i></span>
           <input required maxLength={100} value={profileNameDraft} onChange={event => onProfileNameChange(event.target.value)} placeholder="Masukkan nama lengkap"/>
