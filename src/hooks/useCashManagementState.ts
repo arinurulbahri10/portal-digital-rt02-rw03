@@ -9,7 +9,7 @@ export function useCashManagementState() {
   const [cashTypeFilter, setCashTypeFilter] = useState("semua");
   const [cashCategoryFilter, setCashCategoryFilter] = useState("semua");
   const [reportMonth, setReportMonth] = useState("semua");
-  const [cashForm, setCashForm] = useState({ categoryId: "", amount: "", date: "2027-01-01", method: "tunai", note: "" });
+  const [cashForm, setCashForm] = useState({ transactionType: "pemasukan" as "pemasukan" | "pengeluaran" | "saldo_awal", categoryId: "", amount: "", date: "2027-01-01", method: "tunai", note: "" });
   const [cashFormOpen, setCashFormOpen] = useState(false);
   const [cashFiltersOpen, setCashFiltersOpen] = useState(true);
   const [selectedCashId, setSelectedCashId] = useState<number | null>(null);

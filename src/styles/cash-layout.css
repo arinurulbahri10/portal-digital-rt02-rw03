@@ -472,3 +472,249 @@
   font-size: 10px;
   letter-spacing: -.4px;
 }
+
+/* PR #88 — Cash Entry form aligned to the approved Family Form control system.
+   Keep page-specific layout proportions, but share exact typography and control metrics. */
+.cash-entry-panel .cash-entry-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 8px;
+}
+.cash-entry-panel .cash-entry-title-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #e6f2ff;
+  color: #2878d7;
+}
+.cash-entry-panel .cash-entry-title-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.cash-entry-panel .cash-entry-title-copy h3 {
+  margin: 0;
+  color: #172f59;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.cash-entry-panel .cash-entry-title-copy p {
+  margin: 0;
+  color: #7185a3;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.cash-entry-panel .cash-entry-form {
+  width: 100%;
+  max-width: 960px;
+  margin: 12px auto 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 13px;
+  align-items: start;
+  box-sizing: border-box;
+}
+.cash-entry-panel .cash-entry-form > .cash-entry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  color: #40516b;
+  font-size: 12px;
+  font-weight: 650;
+  box-sizing: border-box;
+}
+.cash-entry-panel .cash-entry-field-label {
+  display: block;
+  margin: 0;
+  line-height: 1.35;
+}
+.cash-entry-panel .cash-entry-field--category { grid-column: span 7; }
+.cash-entry-panel .cash-entry-field--amount { grid-column: span 5; }
+.cash-entry-panel .cash-entry-field--date,
+.cash-entry-panel .cash-entry-field--method { grid-column: span 6; }
+.cash-entry-panel .cash-entry-field--note { grid-column: 1 / -1; }
+.cash-entry-panel .cash-entry-field-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid #d5e0ee;
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: #2878d7;
+  box-sizing: border-box;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.cash-entry-panel .cash-entry-field-control:focus-within {
+  border-color: #2878e5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
+}
+.cash-entry-panel .cash-entry-field-control > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: #2878d7;
+}
+.cash-entry-panel .cash-entry-field-control > input,
+.cash-entry-panel .cash-entry-field-control > select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #1b2f50;
+  font: inherit;
+  font-size: 15px !important;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+.cash-entry-panel .cash-entry-field-control > input:focus,
+.cash-entry-panel .cash-entry-field-control > select:focus {
+  border: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.cash-entry-panel .cash-entry-form > .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  position: static;
+  inset: auto;
+  z-index: auto;
+}
+.cash-entry-panel .cash-entry-form > .form-actions > button {
+  min-height: 46px;
+}
+.cash-entry-panel .cash-entry-form::after {
+  content: none !important;
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .cash-entry-panel .cash-entry-heading { gap: 12px; margin-bottom: 4px; }
+  .cash-entry-panel .cash-entry-title-copy h3 { font-size: 18px; }
+  .cash-entry-panel .cash-entry-title-copy p { font-size: 13px; }
+  .cash-entry-panel .cash-entry-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    overflow: visible;
+    box-sizing: border-box;
+  }
+  .cash-entry-panel .cash-entry-form > .cash-entry-field,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--category,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--amount,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--date,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--method,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--note {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+  }
+  .cash-entry-panel .cash-entry-field-control {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    min-height: 42px;
+  }
+  .cash-entry-panel .cash-entry-field-control > input,
+  .cash-entry-panel .cash-entry-field-control > select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    font-size: 15px !important;
+  }
+  .cash-entry-panel .cash-entry-form > .form-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin: 2px 0 0;
+  }
+  .cash-entry-panel .cash-entry-form > .form-actions > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    justify-content: center;
+  }
+}
+
+
+/* PR #88 — restore the shared Master Page heading tokens on the cash form. */
+.cash-entry-panel .cash-entry-heading {
+  gap: var(--portal-gap-heading);
+}
+.cash-entry-panel .cash-entry-title-icon {
+  width: var(--portal-icon-heading-box);
+  height: var(--portal-icon-heading-box);
+  min-width: var(--portal-icon-heading-box);
+  flex-basis: var(--portal-icon-heading-box);
+  border-radius: var(--portal-radius-heading-icon);
+  background: var(--portal-icon-heading-bg);
+  color: var(--portal-icon-heading-color);
+}
+.cash-entry-panel .cash-entry-title-icon > svg {
+  width: var(--portal-icon-heading);
+  height: var(--portal-icon-heading);
+  stroke-width: var(--portal-icon-heading-stroke);
+}
+.cash-entry-panel .cash-entry-title-copy {
+  gap: var(--portal-gap-heading-copy);
+}
+.cash-entry-panel .cash-entry-title-copy h3 {
+  font-size: var(--portal-font-page-title);
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+.cash-entry-panel .cash-entry-title-copy p {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .cash-entry-panel .cash-entry-title-copy h3 {
+    font-size: var(--portal-font-page-title);
+  }
+  .cash-entry-panel .cash-entry-title-copy p {
+    font-size: 12px;
+  }
+}
