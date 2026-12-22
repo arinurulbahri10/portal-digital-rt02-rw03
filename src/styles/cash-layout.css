@@ -473,260 +473,8 @@
   letter-spacing: -.4px;
 }
 
-/* PR #88 follow-up — constrain field measure and align the action row.
-   Keep the two-column form balanced on tablet/desktop without changing
-   shared controls, their visual tokens, or the mobile single-column layout. */
-@media (min-width: 601px) {
-  .cash-entry-panel .data-form {
-    width: 100%;
-    max-width: 880px;
-    margin-inline: auto;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
-    row-gap: 13px;
-    align-items: start;
-  }
-
-  .cash-entry-panel .data-form > label {
-    display: grid;
-    width: 100%;
-    min-width: 0;
-    align-content: start;
-  }
-
-  .cash-entry-panel .data-form > label input,
-  .cash-entry-panel .data-form > label select {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .cash-entry-panel .data-form > .wide {
-    grid-column: 1 / -1;
-  }
-
-  .cash-entry-panel .data-form > .form-actions {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    min-width: 0;
-  }
-}
-
-/* PR #88 mobile correction — give the transaction form its own compact,
-   full-width single-column composition. Shared control styling and behavior
-   remain owned by the Design System. */
-@media (max-width: 600px) {
-  .cash-entry-panel .data-form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    width: 100%;
-    max-width: none;
-    margin-top: 12px;
-    padding: 14px;
-    box-sizing: border-box;
-  }
-
-  .cash-entry-panel .data-form > label,
-  .cash-entry-panel .data-form > label.wide {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  .cash-entry-panel .data-form > label input,
-  .cash-entry-panel .data-form > label select {
-    display: block;
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    box-sizing: border-box;
-  }
-
-  .cash-entry-panel .data-form > .form-actions {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-    min-width: 0;
-    margin-top: 2px;
-  }
-
-  .cash-entry-panel .data-form > .form-actions > button {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    justify-content: center;
-  }
-}
-
-
-/* PR #88 — explicit field proportions for the Buku Kas transaction form.
-   Field sizing is page-scoped; shared Design System controls remain unchanged. */
-.cash-entry-panel .cash-entry-form {
-  width: 100%;
-  max-width: 960px;
-  margin-inline: auto;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 16px;
-  row-gap: 14px;
-  align-items: start;
-  box-sizing: border-box;
-}
-
-.cash-entry-panel .cash-entry-form > .cash-entry-field {
-  display: grid;
-  align-content: start;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-.cash-entry-panel .cash-entry-form > .cash-entry-field--category {
-  grid-column: span 7;
-}
-
-.cash-entry-panel .cash-entry-form > .cash-entry-field--amount {
-  grid-column: span 5;
-}
-
-.cash-entry-panel .cash-entry-form > .cash-entry-field--date,
-.cash-entry-panel .cash-entry-form > .cash-entry-field--method {
-  grid-column: span 6;
-}
-
-.cash-entry-panel .cash-entry-form > .cash-entry-field--note {
-  grid-column: 1 / -1;
-}
-
-.cash-entry-panel .cash-entry-form > .cash-entry-field input,
-.cash-entry-panel .cash-entry-form > .cash-entry-field select {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-.cash-entry-panel .cash-entry-form > .form-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: flex-end;
-  width: 100%;
-  min-width: 0;
-}
-
-@media (max-width: 600px) {
-  .cash-entry-panel .cash-entry-form {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 12px;
-    column-gap: 0;
-    max-width: none;
-  }
-
-  .cash-entry-panel .cash-entry-form > .cash-entry-field,
-  .cash-entry-panel .cash-entry-form > .cash-entry-field--category,
-  .cash-entry-panel .cash-entry-form > .cash-entry-field--amount,
-  .cash-entry-panel .cash-entry-form > .cash-entry-field--date,
-  .cash-entry-panel .cash-entry-form > .cash-entry-field--method,
-  .cash-entry-panel .cash-entry-form > .cash-entry-field--note {
-    grid-column: 1 / -1;
-  }
-
-  .cash-entry-panel .cash-entry-form > .form-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cash-entry-panel .cash-entry-form > .form-actions > button {
-    width: 100%;
-    min-width: 0;
-    justify-content: center;
-  }
-}
-
-
-/* PR #88 — mobile-only correction based on iPhone preview review.
-   Keep the Buku Kas form inside its panel and neutralize inherited action-row
-   decoration; do not alter desktop/tablet proportions or shared form tokens. */
-@media (max-width: 600px) {
-  .cash-entry-panel,
-  .cash-entry-panel .cash-entry-form,
-  .cash-entry-panel .cash-entry-form > .cash-entry-field {
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  .cash-entry-panel .cash-entry-form {
-    width: 100%;
-    max-width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    padding: 12px;
-    gap: 12px;
-    overflow: hidden;
-  }
-
-  .cash-entry-panel .cash-entry-form > .cash-entry-field input,
-  .cash-entry-panel .cash-entry-form > .cash-entry-field select {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
-  .cash-entry-panel .cash-entry-form input[type="date"] {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    -webkit-appearance: none;
-    appearance: none;
-    text-align: left;
-  }
-
-  .cash-entry-panel .cash-entry-form input[type="date"]::-webkit-date-and-time-value {
-    text-align: left;
-  }
-
-  .cash-entry-panel .cash-entry-form > .form-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    box-sizing: border-box;
-  }
-
-  .cash-entry-panel .cash-entry-form > .form-actions > button {
-    display: inline-flex;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    min-height: 48px;
-    box-sizing: border-box;
-    justify-content: center;
-  }
-
-  .cash-entry-panel .cash-entry-form:has(.required-indicator)::after {
-    grid-column: 1 / -1;
-    width: 100%;
-    margin: 0;
-    box-sizing: border-box;
-  }
-}
-
-
-/* PR #88 — align Buku Kas entry form with the approved Family Form pattern.
-   Page-scoped field wrappers, heading rhythm, and normal-flow actions. */
+/* PR #88 — Cash Entry form aligned to the approved Family Form control system.
+   Keep page-specific layout proportions, but share exact typography and control metrics. */
 .cash-entry-panel .cash-entry-heading {
   display: flex;
   align-items: center;
@@ -744,7 +492,7 @@
   flex: 0 0 44px;
   border-radius: 12px;
   background: #e6f2ff;
-  color: #0875df;
+  color: #2878d7;
 }
 .cash-entry-panel .cash-entry-title-copy {
   display: flex;
@@ -754,67 +502,119 @@
 }
 .cash-entry-panel .cash-entry-title-copy h3 {
   margin: 0;
+  color: #172f59;
   font-size: 20px;
-  line-height: 1.3;
+  line-height: 1.25;
+  font-weight: 750;
 }
 .cash-entry-panel .cash-entry-title-copy p {
   margin: 0;
-  font-size: 12px;
+  color: #7185a3;
+  font-size: 13px;
   line-height: 1.4;
+}
+.cash-entry-panel .cash-entry-form {
+  width: 100%;
+  max-width: 960px;
+  margin: 12px auto 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 13px;
+  align-items: start;
+  box-sizing: border-box;
+}
+.cash-entry-panel .cash-entry-form > .cash-entry-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  color: #40516b;
+  font-size: 12px;
+  font-weight: 650;
+  box-sizing: border-box;
 }
 .cash-entry-panel .cash-entry-field-label {
   display: block;
   margin: 0;
+  line-height: 1.35;
 }
+.cash-entry-panel .cash-entry-field--category { grid-column: span 7; }
+.cash-entry-panel .cash-entry-field--amount { grid-column: span 5; }
+.cash-entry-panel .cash-entry-field--date,
+.cash-entry-panel .cash-entry-field--method { grid-column: span 6; }
+.cash-entry-panel .cash-entry-field--note { grid-column: 1 / -1; }
 .cash-entry-panel .cash-entry-field-control {
   display: flex;
   align-items: center;
   gap: 9px;
   width: 100%;
   min-width: 0;
+  height: 42px;
   min-height: 42px;
   padding: 0 11px;
-  border: 1px solid #e2eaf4;
+  border: 1px solid #d5e0ee;
   border-radius: 10px;
-  background: #fbfdff;
+  background: #fbfcfe;
+  color: #2878d7;
   box-sizing: border-box;
+  transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.cash-entry-panel .cash-entry-field-control:focus-within {
+  border-color: #2878e5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
 }
 .cash-entry-panel .cash-entry-field-control > svg {
   width: 18px;
   height: 18px;
   flex: 0 0 18px;
-  color: #71839b;
+  color: #2878d7;
 }
 .cash-entry-panel .cash-entry-field-control > input,
 .cash-entry-panel .cash-entry-field-control > select {
   flex: 1 1 auto;
   width: 100%;
   min-width: 0;
-  min-height: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  outline-offset: 2px;
-  background: transparent;
-  box-shadow: none;
-  box-sizing: border-box;
-}
-.cash-entry-panel .cash-entry-field-control:focus-within {
-  border-color: #78a8ed;
-  box-shadow: 0 0 0 3px rgba(59,130,246,.11);
-}
-.cash-entry-panel .cash-entry-form > .form-actions {
-  position: static;
-  inset: auto;
-  align-self: stretch;
-  grid-row: auto;
-  z-index: auto;
+  height: 100%;
+  min-height: 0;
   margin: 0;
   padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #1b2f50;
+  font: inherit;
+  font-size: 15px !important;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+.cash-entry-panel .cash-entry-field-control > input:focus,
+.cash-entry-panel .cash-entry-field-control > select:focus {
+  border: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.cash-entry-panel .cash-entry-form > .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  min-width: 0;
+  margin: 2px 0 0;
+  padding: 0;
   border: 0;
   background: transparent;
   box-shadow: none;
+  position: static;
+  inset: auto;
+  z-index: auto;
+}
+.cash-entry-panel .cash-entry-form > .form-actions > button {
+  min-height: 46px;
 }
 .cash-entry-panel .cash-entry-form::after {
   content: none !important;
@@ -822,15 +622,18 @@
 }
 @media (max-width: 600px) {
   .cash-entry-panel .cash-entry-heading { gap: 12px; margin-bottom: 4px; }
-  .cash-entry-panel .cash-entry-title-icon { width: 44px; height: 44px; }
   .cash-entry-panel .cash-entry-title-copy h3 { font-size: 18px; }
-  .cash-entry-panel .cash-entry-title-copy p { font-size: 12px; }
+  .cash-entry-panel .cash-entry-title-copy p { font-size: 13px; }
   .cash-entry-panel .cash-entry-form {
     display: grid;
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 12px;
     padding: 14px;
     overflow: visible;
+    box-sizing: border-box;
   }
   .cash-entry-panel .cash-entry-form > .cash-entry-field,
   .cash-entry-panel .cash-entry-form > .cash-entry-field--category,
@@ -839,35 +642,32 @@
   .cash-entry-panel .cash-entry-form > .cash-entry-field--method,
   .cash-entry-panel .cash-entry-form > .cash-entry-field--note {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0,1fr);
-    gap: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     width: 100%;
     min-width: 0;
   }
   .cash-entry-panel .cash-entry-field-control {
     width: 100%;
     min-width: 0;
+    height: 42px;
+    min-height: 42px;
   }
   .cash-entry-panel .cash-entry-field-control > input,
   .cash-entry-panel .cash-entry-field-control > select {
     width: 100%;
-    min-width: 0;
     max-width: 100%;
-    font-size: 14px;
-  }
-  .cash-entry-panel .cash-entry-field-control input[type="date"] {
-    -webkit-appearance: auto;
-    appearance: auto;
+    min-width: 0;
+    font-size: 15px !important;
   }
   .cash-entry-panel .cash-entry-form > .form-actions {
-    position: static;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-column: 1 / -1;
     width: 100%;
     min-width: 0;
-    margin: 0;
-    padding: 0;
+    margin: 2px 0 0;
   }
   .cash-entry-panel .cash-entry-form > .form-actions > button {
     width: 100%;
