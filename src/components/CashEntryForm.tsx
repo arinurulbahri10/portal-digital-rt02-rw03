@@ -28,7 +28,7 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
     <section className="panel cash-entry-panel">
       <div className="cash-entry-heading"><span className="cash-entry-title-icon"><Wallet size={22}/></span><div className="cash-entry-title-copy"><h3>Catat Transaksi Kas</h3><p>Masukkan transaksi kas RT.</p></div></div>
       <form className="data-form cash-entry-form" onSubmit={onSubmit}>
-        <div className={`cash-entry-type-picker ${role === "super_admin" ? "has-opening-type" : ""}`} role="group" aria-label="Jenis transaksi">
+        <div className="cash-entry-type-picker" role="group" aria-label="Jenis transaksi">
           <button type="button" className={`cash-entry-type-card is-income ${value.transactionType === "pemasukan" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "pemasukan"} onClick={() => onChange({ ...value, transactionType: "pemasukan", categoryId: "" })}>
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pemasukan" size="sm"/></span>
             <span className="cash-entry-type-copy"><strong>Pemasukan</strong></span>{value.transactionType === "pemasukan" && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
@@ -37,7 +37,6 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pengeluaran" size="sm"/></span>
             <span className="cash-entry-type-copy"><strong>Pengeluaran</strong></span>{value.transactionType === "pengeluaran" && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
           </button>
-          {role === "super_admin" && <button type="button" className={`cash-entry-opening-action ${value.transactionType === "saldo_awal" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "saldo_awal"} onClick={() => onChange({ ...value, transactionType: "saldo_awal", categoryId: "" })}><Wallet size={15}/> Catat Saldo Awal</button>}
         </div>
         <label className="cash-entry-field cash-entry-field--category"><span className="cash-entry-field-label">Kategori <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Tags size={18}/><select required value={value.categoryId} onChange={event => onChange({ ...value, categoryId: event.target.value })}><option value="">Pilih kategori</option>{categories.filter(category => category.aktif && category.jenis_transaksi === value.transactionType && (category.jenis_transaksi !== "saldo_awal" || role === "super_admin")).map(category => <option key={category.id} value={category.id}>{category.nama_kategori}</option>)}</select></span></label>
         <label className="cash-entry-field cash-entry-field--amount"><span className="cash-entry-field-label">Nominal <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Banknote size={18}/><input required type="number" min="1" value={value.amount} onChange={event => onChange({ ...value, amount: event.target.value })}/></span></label>
