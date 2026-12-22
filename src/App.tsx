@@ -86,7 +86,7 @@ import { ExceptionManagementPage } from "./components/ExceptionManagementPage";
 import { CashManagementPage } from "./components/CashManagementPage";
 
 import { buildDuesCode } from "./utils/billingCodes";
-import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
+import { useCashPaymentDisplay } from "./hooks/useCashPaymentDisplay";
 import { calculatePaidByBill } from "./utils/paymentTotals";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
@@ -554,9 +554,14 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 
   const familyName = (id:number) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga";
   const periodName = (id:number) => periods.find(x=>x.id===id)?.nama_periode || "Periode";
-  const cashPaymentInfo = (item:Cash) => getCashPaymentInfo(item, payments, bills, families, periods, types);
-  const cashDisplayDescription = (item:Cash) =>
-    getCashDisplayDescription(item, cashPaymentInfo(item), categories);
+  const { cashPaymentInfo, cashDisplayDescription } = useCashPaymentDisplay({
+    payments,
+    bills,
+    families,
+    periods,
+    types,
+    categories,
+  });
   const renderTable = (headers:string[], rows:React.ReactNode) => <DataTable headers={headers} rows={rows} />;
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
