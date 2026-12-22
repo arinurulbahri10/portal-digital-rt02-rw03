@@ -220,3 +220,17 @@ A representative JSX/TSX call-site sample was inspected to distinguish genuinely
 ### Updated next implementation gate
 
 The next implementation PR may proceed only after the candidate shared field styles are traced to their active CSS definitions and compared for height, padding, border, radius, typography, focus, disabled, and error states. Implement one low-risk standard input/select slice first; leave the variants listed above untouched unless separately proven equivalent. Then run the style audit and production build, and compare the same representative pages at mobile, tablet, and desktop widths.
+
+## PR #87 — Shared form-control border token
+
+Status: first implementation slice; semantic token only.
+Baseline: `main` after PR #86.
+
+- Added `--portal-border-control: #cbd5e1` to the shared token layer.
+- Replaced the exact matching control-border color in shared data-form, payment-form, cash-entry-form, and settings-form selectors with the token.
+- The token is limited to form-control borders. Content cards, tables, filter/search controls, and status surfaces retain their own border declarations.
+- Existing border widths, radii, heights (including 42px, 43px, 44px, and 46px variants), padding, typography, focus rings, and responsive overrides remain unchanged.
+- Native input/select elements and their validation, attributes, labels, keyboard behavior, and event handlers remain untouched. No generic React input wrapper is introduced.
+- No CSS import order changes, no legacy selector deletion, and no Tailwind V4 migration.
+
+Acceptance: run `npm run audit:styles` and `npm run build`; compare representative form pages at mobile, tablet, and desktop widths. Controls with a different semantic border role must not consume this token.
