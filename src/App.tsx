@@ -65,6 +65,7 @@ import { useFamilyImport } from "./hooks/useFamilyImport";
 import { useFamilyImportPreview } from "./hooks/useFamilyImportPreview";
 import { useFamilyManagementActions } from "./hooks/useFamilyManagementActions";
 import { useFamilyExportActions } from "./hooks/useFamilyExportActions";
+import { useAdminPageData } from "./hooks/useAdminPageData";
 import { useCreatePeriod } from "./hooks/useCreatePeriod";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
@@ -89,7 +90,7 @@ import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPayme
 import { calculatePaidByBill } from "./utils/paymentTotals";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
-import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
+import { calculateFamilyFilters } from "./utils/familyFilters";
 import { filterPayments } from "./utils/recordFilters";
 import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 
@@ -436,8 +437,14 @@ function App() {
     billSearch,
     billStatusFilter,
   });
-  const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
-  const filteredExceptions = filterExceptions(exceptions, families, exceptionSearch, exceptionStatusFilter);
+  const { filteredAdminUsers, filteredExceptions } = useAdminPageData({
+    adminUsers,
+    adminSearch,
+    exceptions,
+    families,
+    exceptionSearch,
+    exceptionStatusFilter,
+  });
   const exportReportPdf = () => exportCashReportPdf({
     reportCash, reportMonth, reportOpening, reportIncome, reportExpense, reportClosing,
     settings, officers, categories, cashDisplayDescription,
