@@ -526,3 +526,57 @@
     min-width: 0;
   }
 }
+
+/* PR #88 mobile correction — give the transaction form its own compact,
+   full-width single-column composition. Shared control styling and behavior
+   remain owned by the Design System. */
+@media (max-width: 600px) {
+  .cash-entry-panel .data-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    margin-top: 12px;
+    padding: 14px;
+    box-sizing: border-box;
+  }
+
+  .cash-entry-panel .data-form > label,
+  .cash-entry-panel .data-form > label.wide {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cash-entry-panel .data-form > label input,
+  .cash-entry-panel .data-form > label select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .cash-entry-panel .data-form > .form-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    margin-top: 2px;
+  }
+
+  .cash-entry-panel .data-form > .form-actions > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+}
