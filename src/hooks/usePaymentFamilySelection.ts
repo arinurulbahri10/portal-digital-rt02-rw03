@@ -4,11 +4,12 @@ import type { Bill } from "../types";
 interface PaymentFormState {
   billId: string;
   amount: string;
-  [key: string]: unknown;
+  method: string;
+  date: string;
+  note: string;
 }
 
 interface UsePaymentFamilySelectionParams {
-  selectedBillIds: number[];
   setSelectedBillIds: Dispatch<SetStateAction<number[]>>;
   setPaymentAmounts: Dispatch<SetStateAction<Record<number, string>>>;
   setPaymentForm: Dispatch<SetStateAction<PaymentFormState>>;
@@ -21,7 +22,6 @@ interface UsePaymentFamilySelectionParams {
  * Updates the selected bills and related payment-entry state from the family picker.
  */
 export function usePaymentFamilySelection({
-  selectedBillIds,
   setSelectedBillIds,
   setPaymentAmounts,
   setPaymentForm,
