@@ -64,6 +64,7 @@ import { usePeriodActions } from "./hooks/usePeriodActions";
 import { useFamilyImport } from "./hooks/useFamilyImport";
 import { useFamilyImportPreview } from "./hooks/useFamilyImportPreview";
 import { useFamilyManagementActions } from "./hooks/useFamilyManagementActions";
+import { useFamilyExportActions } from "./hooks/useFamilyExportActions";
 import { useCreatePeriod } from "./hooks/useCreatePeriod";
 import { exportCashReportPdf } from "./services/reportPdfService";
 
@@ -84,10 +85,8 @@ import { ExceptionManagementPage } from "./components/ExceptionManagementPage";
 import { CashManagementPage } from "./components/CashManagementPage";
 
 import { buildDuesCode } from "./utils/billingCodes";
-import { downloadCSV } from "./utils/downloadCsv";
 import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
 import { calculatePaidByBill } from "./utils/paymentTotals";
-import { buildFamilyCsvRows } from "./utils/exportRows";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
@@ -466,9 +465,7 @@ function App() {
 const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setFamilyHousingFilter("semua"); };
   const addFamilyFromEmptyState = resetFamilyForm;
 
-  function exportFamilyCSV() {
-    downloadCSV("data-keluarga-rt-02-rw-03.csv", buildFamilyCsvRows(filteredFamilies));
-  }
+  const { exportFamilyCSV } = useFamilyExportActions(filteredFamilies);
   const { reviewPayment } = useReviewPayment({
     selectedPaymentItems,
     paymentDate: paymentForm.date,
