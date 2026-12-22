@@ -81,3 +81,41 @@ For each visual change, compare representative pages (Dashboard, Pembayaran, Buk
 - The current shared foundation is explicitly recognized; no duplicate Design System is introduced.
 - The PR remains separate from Tailwind CSS V4 migration.
 - The next implementation step can use this contract to inventory gaps and add only justified shared tokens/components.
+
+
+## Initial foundation inventory (PR #84)
+
+This inventory is based on the current shared token declarations in `design-tokens.css` and the ownership notes in `README.md`. It is a scope guide, not permission to replace existing literals globally.
+
+### Already represented by shared tokens
+
+- Font family and base text sizes (page title, section title, body, caption, micro).
+- Heading/content spacing and selected page rhythm values.
+- Action, control, content, and cash-feature radii.
+- Heading, navigation, card, action, table, and detail icon sizes.
+- Heading icon background/color/box and stroke widths.
+- Core brand and semantic colors for navy, blue, income, expense, warning, text, and muted text.
+- Content border color.
+
+### Potential gaps to validate before adding tokens
+
+| Area | Current assessment | Next action |
+|---|---|---|
+| Surface/background roles | Root background exists in foundation CSS; a complete semantic surface scale is not established in the shared token list | Inspect repeated active values and propose only semantic roles used across multiple pages |
+| Border roles | One shared content-border token exists | Check whether repeated subtle/strong border roles are genuinely shared |
+| Elevation/shadows | No shared elevation scale is declared in the inspected token file | Check repeated shadow patterns and preserve page-specific elevation where intentional |
+| Control dimensions | Radius and icon sizes exist; shared heights/paddings are not comprehensively represented | Inventory buttons, inputs, and common controls before proposing tokens |
+| Typography weights/line heights | Several component rules define these locally | Identify truly repeated type roles before centralizing |
+| Breakpoint contract | Breakpoints remain in layout stylesheets, not in CSS custom properties | Document breakpoint ownership; do not force CSS variables into media-query conditions |
+| Layer/z-index roles | Shell stacking has dedicated CSS rules and tablet drawer work | Inventory stacking contexts before introducing semantic layer constants |
+
+### Safe next implementation sequence
+
+1. Confirm repeated values and selector ownership in representative shared components.
+2. Propose a minimal semantic token set only for proven cross-page patterns.
+3. Add tokens without changing computed appearance.
+4. Migrate a small, representative set of shared component rules.
+5. Run style audit and production build, then visually compare Mobile, Tablet, and Desktop previews.
+6. Expand only after the first slice is verified.
+
+No token values are added or changed by this inventory section.
