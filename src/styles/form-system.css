@@ -173,3 +173,23 @@
   .portal-form-system .billing-period-fee-bottom > label > input,
   .portal-form-system .billing-period-fee-bottom > label > select { min-height: 44px; height: 44px; }
 }
+
+/* Shared textarea baseline for forms using the system. */
+.portal-form-system > label > textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 9px var(--portal-form-control-padding-x);
+  border: 1.5px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.4 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  resize: vertical;
+}
+.portal-form-system > label > textarea:focus {
+  border-color: #78a8ed;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.11);
+}
