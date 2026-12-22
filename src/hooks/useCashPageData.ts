@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import type { Cash, Category } from "../types";
 import { calculateCashReport } from "../utils/cashReport";
 import { calculateFinanceOverview } from "../utils/financeOverview";
@@ -13,8 +14,8 @@ interface UseCashPageDataParams {
 }
 
 /**
- * Composes cash overview, report-period calculations and transaction filtering
- * for the cash page without owning UI state or database operations.
+ * Composes memoized cash overview, report-period calculations and transaction
+ * filtering for the cash page without owning UI state or database operations.
  */
 export function useCashPageData({
   cash,
@@ -24,14 +25,25 @@ export function useCashPageData({
   cashTypeFilter,
   cashCategoryFilter,
 }: UseCashPageDataParams) {
-  const financeOverview = calculateFinanceOverview(cash, categories);
-  const cashReport = calculateCashReport(cash, reportMonth, financeOverview.opening);
-  const filteredCash = filterCashTransactions(
-    cash,
-    categories,
-    cashSearch,
-    cashTypeFilter,
-    cashCategoryFilter,
+  const financeOverview = useMemo(
+    () => calculateFinanceOverview(cash, categories),
+    [cash, categories],
+  );
+
+  const cashReport = useMemo(
+    () => calculateCashReport(cash, reportMonth, financeOverview.opening),
+    [cash, reportMonth, financeOverview.opening],
+  );
+
+  const filteredCash = useMemo(
+    () => filterCashTransactions(
+      cash,
+      categories,
+      cashSearch,
+      cashTypeFilter,
+      cashCategoryFilter,
+    ),
+    [cash, categories, cashSearch, cashTypeFilter, cashCategoryFilter],
   );
 
   return {
