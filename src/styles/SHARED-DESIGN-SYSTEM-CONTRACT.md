@@ -119,3 +119,22 @@ This inventory is based on the current shared token declarations in `design-toke
 6. Expand only after the first slice is verified.
 
 No token values are added or changed by this inventory section.
+
+### Evidence from active component stylesheets
+
+A focused value-frequency check was performed on the active legacy stylesheet and representative page stylesheets (payment-layout.css, reports-layout.css, settings-layout.css, cash-layout.css, mobile-layout.css, desktop-layout.css, shell-layout.css, and billing-types.css). Repetition is treated as a candidate signal only; selector meaning and viewport ownership still determine whether a value is shared.
+
+| Observed pattern | Evidence | Decision |
+|---|---|---|
+| Compact control height: 42px | Repeated in payment filters/fields, report actions, settings fields, and legacy form/filter rules | Strong candidate for a semantic compact-control height token; verify remaining usages before migration |
+| Standard form control height: 46px | Used by billing type form controls and actions | Keep separate from compact 42px; do not collapse distinct control sizes |
+| Control radius: 10px | Repeated across payment controls, billing controls, and legacy form/filter rules; an existing --portal-radius-control: 10px already represents this role | Existing token is sufficient; no new radius token |
+| Border color: #CBD5E1 / close variants | Appears in several form and filter controls, alongside other page-specific border shades | Candidate only after confirming semantic equivalence; do not normalize all pale borders |
+| Shadows | Several repeated exact shadow values exist in legacy CSS, but many are component-specific and several rules intentionally use no shadow | No shared elevation token yet; require selector/component ownership review |
+| Radii: 9–16px and beyond | Many repeated values across unrelated cards, controls, dialogs, and icons | Frequency alone is insufficient; preserve existing page/component roles |
+
+### Recommended next implementation slice
+
+The first low-risk code slice should be limited to a compact control height token if a final usage review confirms that the 42px rules represent the same compact input/select/filter-control role. Keep 46px form controls separate. Reuse the existing --portal-radius-control token rather than introducing another radius alias.
+
+This remains an implementation recommendation, not a CSS change in PR #84. Any actual token addition and selector migration should be isolated in the next implementation PR, preserve computed dimensions, and pass npm run audit:styles, npm run build, plus visual comparison across the viewport matrix.
