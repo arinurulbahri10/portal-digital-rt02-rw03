@@ -61,17 +61,22 @@ export function useDuesTypeManagement({
     }
 
     setDuesTypeSaving(true);
-    const payload = {
-      nama_iuran, kode_iuran, kategori: typeForm.kategori, frekuensi: typeForm.frekuensi,
-      kategori_kas_id, deskripsi: typeForm.deskripsi.trim() || null,
-    };
-    const result = await saveDuesTypeRecord(client, payload, typeForm.editingId);
-    setDuesTypeSaving(false);
-    if (result.error) { setNotice({ type: "error", text: result.error.message }); return; }
+    try {
+      const payload = {
+        nama_iuran, kode_iuran, kategori: typeForm.kategori, frekuensi: typeForm.frekuensi,
+        kategori_kas_id, deskripsi: typeForm.deskripsi.trim() || null,
+      };
+      const result = await saveDuesTypeRecord(client, payload, typeForm.editingId);
+      if (result.error) { setNotice({ type: "error", text: result.error.message }); return; }
 
-    setNotice({ type: "success", text: typeForm.editingId ? "Jenis iuran berhasil diperbarui." : "Jenis iuran berhasil ditambahkan." });
-    setTypeForm({ nama_iuran: "", kode_iuran: "", kategori: "insidental", frekuensi: "sekali", kategori_kas_id: "", deskripsi: "", editingId: null });
-    await loadData();
+      setNotice({ type: "success", text: typeForm.editingId ? "Jenis iuran berhasil diperbarui." : "Jenis iuran berhasil ditambahkan." });
+      setTypeForm({ nama_iuran: "", kode_iuran: "", kategori: "insidental", frekuensi: "sekali", kategori_kas_id: "", deskripsi: "", editingId: null });
+      await loadData();
+    } catch (error) {
+      setNotice({ type: "error", text: error instanceof Error ? "Gagal menyimpan jenis iuran: " + error.message : "Terjadi kesalahan saat menyimpan jenis iuran. Silakan coba lagi." });
+    } finally {
+      setDuesTypeSaving(false);
+    }
   }
 
   async function toggleDuesType(id: number, aktif: boolean) {
