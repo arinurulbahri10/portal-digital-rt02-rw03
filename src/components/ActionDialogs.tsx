@@ -1,14 +1,6 @@
 import { Ban, CircleHelp, Trash2, TriangleAlert } from "lucide-react";
 import type { Payment } from "../types";
-
-type Confirmation = {
-  title: string;
-  message: string;
-  details?: string[];
-  confirmLabel: string;
-  tone: "danger" | "warning" | "primary";
-  onConfirm: () => void;
-};
+import type { ConfirmationState } from "../utils/confirmation";
 
 type ActionDialogsProps = {
   cancelReasonPayment: Payment | null;
@@ -16,7 +8,7 @@ type ActionDialogsProps = {
   onCancelReasonChange: (value: string) => void;
   onCancelReasonClose: () => void;
   onSubmitCancelReason: () => void;
-  confirmation: Confirmation | null;
+  confirmation: ConfirmationState | null;
   onCloseConfirmation: () => void;
   onConfirmAction: (action: () => void) => void;
 };
