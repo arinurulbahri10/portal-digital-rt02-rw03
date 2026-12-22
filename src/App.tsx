@@ -90,7 +90,7 @@ import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPayme
 import { calculatePaidByBill } from "./utils/paymentTotals";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
-import { calculateFamilyFilters } from "./utils/familyFilters";
+import { useFamilyPageData } from "./hooks/useFamilyPageData";
 import { filterPayments } from "./utils/recordFilters";
 import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 
@@ -411,7 +411,14 @@ function App() {
     cashCategoryFilter,
   });
   const { activeExceptionIds, filteredFamilies, activeFamilyCount, exceptionFamilyCount } =
-    calculateFamilyFilters(families, exceptions, jakartaToday, search, familyFilter, familyHousingFilter);
+    useFamilyPageData({
+      families,
+      exceptions,
+      today: jakartaToday,
+      search,
+      statusFilter: familyFilter,
+      housingFilter: familyHousingFilter,
+    });
   const remainingForBill = (b:Bill) => getBillRemaining(b, paidByBill[b.id] || 0);
   const billStatusLabel = (b:Bill) => getBillStatusLabel(b, paidByBill[b.id] || 0, jakartaToday);
   const billStatusClass = (b:Bill) => getBillStatusClass(b, paidByBill[b.id] || 0, jakartaToday);
