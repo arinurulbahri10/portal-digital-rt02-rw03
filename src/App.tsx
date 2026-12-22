@@ -195,6 +195,7 @@ function App() {
   const [families, setFamilies] = useState<Family[]>([]);
   const [periods, setPeriods] = useState<Period[]>([]);
   const [bills, setBills] = useState<Bill[]>([]);
+  const { familyName, familyCode, periodName, billForPayment } = usePortalLookups(families, periods, bills);
   const [cash, setCash] = useState<Cash[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
@@ -357,7 +358,7 @@ function App() {
     setReceipt,
     setReceiptOpen,
     setNotice,
-    familyName: (id) => families.find(x=>x.id_kk===id)?.nama_kepala_keluarga || "Keluarga",
+    familyName,
     loadData,
   });
   const { downloadReceiptPNG, shareReceiptWhatsApp, openPaymentReceipt } = usePaymentReceiptActions({
@@ -562,7 +563,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     onSubmit={signIn}
   />;
 
-  const { familyName, familyCode, periodName, billForPayment } = usePortalLookups(families, periods, bills);
   const renderTable = (headers:string[], rows:React.ReactNode) => <DataTable headers={headers} rows={rows} />;
 
   return <div className="app-shell" onInvalidCapture={(event)=>{event.preventDefault();const form=(event.target as HTMLElement).closest("form");form?.classList.add("validation-attempted");}} onChangeCapture={(event)=>{const form=(event.target as HTMLElement).closest("form") as HTMLFormElement|null;if(form&&form.checkValidity())form.classList.remove("validation-attempted");}}>
@@ -717,7 +717,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} /><PaymentHistoryPanel
           toolbar={<PaymentHistoryToolbar filteredCount={filteredPayments.length} totalCount={payments.length} paymentTypeFilter={paymentTypeFilter} onPaymentTypeFilterChange={setPaymentTypeFilter} paymentSearch={paymentSearch} onPaymentSearchChange={setPaymentSearch} paymentPeriodFilter={paymentPeriodFilter} onPaymentPeriodFilterChange={setPaymentPeriodFilter} paymentMethodFilter={paymentMethodFilter} onPaymentMethodFilterChange={setPaymentMethodFilter} periods={periods} />}
           desktopContent={renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status","Kwitansi"],filteredPayments.map(p=>{const bill=billForPayment(p.tagihan_iuran_id);return <PaymentHistoryDesktopRow key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"—"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />}))}
-          mobileContent={filteredPayments.length===0?<p className="muted small">Tidak ada pembayaran yang cocok dengan pencarian atau metode.</p>:filteredPayments.map(p=>{const bill=bills.find(b=>b.id===p.tagihan_iuran_id);return <PaymentHistoryMobileCard key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"Keluarga"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />})}
+          mobileContent={filteredPayments.length===0?<p className="muted small">Tidak ada pembayaran yang cocok dengan pencarian atau metode.</p>:filteredPayments.map(p=>{const bill=billForPayment(p.tagihan_iuran_id);return <PaymentHistoryMobileCard key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"Keluarga"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />})}
         /></>}
 
         {active==="Buku Kas"&&<CashManagementPage cash={cash} categories={categories} role={role} balance={balance} opening={opening} totalIncome={totalIncome} totalExpense={totalExpense} filteredCash={filteredCash} cashSearch={cashSearch} cashTypeFilter={cashTypeFilter} cashCategoryFilter={cashCategoryFilter} cashFiltersOpen={cashFiltersOpen} cashFormOpen={cashFormOpen} cashForm={cashForm} selectedCashId={selectedCashId} cashDisplayDescription={cashDisplayDescription} renderTable={renderTable} onCashSearchChange={setCashSearch} onCashTypeFilterChange={setCashTypeFilter} onCashCategoryFilterChange={setCashCategoryFilter} onCashFiltersOpenChange={setCashFiltersOpen} onCashFormOpenChange={setCashFormOpen} onCashFormChange={setCashForm} onCashSubmit={recordCash} onSelectedCashChange={setSelectedCashId} />}
