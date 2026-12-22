@@ -410,3 +410,350 @@
     font-size: 13px;
   }
 }
+
+
+/* RT IDENTITY PANEL — compact read view + nested edit accordion.
+   Scoped to this settings panel; shared form primitives remain owned by Form Design System. */
+.rt-identity-panel > .settings-accordion-head {
+  gap: 12px;
+}
+.rt-identity-panel > .settings-accordion-head .settings-accordion-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #e6f2ff;
+  color: #0875df;
+}
+.rt-identity-panel > .settings-accordion-head .settings-accordion-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.rt-identity-panel > .settings-accordion-head h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.rt-identity-panel > .settings-accordion-head p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.rt-identity-content {
+  display: grid;
+  gap: 14px;
+}
+.rt-identity-section {
+  min-width: 0;
+}
+.rt-identity-section > h4 {
+  margin: 0 0 9px;
+}
+.rt-region-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.rt-region-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 58px;
+  padding: 9px 11px;
+  border: 1px solid #d8e5f5;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+.rt-region-item > span,
+.rt-region-address > div > span {
+  display: block;
+  margin-bottom: 3px;
+  color: #8291a5;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.rt-region-item > b,
+.rt-region-address > div > b {
+  display: block;
+  min-width: 0;
+  color: #344761;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.rt-region-address {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 58px;
+}
+.rt-region-address > svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #2878d7;
+}
+.rt-region-address > div {
+  min-width: 0;
+}
+.rt-region-address > div > span {
+  margin-bottom: 2px;
+}
+.rt-officer-list {
+  overflow: hidden;
+  border: 1px solid #e1eaf5;
+  border-radius: 12px;
+  background: #fff;
+}
+.rt-officer-row {
+  display: grid;
+  grid-template-columns: 28px minmax(90px, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid #edf2f8;
+}
+.rt-officer-row:last-child {
+  border-bottom: 0;
+}
+.rt-officer-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #e8f2ff;
+  color: #0875df;
+}
+.rt-officer-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.rt-officer-role,
+.rt-officer-name {
+  min-width: 0;
+  color: #40516b;
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.rt-officer-name {
+  color: #263b59;
+  font-weight: 600;
+}
+.rt-officer-phone {
+  grid-column: 2 / -1;
+  color: #8291a5;
+  font-size: 10px;
+}
+.rt-identity-empty {
+  margin: 0;
+  padding: 12px;
+  color: #8291a5;
+  font-size: 12px;
+}
+.rt-edit-accordion {
+  overflow: hidden;
+  border: 1px solid #d8e5f5;
+  border-radius: 14px;
+  background: #f8fbff;
+}
+.rt-edit-accordion-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.rt-edit-accordion-head::-webkit-details-marker {
+  display: none;
+}
+.rt-edit-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #e6f2ff;
+  color: #0875df;
+}
+.rt-edit-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.rt-edit-heading-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.rt-edit-heading-copy strong {
+  color: #172f59;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.rt-edit-heading-copy small {
+  color: #7185a3;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.rt-edit-chevron {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: #e6f0ff;
+  color: #0875df;
+  font-size: 20px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform .16s ease;
+}
+.rt-edit-accordion[open] .rt-edit-chevron {
+  transform: rotate(180deg);
+}
+.rt-edit-accordion > .rt-identity-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 12px;
+  padding: 0 12px 12px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.rt-edit-accordion > .rt-identity-edit-form > label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: var(--portal-form-label);
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.rt-edit-accordion > .rt-identity-edit-form > label.wide,
+.rt-edit-accordion > .rt-identity-edit-form > .form-actions {
+  grid-column: 1 / -1;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control {
+  min-width: 0;
+  height: 42px;
+  min-height: 42px;
+  gap: 9px;
+  border: 1px solid #d5e0ee;
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: #2878d7;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: #2878d7;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > input,
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #1b2f50;
+  font: 500 15px/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > textarea {
+  height: auto;
+  min-height: 56px;
+  padding: 8px 0;
+  resize: vertical;
+  line-height: 1.35;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control:focus-within {
+  border-color: #2878e5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
+}
+.rt-edit-accordion > .rt-identity-edit-form .form-actions {
+  display: flex;
+  justify-content: stretch;
+  margin-top: 2px;
+}
+.rt-edit-accordion > .rt-identity-edit-form .form-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .rt-identity-content {
+    gap: 12px;
+  }
+  .rt-region-grid {
+    gap: 6px;
+  }
+  .rt-region-item {
+    min-height: 54px;
+    padding: 8px 9px;
+  }
+  .rt-region-item > b,
+  .rt-region-address > div > b {
+    font-size: 12px;
+  }
+  .rt-officer-row {
+    grid-template-columns: 26px minmax(76px, .85fr) minmax(0, 1.15fr);
+    gap: 7px;
+    padding: 7px 8px;
+  }
+  .rt-edit-accordion-head {
+    padding: 10px;
+    gap: 9px;
+  }
+  .rt-edit-heading-copy strong {
+    font-size: 17px;
+  }
+  .rt-edit-heading-copy small {
+    font-size: 11px;
+  }
+  .rt-edit-accordion > .rt-identity-edit-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 0 10px 10px;
+  }
+  .rt-edit-accordion > .rt-identity-edit-form > label.wide,
+  .rt-edit-accordion > .rt-identity-edit-form > .form-actions {
+    grid-column: 1;
+  }
+  .rt-edit-accordion > .rt-identity-edit-form .family-field-control > input {
+    font-size: 16px;
+  }
+}
