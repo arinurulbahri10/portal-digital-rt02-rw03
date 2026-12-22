@@ -19,7 +19,7 @@ type ExceptionFormProps = {
 
 export function ExceptionForm({ value, families, onChange, onSubmit }: ExceptionFormProps) {
   return (
-    <form className="data-form" onSubmit={onSubmit}>
+    <form className="data-form portal-form-system" onSubmit={onSubmit}>
       <label>
         <span>Kepala Keluarga <i className="required-indicator">*</i></span>
         <select required value={value.id_kk} onChange={event => onChange({ ...value, id_kk: event.target.value })}>

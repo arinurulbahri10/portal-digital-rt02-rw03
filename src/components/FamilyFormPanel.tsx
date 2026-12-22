@@ -27,7 +27,7 @@ export function FamilyFormPanel({
   onCancel,
 }: FamilyFormPanelProps) {
   return (
-    <form className="data-form family-form" onSubmit={onSubmit} aria-label={editing ? "Edit data keluarga" : "Tambah data keluarga"}>
+    <form className="data-form family-form portal-form-system" onSubmit={onSubmit} aria-label={editing ? "Edit data keluarga" : "Tambah data keluarga"}>
       <div className="family-form-heading wide" style={{display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"flex-start",textAlign:"left",gap:12,width:"100%",margin:"0 0 8px"}}>
         <span className="family-form-title-icon" style={{width:44,height:44,minWidth:44,flex:"0 0 44px",alignSelf:"center",display:"grid",placeItems:"center"}}>
           <UsersRound size={22}/>

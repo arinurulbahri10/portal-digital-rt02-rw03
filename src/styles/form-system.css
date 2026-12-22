@@ -1,0 +1,626 @@
+/* Shared Form Design System — visual primitives only.
+   First adoption: Family Form (master reference) and Cash Entry Form.
+   Page-specific composition and responsive layouts remain owned by each page. */
+:root {
+  --portal-form-surface: #ffffff;
+  --portal-form-field-surface: #fbfcfe;
+  --portal-form-border: #d5e0ee;
+  --portal-form-text: #1b2f50;
+  --portal-form-label: #40516b;
+  --portal-form-label-size: 12px;
+  --portal-form-label-weight: 650;
+  --portal-form-label-control-gap: 5px;
+  --portal-form-control-height: 42px;
+  --portal-form-control-radius: 10px;
+  --portal-form-control-padding-x: 11px;
+  --portal-form-control-font-size: 15px;
+  --portal-form-icon-size: 18px;
+  --portal-form-grid-gap: 12px;
+  --portal-form-mobile-padding: 14px;
+  --portal-form-desktop-padding: 16px;
+}
+.portal-form-system {
+  box-sizing: border-box;
+  min-width: 0;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  color: var(--portal-form-text);
+  gap: var(--portal-form-grid-gap);
+}
+.portal-form-system,
+.portal-form-system * { box-sizing: border-box; }
+.portal-form-system > label,
+.portal-form-system .cash-entry-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--portal-form-label-control-gap);
+  color: var(--portal-form-label);
+  font-size: var(--portal-form-label-size);
+  font-weight: var(--portal-form-label-weight);
+  line-height: 1.35;
+}
+.portal-form-system .family-field-label,
+.portal-form-system .cash-entry-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--portal-form-label);
+  font: inherit;
+}
+.portal-form-system .family-field-control,
+.portal-form-system .cash-entry-field-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--portal-form-control-height);
+  padding: 0 var(--portal-form-control-padding-x);
+  border: 1px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: #64748b;
+}
+.portal-form-system .family-field-control > svg,
+.portal-form-system .cash-entry-field-control > svg {
+  flex: 0 0 var(--portal-form-icon-size);
+  width: var(--portal-form-icon-size);
+  height: var(--portal-form-icon-size);
+}
+.portal-form-system .family-field-control input,
+.portal-form-system .family-field-control select,
+.portal-form-system .cash-entry-field-control input,
+.portal-form-system .cash-entry-field-control select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--portal-form-control-height) - 3px);
+  height: calc(var(--portal-form-control-height) - 3px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  box-shadow: none;
+}
+.portal-form-system .family-field-control:focus-within,
+.portal-form-system .cash-entry-field-control:focus-within {
+  border-color: #78a8ed;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.11);
+}
+.portal-form-system .family-house-number-help {
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.portal-form-system .form-actions {
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .portal-form-system {
+    padding: var(--portal-form-mobile-padding);
+    gap: 13px;
+  }
+  .portal-form-system .family-field-control,
+  .portal-form-system .cash-entry-field-control {
+    min-height: 42px;
+    height: 42px;
+  }
+  .portal-form-system .family-field-control input,
+  .portal-form-system .family-field-control select,
+  .portal-form-system .cash-entry-field-control input,
+  .portal-form-system .cash-entry-field-control select {
+    min-height: 39px;
+    height: 39px;
+    font-size: 16px;
+  }
+}
+
+/* Plain-label controls for general shared forms (specialized Iuran and Pembayaran are excluded). */
+/* Plain-label adoption for period and exception forms. */
+.portal-form-system > label > input,
+.portal-form-system > label > select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--portal-form-control-height);
+  height: var(--portal-form-control-height);
+  padding: 0 var(--portal-form-control-padding-x);
+  border: 1.5px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+
+/* Shared textarea baseline for forms using the system. */
+.portal-form-system > label > textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  padding: 9px var(--portal-form-control-padding-x);
+  border: 1.5px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.4 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  resize: vertical;
+}
+.portal-form-system > label > textarea:focus {
+  border-color: #78a8ed;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.11);
+}
+
+/* Admin account creation — shared form primitives with scoped composition.
+   Desktop/tablet: balanced two-column grid; mobile: single-column stack. */
+.settings-accordion > .admin-account-create-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--portal-form-grid-gap);
+  padding: var(--portal-form-desktop-padding);
+}
+.settings-accordion > .admin-account-create-form > label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--portal-form-label-control-gap);
+  min-width: 0;
+  color: var(--portal-form-label);
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: var(--portal-form-label-size);
+  font-weight: var(--portal-form-label-weight);
+  line-height: 1.35;
+}
+.settings-accordion > .admin-account-create-form > label > input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--portal-form-control-height);
+  min-height: var(--portal-form-control-height);
+  padding: 0 var(--portal-form-control-padding-x);
+  border: 1px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+.settings-accordion > .admin-account-create-form > label > input:focus {
+  border-color: #2878e5;
+  outline: 0;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
+}
+.settings-accordion > .admin-account-create-form > .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.settings-accordion > .admin-account-create-form > .form-actions > button {
+  min-height: 42px;
+  padding-inline: 16px;
+}
+@media (max-width: 600px) {
+  .settings-accordion > .admin-account-create-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: var(--portal-form-mobile-padding);
+  }
+  .settings-accordion > .admin-account-create-form > .form-actions {
+    justify-content: stretch;
+  }
+  .settings-accordion > .admin-account-create-form > .form-actions > button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .settings-accordion > .admin-account-create-form > label > input {
+    height: 42px;
+    min-height: 42px;
+    font-size: 16px;
+  }
+}
+
+
+/* RT IDENTITY PANEL — compact read view + nested edit accordion.
+   Scoped to this settings panel; shared form primitives remain owned by Form Design System. */
+.rt-identity-panel > .settings-accordion-head {
+  gap: 12px;
+}
+.rt-identity-panel > .settings-accordion-head .settings-accordion-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #e6f2ff;
+  color: #0875df;
+}
+.rt-identity-panel > .settings-accordion-head .settings-accordion-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.rt-identity-panel > .settings-accordion-head h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.rt-identity-panel > .settings-accordion-head p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.rt-identity-content {
+  display: grid;
+  gap: 14px;
+}
+.rt-identity-section {
+  min-width: 0;
+}
+.rt-identity-section > h4 {
+  margin: 0 0 9px;
+}
+.rt-region-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.rt-region-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 58px;
+  padding: 9px 11px;
+  border: 1px solid #d8e5f5;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+.rt-region-item > span,
+.rt-region-address > div > span {
+  display: block;
+  margin-bottom: 3px;
+  color: #8291a5;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.rt-region-item > b,
+.rt-region-address > div > b {
+  display: block;
+  min-width: 0;
+  color: #344761;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.rt-region-address {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 58px;
+}
+.rt-region-address > svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #2878d7;
+}
+.rt-region-address > div {
+  min-width: 0;
+}
+.rt-region-address > div > span {
+  margin-bottom: 2px;
+}
+.rt-officer-list {
+  overflow: hidden;
+  border: 1px solid #e1eaf5;
+  border-radius: 12px;
+  background: #fff;
+}
+.rt-officer-row {
+  display: grid;
+  grid-template-columns: 28px minmax(90px, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-bottom: 1px solid #edf2f8;
+}
+.rt-officer-row:last-child {
+  border-bottom: 0;
+}
+.rt-officer-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #e8f2ff;
+  color: #0875df;
+}
+.rt-officer-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.rt-officer-role,
+.rt-officer-name {
+  min-width: 0;
+  color: #40516b;
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.rt-officer-name {
+  color: #263b59;
+  font-weight: 600;
+}
+.rt-officer-phone {
+  grid-column: 2 / -1;
+  color: #8291a5;
+  font-size: 10px;
+}
+.rt-identity-empty {
+  margin: 0;
+  padding: 12px;
+  color: #8291a5;
+  font-size: 12px;
+}
+.rt-edit-accordion {
+  overflow: hidden;
+  border: 1px solid #d8e5f5;
+  border-radius: 14px;
+  background: #f8fbff;
+}
+.rt-edit-accordion-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.rt-edit-accordion-head::-webkit-details-marker {
+  display: none;
+}
+.rt-edit-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #e6f2ff;
+  color: #0875df;
+}
+.rt-edit-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.rt-edit-heading-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+.rt-edit-heading-copy strong {
+  color: #172f59;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.rt-edit-heading-copy small {
+  color: #7185a3;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.rt-edit-chevron {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 10px;
+  background: #e6f0ff;
+  color: #0875df;
+  font-size: 20px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform .16s ease;
+}
+.rt-edit-accordion[open] .rt-edit-chevron {
+  transform: rotate(180deg);
+}
+.rt-edit-accordion > .rt-identity-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 12px;
+  padding: 0 12px 12px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.rt-edit-accordion > .rt-identity-edit-form > label {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: var(--portal-form-label);
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.rt-edit-accordion > .rt-identity-edit-form > label.wide,
+.rt-edit-accordion > .rt-identity-edit-form > .form-actions {
+  grid-column: 1 / -1;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control {
+  min-width: 0;
+  height: 42px;
+  min-height: 42px;
+  gap: 9px;
+  border: 1px solid #d5e0ee;
+  border-radius: 10px;
+  background: #fbfcfe;
+  color: #2878d7;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: #2878d7;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > input,
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #1b2f50;
+  font: 500 15px/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > textarea {
+  height: auto;
+  min-height: 56px;
+  padding: 8px 0;
+  resize: vertical;
+  line-height: 1.35;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control:focus-within {
+  border-color: #2878e5;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(40,120,229,.10);
+}
+.rt-edit-accordion > .rt-identity-edit-form .form-actions {
+  display: flex;
+  justify-content: stretch;
+  margin-top: 2px;
+}
+.rt-edit-accordion > .rt-identity-edit-form .form-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .rt-identity-content {
+    gap: 12px;
+  }
+  .rt-region-grid {
+    gap: 6px;
+  }
+  .rt-region-item {
+    min-height: 54px;
+    padding: 8px 9px;
+  }
+  .rt-region-item > b,
+  .rt-region-address > div > b {
+    font-size: 12px;
+  }
+  .rt-officer-row {
+    grid-template-columns: 26px minmax(76px, .85fr) minmax(0, 1.15fr);
+    gap: 7px;
+    padding: 7px 8px;
+  }
+  .rt-edit-accordion-head {
+    padding: 10px;
+    gap: 9px;
+  }
+  .rt-edit-heading-copy strong {
+    font-size: 17px;
+  }
+  .rt-edit-heading-copy small {
+    font-size: 11px;
+  }
+  /* RT edit form owns its mobile composition; override the generic settings stack. */
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 10px 9px;
+    width: 100%;
+    margin: 0;
+    padding: 0 10px 10px;
+  }
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form > label {
+    min-width: 0;
+  }
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form > label:nth-of-type(n + 7),
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form > label.wide,
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form > .form-actions {
+    grid-column: 1 / -1;
+  }
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form > label:nth-of-type(-n + 6) .family-field-control {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form > label:nth-of-type(-n + 6) .family-field-control > input {
+    font-size: 14px;
+  }
+  .settings-accordion .rt-edit-accordion > form.data-form.rt-identity-edit-form .family-field-control > input {
+    font-size: 16px;
+  }
+}
+
+
+/* Fix: multi-line secretariat address control must grow beyond the single-line field height. */
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control:has(> textarea) {
+  height: auto;
+  min-height: 70px;
+  align-items: flex-start;
+  padding: 8px 10px;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control:has(> textarea) > svg {
+  margin-top: 2px;
+}
+.rt-edit-accordion > .rt-identity-edit-form .family-field-control > textarea {
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  max-height: 140px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  resize: vertical;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .rt-edit-accordion > .rt-identity-edit-form .family-field-control:has(> textarea) {
+    min-height: 70px;
+  }
+  .rt-edit-accordion > .rt-identity-edit-form .family-field-control > textarea {
+    height: 52px;
+    min-height: 52px;
+    font-size: 16px;
+  }
+}
+
