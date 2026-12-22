@@ -52,7 +52,7 @@ export function PaymentConfirmationModal({
             <button type="button" className="payment-confirm-close" aria-label="Tutup konfirmasi" disabled={paymentSaving} onClick={onClose}><X size={19}/></button>
           </div>
           <div className="payment-confirm-person">
-            <span className="payment-summary-avatar">{(selectedPaymentFamily?.nama_kepala_keluarga||"K").trim().split(/\\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>
+            <span className="payment-summary-avatar">{(selectedPaymentFamily?.nama_kepala_keluarga||"K").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>
             <div><b>{selectedPaymentFamily?.nama_kepala_keluarga||"Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk||"KK "+selectedPaymentBill.id_kk} · {selectedPaymentPeriod?.nama_periode||"Periode"}</small></div>
           </div>
           <div className="payment-confirm-group">
