@@ -91,7 +91,7 @@ import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./util
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
 import { filterPayments } from "./utils/recordFilters";
-import { calculateSelectedFamilySummary } from "./utils/selectedFamilySummary";
+import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 
 function App() {
   const {
@@ -376,7 +376,7 @@ function App() {
     selectedFamilyBilled,
     selectedFamilyPaid,
     selectedFamilyRemaining,
-  } = calculateSelectedFamilySummary({
+  } = useSelectedFamilySummary({
     families,
     bills,
     payments,
