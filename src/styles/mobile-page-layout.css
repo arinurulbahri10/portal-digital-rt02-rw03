@@ -11,7 +11,7 @@
 
 /* .settings-accordion form.data-form > label */
 @media (max-width: 600px) {
-  .settings-accordion form.data-form {
+  .settings-accordion form.data-form:not(.rt-identity-edit-form) {
     position: relative !important;
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
