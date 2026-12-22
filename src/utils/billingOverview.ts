@@ -27,38 +27,65 @@ export function calculateBillingOverview(
   paidByBill: Record<number, number>,
   today: string,
 ): BillingOverview {
-  const remainingForBill = (bill: Bill) => getBillRemaining(bill, paidByBill[bill.id] || 0);
-  const overdueBills = selectedPeriodBills.filter(
-    bill => remainingForBill(bill) > 0
-      && Boolean(bill.tanggal_jatuh_tempo)
-      && bill.tanggal_jatuh_tempo! < today,
-  );
+  const overdueBills: Bill[] = [];
+  let paid = 0;
+  let partial = 0;
+  let unpaid = 0;
+  let remaining = 0;
+  let overdueAmount = 0;
+
+  for (const bill of selectedPeriodBills) {
+    const amountPaid = paidByBill[bill.id] || 0;
+    const billRemaining = getBillRemaining(bill, amountPaid);
+
+    if (billRemaining === 0) paid += 1;
+    if (amountPaid > 0 && billRemaining > 0) partial += 1;
+    if (amountPaid <= 0) unpaid += 1;
+    remaining += billRemaining;
+
+    if (
+      billRemaining > 0 &&
+      Boolean(bill.tanggal_jatuh_tempo) &&
+      bill.tanggal_jatuh_tempo! < today
+    ) {
+      overdueBills.push(bill);
+      overdueAmount += billRemaining;
+    }
+  }
+
+  const openPaymentBills: Bill[] = [];
+  let fullyPaidBills = 0;
+  for (const bill of bills) {
+    const amountPaid = paidByBill[bill.id] || 0;
+    const nominal = Number(bill.nominal_tagihan);
+
+    if (nominal > amountPaid) openPaymentBills.push(bill);
+    if (nominal > 0 && amountPaid >= nominal) fullyPaidBills += 1;
+  }
+
+  let income = 0;
+  for (const payment of payments) {
+    if (payment.status_pembayaran === "tercatat") {
+      income += Number(payment.nominal_bayar);
+    }
+  }
 
   return {
     overdueBills,
     billSummary: {
       total: selectedPeriodBills.length,
-      paid: selectedPeriodBills.filter(bill => remainingForBill(bill) === 0).length,
-      partial: selectedPeriodBills.filter(
-        bill => (paidByBill[bill.id] || 0) > 0 && remainingForBill(bill) > 0,
-      ).length,
-      unpaid: selectedPeriodBills.filter(bill => (paidByBill[bill.id] || 0) <= 0).length,
-      remaining: selectedPeriodBills.reduce((total, bill) => total + remainingForBill(bill), 0),
-      overdueAmount: overdueBills.reduce((total, bill) => total + remainingForBill(bill), 0),
+      paid,
+      partial,
+      unpaid,
+      remaining,
+      overdueAmount,
       overdueCount: overdueBills.length,
     },
-    openPaymentBills: bills.filter(
-      bill => Number(bill.nominal_tagihan) > (paidByBill[bill.id] || 0),
-    ),
+    openPaymentBills,
     paymentStats: {
       count: payments.length,
-      income: payments
-        .filter(payment => payment.status_pembayaran === "tercatat")
-        .reduce((total, payment) => total + Number(payment.nominal_bayar), 0),
-      paid: bills.filter(
-        bill => Number(bill.nominal_tagihan) > 0
-          && (paidByBill[bill.id] || 0) >= Number(bill.nominal_tagihan),
-      ).length,
+      income,
+      paid: fullyPaidBills,
     },
   };
 }
