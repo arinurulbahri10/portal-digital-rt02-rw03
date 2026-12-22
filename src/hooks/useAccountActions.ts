@@ -2,15 +2,7 @@ import type { Dispatch, FormEvent, SetStateAction } from "react";
 import { supabase } from "../lib/supabase";
 import { signInWithPassword, signOutLocal, updateAccountProfile } from "../services/authService";
 import type { Notice, Role } from "../types";
-
-type ConfirmationConfig = {
-  title: string;
-  message: string;
-  details?: string[];
-  confirmLabel: string;
-  tone?: "danger" | "warning" | "primary";
-  onConfirm: () => void;
-};
+import type { ConfirmationConfig, ConfirmationState } from "../utils/confirmation";
 
 type Props = {
   email: string;
@@ -26,7 +18,7 @@ type Props = {
   setAccountMenuOpen: Dispatch<SetStateAction<boolean>>;
   setSidebarOpen: Dispatch<SetStateAction<boolean>>;
   setActive: Dispatch<SetStateAction<any>>;
-  setConfirmation: Dispatch<SetStateAction<any>>;
+  setConfirmation: Dispatch<SetStateAction<ConfirmationState | null>>;
   requestConfirmation: (config: ConfirmationConfig) => void;
 };
 
