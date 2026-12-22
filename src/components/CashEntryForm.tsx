@@ -37,10 +37,7 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pengeluaran" size="sm"/></span>
             <span className="cash-entry-type-copy"><strong>Pengeluaran</strong><small>Dana keluar dari kas</small></span>
           </button>
-          {role === "super_admin" && <button type="button" className={`cash-entry-type-card is-opening ${value.transactionType === "saldo_awal" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "saldo_awal"} onClick={() => onChange({ ...value, transactionType: "saldo_awal", categoryId: "" })}>
-            <span className="cash-entry-type-icon"><Wallet size={19}/></span>
-            <span className="cash-entry-type-copy"><strong>Saldo Awal</strong><small>Penetapan saldo kas</small></span>
-          </button>}
+          {role === "super_admin" && <button type="button" className={`cash-entry-opening-action ${value.transactionType === "saldo_awal" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "saldo_awal"} onClick={() => onChange({ ...value, transactionType: "saldo_awal", categoryId: "" })}><Wallet size={15}/> Catat Saldo Awal</button>}
         </div>
         <label className="cash-entry-field cash-entry-field--category"><span className="cash-entry-field-label">Kategori <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Tags size={18}/><select required value={value.categoryId} onChange={event => onChange({ ...value, categoryId: event.target.value })}><option value="">Pilih kategori</option>{categories.filter(category => category.aktif && category.jenis_transaksi === value.transactionType && (category.jenis_transaksi !== "saldo_awal" || role === "super_admin")).map(category => <option key={category.id} value={category.id}>{category.nama_kategori}</option>)}</select></span></label>
         <label className="cash-entry-field cash-entry-field--amount"><span className="cash-entry-field-label">Nominal <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Banknote size={18}/><input required type="number" min="1" value={value.amount} onChange={event => onChange({ ...value, amount: event.target.value })}/></span></label>
