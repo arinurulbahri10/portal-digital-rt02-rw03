@@ -88,12 +88,13 @@ import { CashManagementPage } from "./components/CashManagementPage";
 import { buildDuesCode } from "./utils/billingCodes";
 import { useCashPaymentDisplay } from "./hooks/useCashPaymentDisplay";
 import { calculatePaidByBill } from "./utils/paymentTotals";
-import { getBillRemaining, getBillStatusClass, getBillStatusLabel, getPaymentPickerStatus } from "./utils/billStatus";
+import { getPaymentPickerStatus } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { useFamilyPageData } from "./hooks/useFamilyPageData";
 import { usePaymentHistoryData } from "./hooks/usePaymentHistoryData";
 import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 import { usePortalLookups } from "./hooks/usePortalLookups";
+import { useBillStatus } from "./hooks/useBillStatus";
 
 function App() {
   const {
@@ -421,9 +422,7 @@ function App() {
       statusFilter: familyFilter,
       housingFilter: familyHousingFilter,
     });
-  const remainingForBill = (b:Bill) => getBillRemaining(b, paidByBill[b.id] || 0);
-  const billStatusLabel = (b:Bill) => getBillStatusLabel(b, paidByBill[b.id] || 0, jakartaToday);
-  const billStatusClass = (b:Bill) => getBillStatusClass(b, paidByBill[b.id] || 0, jakartaToday);
+  const { remainingForBill, billStatusLabel, billStatusClass } = useBillStatus({ paidByBill, today: jakartaToday });
   const {
     sortedPeriods: sortedBillingPeriods,
     activePeriods: activeBillingPeriods,
