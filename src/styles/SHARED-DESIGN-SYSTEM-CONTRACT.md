@@ -190,3 +190,33 @@ PR #86 closes as a focused inventory update. It does not add speculative tokens 
 - No redesign, color change, spacing change, or layout change.
 - No database, Supabase, RLS, authentication, billing, or payment changes.
 - No re-audit of the completed PR #80–#85 scopes unless new code changes create new evidence.
+
+
+### Form-control call-site evidence (PR #86 follow-through)
+
+A representative JSX/TSX call-site sample was inspected to distinguish genuinely repeated native controls from controls with different semantics. This is a focused sample for the next slice, not a claim that every form in the repository has been inventoried.
+
+| Component / area | Observed controls | Distinguishing behavior or context | Extraction decision |
+|---|---|---|---|
+| `CashEntryForm` | select, number, date, text input | Required transaction fields and a compact single-column/paired form | Candidate consumer of shared field primitives; keep field semantics native |
+| `BillingPeriodForm` | date, select, read-only text, number, add/remove buttons | Dynamic fee rows, recipient selection, required fields, read-only generated code | Do not wrap the whole form; evaluate only the common field shell |
+| `FamilyFormPanel` | text, numeric, telephone, select | Icon-leading controls, numeric sanitization, autocomplete and inputMode | Icon-leading family control is a distinct variant; preserve input attributes |
+| `PaymentEntryPanel` | select, number, date, text, custom picker trigger | Per-bill amount constraints, payment method selection, custom family picker and confirmation flow | Keep custom picker and payment-specific amount behavior outside a generic primitive |
+| `RtIdentitySettingsPanel` | text inputs and submit action | Mostly standard text fields with page-specific grouping | Potential consumer after class/selector ownership is confirmed |
+| `SettingsProfilePanel` | text input and submit action | Profile-specific maxLength, placeholder and saving/disabled state | Potential consumer; preserve disabled/loading behavior |
+| `ExceptionForm` | select, number, date, text | Date range constraints and exception-specific numeric rules | Potential consumer for base field styling only |
+| `AdminAccountsPanel` | text, email, password, search input | Sensitive password field, email validation, search toolbar and busy state | Keep semantic types and validation; do not unify search toolbar with form fields |
+| `LoginPage` | password input and submit button | Form-level invalid capture, validation-attempted state and authentication flow | No extraction of login behavior; only consider shared visual field class if identical |
+| `PaymentHistoryToolbar` / `BillingListToolbar` | search input and filter selects | Toolbar filtering, labels and page-specific search behavior | Treat as filter controls, not automatically equivalent to data-entry fields |
+
+#### Conclusions
+
+1. There is repeated use of native `input` and `select` elements, but the JSX confirms meaningful semantic differences: date constraints, numeric limits, telephone/email/password types, read-only values, icon-leading fields, search/filter roles, custom picker triggers, and async disabled states.
+2. The safest next extraction is **not** a replacement React input component. First centralize only a shared visual field wrapper/class contract for the standard input/select appearance, while retaining native elements, attributes, validation, labels, and event handling at each call site.
+3. Keep at least these variants separate: standard form field, icon-leading family field, toolbar search/filter, custom picker trigger, read-only/generated field, and specialized payment amount field.
+4. Before implementation, inspect the exact CSS selectors and import ownership for these call sites. The sampled JSX alone does not prove that their computed dimensions, focus states, or responsive behavior are identical.
+5. No control markup, CSS selector, token value, validation behavior, or business logic is changed by this follow-through.
+
+### Updated next implementation gate
+
+The next implementation PR may proceed only after the candidate shared field styles are traced to their active CSS definitions and compared for height, padding, border, radius, typography, focus, disabled, and error states. Implement one low-risk standard input/select slice first; leave the variants listed above untouched unless separately proven equivalent. Then run the style audit and production build, and compare the same representative pages at mobile, tablet, and desktop widths.
