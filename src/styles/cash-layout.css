@@ -473,19 +473,6 @@
   letter-spacing: -.4px;
 }
 
-/* PR #88 — Cash entry form column contract.
-   Keep the transaction fields in two balanced columns on desktop/tablet;
-   preserve the existing single-column mobile composition. */
-@media (min-width: 601px) {
-  .cash-entry-panel .data-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cash-entry-panel .data-form > .wide {
-    grid-column: 1 / -1;
-  }
-}
-
-
 /* PR #88 follow-up — constrain field measure and align the action row.
    Keep the two-column form balanced on tablet/desktop without changing
    shared controls, their visual tokens, or the mobile single-column layout. */
@@ -558,8 +545,7 @@
     display: block;
     width: 100%;
     min-width: 0;
-    height: 44px;
-    min-height: 44px;
+    min-height: 42px;
     box-sizing: border-box;
   }
 
@@ -575,7 +561,6 @@
   .cash-entry-panel .data-form > .form-actions > button {
     width: 100%;
     min-width: 0;
-    min-height: 44px;
     box-sizing: border-box;
     justify-content: center;
   }
