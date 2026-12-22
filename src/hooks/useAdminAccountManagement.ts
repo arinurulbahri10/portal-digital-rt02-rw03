@@ -75,17 +75,27 @@ export function useAdminAccountManagement({
     event.preventDefault();
     if (adminBusy) return;
     setAdminBusy(true);
-    const data = await manageAdminUsers("create", {
-      nama: adminForm.nama_lengkap,
-      email: adminForm.email,
-      password: adminForm.password,
-    });
-    if (data?.success) {
-      setNotice({ type: "success", text: "Akun Admin berhasil dibuat." });
-      setAdminForm({ nama_lengkap: "", email: "", password: "" });
-      await loadAdminUsers();
+    try {
+      const data = await manageAdminUsers("create", {
+        nama: adminForm.nama_lengkap,
+        email: adminForm.email,
+        password: adminForm.password,
+      });
+      if (data?.success) {
+        setNotice({ type: "success", text: "Akun Admin berhasil dibuat." });
+        setAdminForm({ nama_lengkap: "", email: "", password: "" });
+        await loadAdminUsers();
+      }
+    } catch (error) {
+      setNotice({
+        type: "error",
+        text: error instanceof Error
+          ? "Gagal membuat akun Admin: " + error.message
+          : "Terjadi kesalahan saat membuat akun Admin.",
+      });
+    } finally {
+      setAdminBusy(false);
     }
-    setAdminBusy(false);
   }
 
   async function resetAdminPassword(userId: string) {
