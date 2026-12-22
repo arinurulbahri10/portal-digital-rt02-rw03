@@ -14,6 +14,14 @@ export const dateID = (v?: string | null) =>
       })
     : "—";
 
+export const getJakartaToday = () =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+
 export const formatOfficialAddress = (value: string, rt: string, rw: string) => {
   const normalized = value.trim()
     .replace(/^JL\.?\s*/i, "Jalan ")

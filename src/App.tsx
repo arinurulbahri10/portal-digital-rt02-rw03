@@ -32,7 +32,7 @@ import { MobileMoreMenu } from "./components/MobileMoreMenu";
 import { Topbar } from "./components/Topbar";
 
 import type { Family, Period, Bill, Cash, Category, Payment, Exception } from "./types";
-import { money, dateID } from "./utils/format";
+import { money, dateID, getJakartaToday } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
 import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
@@ -385,7 +385,7 @@ function App() {
     selectedFamilyId,
   });
 
-  const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const jakartaToday = getJakartaToday();
   const {
     totalIncome,
     totalExpense,
