@@ -1,0 +1,118 @@
+/* Shared Form Design System — visual primitives only.
+   First adoption: Family Form (master reference) and Cash Entry Form.
+   Page-specific composition and responsive layouts remain owned by each page. */
+:root {
+  --portal-form-surface: #ffffff;
+  --portal-form-field-surface: #f8fafc;
+  --portal-form-border: #cbd5e1;
+  --portal-form-text: #0f172a;
+  --portal-form-label: #1e3a8a;
+  --portal-form-label-size: 13px;
+  --portal-form-label-weight: 750;
+  --portal-form-label-control-gap: 5px;
+  --portal-form-control-height: 42px;
+  --portal-form-control-radius: 11px;
+  --portal-form-control-padding-x: 11px;
+  --portal-form-control-font-size: 14px;
+  --portal-form-icon-size: 18px;
+  --portal-form-grid-gap: 12px;
+  --portal-form-mobile-padding: 14px;
+  --portal-form-desktop-padding: 16px;
+}
+.portal-form-system {
+  box-sizing: border-box;
+  min-width: 0;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  color: var(--portal-form-text);
+  gap: var(--portal-form-grid-gap);
+}
+.portal-form-system,
+.portal-form-system * { box-sizing: border-box; }
+.portal-form-system > label,
+.portal-form-system .cash-entry-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--portal-form-label-control-gap);
+  color: var(--portal-form-label);
+  font-size: var(--portal-form-label-size);
+  font-weight: var(--portal-form-label-weight);
+  line-height: 1.35;
+}
+.portal-form-system .family-field-label,
+.portal-form-system .cash-entry-field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--portal-form-label);
+  font: inherit;
+}
+.portal-form-system .family-field-control,
+.portal-form-system .cash-entry-field-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--portal-form-control-height);
+  padding: 0 var(--portal-form-control-padding-x);
+  border: 1.5px solid var(--portal-form-border);
+  border-radius: var(--portal-form-control-radius);
+  background: var(--portal-form-field-surface);
+  color: #64748b;
+}
+.portal-form-system .family-field-control > svg,
+.portal-form-system .cash-entry-field-control > svg {
+  flex: 0 0 var(--portal-form-icon-size);
+  width: var(--portal-form-icon-size);
+  height: var(--portal-form-icon-size);
+}
+.portal-form-system .family-field-control input,
+.portal-form-system .family-field-control select,
+.portal-form-system .cash-entry-field-control input,
+.portal-form-system .cash-entry-field-control select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--portal-form-control-height) - 3px);
+  height: calc(var(--portal-form-control-height) - 3px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--portal-form-text);
+  font: 500 var(--portal-form-control-font-size)/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  box-shadow: none;
+}
+.portal-form-system .family-field-control:focus-within,
+.portal-form-system .cash-entry-field-control:focus-within {
+  border-color: #78a8ed;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.11);
+}
+.portal-form-system .family-house-number-help {
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.portal-form-system .form-actions {
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .portal-form-system {
+    padding: var(--portal-form-mobile-padding);
+    gap: 13px;
+  }
+  .portal-form-system .family-field-control,
+  .portal-form-system .cash-entry-field-control {
+    min-height: 44px;
+  }
+  .portal-form-system .family-field-control input,
+  .portal-form-system .family-field-control select,
+  .portal-form-system .cash-entry-field-control input,
+  .portal-form-system .cash-entry-field-control select {
+    min-height: 41px;
+    height: 41px;
+    font-size: 14px;
+  }
+}
