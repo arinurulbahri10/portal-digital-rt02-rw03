@@ -65,3 +65,8 @@ Run `npm run audit:styles` before and after any CSS extraction. The audit:
 - checks that shared `--portal-*` tokens remain out of the legacy `src/index.css`.
 
 This is a structural guard, not a visual-regression test. It does not prove selector ownership, cascade equivalence, or responsive appearance. Those still require markup/cascade review and manual preview checks at mobile, tablet, and desktop widths.
+
+
+## Shared Design System contract
+
+See [`SHARED-DESIGN-SYSTEM-CONTRACT.md`](./SHARED-DESIGN-SYSTEM-CONTRACT.md) for the ownership boundaries and change rules for shared tokens, typography, icons, reusable component appearance, Mobile layout, Desktop/tablet layout, and page-specific styles. The contract records the existing foundation; it does not introduce a second token system or change the current visual output.
