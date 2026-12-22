@@ -95,6 +95,7 @@ import { usePaymentHistoryData } from "./hooks/usePaymentHistoryData";
 import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 import { usePortalLookups } from "./hooks/usePortalLookups";
 import { useBillStatus } from "./hooks/useBillStatus";
+import type { ConfirmationConfig } from "./utils/confirmation";
 
 function App() {
   const {
@@ -123,7 +124,9 @@ function App() {
     search, setSearch,
     categoryForm, setCategoryForm,
   } = useAppShellState();
-  function requestConfirmation(config:{title:string;message:string;details?:string[];confirmLabel:string;tone?:"danger"|"warning"|"primary";onConfirm:()=>void}){setConfirmation({...config,tone:config.tone||"primary"});}
+  function requestConfirmation(config: ConfirmationConfig) {
+    setConfirmation({ ...config, tone: config.tone || "primary" });
+  }
 
   const isOnline = useNetworkStatus();
   const {
