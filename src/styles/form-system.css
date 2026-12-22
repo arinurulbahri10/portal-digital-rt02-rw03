@@ -811,3 +811,34 @@
     font-size: 16px;
   }
 }
+
+
+/* Final mobile composition override: match the original high-specificity
+   settings form selector so the two-column layout wins in the cascade. */
+@media (max-width: 600px) {
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 9px;
+    row-gap: 10px;
+    padding: 10px;
+    margin: 12px 10px 14px;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label {
+    min-width: 0;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label:nth-of-type(n + 7),
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label.wide,
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > .form-actions {
+    grid-column: 1 / -1;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label:nth-of-type(-n + 6) .family-field-control {
+    gap: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .settings-accordion > .data-form.portal-form-system.rt-identity-edit-form > label:nth-of-type(-n + 6) .family-field-control > input {
+    font-size: 14px;
+  }
+}
