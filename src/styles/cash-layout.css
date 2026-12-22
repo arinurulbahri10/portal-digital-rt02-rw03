@@ -676,3 +676,45 @@
     justify-content: center;
   }
 }
+
+
+/* PR #88 — restore the shared Master Page heading tokens on the cash form. */
+.cash-entry-panel .cash-entry-heading {
+  gap: var(--portal-gap-heading);
+}
+.cash-entry-panel .cash-entry-title-icon {
+  width: var(--portal-icon-heading-box);
+  height: var(--portal-icon-heading-box);
+  min-width: var(--portal-icon-heading-box);
+  flex-basis: var(--portal-icon-heading-box);
+  border-radius: var(--portal-radius-heading-icon);
+  background: var(--portal-icon-heading-bg);
+  color: var(--portal-icon-heading-color);
+}
+.cash-entry-panel .cash-entry-title-icon > svg {
+  width: var(--portal-icon-heading);
+  height: var(--portal-icon-heading);
+  stroke-width: var(--portal-icon-heading-stroke);
+}
+.cash-entry-panel .cash-entry-title-copy {
+  gap: var(--portal-gap-heading-copy);
+}
+.cash-entry-panel .cash-entry-title-copy h3 {
+  font-size: var(--portal-font-page-title);
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+.cash-entry-panel .cash-entry-title-copy p {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .cash-entry-panel .cash-entry-title-copy h3 {
+    font-size: var(--portal-font-page-title);
+  }
+  .cash-entry-panel .cash-entry-title-copy p {
+    font-size: 12px;
+  }
+}
