@@ -118,15 +118,10 @@
   }
 }
 
+/* Plain-label controls for general shared forms (specialized Iuran and Pembayaran are excluded). */
 /* Plain-label adoption for period and exception forms. */
 .portal-form-system > label > input,
-.portal-form-system > label > select,
-.portal-form-system .billing-period-info-grid > label > input,
-.portal-form-system .billing-period-info-grid > label > select,
-.portal-form-system .billing-period-fee-row > label > input,
-.portal-form-system .billing-period-fee-row > label > select,
-.portal-form-system .billing-period-fee-bottom > label > input,
-.portal-form-system .billing-period-fee-bottom > label > select {
+.portal-form-system > label > select {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -138,41 +133,6 @@
   background: var(--portal-form-field-surface);
   color: var(--portal-form-text);
   font: 500 var(--portal-form-control-font-size)/1.25 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
-}
-.portal-form-system .billing-period-field-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--portal-form-label);
-  font-size: var(--portal-form-label-size);
-  font-weight: var(--portal-form-label-weight);
-}
-.portal-form-system .billing-period-field-label svg { width: var(--portal-form-icon-size); height: var(--portal-form-icon-size); }
-.portal-form-system > label:has(> input:focus),
-.portal-form-system > label:has(> select:focus),
-.portal-form-system .billing-period-info-grid > label:has(> input:focus),
-.portal-form-system .billing-period-info-grid > label:has(> select:focus) { color: var(--portal-form-label); }
-.portal-form-system > label > input:focus,
-.portal-form-system > label > select:focus,
-.portal-form-system .billing-period-info-grid > label > input:focus,
-.portal-form-system .billing-period-info-grid > label > select:focus,
-.portal-form-system .billing-period-fee-row > label > input:focus,
-.portal-form-system .billing-period-fee-row > label > select:focus,
-.portal-form-system .billing-period-fee-bottom > label > input:focus,
-.portal-form-system .billing-period-fee-bottom > label > select:focus {
-  border-color: #78a8ed;
-  outline: 0;
-  box-shadow: 0 0 0 3px rgba(59,130,246,.11);
-}
-@media (max-width: 600px) {
-  .portal-form-system > label > input,
-  .portal-form-system > label > select,
-  .portal-form-system .billing-period-info-grid > label > input,
-  .portal-form-system .billing-period-info-grid > label > select,
-  .portal-form-system .billing-period-fee-row > label > input,
-  .portal-form-system .billing-period-fee-row > label > select,
-  .portal-form-system .billing-period-fee-bottom > label > input,
-  .portal-form-system .billing-period-fee-bottom > label > select { min-height: 44px; height: 44px; }
 }
 
 /* Shared textarea baseline for forms using the system. */
