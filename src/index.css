@@ -8006,7 +8006,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height:54px;
   padding:9px 12px!important;
   gap:8px!important;
-  border:2px solid transparent!important;
+  border:0!important;
   border-radius:11px!important;
   color:#fff!important;
   text-align:center!important;
@@ -8018,8 +8018,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-entry-type-card.is-income.is-selected,
 .cash-entry-type-card.is-expense.is-selected{
   opacity:1;
-  border-color:#fff!important;
-  box-shadow:0 0 0 2px currentColor!important;
+  border:0!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.16)!important;
 }
 .cash-entry-type-card .cash-entry-type-icon{display:none!important}
 .cash-entry-type-copy{display:block!important}
