@@ -723,3 +723,156 @@
     box-sizing: border-box;
   }
 }
+
+
+/* PR #88 — align Buku Kas entry form with the approved Family Form pattern.
+   Page-scoped field wrappers, heading rhythm, and normal-flow actions. */
+.cash-entry-panel .cash-entry-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 8px;
+}
+.cash-entry-panel .cash-entry-title-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  background: #e6f2ff;
+  color: #0875df;
+}
+.cash-entry-panel .cash-entry-title-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.cash-entry-panel .cash-entry-title-copy h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.cash-entry-panel .cash-entry-title-copy p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.cash-entry-panel .cash-entry-field-label {
+  display: block;
+  margin: 0;
+}
+.cash-entry-panel .cash-entry-field-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid #e2eaf4;
+  border-radius: 10px;
+  background: #fbfdff;
+  box-sizing: border-box;
+}
+.cash-entry-panel .cash-entry-field-control > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: #71839b;
+}
+.cash-entry-panel .cash-entry-field-control > input,
+.cash-entry-panel .cash-entry-field-control > select {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline-offset: 2px;
+  background: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+.cash-entry-panel .cash-entry-field-control:focus-within {
+  border-color: #78a8ed;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.11);
+}
+.cash-entry-panel .cash-entry-form > .form-actions {
+  position: static;
+  inset: auto;
+  align-self: stretch;
+  grid-row: auto;
+  z-index: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.cash-entry-panel .cash-entry-form::after {
+  content: none !important;
+  display: none !important;
+}
+@media (max-width: 600px) {
+  .cash-entry-panel .cash-entry-heading { gap: 12px; margin-bottom: 4px; }
+  .cash-entry-panel .cash-entry-title-icon { width: 44px; height: 44px; }
+  .cash-entry-panel .cash-entry-title-copy h3 { font-size: 18px; }
+  .cash-entry-panel .cash-entry-title-copy p { font-size: 12px; }
+  .cash-entry-panel .cash-entry-form {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    padding: 14px;
+    overflow: visible;
+  }
+  .cash-entry-panel .cash-entry-form > .cash-entry-field,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--category,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--amount,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--date,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--method,
+  .cash-entry-panel .cash-entry-form > .cash-entry-field--note {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .cash-entry-panel .cash-entry-field-control {
+    width: 100%;
+    min-width: 0;
+  }
+  .cash-entry-panel .cash-entry-field-control > input,
+  .cash-entry-panel .cash-entry-field-control > select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 14px;
+  }
+  .cash-entry-panel .cash-entry-field-control input[type="date"] {
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
+  .cash-entry-panel .cash-entry-form > .form-actions {
+    position: static;
+    display: grid;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .cash-entry-panel .cash-entry-form > .form-actions > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    justify-content: center;
+  }
+}
