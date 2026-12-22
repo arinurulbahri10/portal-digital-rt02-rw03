@@ -27,7 +27,7 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
   return (
     <section className="panel cash-entry-panel">
       <div className="cash-entry-heading"><span className="cash-entry-title-icon"><Wallet size={22}/></span><div className="cash-entry-title-copy"><h3>Catat Transaksi Kas</h3><p>Masukkan transaksi kas RT.</p></div></div>
-      <form className="data-form cash-entry-form" onSubmit={onSubmit}>
+      <form className="data-form cash-entry-form portal-form-system" onSubmit={onSubmit}>
         <div className="cash-entry-type-picker" role="group" aria-label="Jenis transaksi">
           <button type="button" className={`cash-entry-type-card is-income ${value.transactionType === "pemasukan" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "pemasukan"} onClick={() => onChange({ ...value, transactionType: "pemasukan", categoryId: "" })}>
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pemasukan" size="sm"/></span>
