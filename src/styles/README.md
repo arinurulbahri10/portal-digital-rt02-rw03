@@ -6,7 +6,7 @@ Style entry points are imported from `src/main.tsx`. The sequence is intentional
 - `shell-overrides.css`: isolated late mobile shell refinements (bottom navigation states, topbar stacking, and logout controls); imported immediately after `index.css`.
 - `mobile-more-layout.css`: dedicated responsive composition, visibility, card refinements, and page-heading details for the Mobile More page; shared master-heading typography remains in the legacy shared heading layer.
 - `exceptions-layout.css`: Pengecualian Iuran panel, form, and status treatments; selectors are scoped to the exception page and loaded before the shared design-system layers.
-- `design-tokens.css`: shared typography, icon, spacing, radius, and color tokens.
+- `design-tokens.css`: shared typography, icon, spacing, radius, border, and color tokens, including the semantic form-control border color.
 - `typography.css`: shared font foundation, master heading typography, and dashboard text scale.
 - `billing-types.css`: Jenis Iuran form structure and shared billing-field refinements; imported immediately after typography.
 - `mobile-layout.css`: shared phone-viewport composition, page-specific mobile arrangement, and first-content surface treatment; imported after billing types.
