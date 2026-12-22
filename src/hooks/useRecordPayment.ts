@@ -105,7 +105,18 @@ export function useRecordPayment({
       return;
     }
 
-    const { data: batch, error: batchError } = await fetchPaymentBatchReceipt(client, batchId);
+    let batch: Awaited<ReturnType<typeof fetchPaymentBatchReceipt>>["data"] = null;
+    let batchErrorMessage: string | null = null;
+    try {
+      const receiptResult = await fetchPaymentBatchReceipt(client, batchId);
+      batch = receiptResult.data;
+      batchErrorMessage = receiptResult.error?.message || null;
+    } catch (error) {
+      batchErrorMessage = error instanceof Error
+        ? error.message
+        : "Terjadi kesalahan saat memuat data kwitansi.";
+    }
+
     const receiptItems = selectedPaymentItems.map(item => ({
       name: item.type + " · " + item.period,
       amount: item.amount,
@@ -143,10 +154,10 @@ export function useRecordPayment({
       items: receiptItems,
     });
     setReceiptOpen(true);
-    if (batchError) {
+    if (batchErrorMessage) {
       setNotice({
         type: "error",
-        text: "Pembayaran tercatat, tetapi nomor kwitansi belum dapat dimuat: " + batchError.message,
+        text: "Pembayaran tercatat, tetapi nomor kwitansi belum dapat dimuat: " + batchErrorMessage,
       });
     }
     setPaymentForm(current => ({
