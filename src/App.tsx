@@ -52,6 +52,7 @@ import { useRecordPayment } from "./hooks/useRecordPayment";
 import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
 import { useSelectedPayment } from "./hooks/useSelectedPayment";
 import { useBillingPageData } from "./hooks/useBillingPageData";
+import { useCashPageData } from "./hooks/useCashPageData";
 
 import { useCashCategoryManagement } from "./hooks/useCashCategoryManagement";
 import { useAdminAccountManagement } from "./hooks/useAdminAccountManagement";
@@ -84,14 +85,12 @@ import { CashManagementPage } from "./components/CashManagementPage";
 import { buildDuesCode } from "./utils/billingCodes";
 import { downloadCSV } from "./utils/downloadCsv";
 import { getCashDisplayDescription, getCashPaymentInfo } from "./utils/cashPaymentInfo";
-import { calculateFinanceOverview } from "./utils/financeOverview";
 import { calculatePaidByBill } from "./utils/paymentTotals";
 import { buildFamilyCsvRows } from "./utils/exportRows";
-import { calculateCashReport } from "./utils/cashReport";
 import { getBillRemaining, getBillStatusClass, getBillStatusLabel } from "./utils/billStatus";
 import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { calculateFamilyFilters, filterExceptions } from "./utils/familyFilters";
-import { filterCashTransactions, filterPayments } from "./utils/recordFilters";
+import { filterPayments } from "./utils/recordFilters";
 import { calculateSelectedFamilySummary } from "./utils/selectedFamilySummary";
 
 function App() {
@@ -376,8 +375,31 @@ function App() {
     selectedFamilyId,
   });
 
-  const { totalIncome, totalExpense, opening, balance, financeMonths, maxTrend, incomeByCategory, expenseByCategory } = calculateFinanceOverview(cash, categories);
   const jakartaToday = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const {
+    totalIncome,
+    totalExpense,
+    opening,
+    balance,
+    financeMonths,
+    maxTrend,
+    incomeByCategory,
+    expenseByCategory,
+    reportMonths,
+    reportCash,
+    reportIncome,
+    reportExpense,
+    reportOpening,
+    reportClosing,
+    filteredCash,
+  } = useCashPageData({
+    cash,
+    categories,
+    reportMonth,
+    cashSearch,
+    cashTypeFilter,
+    cashCategoryFilter,
+  });
   const { activeExceptionIds, filteredFamilies, activeFamilyCount, exceptionFamilyCount } =
     calculateFamilyFilters(families, exceptions, jakartaToday, search, familyFilter, familyHousingFilter);
   const remainingForBill = (b:Bill) => getBillRemaining(b, paidByBill[b.id] || 0);
@@ -407,13 +429,11 @@ function App() {
   });
   const filteredAdminUsers=adminUsers.filter(u=>!adminSearch.trim()||[u.nama,u.email,u.role].join(" ").toLowerCase().includes(adminSearch.trim().toLowerCase()));
   const filteredExceptions = filterExceptions(exceptions, families, exceptionSearch, exceptionStatusFilter);
-  const { reportMonths, reportCash, reportIncome, reportExpense, reportOpening, reportClosing } = calculateCashReport(cash, reportMonth, opening);
   const exportReportPdf = () => exportCashReportPdf({
     reportCash, reportMonth, reportOpening, reportIncome, reportExpense, reportClosing,
     settings, officers, categories, cashDisplayDescription,
   });
 
-  const filteredCash = filterCashTransactions(cash, categories, cashSearch, cashTypeFilter, cashCategoryFilter);
   const paymentCategoryForBill = (bill: Bill | undefined) => getPaymentCategoryForBill(bill, periods, types);
   const filteredPayments = filterPayments(
     payments, bills, families, periods, types,
