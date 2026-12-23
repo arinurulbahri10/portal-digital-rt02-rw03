@@ -8010,3 +8010,45 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height: 1.4 !important;
   font-weight: 500 !important;
 }
+
+
+/* Compact payment receipt card — shared by modal preview and PNG export */
+.receipt-export-card{width:100%;box-sizing:border-box;background:#fff;overflow:hidden}
+.receipt-export-card .receipt-head{padding:20px 22px;gap:6px;background:#214f78}
+.receipt-export-card .receipt-head b{font-size:16px;line-height:1.35}
+.receipt-export-card .receipt-head span{font-size:10px;letter-spacing:1.15px}
+.receipt-export-card .receipt-head small{font-size:10px;line-height:1.45}
+.receipt-export-hero{display:grid;justify-items:center;gap:7px;padding:19px 18px 17px;background:#f5f8fc;border-bottom:1px solid #e8eef6}
+.receipt-export-hero>span{font-size:10px;font-weight:800;letter-spacing:1px;color:#71839a}
+.receipt-export-hero>strong{font-size:29px;line-height:1.2;letter-spacing:-.7px;color:#1d3d67;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:center}
+.receipt-export-hero .receipt-bill-status{justify-self:center}
+.receipt-export-card .receipt-meta{padding:17px 22px;gap:11px 12px}
+.receipt-export-card .receipt-meta span{font-size:10px}
+.receipt-export-card .receipt-meta b{font-size:11px;text-align:right;overflow-wrap:anywhere}
+.receipt-itemized-list{padding:0 22px 16px}
+.receipt-itemized-title{display:block;margin:0 0 9px;font-size:11px;color:#29476d}
+.receipt-item-row{padding:10px 11px;margin-top:7px;border:1px solid #e8eef5;border-radius:9px;background:#fbfcfe}
+.receipt-item-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.receipt-item-heading>b{min-width:0;font-size:11px;line-height:1.45;color:#344b68;overflow-wrap:anywhere}
+.receipt-item-heading .receipt-bill-status{flex:none;font-size:8px!important;padding:4px 6px}
+.receipt-item-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid #edf1f6}
+.receipt-item-values>span{display:grid;gap:4px;font-size:9px;color:#8794a3;min-width:0}
+.receipt-item-values b{font-size:10px;color:#405772;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.receipt-export-totals{display:grid;gap:8px;margin:0 22px;padding:13px 14px;border:1px solid #dce8f8;border-radius:10px;background:#f2f6fc}
+.receipt-export-totals>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.receipt-export-totals span{font-size:10px;color:#71839a}
+.receipt-export-totals b{font-size:11px;color:#29476d;text-align:right;font-variant-numeric:tabular-nums}
+.receipt-export-totals>div:nth-child(2) b{font-size:13px;color:#174fae;font-weight:800}
+.receipt-export-footer{padding:13px 22px 17px;font-size:9px;line-height:1.55;color:#7b8794;text-align:center}
+@media(max-width:640px){
+ .receipt-export-card .receipt-head{padding:17px 15px}
+ .receipt-export-card .receipt-meta{padding:15px;gap:9px 8px}
+ .receipt-export-card .receipt-meta span{font-size:10px}
+ .receipt-export-card .receipt-meta b{font-size:10px}
+ .receipt-itemized-list{padding:0 15px 13px}
+ .receipt-item-values{gap:5px}
+ .receipt-item-values>span{font-size:8px}
+ .receipt-item-values b{font-size:9px}
+ .receipt-export-totals{margin:0 15px;padding:11px}
+ .receipt-export-footer{padding:12px 15px 15px}
+}
