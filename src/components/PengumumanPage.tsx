@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Archive, CalendarDays, Edit3, MapPin, Megaphone, Plus, Search, Send, Trash2, X } from "lucide-react";
+import { Archive, CalendarDays, Edit3, MapPin, Megaphone, Plus, Printer, Search, Send, Trash2, X } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { PageHeading } from "./PageHeading";
 import "./PengumumanPage.css";
@@ -43,6 +43,7 @@ export function PengumumanPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
+  const [printItem, setPrintItem] = useState<Announcement | null>(null);
 
   const loadAnnouncements = useCallback(async () => {
     if (!supabase) {
@@ -179,6 +180,7 @@ export function PengumumanPage() {
                 </div>
                 <div className="announcement-owner">Penanggung jawab: {item.penanggung_jawab}</div>
                 <div className="announcement-actions">
+                  <button type="button" onClick={() => setPrintItem(item)}><Printer size={15} /> Cetak Surat</button>
                   <button type="button" onClick={() => openEdit(item)}><Edit3 size={15} /> Edit</button>
                   {item.status === "diterbitkan"
                     ? <button type="button" onClick={() => void updateStatus(item, "arsip")}><Archive size={15} /> Arsipkan</button>
@@ -190,6 +192,8 @@ export function PengumumanPage() {
           </div>
         )
       }
+
+      {printItem && <AnnouncementPrintDocument item={printItem} sequence={String(items.filter((entry) => new Date(entry.created_at).getFullYear() === new Date(printItem.created_at).getFullYear() && entry.created_at <= printItem.created_at).length).padStart(3, "0")} onClose={() => setPrintItem(null)} />}
 
       {formOpen && (
         <div className="announcement-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}>
@@ -211,5 +215,60 @@ export function PengumumanPage() {
         </div>
       )}
     </section>
+  );
+}
+
+
+function AnnouncementPrintDocument({ item, sequence, onClose }: { item: Announcement; sequence: string; onClose: () => void }) {
+  useEffect(() => {
+    const timer = window.setTimeout(() => window.print(), 350);
+    window.addEventListener("afterprint", onClose);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("afterprint", onClose);
+    };
+  }, [onClose]);
+
+  const letterDate = new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeZone: "Asia/Jakarta" }).format(new Date());
+  const numberYear = new Date(item.created_at).getFullYear();
+
+  return (
+    <article className="announcement-print-document">
+      <header className="announcement-letterhead">
+        <div className="announcement-letterhead-mark">RT</div>
+        <div>
+          <h1>RUKUN TETANGGA 02 / RUKUN WARGA 03</h1>
+          <h2>KELURAHAN PABUARAN</h2>
+          <p>KECAMATAN CIBINONG · KABUPATEN BOGOR</p>
+        </div>
+      </header>
+      <div className="announcement-letterhead-rule" />
+      <div className="announcement-letter-title">
+        <h2>PENGUMUMAN</h2>
+        <p>Nomor: {sequence}/PENG-RT02-RW03/{numberYear}</p>
+      </div>
+      <p className="announcement-letter-subject"><strong>Perihal:</strong> {item.judul}</p>
+      <p>Kepada Yth.</p>
+      <p>Seluruh Warga RT 02 / RW 03</p>
+      <p>di Tempat</p>
+      <p className="announcement-letter-greeting">Dengan hormat,</p>
+      <p className="announcement-letter-content">{item.isi}</p>
+      {(item.tanggal || item.waktu || item.lokasi) && (
+        <div className="announcement-letter-details">
+          <strong>Informasi kegiatan:</strong>
+          {item.tanggal && <p>Hari/Tanggal: {displayDate(item.tanggal)}</p>}
+          {item.waktu && <p>Waktu: {item.waktu}</p>}
+          {item.lokasi && <p>Tempat: {item.lokasi}</p>}
+        </div>
+      )}
+      <p className="announcement-letter-closing">Demikian pengumuman ini disampaikan. Atas perhatian dan kerja sama seluruh warga, kami ucapkan terima kasih.</p>
+      <div className="announcement-letter-signature">
+        <p>Pabuaran, {letterDate}</p>
+        <p>Ketua RT 02 / RW 03</p>
+        <div className="announcement-signature-space" />
+        <strong>( ........................................ )</strong>
+      </div>
+      <footer className="announcement-letter-footer">Pengumuman resmi Pengurus RT 02 / RW 03</footer>
+    </article>
   );
 }
