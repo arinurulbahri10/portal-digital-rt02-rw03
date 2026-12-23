@@ -8014,7 +8014,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* Compact payment receipt card — shared by modal preview and PNG export */
 .receipt-export-card{width:100%;box-sizing:border-box;background:#fff;overflow:hidden}
-.receipt-export-card .receipt-head{padding:20px 22px;gap:6px;background:#214f78}
+.receipt-export-card .receipt-head{padding:20px 22px;gap:6px;background:linear-gradient(112deg,#064092 0%,#075bc7 56%,#07377f 100%)}
 .receipt-export-card .receipt-head b{font-size:16px;line-height:1.35}
 .receipt-export-card .receipt-head span{font-size:10px;letter-spacing:1.15px}
 .receipt-export-card .receipt-head small{font-size:10px;line-height:1.45}
