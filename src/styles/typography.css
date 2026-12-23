@@ -111,9 +111,16 @@ textarea {
 }
 
 .page-standard-heading p,
-.billing-page-heading-copy > p,
 .family-heading-copy > div:last-child > p,
 .report-heading-title > div:last-child > p {
+  margin: 0 !important;
+  font-size: var(--portal-font-page-subtitle) !important;
+  line-height: 1.35 !important;
+  font-weight: 500 !important;
+}
+
+/* Billing heading remains locally owned and excluded from this subtitle pass. */
+.billing-page-heading-copy > p {
   margin: 0 !important;
   font-size: 12px !important;
   line-height: 1.35 !important;
