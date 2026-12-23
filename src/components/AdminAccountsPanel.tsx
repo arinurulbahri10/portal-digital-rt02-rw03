@@ -37,7 +37,7 @@ export function AdminAccountsPanel({
 }: Props) {
   return (
     <details className="panel settings-accordion">
-      <summary className="settings-accordion-head"><span className="settings-accordion-icon"><ShieldCheck size={18}/></span><div><h3>Akun Pengurus</h3><p>Kelola akun Admin/Petugas dan hak akses masuk.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
+      <summary className="settings-accordion-head"><span className="settings-accordion-icon"><ShieldCheck size={18}/></span><div><h3>Akun Pengurus</h3><p>Kelola akun dan akses petugas.</p></div><span className="settings-accordion-chevron">⌄</span></summary>
       <div className="settings-accordion-content">
         <div className="settings-inline-action"><button type="button" className="secondary-button" onClick={onLoad}>Muat Akun</button></div>
         <form className="data-form portal-form-system admin-account-create-form" onSubmit={onCreate}>
