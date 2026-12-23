@@ -294,3 +294,55 @@
   .announcement-modal .announcement-form-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
   .announcement-modal .announcement-form-details-grid>label:first-child { grid-column:auto; }
 }
+
+/* MOBILE FORM FIX — prevent clipped fields and label/placeholder collisions. */
+@media (max-width:760px) {
+  .announcement-modal .announcement-form-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:11px;
+  }
+  .announcement-modal .announcement-form-details-grid>label:first-child {
+    grid-column:auto;
+  }
+  .announcement-modal .announcement-form > label.wide,
+  .announcement-modal .announcement-form-grid > label {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-items:stretch;
+    min-width:0;
+    gap:6px;
+  }
+  .announcement-modal .family-field-label {
+    position:static;
+    display:block;
+    order:0;
+    min-width:0;
+    line-height:1.4;
+  }
+  .announcement-modal .family-field-control {
+    position:relative;
+    display:flex;
+    order:1;
+    width:100%;
+    min-width:0;
+  }
+  .announcement-modal .family-field-control input,
+  .announcement-modal .family-field-control select {
+    flex:1 1 0;
+    width:0;
+    min-width:0;
+  }
+  .announcement-modal .announcement-textarea-control {
+    align-items:flex-start;
+    min-height:132px;
+    padding:10px 11px;
+  }
+  .announcement-modal .announcement-textarea-control textarea {
+    flex:1 1 0;
+    width:0;
+    min-width:0;
+    min-height:112px;
+    height:auto;
+    line-height:1.5;
+  }
+}
