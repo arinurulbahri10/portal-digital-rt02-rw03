@@ -8108,3 +8108,13 @@ button { -webkit-tap-highlight-color: transparent; }
   .receipt-export-totals>div:nth-child(2) b{font-size:11px}
   .receipt-export-footer{padding:9px 13px 11px}
 }
+
+
+/* PR #99: keep the hero caption on one line in both modal and exported PNG. */
+.receipt-export-hero>span{
+  display:block;
+  max-width:100%;
+  white-space:nowrap;
+  line-height:1.25;
+  text-align:center;
+}
