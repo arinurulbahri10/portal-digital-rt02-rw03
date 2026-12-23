@@ -44,6 +44,7 @@ export function PengumumanPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<FormState>(emptyForm);
   const [printItem, setPrintItem] = useState<Announcement | null>(null);
+  const closePrint = useCallback(() => setPrintItem(null), []);
 
   const loadAnnouncements = useCallback(async () => {
     if (!supabase) {
@@ -193,7 +194,7 @@ export function PengumumanPage() {
         )
       }
 
-      {printItem && <AnnouncementPrintDocument item={printItem} sequence={String(items.filter((entry) => new Date(entry.created_at).getFullYear() === new Date(printItem.created_at).getFullYear() && entry.created_at <= printItem.created_at).length).padStart(3, "0")} onClose={() => setPrintItem(null)} />}
+      {printItem && <AnnouncementPrintDocument item={printItem} sequence={String(items.filter((entry) => new Date(entry.created_at).getFullYear() === new Date(printItem.created_at).getFullYear() && entry.created_at <= printItem.created_at).length).padStart(3, "0")} onClose={closePrint} />}
 
       {formOpen && (
         <div className="announcement-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}>
