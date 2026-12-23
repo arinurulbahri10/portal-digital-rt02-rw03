@@ -8156,3 +8156,73 @@ button { -webkit-tap-highlight-color: transparent; }
   white-space:nowrap;
   line-height:1.3;
 }
+
+
+/* PR #99 approved receipt composition: identity, transaction details, itemized amounts, then totals. */
+.receipt-export-card .receipt-meta{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:9px 10px;
+  padding:15px 18px;
+}
+.receipt-export-card .receipt-meta>span{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  white-space:normal;
+  line-height:1.35;
+}
+.receipt-export-card .receipt-meta>span svg{
+  flex:0 0 13px;
+}
+.receipt-export-card .receipt-meta>b{
+  min-width:0;
+  text-align:right;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+}
+.receipt-export-card .receipt-meta>b.receipt-bill-status{
+  justify-self:end;
+  white-space:normal;
+}
+.receipt-export-totals{
+  display:grid;
+  gap:8px;
+  margin:0 18px;
+  padding:12px 14px;
+  border:1px solid #dce8f8;
+  border-radius:10px;
+  background:#f2f6fc;
+}
+.receipt-export-totals>div{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.receipt-export-totals span{
+  font-size:10px;
+  color:#71839a;
+}
+.receipt-export-totals b{
+  font-size:11px;
+  color:#29476d;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.receipt-export-totals>div:nth-child(2) b{
+  font-size:13px;
+  color:#174fae;
+  font-weight:800;
+}
+@media(max-width:390px){
+  .receipt-export-card .receipt-meta{gap:8px 7px;padding:12px 13px}
+  .receipt-export-card .receipt-meta>span{font-size:9px}
+  .receipt-export-card .receipt-meta>b{font-size:9px}
+  .receipt-export-totals{margin:0 13px;padding:10px}
+  .receipt-export-totals span,.receipt-export-totals b{font-size:9px}
+  .receipt-export-totals>div:nth-child(2) b{font-size:11px}
+}
