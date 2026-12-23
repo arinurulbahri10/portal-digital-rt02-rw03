@@ -13,14 +13,25 @@ export async function buildReceiptBlob(_receipt: Receipt): Promise<Blob | null> 
     // Wait for web fonts before capture so the PNG uses the same crisp typography as the preview.
     if (document.fonts?.ready) await document.fonts.ready;
     const { toBlob } = await import("html-to-image");
+    const rect = node.getBoundingClientRect();
+    const captureWidth = Math.ceil(rect.width);
+    const captureHeight = Math.ceil(node.scrollHeight);
+    if (!captureWidth || !captureHeight) return null;
+
     return await toBlob(node, {
       backgroundColor: "#ffffff",
       cacheBust: true,
-      // Preserve the exact rendered card dimensions from the modal.
-      // A forced export width made the image canvas wider than the card on mobile,
-      // leaving a blank strip on the right when shared to WhatsApp.
+      // Lock the SVG and cloned root to the card's real rendered dimensions.
+      // This prevents a wider export canvas from creating a blank strip beside the card.
+      width: captureWidth,
+      height: captureHeight,
       pixelRatio: 3,
       style: {
+        width: `${captureWidth}px`,
+        minWidth: `${captureWidth}px`,
+        maxWidth: `${captureWidth}px`,
+        height: `${captureHeight}px`,
+        boxSizing: "border-box",
         margin: "0",
         boxShadow: "none",
         transform: "none",
