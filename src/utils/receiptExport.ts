@@ -16,11 +16,15 @@ export async function buildReceiptBlob(_receipt: Receipt): Promise<Blob | null> 
     return await toBlob(node, {
       backgroundColor: "#ffffff",
       cacheBust: true,
-      pixelRatio: 3,
-      width: 480,
+      // Render at a fixed wide canvas so mobile viewport constraints cannot
+      // squeeze the item columns or wrap currency values in the shared image.
+      pixelRatio: 2.5,
+      width: 600,
       style: {
-        width: "480px",
-        maxWidth: "480px",
+        width: "600px",
+        minWidth: "600px",
+        maxWidth: "600px",
+        boxSizing: "border-box",
         margin: "0",
         boxShadow: "none",
         transform: "none",
