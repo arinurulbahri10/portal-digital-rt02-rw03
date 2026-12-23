@@ -7995,3 +7995,18 @@ button { -webkit-tap-highlight-color: transparent; }
   .cash-entry-type-card{height:52px;min-height:52px!important}
   .cash-entry-type-copy strong{font-size:12px!important}
 }
+
+
+/* PR #94 follow-up: enforce one settings submenu type scale across breakpoints */
+/* High-specificity, final override prevents older responsive rules from changing submenu typography. */
+.content .settings-accordion > .settings-accordion-head h3 {
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  font-weight: 750 !important;
+}
+.content .settings-accordion > .settings-accordion-head p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
