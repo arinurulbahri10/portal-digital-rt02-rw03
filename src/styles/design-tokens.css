@@ -2,6 +2,10 @@
 :root {
   --portal-font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --portal-font-page-title: 20px;
+  --portal-font-form-title: 18px;
+  --portal-font-panel-title: 16px;
+  --portal-font-form-section-title: 14px;
+  --portal-font-panel-subtitle: 12px;
   --portal-font-section-title: 16px;
   --portal-font-body: 13px;
   --portal-font-caption: 11px;
