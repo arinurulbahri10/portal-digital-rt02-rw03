@@ -229,7 +229,7 @@ export function PengumumanPage() {
             <form className="announcement-form portal-form-system" onSubmit={saveAnnouncement}>
               <label className="wide">
                 <span className="family-field-label">Judul Pengumuman <i className="required-indicator">*</i></span>
-                <span className="family-field-control"><FileText size={18} /><input required maxLength={160} value={form.judul} onChange={(event) => setForm({ ...form, judul: event.target.value })} placeholder="Contoh: Kerja Bakti Lingkungan" /></span>
+                <span className="family-field-control"><FileText size={18} /><input required maxLength={160} value={form.judul} onChange={(event) => setForm({ ...form, judul: event.target.value })} /></span>
               </label>
               <label className="wide">
                 <span className="family-field-label">Kategori</span>
@@ -240,21 +240,21 @@ export function PengumumanPage() {
                   <span className="family-field-label">Tanggal / Waktu (opsional)</span>
                   <span className="announcement-schedule-controls">
                     <span className="family-field-control"><CalendarDays size={18} /><input aria-label="Tanggal" type="date" value={form.tanggal} onChange={(event) => setForm({ ...form, tanggal: event.target.value })} /></span>
-                    <span className="family-field-control"><Clock3 size={18} /><input aria-label="Waktu" value={form.waktu} onChange={(event) => setForm({ ...form, waktu: event.target.value })} placeholder="07.00 WIB" /></span>
+                    <span className="family-field-control"><Clock3 size={18} /><input aria-label="Waktu" value={form.waktu} onChange={(event) => setForm({ ...form, waktu: event.target.value })} /></span>
                   </span>
                 </label>
                 <label>
                   <span className="family-field-label">Penanggung Jawab</span>
-                  <span className="family-field-control"><UserRound size={18} /><input maxLength={120} value={form.penanggung_jawab} onChange={(event) => setForm({ ...form, penanggung_jawab: event.target.value })} placeholder="Nama penanggung jawab" /></span>
+                  <span className="family-field-control"><UserRound size={18} /><input maxLength={120} value={form.penanggung_jawab} onChange={(event) => setForm({ ...form, penanggung_jawab: event.target.value })} /></span>
                 </label>
               </div>
               <label className="wide">
                 <span className="family-field-label">Lokasi (opsional)</span>
-                <span className="family-field-control"><MapPin size={18} /><input maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} placeholder="Lokasi kegiatan" /></span>
+                <span className="family-field-control"><MapPin size={18} /><input maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} /></span>
               </label>
               <label className="wide">
                 <span className="family-field-label">Isi Pengumuman <i className="required-indicator">*</i></span>
-                <span className="family-field-control announcement-textarea-control"><FileText size={18} /><textarea required rows={5} maxLength={5000} value={form.isi} onChange={(event) => setForm({ ...form, isi: event.target.value })} placeholder="Tuliskan informasi pengumuman secara jelas..." /></span>
+                <span className="family-field-control announcement-textarea-control"><FileText size={18} /><textarea required rows={5} maxLength={5000} value={form.isi} onChange={(event) => setForm({ ...form, isi: event.target.value })} /></span>
               </label>
               <footer className="form-actions wide">
                 <button type="submit" className="primary-small" disabled={saving}><Save size={16} />{saving ? "Menyimpan..." : editingId === null ? "Terbitkan Pengumuman" : "Simpan Perubahan"}</button>
