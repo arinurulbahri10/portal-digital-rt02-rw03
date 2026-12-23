@@ -83,7 +83,7 @@ export function PengumumanPage() {
       judul: item.judul,
       kategori: item.kategori,
       penanggung_jawab: item.penanggung_jawab,
-      tanggal: /^\d{4}-\d{2}-\d{2}$/.test(item.tanggal) ? item.tanggal : "",
+      tanggal: item.tanggal,
       waktu: item.waktu,
       lokasi: item.lokasi,
       isi: item.isi,
