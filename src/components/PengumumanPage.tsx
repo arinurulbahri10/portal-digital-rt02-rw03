@@ -1,0 +1,215 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Archive, CalendarDays, Edit3, MapPin, Megaphone, Plus, Search, Send, Trash2, X } from "lucide-react";
+import { supabase } from "../lib/supabase";
+import { PageHeading } from "./PageHeading";
+import "./PengumumanPage.css";
+
+type Announcement = {
+  id: number;
+  judul: string;
+  kategori: string;
+  penanggung_jawab: string;
+  tanggal: string;
+  waktu: string;
+  lokasi: string;
+  isi: string;
+  status: "diterbitkan" | "arsip" | string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+type FormState = Omit<Announcement, "id" | "created_by" | "created_at" | "updated_at" | "status">;
+const emptyForm: FormState = {
+  judul: "", kategori: "Pengumuman", penanggung_jawab: "",
+  tanggal: "", waktu: "", lokasi: "", isi: "",
+};
+
+const categories = ["Pengumuman", "Kegiatan", "Pemberitahuan", "Informasi", "Darurat"];
+
+function displayDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return new Intl.DateTimeFormat("id-ID", { dateStyle: "long", timeZone: "UTC" })
+    .format(new Date(value + "T00:00:00Z"));
+}
+
+export function PengumumanPage() {
+  const [items, setItems] = useState<Announcement[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<"semua" | "diterbitkan" | "arsip">("semua");
+  const [formOpen, setFormOpen] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [form, setForm] = useState<FormState>(emptyForm);
+
+  const loadAnnouncements = useCallback(async () => {
+    if (!supabase) {
+      setError("Koneksi database belum tersedia.");
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    const { data, error: loadError } = await supabase
+      .from("pengumuman_rt")
+      .select("id,judul,kategori,penanggung_jawab,tanggal,waktu,lokasi,isi,status,created_by,created_at,updated_at")
+      .order("created_at", { ascending: false });
+    if (loadError) setError(loadError.message);
+    else {
+      setError("");
+      setItems((data || []) as Announcement[]);
+    }
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { void loadAnnouncements(); }, [loadAnnouncements]);
+
+  const visibleItems = useMemo(() => items.filter((item) => {
+    const matchesFilter = filter === "semua" || item.status === filter;
+    const haystack = [item.judul, item.kategori, item.isi, item.lokasi].join(" ").toLowerCase();
+    return matchesFilter && haystack.includes(query.trim().toLowerCase());
+  }), [items, filter, query]);
+
+  function openCreate() {
+    setEditingId(null);
+    setForm(emptyForm);
+    setFormOpen(true);
+  }
+
+  function openEdit(item: Announcement) {
+    setEditingId(item.id);
+    setForm({
+      judul: item.judul,
+      kategori: item.kategori,
+      penanggung_jawab: item.penanggung_jawab,
+      tanggal: /^\d{4}-\d{2}-\d{2}$/.test(item.tanggal) ? item.tanggal : "",
+      waktu: item.waktu,
+      lokasi: item.lokasi,
+      isi: item.isi,
+    });
+    setFormOpen(true);
+  }
+
+  async function saveAnnouncement(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || saving) return;
+    setSaving(true);
+    setError("");
+    const payload = {
+      ...form,
+      tanggal: form.tanggal,
+      status: "diterbitkan",
+    };
+    const result = editingId === null
+      ? await supabase.from("pengumuman_rt").insert({
+          ...payload,
+          created_by: (await supabase.auth.getUser()).data.user?.id ?? null,
+        })
+      : await supabase.from("pengumuman_rt").update(payload).eq("id", editingId);
+    if (result.error) {
+      setError(result.error.message);
+    } else {
+      setFormOpen(false);
+      setEditingId(null);
+      setForm(emptyForm);
+      await loadAnnouncements();
+    }
+    setSaving(false);
+  }
+
+  async function updateStatus(item: Announcement, status: "diterbitkan" | "arsip") {
+    if (!supabase) return;
+    const { error: updateError } = await supabase.from("pengumuman_rt").update({ status }).eq("id", item.id);
+    if (updateError) setError(updateError.message);
+    else await loadAnnouncements();
+  }
+
+  async function deleteAnnouncement(item: Announcement) {
+    if (!supabase || !window.confirm(`Hapus pengumuman "${item.judul}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+    const { error: deleteError } = await supabase.from("pengumuman_rt").delete().eq("id", item.id);
+    if (deleteError) setError(deleteError.message);
+    else await loadAnnouncements();
+  }
+
+  return (
+    <section className="announcement-page">
+      <PageHeading icon={Megaphone} title="Pengumuman" description="Kelola informasi dan pengumuman resmi pengurus RT." />
+      <div className="announcement-toolbar">
+        <div className="announcement-search">
+          <Search size={17} />
+          <input aria-label="Cari pengumuman" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari pengumuman..." />
+        </div>
+        <button type="button" className="announcement-primary" onClick={openCreate}><Plus size={17} /> Buat Pengumuman</button>
+      </div>
+
+      <div className="announcement-filters" role="group" aria-label="Filter pengumuman">
+        {(["semua", "diterbitkan", "arsip"] as const).map((value) => (
+          <button type="button" key={value} className={filter === value ? "active" : ""} onClick={() => setFilter(value)}>
+            {value === "semua" ? "Semua" : value === "diterbitkan" ? "Diterbitkan" : "Arsip"}
+          </button>
+        ))}
+        <span>{visibleItems.length} pengumuman</span>
+      </div>
+
+      {error && <p className="announcement-error" role="alert">{error}</p>}
+      {loading ? <div className="announcement-empty">Memuat pengumuman...</div> :
+        visibleItems.length === 0 ? (
+          <div className="announcement-empty">
+            <span><Megaphone size={25} /></span>
+            <b>{query || filter !== "semua" ? "Pengumuman tidak ditemukan" : "Belum ada pengumuman"}</b>
+            <p>{query || filter !== "semua" ? "Coba ubah kata kunci atau filter." : "Buat pengumuman pertama untuk menyampaikan informasi RT."}</p>
+            {!query && filter === "semua" && <button type="button" className="announcement-primary" onClick={openCreate}><Plus size={16} /> Buat Pengumuman</button>}
+          </div>
+        ) : (
+          <div className="announcement-list">
+            {visibleItems.map((item) => (
+              <article className="announcement-card" key={item.id}>
+                <div className="announcement-card-top">
+                  <span className="announcement-category">{item.kategori}</span>
+                  <span className={item.status === "diterbitkan" ? "announcement-status published" : "announcement-status archived"}>
+                    {item.status === "diterbitkan" ? "Diterbitkan" : "Arsip"}
+                  </span>
+                </div>
+                <h3>{item.judul}</h3>
+                <p className="announcement-body">{item.isi}</p>
+                <div className="announcement-meta">
+                  <span><CalendarDays size={15} /> {displayDate(item.tanggal)} · {item.waktu}</span>
+                  <span><MapPin size={15} /> {item.lokasi}</span>
+                </div>
+                <div className="announcement-owner">Penanggung jawab: {item.penanggung_jawab}</div>
+                <div className="announcement-actions">
+                  <button type="button" onClick={() => openEdit(item)}><Edit3 size={15} /> Edit</button>
+                  {item.status === "diterbitkan"
+                    ? <button type="button" onClick={() => void updateStatus(item, "arsip")}><Archive size={15} /> Arsipkan</button>
+                    : <button type="button" onClick={() => void updateStatus(item, "diterbitkan")}><Send size={15} /> Terbitkan</button>}
+                  <button type="button" className="danger" onClick={() => void deleteAnnouncement(item)}><Trash2 size={15} /> Hapus</button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )
+      }
+
+      {formOpen && (
+        <div className="announcement-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}>
+          <section className="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="announcement-form-title">
+            <header><div><h3 id="announcement-form-title">{editingId === null ? "Buat Pengumuman" : "Edit Pengumuman"}</h3><p>Pengumuman akan langsung diterbitkan setelah disimpan.</p></div><button type="button" aria-label="Tutup" onClick={() => setFormOpen(false)}><X size={20} /></button></header>
+            <form onSubmit={saveAnnouncement}>
+              <label>Judul Pengumuman<input required maxLength={160} value={form.judul} onChange={(event) => setForm({ ...form, judul: event.target.value })} placeholder="Contoh: Kerja Bakti Lingkungan" /></label>
+              <label>Kategori<select value={form.kategori} onChange={(event) => setForm({ ...form, kategori: event.target.value })}>{categories.map((category) => <option key={category}>{category}</option>)}</select></label>
+              <div className="announcement-form-grid">
+                <label>Tanggal<input required type="date" value={form.tanggal} onChange={(event) => setForm({ ...form, tanggal: event.target.value })} /></label>
+                <label>Waktu<input required value={form.waktu} onChange={(event) => setForm({ ...form, waktu: event.target.value })} placeholder="Contoh: 07.00 WIB" /></label>
+              </div>
+              <label>Lokasi<input required maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} placeholder="Lokasi kegiatan" /></label>
+              <label>Penanggung Jawab<input required maxLength={120} value={form.penanggung_jawab} onChange={(event) => setForm({ ...form, penanggung_jawab: event.target.value })} placeholder="Nama penanggung jawab" /></label>
+              <label>Isi Pengumuman<textarea required rows={5} maxLength={5000} value={form.isi} onChange={(event) => setForm({ ...form, isi: event.target.value })} placeholder="Tuliskan informasi pengumuman secara jelas..." /></label>
+              <footer><button type="button" className="announcement-secondary" onClick={() => setFormOpen(false)}>Batal</button><button type="submit" className="announcement-primary" disabled={saving}>{saving ? "Menyimpan..." : editingId === null ? "Terbitkan Pengumuman" : "Simpan Perubahan"}</button></footer>
+            </form>
+          </section>
+        </div>
+      )}
+    </section>
+  );
+}
