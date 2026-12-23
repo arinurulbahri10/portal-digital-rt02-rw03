@@ -29,6 +29,7 @@ import { PageHeading } from "./components/PageHeading";
 import { CategoryManagementPage } from "./components/CategoryManagementPage";
 import { MobileBottomNav } from "./components/MobileBottomNav";
 import { MobileMoreMenu } from "./components/MobileMoreMenu";
+import { PengumumanPage } from "./components/PengumumanPage";
 import { Topbar } from "./components/Topbar";
 
 import type { Bill } from "./types";
@@ -574,6 +575,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
         <ActionDialogs cancelReasonPayment={cancelReasonPayment} cancelReasonDraft={cancelReasonDraft} onCancelReasonChange={setCancelReasonDraft} onCancelReasonClose={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}} onSubmitCancelReason={submitCancelReason} confirmation={confirmation} onCloseConfirmation={()=>setConfirmation(null)} onConfirmAction={(action)=>{setConfirmation(null);void Promise.resolve().then(action).catch((error: unknown)=>{setNotice({type:"error",text:error instanceof Error ? "Tindakan gagal: "+error.message : "Terjadi kesalahan saat menjalankan tindakan. Silakan coba lagi."});});}} />
         {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
+        {active==="Pengumuman"&&<PengumumanPage />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
         {active==="Dashboard"&&<DashboardPage
           accountName={accountName}
