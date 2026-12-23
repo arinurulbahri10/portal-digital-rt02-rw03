@@ -1,8 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { Family, ImportRow } from "../types";
 import { FAMILY_EXCEL_HEADERS } from "../constants/imports";
-import { downloadFamilyExcelTemplate } from "../utils/familyExcelTemplate";
-import { parseFamilyExcel } from "../utils/familyExcelParser";
 
 type Props = {
   families: Family[];
@@ -20,6 +18,7 @@ export function useFamilyImportPreview({
   setImportDuplicateRows,
 }: Props) {
   async function downloadFamilyTemplate() {
+    const { downloadFamilyExcelTemplate } = await import("../utils/familyExcelTemplate");
     await downloadFamilyExcelTemplate(FAMILY_EXCEL_HEADERS);
   }
 
@@ -28,6 +27,7 @@ export function useFamilyImportPreview({
     setImportRows([]);
     setImportErrors([]);
     setImportDuplicateRows([]);
+    const { parseFamilyExcel } = await import("../utils/familyExcelParser");
     const preview = await parseFamilyExcel(file, families);
     setImportRows(preview.rows);
     setImportErrors(preview.errors);
