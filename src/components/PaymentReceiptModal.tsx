@@ -101,11 +101,13 @@ export function PaymentReceiptModal({
             ))}
           </section>
 
-          <section className="receipt-export-totals">
-            <div><span>Total kewajiban</span><b>{formatMoney(receipt.billTotal)}</b></div>
-            <div><span>Total dibayarkan</span><b>{formatMoney(receipt.amount)}</b></div>
-            <div><span>Sisa tagihan</span><b>{formatMoney(receipt.remaining)}</b></div>
-          </section>
+          {items.length > 1 && (
+            <section className="receipt-export-totals">
+              <div><span>Total kewajiban</span><b>{formatMoney(receipt.billTotal)}</b></div>
+              <div><span>Total dibayarkan</span><b>{formatMoney(receipt.amount)}</b></div>
+              <div><span>Sisa tagihan</span><b>{formatMoney(receipt.remaining)}</b></div>
+            </section>
+          )}
 
           <footer className="receipt-export-footer">
             Kwitansi ini merupakan bukti pembayaran yang telah tercatat. Terima kasih atas partisipasi dan kontribusi Anda.
