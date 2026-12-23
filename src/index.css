@@ -8339,3 +8339,177 @@ button { -webkit-tap-highlight-color: transparent; }
     padding: 5px 8px;
   }
 }
+
+
+/* PR #99 — restore agreed receipt proportions and contain all values within card width. */
+.receipt-export-card,
+.receipt-export-card * {
+  box-sizing: border-box;
+}
+
+.receipt-export-card {
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.receipt-export-card .receipt-head {
+  width: 100%;
+  padding: 20px 22px;
+  gap: 6px;
+}
+
+.receipt-export-card .receipt-meta {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 11px 12px;
+  padding: 17px 22px;
+}
+
+.receipt-export-card .receipt-meta > span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.receipt-export-card .receipt-meta > b {
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.receipt-export-card .receipt-meta > b.receipt-bill-status {
+  width: max-content;
+  max-width: 100%;
+  justify-self: end;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.receipt-export-card .receipt-itemized-list {
+  width: 100%;
+  min-width: 0;
+  padding: 0 22px 16px;
+}
+
+.receipt-export-card .receipt-item-row {
+  min-width: 0;
+}
+
+.receipt-export-card .receipt-item-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.receipt-export-card .receipt-item-heading > b {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt-export-card .receipt-item-heading .receipt-bill-status {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.receipt-export-card .receipt-item-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.receipt-export-card .receipt-item-values > span {
+  display: grid;
+  grid-template-rows: auto auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt-export-card .receipt-item-values b {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.receipt-export-card .receipt-export-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: auto;
+  min-width: 0;
+  max-width: calc(100% - 44px);
+  margin: 0 22px;
+  padding: 13px 14px;
+  gap: 9px;
+  overflow: hidden;
+}
+
+.receipt-export-card .receipt-export-totals > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.receipt-export-card .receipt-export-totals span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.receipt-export-card .receipt-export-totals b {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.35;
+  font-size: 11px;
+  letter-spacing: -0.2px;
+}
+
+.receipt-export-card .receipt-export-totals > div:nth-child(2) b {
+  font-size: 13px;
+}
+
+.receipt-export-card .receipt-export-footer {
+  padding: 15px 22px 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 390px) {
+  .receipt-export-card .receipt-head { padding: 17px 15px; }
+  .receipt-export-card .receipt-meta { padding: 15px; gap: 9px 8px; }
+  .receipt-export-card .receipt-meta > span,
+  .receipt-export-card .receipt-meta > b { font-size: 10px; }
+  .receipt-export-card .receipt-meta > b.receipt-bill-status {
+    font-size: 9px !important;
+    padding: 5px 8px;
+  }
+  .receipt-export-card .receipt-itemized-list { padding: 0 15px 13px; }
+  .receipt-export-card .receipt-item-row { padding: 9px; }
+  .receipt-export-card .receipt-item-values { gap: 5px; }
+  .receipt-export-card .receipt-item-values > span { font-size: 8px; }
+  .receipt-export-card .receipt-item-values b { font-size: 9px; }
+  .receipt-export-card .receipt-export-totals {
+    max-width: calc(100% - 30px);
+    margin-inline: 15px;
+    padding: 11px;
+  }
+  .receipt-export-card .receipt-export-totals span,
+  .receipt-export-card .receipt-export-totals b { font-size: 9px; }
+  .receipt-export-card .receipt-export-totals > div:nth-child(2) b { font-size: 11px; }
+  .receipt-export-card .receipt-export-footer { padding: 12px 15px 15px; }
+}
