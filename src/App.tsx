@@ -1,5 +1,5 @@
 import {
-  useEffect, useMemo } from "react";
+  lazy, Suspense, useEffect, useMemo } from "react";
 import {
 WalletCards, CalendarDays, Plus
 } from "lucide-react";
@@ -12,9 +12,9 @@ import { AccountAccessPage } from "./components/AccountAccessPage";
 import { LoginPage } from "./components/LoginPage";
 import { PortalLoadingScreen } from "./components/PortalLoadingScreen";
 import { ActionDialogs } from "./components/ActionDialogs";
-import { FamilyManagementPage } from "./components/FamilyManagementPage";
-import { DashboardPage } from "./components/DashboardPage";
-import { SettingsPage } from "./components/SettingsPage";
+const FamilyManagementPage = lazy(() => import("./components/FamilyManagementPage").then(module => ({ default: module.FamilyManagementPage })));
+const DashboardPage = lazy(() => import("./components/DashboardPage").then(module => ({ default: module.DashboardPage })));
+const SettingsPage = lazy(() => import("./components/SettingsPage").then(module => ({ default: module.SettingsPage })));
 import { PaymentOverviewCards } from "./components/PaymentOverviewCards";
 import { BillingOverviewCards } from "./components/BillingOverviewCards";
 import { BillingPageHeader } from "./components/BillingPageHeader";
@@ -26,7 +26,7 @@ import { PaymentFamilyPicker } from "./components/PaymentFamilyPicker";
 import { PaymentHistoryPanel } from "./components/PaymentHistoryPanel";
 import { PaymentEntryPanel } from "./components/PaymentEntryPanel";
 import { PageHeading } from "./components/PageHeading";
-import { CategoryManagementPage } from "./components/CategoryManagementPage";
+const CategoryManagementPage = lazy(() => import("./components/CategoryManagementPage").then(module => ({ default: module.CategoryManagementPage })));
 import { MobileBottomNav } from "./components/MobileBottomNav";
 import { MobileMoreMenu } from "./components/MobileMoreMenu";
 import { Topbar } from "./components/Topbar";
@@ -80,10 +80,10 @@ import { BillingEmptyState } from "./components/BillingEmptyState";
 import { PaymentHistoryMobileCard } from "./components/PaymentHistoryMobileCard";
 import { PaymentHistoryDesktopRow } from "./components/PaymentHistoryDesktopRow";
 import { PortalSidebar } from "./components/PortalSidebar";
-import { FinancialReportPage } from "./components/FinancialReportPage";
+const FinancialReportPage = lazy(() => import("./components/FinancialReportPage").then(module => ({ default: module.FinancialReportPage })));
 import { DuesTypeManagementPanel } from "./components/DuesTypeManagementPanel";
-import { ExceptionManagementPage } from "./components/ExceptionManagementPage";
-import { CashManagementPage } from "./components/CashManagementPage";
+const ExceptionManagementPage = lazy(() => import("./components/ExceptionManagementPage").then(module => ({ default: module.ExceptionManagementPage })));
+const CashManagementPage = lazy(() => import("./components/CashManagementPage").then(module => ({ default: module.CashManagementPage })));
 
 import { buildDuesCode } from "./utils/billingCodes";
 import { useCashPaymentDisplay } from "./hooks/useCashPaymentDisplay";
@@ -575,6 +575,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
       <div className="content">
         {notice&&<NoticeToast notice={notice} onDismiss={()=>setNotice(null)} /> }
         <ActionDialogs cancelReasonPayment={cancelReasonPayment} cancelReasonDraft={cancelReasonDraft} onCancelReasonChange={setCancelReasonDraft} onCancelReasonClose={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}} onSubmitCancelReason={submitCancelReason} confirmation={confirmation} onCloseConfirmation={()=>setConfirmation(null)} onConfirmAction={(action)=>{setConfirmation(null);void Promise.resolve().then(action).catch((error: unknown)=>{setNotice({type:"error",text:error instanceof Error ? "Tindakan gagal: "+error.message : "Terjadi kesalahan saat menjalankan tindakan. Silakan coba lagi."});});}} />
+        <Suspense fallback={<div className="panel" role="status" aria-live="polite">Memuat halaman...</div>}>
         {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
         {active==="Dashboard"&&<DashboardPage
@@ -730,6 +731,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         {active==="Profil Akun"&&<AccountProfilePage role={role ?? ""} accountName={accountName} profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />}
         {active==="Peran & Akses"&&<AccountAccessPage role={role ?? ""} />}
         {active==="Pengaturan"&&<SettingsPage role={role} admin={{adminForm,adminBusy,adminSearch,adminUsers,filteredAdminUsers,onAdminFormChange:setAdminForm,onAdminSearchChange:setAdminSearch,onCreate:createAdmin,onLoad:loadAdminUsers,onResetPassword:resetAdminPassword,onToggleActive:toggleAdminUser}} identity={{role,settings,officers,settingsForm,officerForm,onSettingsFormChange:setSettingsForm,onOfficerFormChange:setOfficerForm,onSubmit:saveSettings}} />}
+        </Suspense>
         <SelectedBillDetailOverlay selectedBillId={selectedBillId} bills={bills} periods={periods} families={families} payments={payments} paidByBill={paidByBill} today={jakartaToday} remainingForBill={remainingForBill} onClose={()=>setSelectedBillId(null)} onDownloadReceipt={openPaymentReceipt} /><SelectedCashDetailOverlay cash={cash.find(item=>item.id===selectedCashId)||null} categoryName={categories.find(category=>category.id===cash.find(item=>item.id===selectedCashId)?.kategori_id)?.nama_kategori||"—"} paymentInfo={cash.find(item=>item.id===selectedCashId)?cashPaymentInfo(cash.find(item=>item.id===selectedCashId)!):null} onClose={()=>setSelectedCashId(null)} /><footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
     </main>
