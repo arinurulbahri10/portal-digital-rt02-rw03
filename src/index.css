@@ -8118,3 +8118,41 @@ button { -webkit-tap-highlight-color: transparent; }
   line-height:1.25;
   text-align:center;
 }
+
+
+/* PR #99: exported receipt sections must span the full measured card width. */
+.receipt-export-card{
+  display:block;
+  width:100%;
+  max-width:480px;
+  box-sizing:border-box;
+}
+.receipt-export-card > .receipt-head,
+.receipt-export-card > .receipt-export-hero,
+.receipt-export-card > .receipt-meta,
+.receipt-export-card > .receipt-itemized-list,
+.receipt-export-card > .receipt-export-totals,
+.receipt-export-card > .receipt-export-footer{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.receipt-export-hero{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+.receipt-export-hero>span,
+.receipt-export-hero>strong,
+.receipt-export-hero>.receipt-bill-status{
+  flex:none;
+  position:static;
+  transform:none;
+  margin:0;
+}
+.receipt-export-hero>span{
+  white-space:nowrap;
+  line-height:1.3;
+}
