@@ -70,18 +70,14 @@ export function PaymentReceiptModal({
             <small>Kelurahan Pabuaran · Kecamatan Cibinong · Kabupaten Bogor</small>
           </header>
 
-          <section className="receipt-export-hero">
-            <span>TOTAL DIBAYARKAN</span>
-            <strong>{formatMoney(receipt.amount)}</strong>
-            <b className={`receipt-bill-status ${billStatusClass}`}>{receipt.billStatus}</b>
-          </section>
-
           <section className="receipt-meta">
             <span><FileText size={13} /> Nomor Kwitansi</span><b>{receipt.number}</b>
             <span><CalendarDays size={13} /> Tanggal</span><b>{formatDate(receipt.date)}</b>
             <span><UsersRound size={13} /> Kepala Keluarga</span><b>{receipt.family}</b>
             <span><Hash size={13} /> Kode KK</span><b>{receipt.code}</b>
             <span><WalletCards size={13} /> Metode Pembayaran</span><b>{receipt.method.toUpperCase()}</b>
+            <span><BadgeCheck size={13} /> Status Tagihan</span>
+            <b className={`receipt-bill-status ${billStatusClass}`}>{receipt.billStatus}</b>
           </section>
 
           <section className="receipt-itemized-list">
@@ -101,13 +97,11 @@ export function PaymentReceiptModal({
             ))}
           </section>
 
-          {items.length > 1 && (
-            <section className="receipt-export-totals">
-              <div><span>Total kewajiban</span><b>{formatMoney(receipt.billTotal)}</b></div>
-              <div><span>Total dibayarkan</span><b>{formatMoney(receipt.amount)}</b></div>
-              <div><span>Sisa tagihan</span><b>{formatMoney(receipt.remaining)}</b></div>
-            </section>
-          )}
+          <section className="receipt-export-totals">
+            <div><span>Total kewajiban</span><b>{formatMoney(receipt.billTotal)}</b></div>
+            <div><span>Total dibayarkan</span><b>{formatMoney(receipt.amount)}</b></div>
+            <div><span>Sisa tagihan</span><b>{formatMoney(receipt.remaining)}</b></div>
+          </section>
 
           <footer className="receipt-export-footer">
             Kwitansi ini merupakan bukti pembayaran yang telah tercatat. Terima kasih atas partisipasi dan kontribusi Anda.
