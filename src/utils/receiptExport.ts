@@ -16,15 +16,11 @@ export async function buildReceiptBlob(_receipt: Receipt): Promise<Blob | null> 
     return await toBlob(node, {
       backgroundColor: "#ffffff",
       cacheBust: true,
-      // Render at a fixed wide canvas so mobile viewport constraints cannot
-      // squeeze the item columns or wrap currency values in the shared image.
-      pixelRatio: 2.5,
-      width: 600,
+      // Preserve the exact rendered card dimensions from the modal.
+      // A forced export width made the image canvas wider than the card on mobile,
+      // leaving a blank strip on the right when shared to WhatsApp.
+      pixelRatio: 3,
       style: {
-        width: "600px",
-        minWidth: "600px",
-        maxWidth: "600px",
-        boxSizing: "border-box",
         margin: "0",
         boxShadow: "none",
         transform: "none",
