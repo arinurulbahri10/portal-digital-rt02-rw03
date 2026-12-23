@@ -199,7 +199,7 @@ export function PengumumanPage() {
               <label>Judul Pengumuman<input required maxLength={160} value={form.judul} onChange={(event) => setForm({ ...form, judul: event.target.value })} placeholder="Contoh: Kerja Bakti Lingkungan" /></label>
               <label>Kategori<select value={form.kategori} onChange={(event) => setForm({ ...form, kategori: event.target.value })}>{categories.map((category) => <option key={category}>{category}</option>)}</select></label>
               <div className="announcement-form-grid">
-                <label>Tanggal<input required type="date" value={form.tanggal} onChange={(event) => setForm({ ...form, tanggal: event.target.value })} /></label>
+                <label>Tanggal<input required type="text" value={form.tanggal} onChange={(event) => setForm({ ...form, tanggal: event.target.value })} /></label>
                 <label>Waktu<input required value={form.waktu} onChange={(event) => setForm({ ...form, waktu: event.target.value })} placeholder="Contoh: 07.00 WIB" /></label>
               </div>
               <label>Lokasi<input required maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} placeholder="Lokasi kegiatan" /></label>
