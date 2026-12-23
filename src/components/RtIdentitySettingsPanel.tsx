@@ -65,7 +65,7 @@ export function RtIdentitySettingsPanel({
         <span className="settings-accordion-icon"><Landmark size={22} /></span>
         <div>
           <h3>Identitas RT &amp; Pengurus</h3>
-          <p>Informasi wilayah dan susunan pengurus RT.</p>
+          <p>Kelola wilayah dan susunan pengurus RT.</p>
         </div>
         <span className="settings-accordion-chevron">⌄</span>
       </summary>
