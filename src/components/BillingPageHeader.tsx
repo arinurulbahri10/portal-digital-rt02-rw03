@@ -1,4 +1,5 @@
 import { CalendarDays, Layers, ReceiptText } from "lucide-react";
+import { PageHeading } from "./PageHeading";
 
 type BillingTab = "periode" | "jenis";
 
@@ -10,13 +11,11 @@ type Props = {
 export function BillingPageHeader({ activeTab, onTabChange }: Props) {
   return (
     <>
-      <header className="billing-page-heading page-standard-heading">
-        <div className="billing-page-heading-icon"><ReceiptText size={22}/></div>
-        <div className="billing-page-heading-copy">
-          <h2>Iuran &amp; Tagihan</h2>
-          <p>Kelola periode tagihan dan jenis iuran warga</p>
-        </div>
-      </header>
+      <PageHeading
+        icon={ReceiptText}
+        title="Iuran & Tagihan"
+        description="Kelola periode tagihan dan jenis iuran warga"
+      />
       <div className="billing-tabs-shell">
         <nav className="billing-mobile-tabs billing-mobile-tabs-equal" aria-label="Navigasi iuran">
           <button type="button" className={activeTab === "periode" ? "active" : ""} aria-current={activeTab === "periode" ? "page" : undefined} onClick={() => onTabChange("periode")}>
