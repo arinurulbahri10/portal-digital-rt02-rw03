@@ -18,7 +18,7 @@ export function SettingsProfilePanel({
     <details className="panel settings-accordion">
       <summary className="settings-accordion-head">
         <span className="settings-accordion-icon"><UserRound size={18}/></span>
-        <div><h3>Profil Anda</h3><p>Atur nama yang ditampilkan saat kamu masuk ke portal.</p></div>
+        <div><h3>Profil Anda</h3><p>Atur nama tampilan profil.</p></div>
         <span className="settings-accordion-chevron">⌄</span>
       </summary>
       <form className="data-form portal-form-system" onSubmit={onSubmit}>
