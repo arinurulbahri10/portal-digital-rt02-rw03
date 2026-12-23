@@ -4,7 +4,6 @@ import {
   CalendarDays,
   ChevronRight,
   Clock3,
-  Coins,
   FileText,
   Layers,
   LogOut,
