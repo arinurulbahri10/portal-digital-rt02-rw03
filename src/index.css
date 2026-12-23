@@ -5713,8 +5713,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .billing-create-period-cta{display:none}
 
 
-/* Iuran page polish — approved mobile hierarchy and spacing */
-.billing-page-heading{display:none}
 
 
 /* Iuran & Tagihan mengikuti font global Plus Jakarta Sans. */
@@ -6522,28 +6520,16 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .page-standard-heading>div{min-width:0;display:flex;flex-direction:column;gap:3px}
 .page-standard-heading h2,
-.billing-page-heading-copy h2,
 .mobile-more-heading-copy h2{
   margin:0!important;color:#102d60!important;
   font-family:'Plus Jakarta Sans',sans-serif!important;
   font-size:20px!important;line-height:1.16!important;
   font-weight:850!important;letter-spacing:-.35px!important;
 }
-.page-standard-heading p,
-.billing-page-heading-copy p{
+.page-standard-heading p{
   margin:0!important;color:#466486!important;
   font-size:12px!important;line-height:1.3!important;font-weight:550!important;
 }
-.billing-page-heading{
-  display:flex;align-items:center;gap:12px;
-  min-width:0;margin:0 0 18px;padding:2px 1px 0;
-}
-.billing-page-heading-icon{
-  width:42px;height:42px;flex:0 0 42px;
-  display:grid;place-items:center;border-radius:13px;
-  background:#e6f2ff;color:#0875df;
-}
-.billing-page-heading-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
 .family-page-heading .family-heading-copy{display:flex;align-items:center;gap:12px}
 .family-page-heading .family-heading-icon{
   width:42px;height:42px;flex:0 0 42px;
@@ -6577,13 +6563,12 @@ button { -webkit-tap-highlight-color: transparent; }
   font-size:12px!important;line-height:1.3!important;font-weight:550!important;
 }
 @media(max-width:760px){
-  .page-standard-heading,.billing-page-heading{gap:12px;margin:0 0 17px;padding:2px 1px 0}
-  .page-standard-icon,.billing-page-heading-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px}
-  .billing-page-heading-copy{gap:3px}
-  .page-standard-heading h2,.billing-page-heading-copy h2,.mobile-more-heading-copy h2,
+  .page-standard-heading{gap:12px;margin:0 0 17px;padding:2px 1px 0}
+  .page-standard-icon{width:42px;height:42px;flex-basis:42px;border-radius:13px}
+  .page-standard-heading h2,.mobile-more-heading-copy h2,
   .report-page-heading .report-heading-title h3,
   .family-page-heading .family-heading-copy h3{font-size:20px!important;line-height:1.16!important}
-  .page-standard-heading p,.billing-page-heading-copy p,
+  .page-standard-heading p,
   .report-page-heading .report-heading-title p,
   .family-page-heading .family-heading-copy p,.mobile-more-heading-copy p{font-size:12px!important;line-height:1.3!important}
   .report-page-heading{align-items:flex-start!important}
