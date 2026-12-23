@@ -53,16 +53,19 @@ export function PengumumanPage() {
       return;
     }
     setLoading(true);
-    const { data, error: loadError } = await supabase
-      .from("pengumuman_rt")
-      .select("id,judul,kategori,penanggung_jawab,tanggal,waktu,lokasi,isi,status,created_by,created_at,updated_at")
-      .order("created_at", { ascending: false });
-    if (loadError) setError(loadError.message);
-    else {
-      setError("");
+    try {
+      const { data, error: loadError } = await supabase
+        .from("pengumuman_rt")
+        .select("id,judul,kategori,penanggung_jawab,tanggal,waktu,lokasi,isi,status,created_by,created_at,updated_at")
+        .order("created_at", { ascending: false });
+      if (loadError) throw loadError;
       setItems((data || []) as Announcement[]);
+      setError("");
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Gagal memuat pengumuman. Silakan coba lagi.");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   useEffect(() => { void loadAnnouncements(); }, [loadAnnouncements]);
@@ -98,40 +101,63 @@ export function PengumumanPage() {
     if (!supabase || saving) return;
     setSaving(true);
     setError("");
-    const payload = {
-      ...form,
-      tanggal: form.tanggal,
-      status: "diterbitkan",
-    };
-    const result = editingId === null
-      ? await supabase.from("pengumuman_rt").insert({
+    try {
+      const payload = {
+        ...form,
+        status: "diterbitkan",
+      };
+      if (editingId === null) {
+        const { data: authData, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        const { error: insertError } = await supabase.from("pengumuman_rt").insert({
           ...payload,
-          created_by: (await supabase.auth.getUser()).data.user?.id ?? null,
-        })
-      : await supabase.from("pengumuman_rt").update(payload).eq("id", editingId);
-    if (result.error) {
-      setError(result.error.message);
-    } else {
+          created_by: authData.user?.id ?? null,
+        });
+        if (insertError) throw insertError;
+      } else {
+        const { error: updateError } = await supabase
+          .from("pengumuman_rt")
+          .update(payload)
+          .eq("id", editingId);
+        if (updateError) throw updateError;
+      }
       setFormOpen(false);
       setEditingId(null);
       setForm(emptyForm);
       await loadAnnouncements();
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : "Gagal menyimpan pengumuman. Silakan coba lagi.");
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   }
 
   async function updateStatus(item: Announcement, status: "diterbitkan" | "arsip") {
     if (!supabase) return;
-    const { error: updateError } = await supabase.from("pengumuman_rt").update({ status }).eq("id", item.id);
-    if (updateError) setError(updateError.message);
-    else await loadAnnouncements();
+    try {
+      const { error: updateError } = await supabase
+        .from("pengumuman_rt")
+        .update({ status })
+        .eq("id", item.id);
+      if (updateError) throw updateError;
+      await loadAnnouncements();
+    } catch (statusError) {
+      setError(statusError instanceof Error ? statusError.message : "Gagal memperbarui status pengumuman.");
+    }
   }
 
   async function deleteAnnouncement(item: Announcement) {
     if (!supabase || !window.confirm(`Hapus pengumuman "${item.judul}"? Tindakan ini tidak dapat dibatalkan.`)) return;
-    const { error: deleteError } = await supabase.from("pengumuman_rt").delete().eq("id", item.id);
-    if (deleteError) setError(deleteError.message);
-    else await loadAnnouncements();
+    try {
+      const { error: deleteError } = await supabase
+        .from("pengumuman_rt")
+        .delete()
+        .eq("id", item.id);
+      if (deleteError) throw deleteError;
+      await loadAnnouncements();
+    } catch (deleteError) {
+      setError(deleteError instanceof Error ? deleteError.message : "Gagal menghapus pengumuman.");
+    }
   }
 
   return (
