@@ -10,16 +10,20 @@ export async function buildReceiptBlob(_receipt: Receipt): Promise<Blob | null> 
   if (!node) return null;
 
   try {
+    // Wait for web fonts before capture so the PNG uses the same crisp typography as the preview.
+    if (document.fonts?.ready) await document.fonts.ready;
     const { toBlob } = await import("html-to-image");
     return await toBlob(node, {
       backgroundColor: "#ffffff",
       cacheBust: true,
-      pixelRatio: 2,
+      pixelRatio: 3,
+      width: 480,
       style: {
         width: "480px",
         maxWidth: "480px",
         margin: "0",
         boxShadow: "none",
+        transform: "none",
       },
     });
   } catch (error) {
