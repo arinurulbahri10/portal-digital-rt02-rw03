@@ -8,7 +8,6 @@ import {
   Layers,
   LogOut,
   Megaphone,
-  MessageCircle,
   Settings,
   ShieldCheck,
   Tags,
