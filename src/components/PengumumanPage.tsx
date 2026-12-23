@@ -161,7 +161,7 @@ export function PengumumanPage() {
             <span><Megaphone size={25} /></span>
             <b>{query || filter !== "semua" ? "Pengumuman tidak ditemukan" : "Belum ada pengumuman"}</b>
             <p>{query || filter !== "semua" ? "Coba ubah kata kunci atau filter." : "Buat pengumuman pertama untuk menyampaikan informasi RT."}</p>
-            {!query && filter === "semua" && <button type="button" className="announcement-primary" onClick={openCreate}><Plus size={16} /> Buat Pengumuman</button>}
+            
           </div>
         ) : (
           <div className="announcement-list">
@@ -207,8 +207,8 @@ export function PengumumanPage() {
                 <label>Tanggal<input required type="text" value={form.tanggal} onChange={(event) => setForm({ ...form, tanggal: event.target.value })} /></label>
                 <label>Waktu<input required value={form.waktu} onChange={(event) => setForm({ ...form, waktu: event.target.value })} placeholder="Contoh: 07.00 WIB" /></label>
               </div>
-              <label>Lokasi<input required maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} placeholder="Lokasi kegiatan" /></label>
-              <label>Penanggung Jawab<input required maxLength={120} value={form.penanggung_jawab} onChange={(event) => setForm({ ...form, penanggung_jawab: event.target.value })} placeholder="Nama penanggung jawab" /></label>
+              <label>Lokasi (opsional)<input maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} placeholder="Lokasi kegiatan" /></label>
+              <label>Penanggung Jawab<input maxLength={120} value={form.penanggung_jawab} onChange={(event) => setForm({ ...form, penanggung_jawab: event.target.value })} placeholder="Nama penanggung jawab" /></label>
               <label>Isi Pengumuman<textarea required rows={5} maxLength={5000} value={form.isi} onChange={(event) => setForm({ ...form, isi: event.target.value })} placeholder="Tuliskan informasi pengumuman secara jelas..." /></label>
               <footer><button type="button" className="announcement-secondary" onClick={() => setFormOpen(false)}>Batal</button><button type="submit" className="announcement-primary" disabled={saving}>{saving ? "Menyimpan..." : editingId === null ? "Terbitkan Pengumuman" : "Simpan Perubahan"}</button></footer>
             </form>
@@ -262,7 +262,7 @@ function AnnouncementPrintDocument({ item, sequence, onClose }: { item: Announce
           {item.lokasi && <p>Tempat: {item.lokasi}</p>}
         </div>
       )}
-      <p className="announcement-letter-closing">Demikian pengumuman ini disampaikan. Atas perhatian dan kerja sama seluruh warga, kami ucapkan terima kasih.</p>
+      {item.penanggung_jawab && <p><strong>Penanggung jawab:</strong> {item.penanggung_jawab}</p>}\n      <p className="announcement-letter-closing">Demikian pengumuman ini disampaikan. Atas perhatian dan kerja sama seluruh warga, kami ucapkan terima kasih.</p>
       <div className="announcement-letter-signature">
         <p>Pabuaran, {letterDate}</p>
         <p>Ketua RT 02 / RW 03</p>
