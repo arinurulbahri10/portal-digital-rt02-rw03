@@ -346,3 +346,44 @@
     line-height:1.5;
   }
 }
+
+/* Payment-aligned announcement form design. */
+.announcement-modal { border-color:#dbe6f5; box-shadow:0 -12px 42px rgba(15,38,70,.20); }
+.announcement-modal>header { padding:16px 20px 14px; border-bottom-color:#e2ebf7; }
+.announcement-modal-heading { display:flex; align-items:center; gap:12px; min-width:0; }
+.announcement-modal-heading>div { min-width:0; }
+.announcement-modal-heading-icon { width:43px; height:43px; flex:none; display:grid; place-items:center; border-radius:13px; background:#e8f1ff; color:#1766d5; }
+.announcement-modal>header h3 { color:#19365f; font-size:18px; font-weight:800; }
+.announcement-modal>header p { color:#526b89; font-size:13px; line-height:1.5; }
+.announcement-modal>header button { width:40px; height:40px; border:1px solid #e2ebf7; background:#f7faff; color:#345477; }
+.announcement-modal .announcement-form { gap:13px; background:#fbfdff; }
+.announcement-modal .announcement-form label { color:#345477; font-size:13px; font-weight:750; gap:7px; }
+.announcement-modal .family-field-control { min-height:46px; border:1px solid #cbdaf0; border-radius:11px; background:#fff; color:#203b60; }
+.announcement-modal .family-field-control:focus-within { border-color:#2876e5; background:#fff; box-shadow:0 0 0 3px rgba(40,118,229,.12); }
+.announcement-modal .family-field-control>svg { width:17px; height:17px; flex:0 0 17px; color:#1766d5; stroke-width:1.9; }
+.announcement-modal .family-field-control input,
+.announcement-modal .family-field-control select,
+.announcement-modal .family-field-control textarea { min-height:44px; height:44px; color:#203b60; font-size:14px; font-weight:600; }
+.announcement-modal .family-field-control input::placeholder,
+.announcement-modal .family-field-control textarea::placeholder { color:#7287a3; font-weight:400; }
+.announcement-modal .announcement-schedule-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; min-width:0; }
+.announcement-modal .announcement-schedule-controls .family-field-control { padding:0 8px; gap:6px; }
+.announcement-modal .announcement-schedule-controls input { font-size:12px; }
+.announcement-modal .announcement-textarea-control { min-height:190px; padding:12px; border-color:#cbdaf0; }
+.announcement-modal .announcement-textarea-control textarea { min-height:164px; height:164px; font-size:13px; font-weight:400; line-height:1.55; resize:vertical; }
+.announcement-modal .announcement-form .form-actions { border-top-color:#e2ebf7; }
+.announcement-modal .announcement-form .form-actions .primary-small { border-color:#1558bd; background:linear-gradient(120deg,#2879ed,#1558bd); color:#fff; box-shadow:0 6px 15px rgba(29,99,202,.16); }
+.announcement-modal .announcement-form .form-actions .primary-small:hover:not(:disabled) { border-color:#1558bd; background:linear-gradient(120deg,#216bd4,#124da8); }
+.announcement-modal .announcement-form .form-actions .secondary-button { border-color:#cbdaf0; color:#345477; }
+@media(max-width:760px) {
+  .announcement-modal>header { padding:15px 16px 12px; }
+  .announcement-modal .announcement-form { background:#fff; gap:12px; }
+  .announcement-modal .announcement-form-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+  .announcement-modal .announcement-schedule-controls { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .announcement-modal .announcement-textarea-control { min-height:200px; }
+  .announcement-modal .announcement-textarea-control textarea { min-height:174px; height:174px; }
+}
+@media(max-width:390px) {
+  .announcement-modal .announcement-form-grid { grid-template-columns:minmax(0,1fr); }
+  .announcement-modal .announcement-schedule-controls { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+}
