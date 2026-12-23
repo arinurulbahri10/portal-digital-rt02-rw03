@@ -88,78 +88,96 @@
 }
 
 
-/* ANNOUNCEMENT FORM — aligned with the approved Data Keluarga master form.
-   Scoped to the Pengumuman modal; does not alter the shared form system. */
+/* ANNOUNCEMENT FORM — compact, consistent controls scoped to this modal. */
+.announcement-modal {
+  width:min(100%,680px);
+  max-height:min(90dvh,850px);
+  border:1px solid var(--border,#e2e8f0);
+}
+.announcement-modal>header {
+  align-items:center;
+  padding:17px 20px 14px;
+}
+.announcement-modal>header h3 {
+  font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);
+  font-size:16px;
+  font-weight:750;
+  line-height:1.35;
+}
+.announcement-modal>header p { font-size:12px; line-height:1.45; }
 .announcement-modal .announcement-form {
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  gap:13px;
+  gap:12px;
   min-height:0;
   overflow-y:auto;
-  padding:17px 20px calc(20px + env(safe-area-inset-bottom));
-  color:#0F172A;
+  padding:16px 20px calc(18px + env(safe-area-inset-bottom));
+  color:var(--text,#0f172a);
   font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);
 }
 .announcement-modal .announcement-form label {
   display:grid;
   min-width:0;
-  gap:7px;
-  color:#1E3A8A;
+  gap:6px;
+  color:var(--text,#334155);
   font-family:inherit;
-  font-size:13px;
-  font-weight:750;
+  font-size:12px;
+  font-weight:700;
   line-height:1.35;
 }
 .announcement-modal .family-field-label { display:block; }
 .announcement-modal .family-field-control {
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:9px;
+  box-sizing:border-box;
   min-width:0;
-  min-height:46px;
-  padding:0 12px;
-  border:1.5px solid var(--portal-border-control,#CBD5E1);
-  border-radius:11px;
-  background:#F8FAFC;
-  color:#2878D7;
+  min-height:44px;
+  padding:0 11px;
+  border:1px solid var(--border-control,#cbd5e1);
+  border-radius:10px;
+  background:var(--surface,#f8fafc);
+  color:#315a78;
   transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
 }
 .announcement-modal .family-field-control:focus-within {
-  border-color:#2563EB;
-  background:#FFFFFF;
-  box-shadow:0 0 0 3px rgba(37,99,235,.14);
+  border-color:#315a78;
+  background:var(--card,#fff);
+  box-shadow:0 0 0 3px rgba(49,90,120,.12);
 }
-.announcement-modal .family-field-control > svg {
-  width:18px;
-  height:18px;
-  flex:0 0 18px;
-  color:#2878D7;
+.announcement-modal .family-field-control>svg {
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  color:#52728c;
   stroke-width:1.9;
 }
 .announcement-modal .family-field-control input,
 .announcement-modal .family-field-control select,
 .announcement-modal .family-field-control textarea {
+  display:block;
+  box-sizing:border-box;
   width:100%;
   min-width:0;
-  min-height:44px;
-  height:44px;
+  min-height:42px;
+  height:42px;
   padding:0;
   border:0;
   border-radius:0;
   outline:0;
   background:transparent;
   box-shadow:none;
-  color:#0F172A;
+  color:var(--text,#0f172a);
   font-family:inherit;
-  font-size:15px;
-  font-weight:650;
+  font-size:14px;
+  font-weight:500;
   line-height:1.4;
 }
 .announcement-modal .family-field-control input::placeholder,
 .announcement-modal .family-field-control textarea::placeholder {
-  color:#64748B;
+  color:var(--muted,#64748b);
   opacity:1;
-  font-weight:500;
+  font-weight:400;
 }
 .announcement-modal .family-field-control:focus-within input,
 .announcement-modal .family-field-control:focus-within select,
@@ -171,30 +189,32 @@
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:12px;
+  min-width:0;
 }
+.announcement-modal .announcement-form-details-grid>label:first-child { grid-column:1/-1; }
 .announcement-modal .announcement-textarea-control {
   align-items:flex-start;
-  padding-top:11px;
-  padding-bottom:10px;
+  padding-top:10px;
+  padding-bottom:9px;
 }
-.announcement-modal .announcement-textarea-control > svg { margin-top:2px; }
+.announcement-modal .announcement-textarea-control>svg { margin-top:3px; }
 .announcement-modal .announcement-textarea-control textarea {
   height:auto;
-  min-height:132px;
+  min-height:116px;
   padding:0;
   resize:vertical;
 }
 .announcement-modal .announcement-form .form-actions {
   position:sticky;
-  bottom:calc(-20px - env(safe-area-inset-bottom));
+  bottom:calc(-18px - env(safe-area-inset-bottom));
   z-index:2;
   display:flex;
   justify-content:flex-end;
   flex-wrap:wrap;
   gap:8px;
-  margin:2px -20px -20px;
-  padding:12px 20px calc(12px + env(safe-area-inset-bottom));
-  border-top:1px solid #DBEAFE;
+  margin:2px -20px -18px;
+  padding:11px 20px calc(11px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--border,#e2e8f0);
   background:rgba(255,255,255,.97);
   backdrop-filter:blur(12px);
 }
@@ -203,50 +223,74 @@
   align-items:center;
   justify-content:center;
   gap:7px;
-  min-height:48px;
-  padding:10px 15px;
-  border-radius:11px;
+  box-sizing:border-box;
+  min-height:44px;
+  padding:0 15px;
+  border:1px solid transparent;
+  border-radius:10px;
   font-family:inherit;
-  font-size:14px;
-  font-weight:750;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.2;
   cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
 .announcement-modal .announcement-form .form-actions .primary-small {
-  border:1px solid #1D4ED8;
-  background:#2563EB;
-  color:#FFFFFF;
-  box-shadow:0 5px 12px rgba(37,99,235,.18);
+  border-color:#315a78;
+  background:#315a78;
+  color:#fff;
+  box-shadow:0 2px 5px rgba(49,90,120,.16);
 }
-.announcement-modal .announcement-form .form-actions .primary-small:disabled { opacity:.55; cursor:wait; }
+.announcement-modal .announcement-form .form-actions .primary-small:hover:not(:disabled) {
+  border-color:#24465f;
+  background:#24465f;
+}
+.announcement-modal .announcement-form .form-actions .primary-small:disabled {
+  opacity:.58;
+  cursor:wait;
+}
 .announcement-modal .announcement-form .form-actions .secondary-button {
-  border:1.5px solid #2563EB;
-  background:#FFFFFF;
-  color:#1D4ED8;
+  border-color:var(--border,#cbd5e1);
+  background:var(--card,#fff);
+  color:var(--text,#334155);
+}
+.announcement-modal .announcement-form .form-actions .secondary-button:hover {
+  border-color:#94a3b8;
+  background:#f8fafc;
 }
 @media(max-width:760px) {
-  .announcement-modal .announcement-form {
-    gap:13px;
-    padding:15px 14px calc(20px + env(safe-area-inset-bottom));
+  .announcement-modal-backdrop { align-items:end; padding:0; }
+  .announcement-modal {
+    width:100%;
+    max-height:92dvh;
+    border-radius:18px 18px 0 0;
+    border-bottom:0;
   }
-  .announcement-modal .family-field-control { min-height:54px; }
+  .announcement-modal>header { padding:15px 16px 12px; }
+  .announcement-modal .announcement-form {
+    gap:11px;
+    padding:13px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .announcement-modal .family-field-control { min-height:44px; }
   .announcement-modal .family-field-control input,
-  .announcement-modal .family-field-control select { height:52px; min-height:52px; font-size:16px; }
-  .announcement-modal .announcement-textarea-control textarea { min-height:132px; height:auto; }
+  .announcement-modal .family-field-control select { height:42px; min-height:42px; font-size:14px; }
+  .announcement-modal .announcement-textarea-control textarea { min-height:108px; height:auto; }
   .announcement-modal .announcement-form .form-actions {
-    bottom:calc(-20px - env(safe-area-inset-bottom));
+    bottom:calc(-16px - env(safe-area-inset-bottom));
     display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(92px,.45fr);
-    margin:2px -14px -20px;
-    padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    grid-template-columns:minmax(0,1fr) minmax(100px,.42fr);
+    margin:2px -16px -16px;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
   }
   .announcement-modal .announcement-form .form-actions button {
     width:100%;
     min-width:0;
-    min-height:48px;
-    padding:10px 8px;
-    font-size:13px;
+    min-height:44px;
+    padding:0 8px;
+    font-size:12px;
   }
 }
-@media(max-width:360px) {
-  .announcement-modal .announcement-form-grid { grid-template-columns:minmax(0,1fr); }
+@media(max-width:390px) {
+  .announcement-modal .announcement-form-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .announcement-modal .announcement-form-details-grid>label:first-child { grid-column:auto; }
 }
