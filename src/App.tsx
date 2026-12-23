@@ -68,7 +68,6 @@ import { useFamilyManagementActions } from "./hooks/useFamilyManagementActions";
 import { useFamilyExportActions } from "./hooks/useFamilyExportActions";
 import { useAdminPageData } from "./hooks/useAdminPageData";
 import { useCreatePeriod } from "./hooks/useCreatePeriod";
-import { exportCashReportPdf } from "./services/reportPdfService";
 
 
 import { SelectedCashDetailOverlay } from "./components/SelectedCashDetailOverlay";
@@ -454,10 +453,13 @@ function App() {
     exceptionSearch,
     exceptionStatusFilter,
   });
-  const exportReportPdf = () => exportCashReportPdf({
-    reportCash, reportMonth, reportOpening, reportIncome, reportExpense, reportClosing,
-    settings, officers, categories, cashDisplayDescription,
-  });
+  const exportReportPdf = async () => {
+    const { exportCashReportPdf } = await import("./services/reportPdfService");
+    await exportCashReportPdf({
+      reportCash, reportMonth, reportOpening, reportIncome, reportExpense, reportClosing,
+      settings, officers, categories, cashDisplayDescription,
+    });
+  };
 
   const paymentCategoryForBill = (bill: Bill | undefined) => getPaymentCategoryForBill(bill, periods, types);
   const filteredPayments = usePaymentHistoryData({
