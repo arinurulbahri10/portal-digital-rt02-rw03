@@ -1,5 +1,22 @@
 import { useState } from "react";
-import { Activity, CalendarDays, ChevronRight, Clock3, Coins, FileText, Layers, LogOut, Megaphone, MessageCircle, Settings, ShieldCheck, UsersRound, Wallet } from "lucide-react";
+import {
+  Activity,
+  CalendarDays,
+  ChevronRight,
+  Clock3,
+  Coins,
+  FileText,
+  Layers,
+  LogOut,
+  Megaphone,
+  MessageCircle,
+  Settings,
+  ShieldCheck,
+  Tags,
+  UserRound,
+  UsersRound,
+  Wallet,
+} from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import type { Role } from "../types";
 
@@ -11,13 +28,32 @@ type MobileMoreMenuProps = {
 
 export function MobileMoreMenu({ role, onNavigate, onSignOut }: MobileMoreMenuProps) {
   const [comingSoonMenu, setComingSoonMenu] = useState<string | null>(null);
+  const isSuperAdmin = role === "super_admin";
 
   return (
     <section className="mobile-more-page">
       <PageHeading icon={Layers} title="Menu Lainnya" description="Akses pengelolaan dan informasi portal lainnya." />
 
+      <section className="mobile-more-group" aria-labelledby="mobile-more-management">
+        <h3 id="mobile-more-management"><Settings size={18} />Pengelolaan</h3>
+        <div className="mobile-more-list">
+          <button type="button" className="mobile-more-item" onClick={() => onNavigate("Pengaturan")}>
+            <span className="mobile-more-icon"><Settings size={22} /></span>
+            <span className="mobile-more-copy"><b>Pengaturan</b><small>Pengaturan portal dan akun pengurus</small></span>
+            <ChevronRight className="mobile-more-chevron" size={19} />
+          </button>
+          {isSuperAdmin && (
+            <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={() => onNavigate("Peran & Akses")}>
+              <span className="mobile-more-icon"><UsersRound size={22} /></span>
+              <span className="mobile-more-copy"><b>Peran &amp; Akses</b><small>Pengaturan peran dan hak akses pengurus</small></span>
+              <ChevronRight className="mobile-more-chevron" size={19} />
+            </button>
+          )}
+        </div>
+      </section>
+
       <section className="mobile-more-group" aria-labelledby="mobile-more-finance">
-        <h3 id="mobile-more-finance"><Wallet size={18} />Pengelolaan Keuangan</h3>
+        <h3 id="mobile-more-finance"><Wallet size={18} />Keuangan</h3>
         <div className="mobile-more-list">
           <button type="button" className="mobile-more-item" onClick={() => onNavigate("Buku Kas")}>
             <span className="mobile-more-icon"><Wallet size={22} /></span>
@@ -29,7 +65,14 @@ export function MobileMoreMenu({ role, onNavigate, onSignOut }: MobileMoreMenuPr
             <span className="mobile-more-copy"><b>Laporan</b><small>Ringkasan dan laporan keuangan</small></span>
             <ChevronRight className="mobile-more-chevron" size={19} />
           </button>
-          {role === "super_admin" && (
+          {isSuperAdmin && (
+            <button type="button" className="mobile-more-item mobile-more-icon-gold" onClick={() => onNavigate("Kategori Kas")}>
+              <span className="mobile-more-icon"><Tags size={22} /></span>
+              <span className="mobile-more-copy"><b>Kategori Kas</b><small>Kelola kategori pemasukan dan pengeluaran</small></span>
+              <ChevronRight className="mobile-more-chevron" size={19} />
+            </button>
+          )}
+          {isSuperAdmin && (
             <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={() => onNavigate("Pengecualian Iuran")}>
               <span className="mobile-more-icon"><ShieldCheck size={22} /></span>
               <span className="mobile-more-copy"><b>Pengecualian Iuran</b><small>Kelola pengecualian tagihan iuran</small></span>
@@ -39,33 +82,8 @@ export function MobileMoreMenu({ role, onNavigate, onSignOut }: MobileMoreMenuPr
         </div>
       </section>
 
-      <section className="mobile-more-group" aria-labelledby="mobile-more-settings">
-        <h3 id="mobile-more-settings"><Settings size={18} />Pengaturan Sistem</h3>
-        <div className="mobile-more-list">
-          <button type="button" className="mobile-more-item" onClick={() => onNavigate("Pengaturan")}>
-            <span className="mobile-more-icon"><Settings size={22} /></span>
-            <span className="mobile-more-copy"><b>Pengaturan</b><small>Pengaturan portal dan RT</small></span>
-            <ChevronRight className="mobile-more-chevron" size={19} />
-          </button>
-          {role === "super_admin" && (
-            <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={() => onNavigate("Pengaturan")}>
-              <span className="mobile-more-icon"><UsersRound size={22} /></span>
-              <span className="mobile-more-copy"><b>Kelola Admin</b><small>Manajemen akun pengurus</small></span>
-              <ChevronRight className="mobile-more-chevron" size={19} />
-            </button>
-          )}
-          {role === "super_admin" && (
-            <button type="button" className="mobile-more-item mobile-more-icon-gold" onClick={() => onNavigate("Kategori Kas")}>
-              <span className="mobile-more-icon"><Coins size={22} /></span>
-              <span className="mobile-more-copy"><b>Kategori Kas</b><small>Kelola kategori pemasukan dan pengeluaran</small></span>
-              <ChevronRight className="mobile-more-chevron" size={19} />
-            </button>
-          )}
-        </div>
-      </section>
-
-      <section className="mobile-more-group" aria-labelledby="mobile-more-services">
-        <h3 id="mobile-more-services"><Megaphone size={18} />Layanan &amp; Informasi</h3>
+      <section className="mobile-more-group" aria-labelledby="mobile-more-information">
+        <h3 id="mobile-more-information"><Megaphone size={18} />Informasi RT</h3>
         <div className="mobile-more-list">
           <button type="button" className="mobile-more-item mobile-more-icon-red" onClick={() => setComingSoonMenu("Pengumuman")}>
             <span className="mobile-more-icon"><MessageCircle size={22} /></span>
@@ -80,6 +98,17 @@ export function MobileMoreMenu({ role, onNavigate, onSignOut }: MobileMoreMenuPr
           <button type="button" className="mobile-more-item mobile-more-icon-blue" onClick={() => setComingSoonMenu("Surat Resmi")}>
             <span className="mobile-more-icon"><FileText size={22} /></span>
             <span className="mobile-more-copy"><b>Surat Resmi</b><small>Kelola surat dan dokumen RT</small><em>Segera Hadir</em></span>
+            <ChevronRight className="mobile-more-chevron" size={19} />
+          </button>
+        </div>
+      </section>
+
+      <section className="mobile-more-group" aria-labelledby="mobile-more-account">
+        <h3 id="mobile-more-account"><UserRound size={18} />Akun</h3>
+        <div className="mobile-more-list">
+          <button type="button" className="mobile-more-item" onClick={() => onNavigate("Profil Akun")}>
+            <span className="mobile-more-icon"><UserRound size={22} /></span>
+            <span className="mobile-more-copy"><b>Profil Akun</b><small>Informasi akun yang sedang digunakan</small></span>
             <ChevronRight className="mobile-more-chevron" size={19} />
           </button>
         </div>
