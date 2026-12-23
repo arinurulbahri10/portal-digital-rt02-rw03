@@ -8513,3 +8513,55 @@ button { -webkit-tap-highlight-color: transparent; }
   .receipt-export-card .receipt-export-totals > div:nth-child(2) b { font-size: 11px; }
   .receipt-export-card .receipt-export-footer { padding: 12px 15px 15px; }
 }
+
+
+/* PR #99 — keep currency values intact in each payment-detail column. */
+.receipt-export-card .receipt-item-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 10px;
+  row-gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.receipt-export-card .receipt-item-values > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: visible;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.receipt-export-card .receipt-item-values > span > b {
+  display: block;
+  width: max-content;
+  max-width: none;
+  min-width: max-content;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  font-size: 10px;
+  letter-spacing: -0.25px;
+  line-height: 1.25;
+}
+
+@media (max-width: 390px) {
+  .receipt-export-card .receipt-item-values {
+    column-gap: 7px;
+  }
+
+  .receipt-export-card .receipt-item-values > span {
+    font-size: 8px;
+    gap: 4px;
+  }
+
+  .receipt-export-card .receipt-item-values > span > b {
+    font-size: 9px;
+    letter-spacing: -0.35px;
+  }
+}
