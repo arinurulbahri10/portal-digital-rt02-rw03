@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   Tags,
   UserRound,
-  UsersRound,
   Wallet,
 } from "lucide-react";
 import { PageHeading } from "./PageHeading";
@@ -41,13 +40,6 @@ export function MobileMoreMenu({ role, onNavigate, onSignOut }: MobileMoreMenuPr
             <span className="mobile-more-copy"><b>Pengaturan</b><small>Pengaturan portal dan akun pengurus</small></span>
             <ChevronRight className="mobile-more-chevron" size={19} />
           </button>
-          {isSuperAdmin && (
-            <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={() => onNavigate("Peran & Akses")}>
-              <span className="mobile-more-icon"><UsersRound size={22} /></span>
-              <span className="mobile-more-copy"><b>Peran &amp; Akses</b><small>Pengaturan peran dan hak akses pengurus</small></span>
-              <ChevronRight className="mobile-more-chevron" size={19} />
-            </button>
-          )}
         </div>
       </section>
 
