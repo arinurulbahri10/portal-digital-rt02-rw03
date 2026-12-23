@@ -8226,3 +8226,116 @@ button { -webkit-tap-highlight-color: transparent; }
   .receipt-export-totals span,.receipt-export-totals b{font-size:9px}
   .receipt-export-totals>div:nth-child(2) b{font-size:11px}
 }
+
+
+/* PR #99 final mobile fit: prevent status and financial totals from overflowing the receipt card. */
+.receipt-export-card .receipt-meta > b.receipt-bill-status {
+  display: inline-flex;
+  justify-self: end;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  flex-shrink: 0;
+}
+
+.receipt-export-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.receipt-export-totals > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 52%);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.receipt-export-totals span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.receipt-export-totals b {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.35;
+  font-size: clamp(9px, 2.4vw, 11px);
+}
+
+.receipt-export-totals > div:nth-child(2) b {
+  font-size: clamp(10px, 2.7vw, 13px);
+}
+
+.receipt-item-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+
+.receipt-item-heading .receipt-bill-status {
+  justify-self: end;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.receipt-item-values {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.receipt-item-values > span,
+.receipt-item-values b {
+  min-width: 0;
+}
+
+.receipt-item-values b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.3;
+}
+
+@media (max-width: 390px) {
+  .receipt-export-totals {
+    margin-inline: 13px;
+    padding: 10px;
+  }
+
+  .receipt-export-totals > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+    gap: 7px;
+  }
+
+  .receipt-export-totals span,
+  .receipt-export-totals b {
+    font-size: 9px;
+  }
+
+  .receipt-export-totals > div:nth-child(2) b {
+    font-size: 11px;
+  }
+
+  .receipt-export-card .receipt-meta > b.receipt-bill-status {
+    font-size: 9px !important;
+    padding: 5px 8px;
+  }
+}
