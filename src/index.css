@@ -8052,3 +8052,59 @@ button { -webkit-tap-highlight-color: transparent; }
  .receipt-export-totals{margin:0 15px;padding:11px}
  .receipt-export-footer{padding:12px 15px 15px}
 }
+
+
+/* PR #99 refinement: compact, nowrap financial values and high-resolution PNG output. */
+.receipt-export-card{width:100%;max-width:480px;margin-inline:auto}
+.receipt-export-card .receipt-head{padding:16px 18px;gap:5px}
+.receipt-export-hero{padding:15px 14px 13px;gap:5px}
+.receipt-export-hero>strong{
+  max-width:100%;font-size:clamp(23px,6vw,30px);line-height:1.15;
+  white-space:nowrap;overflow-wrap:normal;word-break:keep-all;
+  letter-spacing:-.8px;font-variant-numeric:tabular-nums;
+}
+.receipt-export-card .receipt-meta{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+  align-items:center;gap:8px 10px;padding:13px 18px;
+}
+.receipt-export-card .receipt-meta span{min-width:0;white-space:nowrap;line-height:1.25}
+.receipt-export-card .receipt-meta b{
+  min-width:0;text-align:right;line-height:1.25;
+  overflow-wrap:anywhere;word-break:normal;
+}
+.receipt-itemized-list{padding:0 18px 12px}
+.receipt-itemized-title{margin-bottom:7px}
+.receipt-item-row{padding:9px 10px;margin-top:6px}
+.receipt-item-values{gap:6px;margin-top:7px;padding-top:7px}
+.receipt-item-values>span{min-width:0;gap:3px}
+.receipt-item-values b{
+  white-space:nowrap;overflow-wrap:normal;word-break:keep-all;
+  font-size:clamp(8px,2vw,10px);letter-spacing:-.25px;
+}
+.receipt-export-totals{gap:6px;margin:0 18px;padding:10px 12px}
+.receipt-export-totals>div{min-height:17px}
+.receipt-export-totals span{
+  white-space:nowrap;overflow-wrap:normal;word-break:keep-all;
+}
+.receipt-export-totals b{
+  white-space:nowrap;overflow-wrap:normal;word-break:keep-all;
+  font-size:clamp(9px,2.4vw,11px);letter-spacing:-.2px;
+}
+.receipt-export-totals>div:nth-child(2) b{font-size:clamp(11px,2.8vw,13px)}
+.receipt-export-footer{padding:10px 18px 13px}
+@media(max-width:390px){
+  .receipt-export-card .receipt-head{padding:14px 13px}
+  .receipt-export-card .receipt-meta{gap:7px 7px;padding:11px 13px}
+  .receipt-export-card .receipt-meta span{font-size:9px}
+  .receipt-export-card .receipt-meta b{font-size:9px}
+  .receipt-itemized-list{padding:0 13px 10px}
+  .receipt-item-row{padding:8px}
+  .receipt-item-values{gap:4px}
+  .receipt-item-values>span{font-size:8px}
+  .receipt-item-values b{font-size:8px}
+  .receipt-export-totals{margin:0 13px;padding:9px 10px}
+  .receipt-export-totals span{font-size:9px}
+  .receipt-export-totals b{font-size:9px}
+  .receipt-export-totals>div:nth-child(2) b{font-size:11px}
+  .receipt-export-footer{padding:9px 13px 11px}
+}
