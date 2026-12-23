@@ -176,8 +176,8 @@ export function PengumumanPage() {
                 <h3>{item.judul}</h3>
                 <p className="announcement-body">{item.isi}</p>
                 <div className="announcement-meta">
-                  <span><CalendarDays size={15} /> {displayDate(item.tanggal)} · {item.waktu}</span>
-                  <span><MapPin size={15} /> {item.lokasi}</span>
+                  {item.tanggal && <span><CalendarDays size={15} /> {displayDate(item.tanggal)}{item.waktu ? ` · ${item.waktu}` : ""}</span>}
+                  {item.lokasi && <span><MapPin size={15} /> {item.lokasi}</span>}
                 </div>
                 <div className="announcement-owner">Penanggung jawab: {item.penanggung_jawab}</div>
                 <div className="announcement-actions">
@@ -262,7 +262,8 @@ function AnnouncementPrintDocument({ item, sequence, onClose }: { item: Announce
           {item.lokasi && <p>Tempat: {item.lokasi}</p>}
         </div>
       )}
-      {item.penanggung_jawab && <p><strong>Penanggung jawab:</strong> {item.penanggung_jawab}</p>}\n      <p className="announcement-letter-closing">Demikian pengumuman ini disampaikan. Atas perhatian dan kerja sama seluruh warga, kami ucapkan terima kasih.</p>
+      {item.penanggung_jawab && <p><strong>Penanggung jawab:</strong> {item.penanggung_jawab}</p>}
+      <p className="announcement-letter-closing">Demikian pengumuman ini disampaikan. Atas perhatian dan kerja sama seluruh warga, kami ucapkan terima kasih.</p>
       <div className="announcement-letter-signature">
         <p>Pabuaran, {letterDate}</p>
         <p>Ketua RT 02 / RW 03</p>
