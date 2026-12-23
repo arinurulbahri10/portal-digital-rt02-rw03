@@ -5794,7 +5794,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .billing-active-period-selection{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:0;border:0}
 .billing-active-period-copy{gap:4px}
 .billing-active-period-name-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;min-width:0}
-.billing-active-period-copy strong{font-size:var(--portal-font-page-title);line-height:1.2}
+.billing-active-period-copy strong{font-size:20px;line-height:1.2}
 .billing-active-period-copy>span{font-size:11px;line-height:1.35}
 .billing-active-period-status{padding:6px 10px;font-size:10px}
 .billing-period-switcher{display:flex;align-items:center;justify-content:center;gap:12px;min-width:145px;margin:0;padding:0 0 0 16px;border:0;border-left:1px solid #dce7f5}
