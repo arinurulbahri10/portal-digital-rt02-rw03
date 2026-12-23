@@ -917,7 +917,7 @@ td small.cell-sub{font-size:11px}
   .welcome-row h2{font-size:21px}
   .panel-heading h3,.finance-section-head h3,
   .cash-ledger-panel .panel-heading h3,.settings-accordion-head h3{
-    font-size:17px;
+    font-size:16px;
   }
   .panel-heading p,.welcome-row p,.finance-section-head p,
   .cash-ledger-panel .panel-heading p,.settings-accordion-head p,
@@ -1802,11 +1802,11 @@ td small.cell-sub{font-size:11px}
   }
   .settings-accordion-head h3 {
     margin-bottom: 3px;
-    font-size: 12px;
+    font-size: 16px;
     font-weight: 800;
   }
   .settings-accordion-head p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .settings-accordion[open] > .settings-accordion-head {
     background: #f8faff;
