@@ -61,5 +61,5 @@ export function buildReceiptShareMessage(receipt: Receipt): string {
     "Total dibayarkan: " + money(receipt.amount),
     "Sisa tagihan: " + money(receipt.remaining),
     "Terima kasih.",
-  ].join("\\n");
+  ].join("\n");
 }
