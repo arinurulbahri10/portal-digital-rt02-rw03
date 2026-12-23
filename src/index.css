@@ -6536,14 +6536,14 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .billing-page-heading{
   display:flex;align-items:center;gap:12px;
-  margin:0 0 18px;padding:2px 1px 0;
+  margin:0 0 16px;padding:2px 1px 0;
 }
 .billing-page-heading-icon{
-  width:42px;height:42px;flex:0 0 42px;
+  width:44px;height:44px;flex:0 0 44px;
   display:grid;place-items:center;border-radius:13px;
   background:#e6f2ff;color:#0875df;
 }
-.billing-page-heading-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.billing-page-heading-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
 .family-page-heading .family-heading-copy{display:flex;align-items:center;gap:12px}
 .family-page-heading .family-heading-icon{
   width:42px;height:42px;flex:0 0 42px;
@@ -6604,7 +6604,7 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .billing-page-heading>.billing-page-heading-icon svg{
   display:block!important;
-  width:25px!important;height:25px!important;
+  width:22px!important;height:22px!important;
   color:#0875df!important;stroke:#0875df!important;
   flex:none!important;margin:0!important;
 }
