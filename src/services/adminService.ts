@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-type AdminAction = "list" | "create" | "update_password" | "enable" | "disable";
+type AdminAction = "list" | "create" | "update_password" | "set_role" | "enable" | "disable";
 
 export function invokeAdminManagement(
   supabase: SupabaseClient,
@@ -18,7 +18,7 @@ export function listAdminAccounts(client: SupabaseClient) {
 
 export function createAdminAccount(
   client: SupabaseClient,
-  input: { nama: string; email: string; password: string }
+  input: { nama: string; email: string; password: string; role: string }
 ) {
   return invokeAdminManagement(client, "create", input);
 }
@@ -28,6 +28,10 @@ export function updateAdminAccountPassword(
   input: { id: string; password: string }
 ) {
   return invokeAdminManagement(client, "update_password", input);
+}
+
+export function updateAdminAccountRole(client: SupabaseClient, id: string, role: string) {
+  return invokeAdminManagement(client, "set_role", { id, role });
 }
 
 export function setAdminAccountActive(
