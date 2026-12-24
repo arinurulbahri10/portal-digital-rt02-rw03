@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import { supabase } from "../lib/supabase";
-import type { Notice, Period } from "../types";
+import type { Notice, Period, Role } from "../types";
 import { money } from "../utils/format";
 import { closePeriodRecord, issuePeriodRecord } from "../services/periodService";
 
@@ -14,6 +14,7 @@ type ConfirmationConfig = {
 };
 
 type Props = {
+  role: Role | null;
   periods: Period[];
   periodRecipients: Record<number, number[]>;
   setNotice: Dispatch<SetStateAction<Notice | null>>;
@@ -22,6 +23,7 @@ type Props = {
 };
 
 export function usePeriodActions({
+  role,
   periods,
   periodRecipients,
   setNotice,
@@ -29,7 +31,7 @@ export function usePeriodActions({
   loadData,
 }: Props) {
   function closePeriod(id: number) {
-    if (!supabase) return;
+    if (!supabase || (role !== "super_admin" && role !== "bendahara")) return;
     const db = supabase;
     const period = periods.find((item) => item.id === id);
     requestConfirmation({
@@ -53,7 +55,7 @@ export function usePeriodActions({
   }
 
   function issuePeriod(id: number) {
-    if (!supabase) return;
+    if (!supabase || (role !== "super_admin" && role !== "bendahara")) return;
     const db = supabase;
     const period = periods.find((item) => item.id === id);
     const recipients = periodRecipients[id] || [];
