@@ -96,3 +96,24 @@ This is the proposed baseline for implementation and must be verified against ev
 - `user_roles` has no RLS policies in the inspected production schema; this must be corrected with carefully scoped policies/RPCs rather than broad authenticated access.
 - The current staff-account UI only exposes Admin creation/activation and does not yet model role-specific permissions.
 - The production audit is read-only. These observations are a starting inventory, not authorization to modify production data.
+
+
+## Additional read-only audit: deployed account-management functions
+
+Two active Edge Functions were found in the connected Supabase project:
+
+- `manage-rt-staff` (active, version 6): checks `get_my_role() === 'super_admin'`; creates every new account with legacy role `admin`; lists account active state from Auth `banned_until`; disables/enables using Auth ban duration; only allows changes to target accounts whose role is `admin`.
+- `admin-users` (active, version 2): also checks Super Admin; creates legacy `admin` roles; its disable path deletes the `user_roles` row, while its enable path recreates it.
+
+These are two different account lifecycle implementations. They must be consolidated into one canonical, audited workflow before role migration. The current frontend calls `manage-rt-staff`; do not deploy or call the legacy `admin-users` function as part of the new design.
+
+The deployed source of `manage-rt-staff` was retrieved from Supabase but is not present at the expected path in the GitHub repository. Source control must become the canonical source before changing or redeploying this function. No Edge Function was changed or deployed during this audit.
+
+## Migration prerequisites
+
+- Confirm the canonical Edge Function source path and deployment workflow.
+- Confirm all active accounts, their last sign-in, Auth ban state, profile identity, and existing role rows before mapping.
+- Decide the canonical representation for active state; do not mix Auth ban state with deleting role rows.
+- Add audit logging for role, override and account-state changes.
+- Review all existing SQL functions and RLS dependencies before changing `private.is_staff()`, `private.is_admin()` or `get_my_role()`.
+- Preserve backward compatibility until all callers have been migrated and verified.
