@@ -578,7 +578,7 @@
     box-sizing: border-box;
     width: 100%;
     height: auto !important;
-    min-height: 360px !important;
+    min-height: 300px !important;
     padding: 14px;
     overflow: visible;
   }
@@ -590,8 +590,8 @@
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    min-height: 330px !important;
-    height: 330px !important;
+    min-height: 270px !important;
+    height: 270px !important;
     padding: 0;
     font-size: 16px;
     line-height: 1.6;
@@ -604,11 +604,11 @@
 @media (max-width: 390px) {
   .announcement-editor-page .announcement-textarea-control {
     height: auto !important;
-    min-height: 360px !important;
+    min-height: 300px !important;
   }
 
   .announcement-editor-page .announcement-textarea-control textarea {
-    min-height: 330px !important;
-    height: 330px !important;
+    min-height: 270px !important;
+    height: 270px !important;
   }
 }
