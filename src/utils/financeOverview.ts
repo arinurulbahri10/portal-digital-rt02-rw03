@@ -41,7 +41,7 @@ export function calculateFinanceOverview(cash: Cash[], categories: Category[]): 
   // entries are deliberately excluded from the trend's date range and series.
   const trendCash = recordedCash.filter(item =>
     (item.jenis_transaksi === "pemasukan" || item.jenis_transaksi === "pengeluaran") &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(item.tanggal_transaksi || "")
+    /^\d{4}-\d{2}-\d{2}$/.test(item.tanggal_transaksi || "")
   );
   const financeMonths: FinanceMonth[] = [];
   if (trendCash.length) {
