@@ -3,6 +3,7 @@ import { Building2, Eye, Home, MoreVertical, Pencil, Trash2, Users } from "lucid
 import type { Family, Role } from "../types";
 import { FamilyEmptyState } from "./FamilyEmptyState";
 import { FamilyMobileSummary } from "./FamilyMobileSummary";
+import { canManageModule } from "../utils/roleAccess";
 
 type Props = {
   families: Family[];
@@ -47,7 +48,7 @@ export function FamilyResponsiveList({
         {filteredFamilies.length === 0
           ? <FamilyEmptyState hasFamilies={families.length > 0} description={emptyDescription} onAdd={onAddFamily} onReset={onResetFilters} />
           : renderTable(
-              role === "super_admin"
+              canManageModule(role, "Data Keluarga")
                 ? ["Kode KK", "Kepala Keluarga", "Blok / Rumah", "Anggota", "Hunian", "Status", "Aksi"]
                 : ["Kode KK", "Kepala Keluarga", "Blok / Rumah", "Anggota", "Hunian", "Status"],
               filteredFamilies.map(family => (
@@ -58,7 +59,7 @@ export function FamilyResponsiveList({
                   <td>{family.jumlah_anggota}</td>
                   <td>{family.jenis_hunian === "kontrak" ? "Kontrak" : "Tetap"}</td>
                   <td><span className="status-pill">{family.status_hunian}</span></td>
-                  {role === "super_admin" && <td><button className="text-button" onClick={() => onEditFamily(family)}>Edit</button><button className="text-button danger-text" onClick={() => onDeleteFamily(family.id, family.nama_kepala_keluarga)}>Hapus</button></td>}
+                  {canManageModule(role, "Data Keluarga") && <td><button className="text-button" onClick={() => onEditFamily(family)}>Edit</button>{role === "super_admin" && <button className="text-button danger-text" onClick={() => onDeleteFamily(family.id, family.nama_kepala_keluarga)}>Hapus</button>}</td>}
                 </tr>
               )),
             )}
@@ -91,7 +92,7 @@ export function FamilyResponsiveList({
                 </div>
                 <div className={`family-card-actions ${expandedFamilyActions === String(family.id_kk) ? "is-expanded" : ""}`}>
                   <button type="button" className="text-button" onClick={() => { onExpandedFamilyActionsChange(null); onSelectFamily(family.id_kk); }}><Eye size={15}/>Detail</button>
-                  {role === "super_admin" && <>
+                  {canManageModule(role, "Data Keluarga") && <>
                     <button type="button" className="text-button" onClick={() => { onExpandedFamilyActionsChange(null); onEditFamily(family); }}><Pencil size={14}/>Edit</button>
                     <button type="button" className="text-button danger-text" onClick={() => { onExpandedFamilyActionsChange(null); onDeleteFamily(family.id, family.nama_kepala_keluarga); }}><Trash2 size={14}/>Hapus</button>
                   </>}
