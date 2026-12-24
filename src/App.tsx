@@ -551,6 +551,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   });
 
   const { closePeriod, issuePeriod } = usePeriodActions({
+    role,
     periods,
     periodRecipients,
     setNotice,
@@ -559,6 +560,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   });
 
   const { createPeriod } = useCreatePeriod({
+    role,
     periodForm, periodFeeRows, selectedRecipients, types,
     setPeriodForm, setPeriodFeeRows, setSelectedRecipients, setShowPeriodForm,
     setNotice, loadData,
