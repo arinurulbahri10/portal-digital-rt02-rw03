@@ -1721,3 +1721,43 @@
     height: 22px;
   }
 }
+
+
+/* Final corner ornament: a dedicated visible curved accent, independent of ::after overrides. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-balance-card {
+    isolation: isolate;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: block;
+    width: 92px;
+    height: 48px;
+    border-radius: 76px 0 0 0;
+    background: linear-gradient(135deg, rgba(31, 151, 255, .98) 0%, rgba(12, 111, 226, .92) 58%, rgba(7, 76, 176, .86) 100%);
+    box-shadow: inset 0 1px 0 rgba(190, 229, 255, .22);
+    pointer-events: none;
+  }
+
+  .finance-mobile-dashboard .finance-wallet-ornament {
+    z-index: 2;
+  }
+
+  .finance-mobile-dashboard .finance-balance-top,
+  .finance-mobile-dashboard .finance-balance-card > strong,
+  .finance-mobile-dashboard .finance-balance-card > small {
+    z-index: 3;
+  }
+}
+
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-balance-card::before {
+    width: 82px;
+    height: 42px;
+  }
+}
