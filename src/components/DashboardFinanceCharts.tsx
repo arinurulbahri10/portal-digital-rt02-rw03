@@ -35,7 +35,6 @@ const formatAxis = (value: number) => {
 
 export function DashboardFinanceCharts({
   financeMonths,
-  maxTrend: _maxTrend,
   incomeByCategory,
   expenseByCategory,
   totalIncome,
