@@ -1,4 +1,4 @@
-export type Role = "super_admin" | "admin";
+export type Role = "super_admin" | "ketua_rt" | "bendahara" | "sekretaris" | "petugas" | "admin";
 export type Family = { id: string; id_kk: number; kode_kk: string; nama_kepala_keluarga: string; blok: string | null; no_rumah: string | null; no_hp: string | null; status_hunian: string; jenis_hunian: string; jumlah_anggota: number; catatan: string | null };
 export type Period = { id: number; jenis_iuran_id: number; kode_periode: string; nama_periode: string; nominal: number; tanggal_mulai: string; tanggal_akhir: string; tanggal_jatuh_tempo: string | null; target_penerima:string; status_periode: string };
 export type Bill = { id: number; periode_iuran_id: number; id_kk: number; nominal_tagihan: number; tanggal_jatuh_tempo: string | null; status_tagihan: string };
