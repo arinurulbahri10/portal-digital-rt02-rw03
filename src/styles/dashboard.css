@@ -1672,3 +1672,52 @@
     height: 84px;
   }
 }
+
+
+/* Reference match: compact cyan wallet tile and visible lower-corner curve. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-balance-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #20c7e8;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.2;
+  }
+
+  .finance-mobile-dashboard .finance-balance-title {
+    gap: 10px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card::after {
+    right: 0;
+    bottom: 0;
+    width: 76px;
+    height: 34px;
+    border-radius: 54px 0 0 0;
+    background: linear-gradient(135deg, rgba(18, 137, 255, .9), rgba(13, 105, 220, .72));
+    transform: none;
+    z-index: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-balance-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
