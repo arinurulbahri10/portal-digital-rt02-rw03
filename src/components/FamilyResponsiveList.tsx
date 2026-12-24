@@ -58,7 +58,7 @@ export function FamilyResponsiveList({
                   <td>{family.jumlah_anggota}</td>
                   <td>{family.jenis_hunian === "kontrak" ? "Kontrak" : "Tetap"}</td>
                   <td><span className="status-pill">{family.status_hunian}</span></td>
-                  {role === "super_admin" && <td><button className="text-button" onClick={() => onEditFamily(family)}>Edit</button><button className="text-button danger-text" onClick={() => onDeleteFamily(family.id, family.nama_kepala_keluarga)}>Hapus</button></td>}
+                  {(canManageFamilies(role) || canDeleteFamilies(role)) && <td>{canManageFamilies(role) && <button className="text-button" onClick={() => onEditFamily(family)}>Edit</button>}{canDeleteFamilies(role) && <button className="text-button danger-text" onClick={() => onDeleteFamily(family.id, family.nama_kepala_keluarga)}>Hapus</button>}</td>}
                 </tr>
               )),
             )}
@@ -91,9 +91,9 @@ export function FamilyResponsiveList({
                 </div>
                 <div className={`family-card-actions ${expandedFamilyActions === String(family.id_kk) ? "is-expanded" : ""}`}>
                   <button type="button" className="text-button" onClick={() => { onExpandedFamilyActionsChange(null); onSelectFamily(family.id_kk); }}><Eye size={15}/>Detail</button>
-                  {role === "super_admin" && <>
-                    <button type="button" className="text-button" onClick={() => { onExpandedFamilyActionsChange(null); onEditFamily(family); }}><Pencil size={14}/>Edit</button>
-                    <button type="button" className="text-button danger-text" onClick={() => { onExpandedFamilyActionsChange(null); onDeleteFamily(family.id, family.nama_kepala_keluarga); }}><Trash2 size={14}/>Hapus</button>
+                  {(canManageFamilies(role) || canDeleteFamilies(role)) && <>
+                    {canManageFamilies(role) && <button type="button" className="text-button" onClick={() => { onExpandedFamilyActionsChange(null); onEditFamily(family); }}><Pencil size={14}/>Edit</button>}
+                    {canDeleteFamilies(role) && <button type="button" className="text-button danger-text" onClick={() => { onExpandedFamilyActionsChange(null); onDeleteFamily(family.id, family.nama_kepala_keluarga); }}><Trash2 size={14}/>Hapus</button>}
                   </>}
                 </div>
               </article>
