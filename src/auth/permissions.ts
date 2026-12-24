@@ -91,17 +91,16 @@ const PROTECTED_PERMISSIONS: readonly Permission[] = [
 export function resolveEffectivePermissions(
   role: StaffRole | string | null | undefined,
   overrides: readonly PermissionOverride[] = [],
+  isActive = true,
 ): ReadonlySet<Permission> {
-  if (!role || !STAFF_ROLES.includes(role as StaffRole)) {
+  if (!isActive || !role || !STAFF_ROLES.includes(role as StaffRole)) {
     return new Set();
   }
 
   const typedRole = role as StaffRole;
-  if (typedRole === "super_admin") {
-    return new Set(ALL_PERMISSIONS);
-  }
-
-  const effective = new Set<Permission>(ROLE_PERMISSIONS[typedRole]);
+  const effective = new Set<Permission>(
+    typedRole === "super_admin" ? ALL_PERMISSIONS : ROLE_PERMISSIONS[typedRole],
+  );
   const denied = new Set(
     overrides
       .filter((item) => item.effect === "deny")
@@ -116,6 +115,9 @@ export function resolveEffectivePermissions(
     }
   }
 
+  // Explicit deny takes precedence over base-role permissions and grants,
+  // including for Super Admin. Protected permissions can never be granted
+  // through an account-level override.
   for (const permission of denied) {
     effective.delete(permission);
   }
