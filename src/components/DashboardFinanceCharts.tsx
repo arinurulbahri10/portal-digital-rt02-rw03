@@ -47,8 +47,8 @@ export function DashboardFinanceCharts({
   const maxWindowOffset = Math.max(0, Math.ceil(financeMonths.length / Math.max(1, count)) - 1);
   const displayMonths = useMemo(() => {
     if (range === "Semua") return financeMonths;
-    const end = Math.max(0, financeMonths.length + windowOffset * count);
-    return financeMonths.slice(Math.max(0, end - count), end);
+    const start = Math.max(0, financeMonths.length - count + windowOffset * count);
+    return financeMonths.slice(start, start + count);
   }, [financeMonths, range, windowOffset, count]);
   const selectedMonth = displayMonths.find(month => month.key === selectedKey) ?? displayMonths[displayMonths.length - 1];
   const chartMax = Math.max(1, ...displayMonths.flatMap(month => [month.income, month.expense]));
