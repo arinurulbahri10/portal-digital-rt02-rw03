@@ -99,6 +99,10 @@ BEGIN
 END;
 $function$;
 
+-- Restrict the audited batch-cancellation RPC to authenticated callers.
+REVOKE ALL ON FUNCTION public.batalkan_pembayaran_iuran_batch(bigint, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.batalkan_pembayaran_iuran_batch(bigint, text) TO authenticated;
+
 -- Disable the older no-reason batch endpoint as well.
 CREATE OR REPLACE FUNCTION public.batalkan_pembayaran_iuran_batch(p_batch_id bigint)
 RETURNS boolean
