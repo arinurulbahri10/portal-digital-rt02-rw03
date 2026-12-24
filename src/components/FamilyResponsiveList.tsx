@@ -46,7 +46,7 @@ export function FamilyResponsiveList({
     <>
       <div className="family-table-desktop">
         {filteredFamilies.length === 0
-          ? <FamilyEmptyState hasFamilies={families.length > 0} description={emptyDescription} onAdd={onAddFamily} onReset={onResetFilters} />
+          ? <FamilyEmptyState hasFamilies={families.length > 0} description={emptyDescription} canAdd={canManageModule(role, "Data Keluarga")} onAdd={onAddFamily} onReset={onResetFilters} />
           : renderTable(
               canManageModule(role, "Data Keluarga")
                 ? ["Kode KK", "Kepala Keluarga", "Blok / Rumah", "Anggota", "Hunian", "Status", "Aksi"]
@@ -70,6 +70,7 @@ export function FamilyResponsiveList({
           ? <FamilyEmptyState
               hasFamilies={families.length > 0}
               description={families.length === 0 ? emptyDescription : "Coba ubah kata kunci pencarian atau filter yang digunakan."}
+              canAdd={canManageModule(role, "Data Keluarga")}
               onAdd={onAddFamily}
               onReset={onResetFilters}
             />
