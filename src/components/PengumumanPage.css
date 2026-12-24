@@ -343,14 +343,21 @@
   margin:0 auto;
   padding:2px 0 28px;
 }
-.announcement-editor-heading { display:grid; gap:16px; }
+.announcement-editor-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
 .announcement-back-button {
   display:inline-flex;
   align-items:center;
-  justify-self:start;
-  gap:8px;
+  justify-content:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
   min-height:38px;
-  padding:0 12px;
+  padding:0;
   border:1px solid #cbdaf0;
   border-radius:10px;
   background:#fff;
