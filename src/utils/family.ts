@@ -18,6 +18,16 @@ export const buildFamilyPayload = (form: FamilyFormValues) => ({
   catatan: form.catatan.trim() || null
 });
 
+/**
+ * Normalizes phone values read from Excel before preview/import.
+ * Keeps the value as text so a leading zero is never converted to a number.
+ */
+export const normalizeImportedPhone = (value: unknown): string | null => {
+  if (value === null || value === undefined) return null;
+  const normalized = String(value).trim().replace(/^`+/, "").trim();
+  return normalized || null;
+};
+
 import type { Family } from "../types";
 
 const compareFamilyLocation = (left: Family, right: Family) => {
