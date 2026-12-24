@@ -97,6 +97,7 @@ import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 import { usePortalLookups } from "./hooks/usePortalLookups";
 import { useBillStatus } from "./hooks/useBillStatus";
 import type { ConfirmationConfig } from "./utils/confirmation";
+import { canManageModule, canViewModule, type PortalModule } from "./utils/roleAccess";
 
 function App() {
   const {
@@ -234,6 +235,22 @@ function App() {
   useEffect(() => {
     if (!signedIn) setRole(null);
   }, [signedIn]);
+
+  useEffect(() => {
+    const guardedModules: readonly PortalModule[] = [
+      "Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran",
+      "Buku Kas", "Laporan", "Pengumuman", "Pengecualian Iuran",
+    ];
+    if (guardedModules.includes(active as PortalModule) && !canViewModule(role, active as PortalModule)) {
+      setActive("Dashboard");
+      setNotice({ type: "warning", text: "Akses halaman tersebut tidak tersedia untuk peran akun ini." });
+      return;
+    }
+    if ((active === "Pengaturan" || active === "Kategori Kas" || active === "Peran & Akses") && role !== "super_admin") {
+      setActive("Dashboard");
+      setNotice({ type: "warning", text: "Menu tersebut hanya dapat diakses Super Admin." });
+    }
+  }, [active, role]);
 
   const { loadData } = usePortalDataLoader({
     supabase,
@@ -578,9 +595,9 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         <ActionDialogs cancelReasonPayment={cancelReasonPayment} cancelReasonDraft={cancelReasonDraft} onCancelReasonChange={setCancelReasonDraft} onCancelReasonClose={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}} onSubmitCancelReason={submitCancelReason} confirmation={confirmation} onCloseConfirmation={()=>setConfirmation(null)} onConfirmAction={(action)=>{setConfirmation(null);void Promise.resolve().then(action).catch((error: unknown)=>{setNotice({type:"error",text:error instanceof Error ? "Tindakan gagal: "+error.message : "Terjadi kesalahan saat menjalankan tindakan. Silakan coba lagi."});});}} />
         <Suspense fallback={<div className="panel" role="status" aria-live="polite">Memuat halaman...</div>}>
         {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
-        {active==="Pengumuman"&&<PengumumanPage />}
+        {active==="Pengumuman"&&canViewModule(role,"Pengumuman")&&<PengumumanPage />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
-        {active==="Dashboard"&&<DashboardPage
+        {active==="Dashboard"&&canViewModule(role,"Dashboard")&&<DashboardPage
           accountName={accountName}
           isOnline={isOnline}
           loading={loading}
@@ -599,7 +616,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onViewCash={()=>setActive("Buku Kas")}
           onNavigate={setActive}
         />}
-        {active==="Data Keluarga"&&<FamilyManagementPage
+        {active==="Data Keluarga"&&canViewModule(role,"Data Keluarga")&&<FamilyManagementPage
           role={role}
           search={search}
           onSearchChange={setSearch}
@@ -654,14 +671,14 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           remainingForBill={remainingForBill}
           onCloseDetail={() => setSelectedFamilyId(null)}
         />}
-        {active==="Iuran & Tagihan"&&<><BillingPageHeader activeTab={billingTab} onTabChange={setBillingTab} />
+        {active==="Iuran & Tagihan"&&canViewModule(role,"Iuran & Tagihan")&&<><BillingPageHeader activeTab={billingTab} onTabChange={setBillingTab} />
         {billingTab==="periode"&&<>
 <section className="billing-period-workspace" aria-label="Pengelolaan periode tagihan">
   <div className="billing-period-workspace-heading">
     <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Periode Tagihan</h3><p>Kelola periode tagihan</p></div></div>
     {role&&<button type="button" className="primary-small billing-create-period" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={16}/> Buat Periode</button>}
   </div>
-  <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={()=>setShowPeriodForm(false)} />
+  {canManageModule(role,"Iuran & Tagihan")&&<BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={()=>setShowPeriodForm(false)} />}
   <BillingPeriodWorkspace
     role={role}
     selectedPeriod={selectedBillingPeriod}
@@ -688,7 +705,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 <DuesTypeManagementPanel role={role} typeForm={typeForm} types={types} categories={categories} periods={periods} duesTypeSaving={duesTypeSaving} expandedDuesActions={expandedDuesActions} onTypeFormChange={setTypeForm} onExpandedActionsChange={setExpandedDuesActions} onSubmit={saveDuesType} onToggle={toggleDuesType} onDelete={deleteDuesType} buildCode={buildDuesCode} renderTable={renderTable} />
 </>}</>}
 
-        {active==="Pembayaran"&&<><PageHeading icon={WalletCards} title="Pembayaran" description="Catat dan pantau pembayaran iuran warga"/><PaymentOverviewCards transactionCount={paymentStats.count} totalIncome={paymentStats.income} paidHouseholds={paymentStats.paid} formatMoney={money} /><PaymentEntryPanel
+        {active==="Pembayaran"&&canViewModule(role,"Pembayaran")&&<><PageHeading icon={WalletCards} title="Pembayaran" description="Catat dan pantau pembayaran iuran warga"/><PaymentOverviewCards transactionCount={paymentStats.count} totalIncome={paymentStats.income} paidHouseholds={paymentStats.paid} formatMoney={money} />{canManageModule(role,"Pembayaran")&&<PaymentEntryPanel
           paymentEntryTypeFilter={paymentEntryTypeFilter}
           paymentForm={paymentForm}
           selectedPaymentBill={selectedPaymentBill}
@@ -704,7 +721,8 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onOpenFamilyPicker={() => { setPaymentFamilySearch(""); setPaymentFamilyPickerOpen(true); }}
           onPaymentAmountChange={(billId, value) => setPaymentAmounts(current => ({ ...current, [billId]: value }))}
           onSubmit={reviewPayment}
-        /><PaymentFamilyPicker
+        />}
+        {canManageModule(role,"Pembayaran")&&<PaymentFamilyPicker
           open={paymentFamilyPickerOpen}
           bills={openPaymentBills.filter(bill => (paymentEntryTypeFilter === "semua" || paymentCategoryForBill(bill) === paymentEntryTypeFilter) && [familyName(bill.id_kk), familyCode(bill.id_kk, ""), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
           families={families}
@@ -719,20 +737,21 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           paymentStatus={bill => getPaymentPickerStatus(bill, paidByBill[bill.id] || 0, jakartaToday)}
           isDisabled={bill => selectedPaymentBills.length > 0 && selectedPaymentBills[0].id_kk !== bill.id_kk && !selectedPaymentBillIds.includes(bill.id)}
           formatMoney={money}
-        /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} /><PaymentHistoryPanel
+        /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} />}
+        <PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} /><PaymentHistoryPanel
           toolbar={<PaymentHistoryToolbar filteredCount={filteredPayments.length} totalCount={payments.length} paymentTypeFilter={paymentTypeFilter} onPaymentTypeFilterChange={setPaymentTypeFilter} paymentSearch={paymentSearch} onPaymentSearchChange={setPaymentSearch} paymentPeriodFilter={paymentPeriodFilter} onPaymentPeriodFilterChange={setPaymentPeriodFilter} paymentMethodFilter={paymentMethodFilter} onPaymentMethodFilterChange={setPaymentMethodFilter} periods={periods} />}
           desktopContent={renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status","Kwitansi"],filteredPayments.map(p=>{const bill=billForPayment(p.tagihan_iuran_id);return <PaymentHistoryDesktopRow key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"—"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />}))}
           mobileContent={filteredPayments.length===0?<p className="muted small">Tidak ada pembayaran yang cocok dengan pencarian atau metode.</p>:filteredPayments.map(p=>{const bill=billForPayment(p.tagihan_iuran_id);return <PaymentHistoryMobileCard key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"Keluarga"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />})}
         /></>}
 
-        {active==="Buku Kas"&&<CashManagementPage cash={cash} categories={categories} role={role} balance={balance} opening={opening} totalIncome={totalIncome} totalExpense={totalExpense} filteredCash={filteredCash} cashSearch={cashSearch} cashTypeFilter={cashTypeFilter} cashCategoryFilter={cashCategoryFilter} cashFiltersOpen={cashFiltersOpen} cashFormOpen={cashFormOpen} cashForm={cashForm} selectedCashId={selectedCashId} cashDisplayDescription={cashDisplayDescription} renderTable={renderTable} onCashSearchChange={setCashSearch} onCashTypeFilterChange={setCashTypeFilter} onCashCategoryFilterChange={setCashCategoryFilter} onCashFiltersOpenChange={setCashFiltersOpen} onCashFormOpenChange={setCashFormOpen} onCashFormChange={setCashForm} onCashSubmit={recordCash} onSelectedCashChange={setSelectedCashId} />}
-        {active==="Pengecualian Iuran"&&<ExceptionManagementPage role={role} exceptionForm={exceptionForm} families={families} exceptionSearch={exceptionSearch} exceptionStatusFilter={exceptionStatusFilter} filteredExceptions={filteredExceptions} familyName={familyName} onFormChange={setExceptionForm} onSave={saveException} onSearchChange={setExceptionSearch} onStatusFilterChange={setExceptionStatusFilter} onToggle={toggleException} renderTable={renderTable} />}
+        {active==="Buku Kas"&&canViewModule(role,"Buku Kas")&&<CashManagementPage cash={cash} categories={categories} role={role} balance={balance} opening={opening} totalIncome={totalIncome} totalExpense={totalExpense} filteredCash={filteredCash} cashSearch={cashSearch} cashTypeFilter={cashTypeFilter} cashCategoryFilter={cashCategoryFilter} cashFiltersOpen={cashFiltersOpen} cashFormOpen={cashFormOpen} cashForm={cashForm} selectedCashId={selectedCashId} cashDisplayDescription={cashDisplayDescription} renderTable={renderTable} onCashSearchChange={setCashSearch} onCashTypeFilterChange={setCashTypeFilter} onCashCategoryFilterChange={setCashCategoryFilter} onCashFiltersOpenChange={setCashFiltersOpen} onCashFormOpenChange={setCashFormOpen} onCashFormChange={setCashForm} onCashSubmit={recordCash} onSelectedCashChange={setSelectedCashId} />}
+        {active==="Pengecualian Iuran"&&canViewModule(role,"Pengecualian Iuran")&&<ExceptionManagementPage role={role} exceptionForm={exceptionForm} families={families} exceptionSearch={exceptionSearch} exceptionStatusFilter={exceptionStatusFilter} filteredExceptions={filteredExceptions} familyName={familyName} onFormChange={setExceptionForm} onSave={saveException} onSearchChange={setExceptionSearch} onStatusFilterChange={setExceptionStatusFilter} onToggle={toggleException} renderTable={renderTable} />}
 
-        {active==="Laporan"&&<FinancialReportPage reportMonth={reportMonth} reportMonths={reportMonths} reportCash={reportCash} reportOpening={reportOpening} reportIncome={reportIncome} reportExpense={reportExpense} reportClosing={reportClosing} settings={settings} officers={officers} categories={categories} cashDisplayDescription={cashDisplayDescription} onMonthChange={setReportMonth} onExportPdf={exportReportPdf}/ >}
+        {active==="Laporan"&&canViewModule(role,"Laporan")&&<FinancialReportPage reportMonth={reportMonth} reportMonths={reportMonths} reportCash={reportCash} reportOpening={reportOpening} reportIncome={reportIncome} reportExpense={reportExpense} reportClosing={reportClosing} settings={settings} officers={officers} categories={categories} cashDisplayDescription={cashDisplayDescription} onMonthChange={setReportMonth} onExportPdf={exportReportPdf}/ >}
 
         {active==="Profil Akun"&&<AccountProfilePage role={role ?? ""} accountName={accountName} profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />}
-        {active==="Peran & Akses"&&<AccountAccessPage role={role ?? ""} />}
-        {active==="Pengaturan"&&<SettingsPage role={role} admin={{adminForm,adminBusy,adminSearch,adminUsers,filteredAdminUsers,onAdminFormChange:setAdminForm,onAdminSearchChange:setAdminSearch,onCreate:createAdmin,onLoad:loadAdminUsers,onResetPassword:resetAdminPassword,onToggleActive:toggleAdminUser}} identity={{role,settings,officers,settingsForm,officerForm,onSettingsFormChange:setSettingsForm,onOfficerFormChange:setOfficerForm,onSubmit:saveSettings}} />}
+        {active==="Peran & Akses"&&role==="super_admin"&&<AccountAccessPage role={role ?? ""} />}
+        {active==="Pengaturan"&&role==="super_admin"&&<SettingsPage role={role} admin={{adminForm,adminBusy,adminSearch,adminUsers,filteredAdminUsers,onAdminFormChange:setAdminForm,onAdminSearchChange:setAdminSearch,onCreate:createAdmin,onLoad:loadAdminUsers,onResetPassword:resetAdminPassword,onToggleActive:toggleAdminUser}} identity={{role,settings,officers,settingsForm,officerForm,onSettingsFormChange:setSettingsForm,onOfficerFormChange:setOfficerForm,onSubmit:saveSettings}} />}
         </Suspense>
         <SelectedBillDetailOverlay selectedBillId={selectedBillId} bills={bills} periods={periods} families={families} payments={payments} paidByBill={paidByBill} today={jakartaToday} remainingForBill={remainingForBill} onClose={()=>setSelectedBillId(null)} onDownloadReceipt={openPaymentReceipt} /><SelectedCashDetailOverlay cash={cash.find(item=>item.id===selectedCashId)||null} categoryName={categories.find(category=>category.id===cash.find(item=>item.id===selectedCashId)?.kategori_id)?.nama_kategori||"—"} paymentInfo={cash.find(item=>item.id===selectedCashId)?cashPaymentInfo(cash.find(item=>item.id===selectedCashId)!):null} onClose={()=>setSelectedCashId(null)} /><footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
