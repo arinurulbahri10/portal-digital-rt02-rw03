@@ -16,6 +16,7 @@ type ConfirmationConfig = {
 type Options = {
   supabase: SupabaseClient | null;
   role: Role | null;
+  payments: Payment[];
   setNotice: (notice: Notice) => void;
   requestConfirmation: (config: ConfirmationConfig) => void;
   loadData: () => Promise<void>;
@@ -24,6 +25,7 @@ type Options = {
 export function usePaymentCancellation({
   supabase,
   role,
+  payments,
   setNotice,
   requestConfirmation,
   loadData,
@@ -41,7 +43,8 @@ export function usePaymentCancellation({
         : "Pembayaran tunggal ini akan dibatalkan dan transaksi terkait di Buku Kas akan dikoreksi.",
       details: [
         "Kwitansi: " + (payment.nomor_bukti || "—"),
-        "Nominal: " + money(payment.nominal_bayar),
+        "Jumlah rincian: " + relatedPayments.length,
+        "Total nominal: " + money(displayedTotal),
         "Alasan: " + cleanReason,
       ],
       confirmLabel: "Ya, Batalkan Pembayaran",
