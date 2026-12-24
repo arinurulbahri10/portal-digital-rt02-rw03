@@ -2,7 +2,7 @@ import { CircleHelp, LogOut } from "lucide-react";
 import { nav } from "../constants/navigation";
 import type { Role } from "../types";
 import { SidebarShell } from "./SidebarShell";
-import { getVisibleModules } from "../utils/roleAccess";
+import { getVisibleModules, type PortalModule } from "../utils/roleAccess";
 
 type PortalSidebarProps = {
   open: boolean;
@@ -25,7 +25,7 @@ export function PortalSidebar({
     <SidebarShell open={open} onClose={onClose}>
       <p className="nav-caption">MENU UTAMA</p>
       <nav>
-        {nav.filter(([label]) => getVisibleModules(role).includes(label as Parameters<typeof getVisibleModules>[0] extends never ? never : any)).map(([label, Icon]) => (
+        {nav.filter(([label]) => getVisibleModules(role).includes(label as PortalModule)).map(([label, Icon]) => (
           <button
             key={label}
             className={`nav-item ${active === label ? "active" : ""}`}
