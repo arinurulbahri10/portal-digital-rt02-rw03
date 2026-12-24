@@ -1,6 +1,6 @@
 import { ArrowUp, CheckCircle2, Download, FileText, Filter, LayoutDashboard, Plus, Search, UsersRound } from "lucide-react";
 import type { Role } from "../types";
-import { canManageModule } from "../utils/roleAccess";
+import { canManageModule, canViewModule } from "../utils/roleAccess";
 
 type FamilyPageToolbarProps = {
   role: Role | null;
@@ -37,10 +37,10 @@ export function FamilyPageToolbar({
         <div className="family-filter-tabs">
           <button type="button" className={familyFilter === "semua" ? "active" : ""} onClick={() => onFamilyFilterChange("semua")}><LayoutDashboard size={14}/> Semua</button>
           <button type="button" className={familyFilter === "aktif" ? "active" : ""} onClick={() => onFamilyFilterChange("aktif")}><CheckCircle2 size={14}/> Aktif</button>
-          {role === "super_admin" && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}
+          {canViewModule(role, "Pengecualian Iuran") && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}
         </div>
         {advancedOpen && <div className="family-advanced-filter"><label>Jenis hunian<select value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label></div>}
-        {role === "super_admin" && <div className="family-admin-tools">
+        {canManageModule(role, "Data Keluarga") && <div className="family-admin-tools">
           <button className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/> Template</button>
           <label className="secondary-button upload-button"><ArrowUp size={16}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
           <button className="secondary-button" onClick={onExport}><Download size={16}/> Ekspor</button>

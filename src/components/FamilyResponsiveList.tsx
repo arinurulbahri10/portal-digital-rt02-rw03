@@ -95,7 +95,7 @@ export function FamilyResponsiveList({
                   <button type="button" className="text-button" onClick={() => { onExpandedFamilyActionsChange(null); onSelectFamily(family.id_kk); }}><Eye size={15}/>Detail</button>
                   {canManageModule(role, "Data Keluarga") && <>
                     <button type="button" className="text-button" onClick={() => { onExpandedFamilyActionsChange(null); onEditFamily(family); }}><Pencil size={14}/>Edit</button>
-                    <button type="button" className="text-button danger-text" onClick={() => { onExpandedFamilyActionsChange(null); onDeleteFamily(family.id, family.nama_kepala_keluarga); }}><Trash2 size={14}/>Hapus</button>
+                    {role === "super_admin" && <button type="button" className="text-button danger-text" onClick={() => { onExpandedFamilyActionsChange(null); onDeleteFamily(family.id, family.nama_kepala_keluarga); }}><Trash2 size={14}/>Hapus</button>}
                   </>}
                 </div>
               </article>

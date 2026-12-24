@@ -1,9 +1,11 @@
 import { Activity, ChevronRight } from "lucide-react";
-import type { Cash } from "../types";
+import type { Cash, Role } from "../types";
+import { canViewModule } from "../utils/roleAccess";
 import { dateID, money } from "../utils/format";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
 
 type DashboardActivityAndShortcutsProps = {
+  role: Role | null;
   cash: Cash[];
   cashDisplayDescription: (item: Cash) => string;
   onViewCash: () => void;
@@ -11,19 +13,21 @@ type DashboardActivityAndShortcutsProps = {
 };
 
 export function DashboardActivityAndShortcuts({
+  role,
   cash,
   cashDisplayDescription,
   onViewCash,
   onNavigate,
 }: DashboardActivityAndShortcutsProps) {
   const recentCash = cash.slice(0, 6);
+  const quickLinks = [["Data Keluarga", "Data Keluarga"], ["Pembayaran", "Pembayaran"], ["Buat Tagihan", "Iuran & Tagihan"], ["Lihat Laporan", "Laporan"]] as const;
 
   return (
     <section className="lower-grid">
       <article className="panel">
         <div className="panel-heading">
           <div><h3>Aktivitas Keuangan</h3><p>Transaksi terakhir</p></div>
-          <button className="text-button" onClick={onViewCash}>Buka Buku Kas <ChevronRight size={13}/></button>
+          {canViewModule(role, "Buku Kas") && <button className="text-button" onClick={onViewCash}>Buka Buku Kas <ChevronRight size={13}/></button>}
         </div>
         {recentCash.length === 0
           ? <div className="empty-state"><Activity size={25}/><b>Belum ada transaksi</b><span>Transaksi kas akan tampil di sini.</span></div>
@@ -42,7 +46,7 @@ export function DashboardActivityAndShortcuts({
       <article className="panel">
         <div className="panel-heading"><div><h3>Akses Cepat</h3><p>Operasional pengurus</p></div></div>
         <div className="quick-links">
-          {[["Data Keluarga","Data Keluarga"],["Pembayaran","Pembayaran"],["Buat Tagihan","Iuran & Tagihan"],["Lihat Laporan","Laporan"]].map(([label,target]) =>
+          {quickLinks.filter(([, target]) => canViewModule(role, target)).map(([label, target]) =>
             <button key={label} onClick={() => onNavigate(target)}><span>{label}</span><span>↗</span></button>
           )}
         </div>

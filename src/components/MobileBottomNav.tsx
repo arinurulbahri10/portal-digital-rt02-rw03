@@ -1,6 +1,9 @@
 import { FileText, Home, Layers, Users, Wallet } from "lucide-react";
+import type { Role } from "../types";
+import { canViewModule } from "../utils/roleAccess";
 
 type MobileBottomNavProps = {
+  role: Role | null;
   active: string;
   onNavigate: (target: string) => void;
 };
@@ -12,12 +15,13 @@ const primaryItems = [
   ["Pembayaran", Wallet, "Bayar"]
 ] as const;
 
-export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
-  const moreActive = active === "Lainnya" || !primaryItems.some(([target]) => target === active);
+export function MobileBottomNav({ role, active, onNavigate }: MobileBottomNavProps) {
+  const visibleItems = primaryItems.filter(([target]) => canViewModule(role, target));
+  const moreActive = active === "Lainnya" || !visibleItems.some(([target]) => target === active);
 
   return (
     <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
-      {primaryItems.map(([target, Icon, label]) => (
+      {visibleItems.map(([target, Icon, label]) => (
         <button
           type="button"
           key={target}

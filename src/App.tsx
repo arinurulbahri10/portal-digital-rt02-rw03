@@ -603,6 +603,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         {active==="Pengumuman"&&canViewModule(role,"Pengumuman")&&<PengumumanPage role={role} />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
         {active==="Dashboard"&&canViewModule(role,"Dashboard")&&<DashboardPage
+          role={role}
           accountName={accountName}
           isOnline={isOnline}
           loading={loading}
@@ -752,16 +753,16 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         {active==="Buku Kas"&&canViewModule(role,"Buku Kas")&&<CashManagementPage cash={cash} categories={categories} role={role} balance={balance} opening={opening} totalIncome={totalIncome} totalExpense={totalExpense} filteredCash={filteredCash} cashSearch={cashSearch} cashTypeFilter={cashTypeFilter} cashCategoryFilter={cashCategoryFilter} cashFiltersOpen={cashFiltersOpen} cashFormOpen={cashFormOpen} cashForm={cashForm} selectedCashId={selectedCashId} cashDisplayDescription={cashDisplayDescription} renderTable={renderTable} onCashSearchChange={setCashSearch} onCashTypeFilterChange={setCashTypeFilter} onCashCategoryFilterChange={setCashCategoryFilter} onCashFiltersOpenChange={setCashFiltersOpen} onCashFormOpenChange={setCashFormOpen} onCashFormChange={setCashForm} onCashSubmit={recordCash} onSelectedCashChange={setSelectedCashId} />}
         {active==="Pengecualian Iuran"&&canViewModule(role,"Pengecualian Iuran")&&<ExceptionManagementPage role={role} exceptionForm={exceptionForm} families={families} exceptionSearch={exceptionSearch} exceptionStatusFilter={exceptionStatusFilter} filteredExceptions={filteredExceptions} familyName={familyName} onFormChange={setExceptionForm} onSave={saveException} onSearchChange={setExceptionSearch} onStatusFilterChange={setExceptionStatusFilter} onToggle={toggleException} renderTable={renderTable} />}
 
-        {active==="Laporan"&&canViewModule(role,"Laporan")&&<FinancialReportPage reportMonth={reportMonth} reportMonths={reportMonths} reportCash={reportCash} reportOpening={reportOpening} reportIncome={reportIncome} reportExpense={reportExpense} reportClosing={reportClosing} settings={settings} officers={officers} categories={categories} cashDisplayDescription={cashDisplayDescription} onMonthChange={setReportMonth} onExportPdf={exportReportPdf}/ >}
+        {active==="Laporan"&&canViewModule(role,"Laporan")&&<FinancialReportPage role={role} reportMonth={reportMonth} reportMonths={reportMonths} reportCash={reportCash} reportOpening={reportOpening} reportIncome={reportIncome} reportExpense={reportExpense} reportClosing={reportClosing} settings={settings} officers={officers} categories={categories} cashDisplayDescription={cashDisplayDescription} onMonthChange={setReportMonth} onExportPdf={exportReportPdf}/ >}
 
         {active==="Profil Akun"&&<AccountProfilePage role={role ?? ""} accountName={accountName} profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />}
-        {active==="Peran & Akses"&&role==="super_admin"&&<AccountAccessPage role={role ?? ""} />}
+        {active==="Peran & Akses"&&<AccountAccessPage role={role} />}
         {active==="Pengaturan"&&role==="super_admin"&&<SettingsPage role={role} admin={{adminForm,adminBusy,adminSearch,adminUsers,filteredAdminUsers,onAdminFormChange:setAdminForm,onAdminSearchChange:setAdminSearch,onCreate:createAdmin,onLoad:loadAdminUsers,onResetPassword:resetAdminPassword,onToggleActive:toggleAdminUser,onRoleChange:updateAdminRole}} identity={{role,settings,officers,settingsForm,officerForm,onSettingsFormChange:setSettingsForm,onOfficerFormChange:setOfficerForm,onSubmit:saveSettings}} />}
         </Suspense>
         <SelectedBillDetailOverlay selectedBillId={selectedBillId} bills={bills} periods={periods} families={families} payments={payments} paidByBill={paidByBill} today={jakartaToday} remainingForBill={remainingForBill} onClose={()=>setSelectedBillId(null)} onDownloadReceipt={openPaymentReceipt} /><SelectedCashDetailOverlay cash={cash.find(item=>item.id===selectedCashId)||null} categoryName={categories.find(category=>category.id===cash.find(item=>item.id===selectedCashId)?.kategori_id)?.nama_kategori||"—"} paymentInfo={cash.find(item=>item.id===selectedCashId)?cashPaymentInfo(cash.find(item=>item.id===selectedCashId)!):null} onClose={()=>setSelectedCashId(null)} /><footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
     </main>
-    <MobileBottomNav active={active} onNavigate={(target)=>{setActive(target);setSearch("");setSidebarOpen(false);}} />
+    <MobileBottomNav role={role} active={active} onNavigate={(target)=>{setActive(target);setSearch("");setSidebarOpen(false);}} />
   </div>;
 }
 export default App;

@@ -74,7 +74,7 @@ export function CashManagementPage(props: Props) {
       )}
       <CashCategoryBreakdown cash={cash} categories={categories}/>
       <section className="panel cash-ledger-panel">
-        <div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Menampilkan {filteredCash.length} dari {cash.length} transaksi.</p></div><button className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={14}/> Ekspor CSV</button></div>
+        <div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Menampilkan {filteredCash.length} dari {cash.length} transaksi.</p></div>{(role === "super_admin" || role === "bendahara") && <button className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={14}/> Ekspor CSV</button>}</div>
         <div className="cash-filter-toolbar">
           <div className="cash-search-row">
             <div className="search-box"><Search size={16}/><input value={cashSearch} onChange={event => onCashSearchChange(event.target.value)} placeholder="Cari transaksi..."/></div>

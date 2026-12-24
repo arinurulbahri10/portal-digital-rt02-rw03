@@ -104,7 +104,14 @@ CREATE POLICY sekretaris_update_keluarga ON public.keluarga
   USING (private.has_any_role(ARRAY['sekretaris']::text[]))
   WITH CHECK (private.has_any_role(ARRAY['sekretaris']::text[]));
 
--- Billing period management: Treasurer and Super Admin.
+-- Billing setup and period management: Treasurer and Super Admin.
+-- Existing Super Admin-only policies remain permissive; this policy grants the
+-- Treasurer the same controlled management rights for future billing setup.
+CREATE POLICY billing_manage_jenis_iuran ON public.jenis_iuran
+  FOR ALL TO authenticated
+  USING (private.can_manage_billing())
+  WITH CHECK (private.can_manage_billing());
+
 DROP POLICY IF EXISTS admin_insert_periode_iuran ON public.periode_iuran;
 DROP POLICY IF EXISTS admin_update_periode_iuran ON public.periode_iuran;
 CREATE POLICY billing_insert_periode_iuran ON public.periode_iuran

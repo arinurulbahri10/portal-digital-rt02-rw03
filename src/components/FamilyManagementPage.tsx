@@ -5,6 +5,7 @@ import { FamilyFormPanel, type FamilyFormValues } from "./FamilyFormPanel";
 import { FamilyImportPreviewPanel } from "./FamilyImportPreviewPanel";
 import { FamilyResponsiveList } from "./FamilyResponsiveList";
 import { FamilyDetailPanel } from "./FamilyDetailPanel";
+import { canManageModule } from "../utils/roleAccess";
 
 type Props = {
   role: Role | null;
@@ -127,7 +128,7 @@ export function FamilyManagementPage({
             onExport={onExport}
             onAdd={onAdd}
           />
-          {role === "super_admin" && importFileName && (
+          {canManageModule(role, "Data Keluarga") && importFileName && (
             <FamilyImportPreviewPanel
               fileName={importFileName}
               rows={importRows}
@@ -139,7 +140,7 @@ export function FamilyManagementPage({
               renderTable={renderTable}
             />
           )}
-          {showFamilyForm && (
+          {showFamilyForm && canManageModule(role, "Data Keluarga") && (
             <FamilyFormPanel
               editing={editingFamily}
               values={familyForm}

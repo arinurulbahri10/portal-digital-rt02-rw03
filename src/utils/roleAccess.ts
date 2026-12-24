@@ -26,7 +26,7 @@ const access: Record<Exclude<Role, "admin">, Access> = {
     manage: ["Data Keluarga", "Pengumuman"],
   },
   petugas: {
-    view: ["Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran"],
+    view: ["Dashboard", "Pembayaran"],
     manage: ["Pembayaran"],
   },
 };

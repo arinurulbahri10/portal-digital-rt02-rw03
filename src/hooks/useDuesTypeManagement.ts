@@ -43,7 +43,7 @@ export function useDuesTypeManagement({
   async function saveDuesType(event: FormEvent) {
     event.preventDefault();
     const client = supabase;
-    if (!client || role !== "super_admin" || duesTypeSaving) return;
+    if (!client || (role !== "super_admin" && role !== "bendahara") || duesTypeSaving) return;
 
     const nama_iuran = typeForm.nama_iuran.trim();
     const kode_iuran = buildDuesCode(nama_iuran);
@@ -81,7 +81,7 @@ export function useDuesTypeManagement({
 
   async function toggleDuesType(id: number, aktif: boolean) {
     const client = supabase;
-    if (!client || role !== "super_admin") return;
+    if (!client || (role !== "super_admin" && role !== "bendahara")) return;
     const item = types.find(type => type.id === id);
     requestConfirmation({
       title: aktif ? "Nonaktifkan Jenis Tagihan?" : "Aktifkan Jenis Tagihan?",
@@ -99,7 +99,7 @@ export function useDuesTypeManagement({
 
   async function deleteDuesType(id: number, nama: string) {
     const client = supabase;
-    if (!client || role !== "super_admin") return;
+    if (!client || (role !== "super_admin" && role !== "bendahara")) return;
     const { data: used, error: checkError } = await fetchDuesTypeUsage(client, id);
     if (checkError) { setNotice({ type: "error", text: "Tidak dapat memeriksa riwayat penggunaan: " + checkError.message }); return; }
     if (used && used.length > 0) {

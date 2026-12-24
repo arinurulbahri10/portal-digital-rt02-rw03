@@ -45,7 +45,7 @@ export function useFamilyImport({
   loadData,
 }: Props) {
   async function importFamilyRows() {
-    if (!supabase || role !== "super_admin" || !importRows.length || importErrors.length || importing) return;
+    if (!supabase || (role !== "super_admin" && role !== "sekretaris") || !importRows.length || importErrors.length || importing) return;
     const db = supabase;
     requestConfirmation({
       title: "Impor Data Keluarga?",

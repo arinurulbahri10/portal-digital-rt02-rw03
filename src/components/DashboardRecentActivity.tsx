@@ -1,14 +1,17 @@
-import type { Cash } from "../types";
+import type { Cash, Role } from "../types";
+import { canViewModule } from "../utils/roleAccess";
 import { money, dateID } from "../utils/format";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
 
 type DashboardRecentActivityProps = {
+  role: Role | null;
   cash: Cash[];
   cashDisplayDescription: (item: Cash) => string;
   onViewAll: () => void;
 };
 
-export function DashboardRecentActivity({ cash, cashDisplayDescription, onViewAll }: DashboardRecentActivityProps) {
+export function DashboardRecentActivity({ role, cash, cashDisplayDescription, onViewAll }: DashboardRecentActivityProps) {
+  if (!canViewModule(role, "Buku Kas")) return null;
   return (
     <section className="panel finance-activity">
       <div className="finance-section-head">
