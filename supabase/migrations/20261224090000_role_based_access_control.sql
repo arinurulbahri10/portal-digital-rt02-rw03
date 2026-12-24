@@ -610,7 +610,7 @@ $function$;
 -- Petugas and legacy admin must not gain cash visibility merely from being staff.
 CREATE OR REPLACE FUNCTION private.can_view_cash()
 RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
-AS $ SELECT private.has_any_role(ARRAY['super_admin','ketua_rt','bendahara','sekretaris']::text[]); $;
+AS $function$ SELECT private.has_any_role(ARRAY['super_admin','ketua_rt','bendahara','sekretaris']::text[]); $function$;
 
 GRANT EXECUTE ON FUNCTION private.can_view_cash() TO authenticated;
 
