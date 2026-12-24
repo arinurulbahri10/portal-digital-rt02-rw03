@@ -1,7 +1,10 @@
-import { FileText, Home, Layers, Users, Wallet } from "lucide-react";
+import { FileText, Home, Layers, Megaphone, Users, Wallet } from "lucide-react";
+import type { Role } from "../types";
+import { visibleRolePages } from "../auth/roleAccess";
 
 type MobileBottomNavProps = {
   active: string;
+  role: Role | null;
   onNavigate: (target: string) => void;
 };
 
@@ -9,15 +12,18 @@ const primaryItems = [
   ["Dashboard", Home, "Beranda"],
   ["Data Keluarga", Users, "Keluarga"],
   ["Iuran & Tagihan", FileText, "Iuran"],
-  ["Pembayaran", Wallet, "Bayar"]
+  ["Pembayaran", Wallet, "Bayar"],
+  ["Pengumuman", Megaphone, "Info"],
 ] as const;
 
-export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
-  const moreActive = active === "Lainnya" || !primaryItems.some(([target]) => target === active);
+export function MobileBottomNav({ active, role, onNavigate }: MobileBottomNavProps) {
+  const visible = visibleRolePages(role);
+  const items = primaryItems.filter(([target]) => visible.includes(target)).slice(0, 4);
+  const moreActive = active === "Lainnya" || !items.some(([target]) => target === active);
 
   return (
     <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
-      {primaryItems.map(([target, Icon, label]) => (
+      {items.map(([target, Icon, label]) => (
         <button
           type="button"
           key={target}
@@ -25,8 +31,7 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
           aria-current={active === target ? "page" : undefined}
           onClick={() => onNavigate(target)}
         >
-          <Icon size={19}/>
-          <span>{label}</span>
+          <Icon size={19}/><span>{label}</span>
         </button>
       ))}
       <button
@@ -35,8 +40,7 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
         aria-current={moreActive ? "page" : undefined}
         onClick={() => onNavigate("Lainnya")}
       >
-        <Layers size={19}/>
-        <span>Lainnya</span>
+        <Layers size={19}/><span>Lainnya</span>
       </button>
     </nav>
   );
