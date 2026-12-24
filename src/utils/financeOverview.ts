@@ -37,18 +37,25 @@ export function calculateFinanceOverview(cash: Cash[], categories: Category[]): 
     .reduce((sum, item) => sum + Number(item.nominal), 0);
   const balance = opening + totalIncome - totalExpense;
 
-  const dates = recordedCash.map(item => item.tanggal_transaksi).filter(Boolean).sort();
+  // Trend periods always end in the current calendar month. Opening-balance
+  // entries are deliberately excluded from the trend's date range and series.
+  const trendCash = recordedCash.filter(item =>
+    (item.jenis_transaksi === "pemasukan" || item.jenis_transaksi === "pengeluaran") &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(item.tanggal_transaksi || "")
+  );
   const financeMonths: FinanceMonth[] = [];
-  if (dates.length) {
-    const latest = new Date(dates[dates.length - 1] + "T00:00:00");
-    const end = new Date(latest.getFullYear(), latest.getMonth(), 1);
-    for (let index = 0; index < 6; index++) {
-      const date = new Date(end.getFullYear(), end.getMonth() - (5 - index), 1);
+  if (trendCash.length) {
+    const firstDate = trendCash.map(item => item.tanggal_transaksi).sort()[0];
+    const [firstYear, firstMonth] = firstDate.slice(0, 7).split("-").map(Number);
+    const now = new Date();
+    const end = new Date(now.getFullYear(), now.getMonth(), 1);
+    const begin = new Date(firstYear, firstMonth - 1, 1);
+    for (const date = new Date(begin); date <= end; date.setMonth(date.getMonth() + 1)) {
       const key = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
-      const rows = recordedCash.filter(item => item.tanggal_transaksi?.slice(0, 7) === key);
+      const rows = trendCash.filter(item => item.tanggal_transaksi.slice(0, 7) === key);
       financeMonths.push({
         key,
-        label: date.toLocaleDateString("id-ID", { month: "short" }),
+        label: date.toLocaleDateString("id-ID", { month: "short", year: "2-digit" }),
         income: rows.filter(item => item.jenis_transaksi === "pemasukan").reduce((sum, item) => sum + Number(item.nominal), 0),
         expense: rows.filter(item => item.jenis_transaksi === "pengeluaran").reduce((sum, item) => sum + Number(item.nominal), 0)
       });
