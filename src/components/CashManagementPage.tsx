@@ -8,6 +8,7 @@ import { PageHeading } from "./PageHeading";
 import { CashEntryForm, type CashEntryFormValues } from "./CashEntryForm";
 import { CashCategoryBreakdown } from "./CashCategoryBreakdown";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
+import { canManageModule } from "../utils/roleAccess";
 
 type Props = {
   cash: Cash[];
@@ -63,10 +64,14 @@ export function CashManagementPage(props: Props) {
           <article className="cash-mini-stat cash-expense"><span className="cash-mini-icon"><TransactionTypeIcon type="pengeluaran" size="sm"/></span><span className="cash-mini-label">Pengeluaran</span><b data-amount-length={money(totalExpense).length}>{money(totalExpense)}</b></article>
         </div>
       </section>
-      <button type="button" className={`cash-add-trigger ${cashFormOpen ? "is-open" : ""}`} onClick={() => onCashFormOpenChange(!cashFormOpen)}>
-        {cashFormOpen ? <X size={19}/> : <Plus size={20}/>} {cashFormOpen ? "Tutup Form" : "Catat Transaksi"}
-      </button>
-      <CashEntryForm open={cashFormOpen} value={cashForm} categories={categories} role={role} onChange={onCashFormChange} onSubmit={onCashSubmit}/>
+      {canManageModule(role, "Buku Kas") && (
+        <>
+          <button type="button" className={`cash-add-trigger ${cashFormOpen ? "is-open" : ""}`} onClick={() => onCashFormOpenChange(!cashFormOpen)}>
+            {cashFormOpen ? <X size={19}/> : <Plus size={20}/>} {cashFormOpen ? "Tutup Form" : "Catat Transaksi"}
+          </button>
+          <CashEntryForm open={cashFormOpen} value={cashForm} categories={categories} role={role} onChange={onCashFormChange} onSubmit={onCashSubmit}/>
+        </>
+      )}
       <CashCategoryBreakdown cash={cash} categories={categories}/>
       <section className="panel cash-ledger-panel">
         <div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Menampilkan {filteredCash.length} dari {cash.length} transaksi.</p></div><button className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={14}/> Ekspor CSV</button></div>
