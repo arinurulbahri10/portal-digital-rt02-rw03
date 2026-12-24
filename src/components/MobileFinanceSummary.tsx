@@ -1,4 +1,4 @@
-import { WalletCards } from "lucide-react";
+import { Wallet, WalletCards } from "lucide-react";
 import { money } from "../utils/format";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
 
@@ -21,7 +21,10 @@ export function MobileFinanceSummary({
     <>
       <section className={`finance-balance-card ${loading ? "is-syncing" : databaseConnected ? "is-synced" : "is-offline"}`}>
         <div className="finance-balance-top">
-          <span>Total saldo kas</span>
+          <div className="finance-balance-title">
+            <span className="finance-balance-icon" aria-hidden="true"><WalletCards /></span>
+            <span>Total saldo kas</span>
+          </div>
           <span className="finance-live-pill" role="status" aria-live="polite">
             <i aria-hidden="true" />
             {loading ? "Menyinkronkan" : databaseConnected ? "Tersinkron" : "Tidak tersinkron"}
@@ -29,7 +32,7 @@ export function MobileFinanceSummary({
         </div>
         <strong>{money(balance)}</strong>
         <small>Saldo awal + pemasukan − pengeluaran</small>
-        <div className="finance-wallet-ornament" aria-hidden="true"><WalletCards /></div>
+        <div className="finance-wallet-ornament" aria-hidden="true"><Wallet /></div>
       </section>
       <section className="finance-mini-stats">
         <article className="mobile-income-stat">
