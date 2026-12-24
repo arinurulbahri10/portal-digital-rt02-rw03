@@ -117,3 +117,19 @@ The deployed source of `manage-rt-staff` was retrieved from Supabase but is not 
 - Add audit logging for role, override and account-state changes.
 - Review all existing SQL functions and RLS dependencies before changing `private.is_staff()`, `private.is_admin()` or `get_my_role()`.
 - Preserve backward compatibility until all callers have been migrated and verified.
+
+
+## Account reconciliation snapshot (read-only)
+
+Auth/profile and active officer-roster records were compared on 2026-12-24:
+
+| Account profile | Current role | Auth state | Active officer roster |
+|---|---|---|---|
+| Administrator RT 02 RW 03 | `super_admin` | Confirmed, not banned/deleted | Super Admin account |
+| Dede Kurniawan | `admin` | Confirmed, not banned/deleted | Ketua RT — active |
+| Melisa Safitri | `admin` | Confirmed, not banned/deleted | No exact name match; roster contains **Melisa Sapitri** as active Bendahara |
+| Yusup Sarnubi | `admin` | Confirmed, not banned/deleted | Sekretaris — active |
+
+All four Auth accounts had a recorded sign-in on 2026-12-23 or 2026-12-24. This indicates recent account use, not proof of current appointment or work activity.
+
+**Do not map the Bendahara role to the Melisa Safitri account until the spelling/identity discrepancy is confirmed by the user.** No role or account status was changed during this reconciliation.
