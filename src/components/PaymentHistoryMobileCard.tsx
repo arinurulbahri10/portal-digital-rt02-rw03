@@ -3,7 +3,7 @@ import type { Payment } from "../types";
 import { dateID, money } from "../utils/format";
 
 type Props = {
-  payment: Payment;
+  payments: Payment[];
   familyName: string;
   periodName: string;
   canCancel: boolean;
@@ -12,13 +12,16 @@ type Props = {
 };
 
 export function PaymentHistoryMobileCard({
-  payment,
+  payments,
   familyName,
   periodName,
   canCancel,
   onViewReceipt,
   onCancel,
 }: Props) {
+  const payment = payments[0];
+  const total = payments.reduce((sum, item) => sum + Number(item.nominal_bayar || 0), 0);
+  const isBatch = Boolean(payment.batch_id);
   const status = String(payment.status_pembayaran || "");
   const normalizedStatus = status.toLowerCase();
   const statusClass = /belum|sebagian|parsial/i.test(normalizedStatus)
@@ -35,8 +38,8 @@ export function PaymentHistoryMobileCard({
       </div>
       <small>{periodName} · {dateID(payment.tanggal_bayar)}</small>
       <div className="mobile-record-compact-meta">
-        <span>{payment.metode_pembayaran || "—"} · {dateID(payment.tanggal_bayar)}</span>
-        <b>{money(payment.nominal_bayar)}</b>
+        <span>{payment.metode_pembayaran || "—"} · {isBatch ? `${payments.length} rincian` : "Pembayaran"}</span>
+        <b>{money(total)}</b>
       </div>
       <div className="payment-receipt-actions">
         <button type="button" className="text-button" onClick={onViewReceipt}>
