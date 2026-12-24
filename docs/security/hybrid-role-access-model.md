@@ -476,3 +476,44 @@ Public SQL wrappers delegate to private implementations. The inspected public si
 6. Validate the candidate schema/migrations in an isolated database, including direct RPC invocation and every overload ACL, before considering a production change.
 
 **Stage status:** live migration ledger, exact RLS policy names, critical RPC signatures/SECURITY DEFINER status, overload ACL differences and view security options have been captured. The repository migration-source gap remains unresolved; no migration or production schema write has been made.
+
+
+## Trigger dependency inventory — read-only capture (2026-12-25)
+
+The deployed schema contains 15 non-internal triggers across application tables. Preserve these when preparing any authorization migration; payment/cash synchronization and exception history are especially sensitive because they maintain financial/audit consistency.
+
+| Table | Trigger | Event | Function | SECURITY DEFINER |
+|---|---|---|---|---|
+| `jenis_iuran` | `set_jenis_iuran_updated_at` | BEFORE UPDATE | `private.set_updated_at()` | No |
+| `kategori_kas` | `trg_lindungi_kategori_kas` | BEFORE UPDATE | `private.lindungi_kategori_kas()` | No |
+| `keluarga` | `set_keluarga_updated_at` | BEFORE UPDATE | `private.set_updated_at()` | No |
+| `pembayaran_iuran` | `set_pembayaran_iuran_updated_at` | BEFORE UPDATE | `private.set_updated_at()` | No |
+| `pembayaran_iuran` | `trg_pembayaran_ke_buku_kas` | AFTER INSERT | `private.sinkron_pembayaran_ke_buku_kas()` | Yes |
+| `pembayaran_iuran` | `trg_sinkron_pembatalan_pembayaran_kas` | AFTER UPDATE OF status_pembayaran | `private.sinkron_pembatalan_pembayaran_kas()` | Yes |
+| `pembayaran_iuran_batch` | `trg_pembatalan_pembayaran_batch_ke_kas` | AFTER UPDATE OF status_pembayaran | `private.sinkron_pembatalan_pembayaran_batch_ke_kas()` | Yes |
+| `pembayaran_iuran_batch` | `trg_pembayaran_batch_ke_buku_kas` | AFTER INSERT | `private.sinkron_pembayaran_batch_ke_buku_kas()` | Yes |
+| `pengaturan_rt` | `trg_updated_pengaturan_rt` | BEFORE UPDATE | `private.catat_perubahan_pengaturan_rt()` | No |
+| `pengecualian_iuran_kk` | `trg_catat_riwayat_pengecualian_iuran_kk` | AFTER INSERT OR UPDATE | `private.catat_riwayat_pengecualian_iuran_kk()` | Yes |
+| `periode_iuran` | `set_periode_iuran_updated_at` | BEFORE UPDATE | `private.set_updated_at()` | No |
+| `periode_iuran` | `trg_kunci_nominal_periode` | BEFORE UPDATE OF nominal, status_periode | `private.kunci_nominal_periode()` | No |
+| `periode_iuran` | `trg_pastikan_periode_draft` | BEFORE INSERT | `private.pastikan_periode_draft()` | No |
+| `periode_iuran_penerima` | `trg_jaga_penerima_periode` | BEFORE INSERT OR DELETE | `private.jaga_penerima_periode()` | No |
+| `susunan_pengurus_rt` | `trg_updated_susunan_pengurus` | BEFORE UPDATE | `private.catat_perubahan_pengaturan_rt()` | No |
+| `transaksi_kas` | `trg_validasi_kategori_transaksi_kas` | BEFORE INSERT OR UPDATE OF kategori_id, jenis_transaksi | `private.validasi_kategori_transaksi_kas()` | No |
+
+### Helper dependencies found in deployed function bodies
+
+- `private.buat_tagihan_iuran(bigint)`, `private.tutup_periode_iuran(bigint)`, `private.catat_pembayaran_iuran(bigint, numeric, text, text, text)`, the four-argument batch-payment overload and `private.catat_transaksi_kas(...)` depend on `private.is_staff()`.
+- `private.batalkan_pembayaran_iuran(bigint)`, both `private.batalkan_pembayaran_iuran_batch` overloads, `private.batalkan_transaksi_kas(bigint)` and the exception-history trigger function depend on `private.is_admin()`.
+- `private.catat_transaksi_kas(...)` also checks `private.is_admin()` for `saldo_awal`; that stronger special case must not be lost when the ordinary cash permission is introduced.
+- `private.hapus_keluarga(uuid)` performs its own explicit `user_roles.role = 'super_admin'` check rather than calling either helper.
+- `public.get_my_role()` delegates to both helpers and collapses the result to legacy `super_admin | admin | null`.
+- `public.simpan_pengaturan_rt_dan_pengurus(jsonb, jsonb)` delegates its authorization to `private.is_admin()`.
+
+The trigger/function inventory confirms that authorization changes cannot be limited to RLS policies alone. SECURITY DEFINER routines and triggers must be reviewed as one dependency graph. In particular, do not add permission checks to financial synchronization triggers in a way that blocks legitimate atomic payment-to-cash synchronization.
+
+### Runtime platform snapshot
+
+The connected project is `portal-rt023`, region `ap-southeast-1`, status `ACTIVE_HEALTHY`, PostgreSQL major version 17 (reported engine version `17.12.0.002`). The `authenticated` and `anon` roles do not have BYPASSRLS; `service_role` and `postgres` do. Any local validation must reproduce PostgreSQL 17 behavior, especially view `security_invoker` semantics.
+
+**Baseline capture status:** applied migration ledger, table columns, RLS policy names, key RPC definitions, function ACL differences, cash/report view definitions and security options, trigger inventory, and helper dependencies have now been captured read-only. A complete reproducible schema export (including every table constraint/index/sequence and all function bodies) is still required before drafting an executable migration.
