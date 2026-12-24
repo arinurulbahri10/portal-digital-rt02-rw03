@@ -358,12 +358,16 @@
   height:38px;
   min-height:38px;
   padding:0;
-  border:1px solid #cbdaf0;
+  border:1px solid #1558bd;
   border-radius:10px;
-  background:#fff;
-  color:#345477;
+  background:linear-gradient(120deg,#2879ed,#1558bd);
+  color:#fff;
   font:600 13px/1.2 inherit;
   cursor:pointer;
+  box-shadow:0 5px 14px rgba(29,99,202,.16);
+}
+.announcement-back-button:hover {
+  background:linear-gradient(120deg,#216bd4,#124da8);
 }
 .announcement-editor-heading .announcement-modal-heading { align-items:center; }
 .announcement-editor-heading h2 {
