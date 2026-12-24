@@ -1,5 +1,6 @@
 import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coins, Info, LockKeyhole, Plus, Send, UsersRound } from "lucide-react";
 import { canCreatePeriod, canManagePeriodLifecycle } from "../auth/roleAccess";
+import type { Role } from "../types";
 type BillingPeriod = {
   id: number;
   nama_periode: string;
@@ -13,7 +14,7 @@ type BillingPeriod = {
 };
 
 type Props = {
-  role: string | null;
+  role: Role | null;
   selectedPeriod: BillingPeriod | null;
   selectedPeriodIndex: number;
   sortedPeriods: BillingPeriod[];
@@ -63,10 +64,10 @@ export function BillingPeriodWorkspace({
           <div><small><Clock3 size={14}/> Jatuh Tempo</small><strong>{formatDate(selectedPeriod.tanggal_jatuh_tempo)}</strong></div>
           <div className="billing-selected-period-recipient">
             <div className="billing-selected-period-recipient-copy"><small><UsersRound size={14}/> Penerima</small><strong>{selectedPeriod.target_penerima === "semua_kk" ? "Semua KK aktif" : (periodRecipients[selectedPeriod.id] || []).length + " KK dipilih"}</strong></div>
-            {canManagePeriodLifecycle(role as any) && (selectedPeriod.status_periode === "draft" || selectedPeriod.status_periode === "diterbitkan" || selectedPeriod.status_periode === "aktif") && (selectedPeriod.status_periode === "draft" ? <button type="button" className="primary-small" onClick={() => onIssuePeriod(selectedPeriod.id)}><Send size={15}/> Terbitkan Tagihan</button> : <button type="button" className="secondary-button billing-close-period" onClick={() => onClosePeriod(selectedPeriod.id)}><LockKeyhole size={15}/> Tutup Periode</button>)}
+            {canManagePeriodLifecycle(role) && (selectedPeriod.status_periode === "draft" || selectedPeriod.status_periode === "diterbitkan" || selectedPeriod.status_periode === "aktif") && (selectedPeriod.status_periode === "draft" ? <button type="button" className="primary-small" onClick={() => onIssuePeriod(selectedPeriod.id)}><Send size={15}/> Terbitkan Tagihan</button> : <button type="button" className="secondary-button billing-close-period" onClick={() => onClosePeriod(selectedPeriod.id)}><LockKeyhole size={15}/> Tutup Periode</button>)}
           </div>
         </div>
-      </div> : <div className="billing-selected-period-empty"><CalendarDays size={25}/><strong>Belum ada periode tagihan</strong><span>Buat periode baru untuk mulai menerbitkan tagihan warga.</span>{canCreatePeriod(role as any) && <button type="button" className="primary-small" onClick={onCreatePeriod}><Plus size={15}/> Buat Periode</button>}</div>}
+      </div> : <div className="billing-selected-period-empty"><CalendarDays size={25}/><strong>Belum ada periode tagihan</strong><span>Buat periode baru untuk mulai menerbitkan tagihan warga.</span>{canCreatePeriod(role) && <button type="button" className="primary-small" onClick={onCreatePeriod}><Plus size={15}/> Buat Periode</button>}</div>}
       {!activePeriodCount && totalPeriodCount > 0 && <div className="billing-no-active-period"><Info size={15}/><div><strong>Tidak ada periode aktif</strong><small>Belum ada periode iuran yang diterbitkan untuk saat ini.</small></div></div>}
     </>
   );
