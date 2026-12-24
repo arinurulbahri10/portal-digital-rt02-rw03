@@ -216,7 +216,7 @@ export function PengumumanPage() {
         </section>
       ) : (
         <>
-      <PageHeading icon={Megaphone} title="Pengumuman" description="Kelola informasi dan pengumuman resmi pengurus RT." />
+      <PageHeading icon={Megaphone} title="Pengumuman" description="Info RT 02/RW 03." />
       <div className="announcement-toolbar">
         <div className="announcement-search">
           <Search size={17} />
