@@ -293,6 +293,7 @@ function App() {
     loadData,
   });
   const { recordCash } = useCashTransaction({
+    role,
     categories,
     cashForm,
     setCashForm,
@@ -363,6 +364,7 @@ function App() {
   });
 
   const { recordPayment } = useRecordPayment({
+    role,
     selectedPaymentItems,
     selectedPaymentBill,
     selectedPaymentFamily,
@@ -510,6 +512,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 
   const { exportFamilyCSV } = useFamilyExportActions(filteredFamilies);
   const { reviewPayment } = useReviewPayment({
+    role,
     selectedPaymentItems,
     paymentDate: paymentForm.date,
     setNotice,
