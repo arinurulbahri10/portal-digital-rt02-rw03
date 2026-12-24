@@ -554,3 +554,42 @@ Reviewed the captured deployed `manage-rt-staff` v6 source in this PR branch. It
 - Do not deploy this recovered/refactored function until the database contract, tests, origin allowlist and failure-recovery behavior are reviewed.
 
 **Stage status:** Edge Function action/lifecycle review completed. No Edge Function was deployed or changed in Supabase. The source file remains an archival baseline pending a tested replacement.
+
+
+## Frontend authorization inventory — expanded source trace (main, read-only)
+
+The initial frontend inventory has been extended across the main application shell, navigation, account pages and operational hooks. This is a source-code inventory only; the PR's new resolver is not yet wired into these callers.
+
+### Legacy role contract and role loading
+
+- `src/types/index.ts` defines `Role = "super_admin" | "admin"`; none of the five hybrid role keys are accepted by the current application type.
+- `src/hooks/usePortalDataLoader.ts` calls `get_my_role()`, stores the legacy string as `Role`, and then loads portal data. The loader also suppresses exception data for every role other than `super_admin`.
+- `src/hooks/useAuthSession.ts` is authentication/session state only; it does not supply an active flag or effective permissions.
+
+### Explicit UI gates observed
+
+| Surface / source | Current client-side condition | Hybrid migration requirement |
+|---|---|---|
+| Admin account loading in `src/App.tsx` and `useAdminAccountManagement.ts` | `role === "super_admin"` | Replace display guard with `staff.manage` / `access.manage` affordances; Edge Function remains enforcement boundary |
+| Cash category page in `src/App.tsx`, `useCashCategoryManagement.ts`, `MobileMoreMenu.tsx` | Super Admin only | Use `cash.categories.manage`; keep server-side policy |
+| Dues-type create/edit/delete in `useDuesTypeManagement.ts` | Super Admin only | Map to a dedicated type-management permission or explicitly include it in `dues.manage` only after policy decision |
+| RT settings save in `useSaveRtSettings.ts` | Super Admin only | Use `settings.manage`; officer roster updates may need separate `officers.manage` and a separate RPC contract |
+| Exception create/toggle in `useExceptionManagement.ts` | Super Admin only | Preserve `exceptions.manage` as protected pending explicit approval |
+| Payment cancellation in `App.tsx` and `usePaymentCancellation.ts` | Super Admin only | Preserve a distinct protected cancellation permission; do not infer it from `payments.manage` |
+| Create billing period button in `src/App.tsx` | Visible to any non-null role | Gate with `dues.manage`; database RPC must independently enforce it |
+| Payment recording in `useRecordPayment.ts` | No role check in the hook | Gate with `payments.manage` in UI and enforce in both batch-payment overloads |
+| Cash transaction recording in `useCashTransaction.ts` | No role check in the hook | Gate with `cash.manage`; database routine must enforce action permission and preserve Super Admin-only opening balance |
+| Sidebar in `PortalSidebar.tsx` | Only Pengecualian Iuran is filtered by Super Admin role | Filter each route by its read/manage permission; do not rely on route hiding for security |
+| Mobile menu in `MobileMoreMenu.tsx` | Settings, Buku Kas, Laporan and Pengumuman visible to all; category/exception items Super Admin-only | Filter each item using effective permissions; route guards must also deny direct navigation |
+| Peran & Akses in `AccountAccessPage.tsx` | Every non-Super-Admin is labelled Admin/Petugas; active pill is hardcoded | Render trusted role, active state, effective permissions and deny overrides from the server response |
+
+### Key implementation observations
+
+- UI checks are inconsistent: some writes are explicitly Super Admin-only, while period creation, payment recording and cash recording are exposed to any signed-in role and rely on database-side checks.
+- The current UI does not yet understand `ketua_rt`, `bendahara`, `sekretaris` or `admin_petugas`; adding those values to the type alone would not implement the access model.
+- A single `dues.manage` permission may not be sufficiently granular for dues-type configuration versus period creation/publication. Keep those separate until the exact role matrix is approved and enforced.
+- A single `payments.manage` permission must not automatically authorize cancellation. Cancellation is a reversal operation with stronger audit and data-integrity impact.
+- Settings and officer-roster editing are currently combined through `simpan_pengaturan_rt_dan_pengurus`; split or explicitly validate these operations before granting `officers.manage` independently.
+- Navigation and direct route state are presentation concerns only. Sensitive services, RPCs, RLS policies and Edge Functions must each enforce the relevant action permission.
+
+**Stage status:** expanded frontend role-consumer trace completed for the identified high-impact pages and hooks. Full repository-wide confirmation of every service write path and all data-loading routes remains part of integration testing; no application production code was changed by this audit.
