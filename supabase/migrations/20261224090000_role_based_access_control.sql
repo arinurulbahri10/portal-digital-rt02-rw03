@@ -262,7 +262,7 @@ begin
   update public.periode_iuran set status_periode = 'diterbitkan' where id = p_periode_iuran_id;
   return v_total_tagihan;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.catat_pembayaran_iuran(p_tagihan_iuran_id bigint, p_nominal_bayar numeric, p_metode_pembayaran text DEFAULT 'tunai'::text, p_nomor_bukti text DEFAULT NULL::text, p_catatan text DEFAULT NULL::text)
@@ -329,7 +329,7 @@ begin
 
   return v_pembayaran_id;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.catat_pembayaran_iuran_batch(p_items jsonb, p_metode_pembayaran text, p_catatan text, p_tanggal_bayar date)
@@ -493,7 +493,7 @@ BEGIN
 
   RETURN v_batch_id;
 END;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.catat_transaksi_kas(p_kategori_id bigint, p_jenis_transaksi text, p_nominal numeric, p_tanggal date DEFAULT CURRENT_DATE, p_metode_pembayaran text DEFAULT NULL::text, p_keterangan text DEFAULT NULL::text)
@@ -567,7 +567,7 @@ begin
 
   return v_transaksi_id;
 end;
-$function$
+$function$;
 
 
 CREATE OR REPLACE FUNCTION private.tutup_periode_iuran(p_periode_iuran_id bigint)
@@ -603,7 +603,7 @@ BEGIN
 
   RETURN true;
 END;
-$function$
+$function$;
 
 
 COMMIT;
