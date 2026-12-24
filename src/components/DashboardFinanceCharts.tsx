@@ -35,7 +35,7 @@ const formatAxis = (value: number) => {
 
 export function DashboardFinanceCharts({
   financeMonths,
-  maxTrend,
+  maxTrend: _maxTrend,
   incomeByCategory,
   expenseByCategory,
   totalIncome,
@@ -91,7 +91,6 @@ export function DashboardFinanceCharts({
                 <line x1={pointX(i)} x2={pointX(i)} y1="15" y2="116" stroke={selectedKey===m.key ? "#3478e5" : "transparent"} strokeDasharray="3 3"/>
                 <circle cx={pointX(i)} cy={116-(m.income/maxTrend)*96} r={selectedKey===m.key?5:3.5} fill="#3478e5" stroke="#fff" strokeWidth="1.5"/>
                 <circle cx={pointX(i)} cy={116-(m.expense/maxTrend)*96} r={selectedKey===m.key?5:3.5} fill="#91a9c7" stroke="#fff" strokeWidth="1.5"/>
-                <rect x={pointX(i)-Math.max(24,chartWidth/displayMonths.length/2)} y="0" width={Math.max(48,chartWidth/displayMonths.length)} height="145" fill="transparent"/>
                 <text x={pointX(i)} y="143" textAnchor="middle" fontSize="9" fill="#8292a8">{m.label}</text>
               </g>)}
             </svg>
