@@ -1811,3 +1811,15 @@
     height: 55px;
   }
 }
+
+
+/* Mobile dashboard income/expense cards: soften only the card backgrounds. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .mobile-income-stat {
+    background: #e8f8ef;
+  }
+
+  .finance-mobile-dashboard .mobile-expense-stat {
+    background: #fdecec;
+  }
+}
