@@ -250,7 +250,7 @@ function App() {
       setActive("Dashboard");
       setNotice({ type: "warning", text: "Menu tersebut hanya dapat diakses Super Admin." });
     }
-  }, [active, role]);
+  }, [active, role, setActive, setNotice]);
 
   const { loadData } = usePortalDataLoader({
     supabase,
