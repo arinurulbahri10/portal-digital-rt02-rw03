@@ -217,7 +217,7 @@ function App() {
     settingsForm, setSettingsForm,
     officerForm, setOfficerForm,
   } = useSettingsManagementState();
-  const { loadAdminUsers, createAdmin, resetAdminPassword, toggleAdminUser } = useAdminAccountManagement({
+  const { loadAdminUsers, createAdmin, resetAdminPassword, toggleAdminUser, updateAdminRole } = useAdminAccountManagement({
     role,
     adminForm,
     setAdminForm,
@@ -756,7 +756,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 
         {active==="Profil Akun"&&<AccountProfilePage role={role ?? ""} accountName={accountName} profileNameDraft={profileNameDraft} profileSaving={profileSaving} onProfileNameChange={setProfileNameDraft} onSubmit={saveMyProfile} />}
         {active==="Peran & Akses"&&role==="super_admin"&&<AccountAccessPage role={role ?? ""} />}
-        {active==="Pengaturan"&&role==="super_admin"&&<SettingsPage role={role} admin={{adminForm,adminBusy,adminSearch,adminUsers,filteredAdminUsers,onAdminFormChange:setAdminForm,onAdminSearchChange:setAdminSearch,onCreate:createAdmin,onLoad:loadAdminUsers,onResetPassword:resetAdminPassword,onToggleActive:toggleAdminUser}} identity={{role,settings,officers,settingsForm,officerForm,onSettingsFormChange:setSettingsForm,onOfficerFormChange:setOfficerForm,onSubmit:saveSettings}} />}
+        {active==="Pengaturan"&&role==="super_admin"&&<SettingsPage role={role} admin={{adminForm,adminBusy,adminSearch,adminUsers,filteredAdminUsers,onAdminFormChange:setAdminForm,onAdminSearchChange:setAdminSearch,onCreate:createAdmin,onLoad:loadAdminUsers,onResetPassword:resetAdminPassword,onToggleActive:toggleAdminUser,onRoleChange:updateAdminRole}} identity={{role,settings,officers,settingsForm,officerForm,onSettingsFormChange:setSettingsForm,onOfficerFormChange:setOfficerForm,onSubmit:saveSettings}} />}
         </Suspense>
         <SelectedBillDetailOverlay selectedBillId={selectedBillId} bills={bills} periods={periods} families={families} payments={payments} paidByBill={paidByBill} today={jakartaToday} remainingForBill={remainingForBill} onClose={()=>setSelectedBillId(null)} onDownloadReceipt={openPaymentReceipt} /><SelectedCashDetailOverlay cash={cash.find(item=>item.id===selectedCashId)||null} categoryName={categories.find(category=>category.id===cash.find(item=>item.id===selectedCashId)?.kategori_id)?.nama_kategori||"—"} paymentInfo={cash.find(item=>item.id===selectedCashId)?cashPaymentInfo(cash.find(item=>item.id===selectedCashId)!):null} onClose={()=>setSelectedCashId(null)} /><footer>Portal Digital RT 02 RW 03 <span>·</span> Sistem administrasi dan keuangan RT</footer>
       </div>
