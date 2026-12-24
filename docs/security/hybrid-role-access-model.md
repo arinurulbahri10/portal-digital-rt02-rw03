@@ -127,9 +127,9 @@ Auth/profile and active officer-roster records were compared on 2026-12-24:
 |---|---|---|---|
 | Administrator RT 02 RW 03 | `super_admin` | Confirmed, not banned/deleted | Super Admin account |
 | Dede Kurniawan | `admin` | Confirmed, not banned/deleted | Ketua RT — active |
-| Melisa Safitri | `admin` | Confirmed, not banned/deleted | No exact name match; roster contains **Melisa Sapitri** as active Bendahara |
+| Melisa Safitri | `admin` | Confirmed, not banned/deleted | **Bendahara — active**; user confirmed Melisa Safitri and Melisa Sapitri are the same person (name spelling changed) |
 | Yusup Sarnubi | `admin` | Confirmed, not banned/deleted | Sekretaris — active |
 
 All four Auth accounts had a recorded sign-in on 2026-12-23 or 2026-12-24. This indicates recent account use, not proof of current appointment or work activity.
 
-**Do not map the Bendahara role to the Melisa Safitri account until the spelling/identity discrepancy is confirmed by the user.** No role or account status was changed during this reconciliation.
+**Identity reconciliation confirmed by the user on 2026-12-24:** Melisa Safitri (Auth/profile) and Melisa Sapitri (active officer roster) are the same person; the name spelling changed. The intended account-to-office mapping for the implementation plan is therefore `Melisa Safitri` → `bendahara`. This confirmation updates the design/reconciliation record only; no production role or account status was changed.
