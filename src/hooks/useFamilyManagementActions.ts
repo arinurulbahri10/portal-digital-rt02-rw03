@@ -57,6 +57,7 @@ export function useFamilyManagementActions({
   loadData,
 }: Props) {
   function startEditFamily(family: Family) {
+    if (role !== "super_admin" && role !== "sekretaris") return;
     setEditingFamilyId(family.id);
     setFamilyForm({
       nama_kepala_keluarga: family.nama_kepala_keluarga,
@@ -92,7 +93,7 @@ export function useFamilyManagementActions({
 
   async function addFamily(event: FormEvent) {
     event.preventDefault();
-    if (!supabase) return;
+    if (!supabase || (role !== "super_admin" && role !== "sekretaris")) return;
     const client = supabase;
     const namaKepalaKeluarga = familyForm.nama_kepala_keluarga.trim();
     if (!namaKepalaKeluarga) {
@@ -157,6 +158,7 @@ export function useFamilyManagementActions({
   }
 
   function resetFamilyForm() {
+    if (role !== "super_admin" && role !== "sekretaris") return;
     setEditingFamilyId(null);
     setFamilyForm(emptyFamilyForm);
     setShowFamilyForm(true);
