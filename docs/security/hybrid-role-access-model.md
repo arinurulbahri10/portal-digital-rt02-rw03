@@ -375,3 +375,104 @@ Read-only trigger inspection found these enabled application triggers on `public
 - Tests include direct PostgREST table operations and direct RPC invocation, not only frontend button visibility.
 
 **Stage status:** trigger dependencies and critical regression cases are now documented. No trigger, function, policy, grant or data was modified.
+
+
+## Canonical deployed-schema baseline — read-only capture (2026-12-25)
+
+### Source-control reconciliation
+
+- The GitHub `main` tree at merge base `ed321cedd32d6de47b2b9042521afcc64ca53947` has no `supabase/` directory at all. This is stronger than a missing `supabase/migrations` subdirectory.
+- The PR branch currently contains only `supabase/functions/manage-rt-staff/index.ts` under `supabase/`; it still has no `supabase/migrations/` directory or `config.toml`.
+- The connected Supabase project's migration ledger contains exactly 21 applied migrations, versions `20261129000241` through `20261215161526`. The migration ledger proves applied versions/names, but it does not supply the SQL source bodies.
+- Therefore, the repository cannot yet reproduce the deployed schema from migration files. Do not generate fake historical migration files from the names below, and do not use `db reset` or replay these migrations against production.
+
+### Exact applied migration ledger
+
+| Version | Applied migration name |
+|---|---|
+| `20261129000241` | `add_authenticated_current_user_role_rpc` |
+| `20261129010239` | `add_super_admin_delete_keluarga_rpc` |
+| `20261129022931` | `create_kk_iuran_exemptions` |
+| `20261129082321` | `add_multi_invoice_payment_receipts` |
+| `20261129082345` | `add_secure_multi_invoice_payment_rpc` |
+| `20261129094327` | `atomic_rt_settings_and_officers_save` |
+| `20261129094946` | `seed_social_and_expense_cash_categories` |
+| `20261129095546` | `strengthen_cash_transaction_validation` |
+| `20261129100501` | `validate_official_dues_periods_from_2027` |
+| `20261129101025` | `enforce_cash_transaction_start_date` |
+| `20261129101502` | `allow_staff_read_fee_types_and_households` |
+| `20261129101525` | `move_batch_payment_definer_to_private_schema` |
+| `20261129102148` | `secure_batch_payment_cancellation_flow` |
+| `20261129102204` | `include_batch_payments_in_single_payment_validation` |
+| `20261201231407` | `restrict_announcement_access_to_staff` |
+| `20261205085044` | `allow_december_2026_test_period` |
+| `20261205122959` | `revoke_unneeded_anon_table_access` |
+| `20261215160828` | `jenis_iuran_kategori_kas_and_batch_cash_mapping` |
+| `20261215160903` | `route_single_iuran_payments_to_selected_cash_category` |
+| `20261215161244` | `ensure_batch_payment_cash_category_idempotency` |
+| `20261215161526` | `allow_batch_cash_transactions_per_category` |
+
+### Exact RLS policy inventory
+
+The read-only live catalog returned 40 policies across 16 tables. The separate `user_roles` table has RLS enabled but no policies and no direct `authenticated` table grant in the inspected grants.
+
+| Table | Policy names and commands |
+|---|---|
+| `audit_logs` | `admin_insert_audit_logs` (INSERT); `admin_view_audit_logs` (SELECT) |
+| `jenis_iuran` | `admin_insert_jenis_iuran` (INSERT); `admin_select_jenis_iuran` (SELECT); `admin_update_jenis_iuran` (UPDATE); `staff_select_jenis_iuran` (SELECT) |
+| `kategori_kas` | `admin_baca_kategori_kas` (SELECT); `super_admin_edit_kategori_kas` (UPDATE); `super_admin_hapus_kategori_kas` (DELETE); `super_admin_tambah_kategori_kas` (INSERT) |
+| `keluarga` | `admin_manage_keluarga` (ALL); `staff_select_keluarga` (SELECT) |
+| `pembayaran_iuran` | `admin_select_pembayaran_iuran` (SELECT) |
+| `pembayaran_iuran_batch` | `pembayaran_batch_staff_select` (SELECT) |
+| `pembayaran_iuran_batch_detail` | `pembayaran_batch_detail_staff_select` (SELECT) |
+| `pengaturan_rt` | `petugas_baca_pengaturan_rt` (SELECT); `super_admin_edit_pengaturan_rt` (UPDATE); `super_admin_tambah_pengaturan_rt` (INSERT) |
+| `pengecualian_iuran_kk` | `super_admin_insert_pengecualian_iuran_kk` (INSERT); `super_admin_read_pengecualian_iuran_kk` (SELECT); `super_admin_update_pengecualian_iuran_kk` (UPDATE) |
+| `pengumuman_rt` | `pengumuman_staff_delete` (DELETE); `pengumuman_staff_insert` (INSERT); `pengumuman_staff_read_only` (SELECT); `pengumuman_staff_update` (UPDATE) |
+| `periode_iuran` | `admin_insert_periode_iuran` (INSERT); `admin_select_periode_iuran` (SELECT); `admin_update_periode_iuran` (UPDATE) |
+| `periode_iuran_penerima` | `Admin dapat melihat penerima iuran` (SELECT); `Admin dapat memilih penerima saat draft` (INSERT); `Admin dapat menghapus pilihan saat draft` (DELETE) |
+| `profiles` | `admin_insert_profile` (INSERT); `admin_update_profile` (UPDATE); `admin_view_profiles` (SELECT) |
+| `riwayat_pengecualian_iuran_kk` | `super_admin_read_riwayat_pengecualian_iuran_kk` (SELECT) |
+| `susunan_pengurus_rt` | `petugas_baca_susunan_pengurus` (SELECT); `super_admin_edit_pengurus` (UPDATE); `super_admin_tambah_pengurus` (INSERT) |
+| `tagihan_iuran` | `admin_select_tagihan_iuran` (SELECT) |
+| `transaksi_kas` | `admin_baca_transaksi_kas` (SELECT) |
+
+### RPC and SECURITY DEFINER inventory
+
+The live catalog confirms these security-critical private routines are SECURITY DEFINER and use an empty search_path. Preserve fully qualified object references and review every direct EXECUTE grant during the migration:
+
+- `private.is_admin()`, `private.is_staff()`
+- `private.buat_tagihan_iuran(bigint)`
+- `private.tutup_periode_iuran(bigint)`
+- `private.catat_pembayaran_iuran(bigint, numeric, text, text, text)`
+- `private.catat_pembayaran_iuran_batch(jsonb, text, text)`
+- `private.catat_pembayaran_iuran_batch(jsonb, text, text, date)`
+- `private.catat_transaksi_kas(bigint, text, numeric, date, text, text)`
+- `private.batalkan_pembayaran_iuran(bigint)`
+- `private.batalkan_pembayaran_iuran_batch(bigint)`
+- `private.batalkan_pembayaran_iuran_batch(bigint, text)`
+- `private.batalkan_transaksi_kas(bigint)`
+- `private.hapus_keluarga(uuid)`
+- `private.catat_riwayat_pengecualian_iuran_kk()`
+- Trigger functions for payment/cash synchronization are also SECURITY DEFINER and must remain internal.
+
+Public SQL wrappers delegate to private implementations. The inspected public signatures include `get_my_role()`, `buat_tagihan_iuran(bigint)`, `tutup_periode_iuran(bigint)`, `catat_pembayaran_iuran(bigint, numeric, text, text, text)`, both batch-payment overloads, `catat_transaksi_kas(bigint, text, numeric, date, text, text)`, payment/cash cancellation wrappers, `hapus_keluarga(uuid)`, and `simpan_pengaturan_rt_dan_pengurus(jsonb, jsonb)`.
+
+**Overload-level EXECUTE grant warning:** the one-argument private and public batch-cancellation overloads and the three-argument batch-payment overload were observed with postgres-only ACLs; the corresponding two-argument cancellation and four-argument batch-payment overloads had authenticated EXECUTE. Do not normalize these grants or assume overloads share privileges. Recheck exact ACLs after every proposed change.
+
+### View security and grants
+
+- The five public cash-book/report views (`buku_kas`, `ringkasan_bulanan_kas`, `ringkasan_kategori_kas`, `ringkasan_saldo_kas`, `ringkasan_tahunan_kas`) were all observed with `security_invoker=true`.
+- `authenticated` has SELECT on these views; `anon` does not have SELECT.
+- The inspected application tables grant table-level DML to `authenticated` on some tables, while RLS policies gate rows/actions. Do not mistake table grants for row authorization or remove/expand them without validating every client workflow.
+- The `user_roles` table remains a special case: RLS enabled, no policies, and no direct authenticated grant. Keep it inaccessible directly; use a narrow trusted function for self-scoped effective-access reads and server-controlled mutations.
+
+### Security implications and next implementation order
+
+1. Preserve the current production schema and data. This capture was read-only.
+2. Recover a reproducible schema baseline from Supabase's deployed schema export or a controlled `db pull` against a disposable/local target, then compare it with the live migration ledger. Do not attempt to reconstruct the 21 SQL files by guessing.
+3. Capture all exact function bodies, policy expressions, table/view definitions, triggers, sequence ownership and grants into a reviewable schema snapshot before designing a migration.
+4. Implement a separate permission predicate per action/domain; do not redefine `is_staff()` as a blanket compatibility shortcut.
+5. Keep cancellation, family deletion, exception handling, account/access administration and cash-category administration restricted until their final permission keys and test cases are explicitly mapped.
+6. Validate the candidate schema/migrations in an isolated database, including direct RPC invocation and every overload ACL, before considering a production change.
+
+**Stage status:** live migration ledger, exact RLS policy names, critical RPC signatures/SECURITY DEFINER status, overload ACL differences and view security options have been captured. The repository migration-source gap remains unresolved; no migration or production schema write has been made.
