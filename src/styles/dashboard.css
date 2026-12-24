@@ -1286,3 +1286,76 @@
   .finance-mobile-dashboard .finance-category-list>div span{font-size:9px}
   .finance-mobile-dashboard .finance-category-list>div b{font-size:10px}
 }
+
+/* Dashboard reference redesign — mobile quick actions follow the finance summary. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 9px;
+    margin: 0;
+  }
+
+  .finance-mobile-dashboard .finance-shortcuts button {
+    display: flex;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 82px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 4px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #0878e9 0%, #0755ba 58%, #083b91 100%);
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(15, 75, 157, .16);
+    text-align: center;
+  }
+
+  .finance-mobile-dashboard .finance-shortcuts button > svg {
+    display: block;
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
+    color: #fff;
+    stroke-width: 2.1;
+  }
+
+  .finance-mobile-dashboard .finance-shortcuts button > span {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    color: #fff;
+    font-size: clamp(9px, 2.65vw, 11px);
+    font-weight: 750;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .finance-mobile-dashboard .finance-shortcuts button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-shortcuts {
+    gap: 7px;
+  }
+
+  .finance-mobile-dashboard .finance-shortcuts button {
+    min-height: 76px;
+    padding-inline: 3px;
+    border-radius: 13px;
+  }
+
+  .finance-mobile-dashboard .finance-shortcuts button > svg {
+    width: 23px;
+    height: 23px;
+    flex-basis: 23px;
+  }
+}
