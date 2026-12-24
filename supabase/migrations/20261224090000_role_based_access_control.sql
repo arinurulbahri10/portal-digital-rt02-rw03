@@ -78,11 +78,20 @@ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
 AS $$ SELECT private.has_any_role(ARRAY['super_admin','ketua_rt']::text[]); $$;
 
 CREATE OR REPLACE FUNCTION public.get_my_role()
-RETURNS text LANGUAGE sql STABLE SET search_path TO ''
+RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
 AS $$
   SELECT ur.role FROM public.user_roles ur
   WHERE ur.user_id = (SELECT auth.uid()) LIMIT 1;
-$$;
+$;
+
+GRANT EXECUTE ON FUNCTION private.has_any_role(text[]) TO authenticated;
+GRANT EXECUTE ON FUNCTION private.can_manage_billing() TO authenticated;
+GRANT EXECUTE ON FUNCTION private.can_record_payment() TO authenticated;
+GRANT EXECUTE ON FUNCTION private.can_manage_cash() TO authenticated;
+GRANT EXECUTE ON FUNCTION private.can_manage_family() TO authenticated;
+GRANT EXECUTE ON FUNCTION private.can_manage_announcements() TO authenticated;
+GRANT EXECUTE ON FUNCTION private.can_view_exceptions() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.get_my_role() TO authenticated;
 
 -- Family records: Secretary may create/update; only Super Admin may delete.
 DROP POLICY IF EXISTS admin_manage_keluarga ON public.keluarga;
