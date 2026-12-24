@@ -40,7 +40,7 @@ export function canViewModule(role: Role | null, module: PortalModule): boolean 
 
 export function canManageModule(role: Role | null, module: PortalModule): boolean {
   if (!role) return false;
-  if (role === "admin") return module === "Pembayaran";
+  if (role === "admin") return false;
   return access[role].manage.includes(module);
 }
 
