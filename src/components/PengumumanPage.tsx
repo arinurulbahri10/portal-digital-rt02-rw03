@@ -136,7 +136,7 @@ export function PengumumanPage({ role }: { role: Role | null }) {
   }
 
   async function updateStatus(item: Announcement, status: "diterbitkan" | "arsip") {
-    if (!supabase) return;
+    if (!canManageAnnouncement(role) || !supabase) return;
     try {
       const { error: updateError } = await supabase
         .from("pengumuman_rt")
@@ -266,10 +266,12 @@ export function PengumumanPage({ role }: { role: Role | null }) {
                 <div className="announcement-actions">
                   <button type="button" onClick={() => setPrintItem(item)}><Printer size={15} /> Cetak Surat</button>
                   {canManageAnnouncement(role) && <button type="button" onClick={() => openEdit(item)}><Edit3 size={15} /> Edit</button>}
-                  {item.status === "diterbitkan"
-                    ? <button type="button" onClick={() => void updateStatus(item, "arsip")}><Archive size={15} /> Arsipkan</button>
-                    : <button type="button" onClick={() => void updateStatus(item, "diterbitkan")}><Send size={15} /> Terbitkan</button>}
-                  <button type="button" className="danger" onClick={() => void deleteAnnouncement(item)}><Trash2 size={15} /> Hapus</button>
+                  {canManageAnnouncement(role) && <>
+                    {item.status === "diterbitkan"
+                      ? <button type="button" onClick={() => void updateStatus(item, "arsip")}><Archive size={15} /> Arsipkan</button>
+                      : <button type="button" onClick={() => void updateStatus(item, "diterbitkan")}><Send size={15} /> Terbitkan</button>}
+                    <button type="button" className="danger" onClick={() => void deleteAnnouncement(item)}><Trash2 size={15} /> Hapus</button>
+                  </>}
                 </div>
               </article>
             ))}
