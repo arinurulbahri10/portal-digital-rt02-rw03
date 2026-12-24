@@ -52,10 +52,12 @@ export function useAdminAccountManagement({
       action === "list"
         ? listAdminAccounts(supabase)
         : action === "create"
-          ? createAdminAccount(supabase, payload as { nama: string; email: string; password: string })
+          ? createAdminAccount(supabase, payload as { nama: string; email: string; password: string; role: string })
           : action === "update_password"
             ? updateAdminAccountPassword(supabase, payload as { id: string; password: string })
-            : setAdminAccountActive(supabase, String(payload.id || ""), action === "enable")
+            : action === "set_role"
+              ? updateAdminAccountRole(supabase, payload as { id: string; role: string })
+              : setAdminAccountActive(supabase, String(payload.id || ""), action === "enable")
     );
     if (error) {
       setNotice({ type: "error", text: data?.error || error.message || "Permintaan pengelolaan akun gagal." });
