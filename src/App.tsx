@@ -664,7 +664,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
     <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Periode Tagihan</h3><p>Kelola periode tagihan</p></div></div>
     {canCreatePeriod(role)&&<button type="button" className="primary-small billing-create-period" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={16}/> Buat Periode</button>}
   </div>
-  <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={()=>setShowPeriodForm(false)} />
+  <BillingPeriodForm open={canCreatePeriod(role) && showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={()=>setShowPeriodForm(false)} />
   <BillingPeriodWorkspace
     role={role}
     selectedPeriod={selectedBillingPeriod}
