@@ -517,3 +517,40 @@ The trigger/function inventory confirms that authorization changes cannot be lim
 The connected project is `portal-rt023`, region `ap-southeast-1`, status `ACTIVE_HEALTHY`, PostgreSQL major version 17 (reported engine version `17.12.0.002`). The `authenticated` and `anon` roles do not have BYPASSRLS; `service_role` and `postgres` do. Any local validation must reproduce PostgreSQL 17 behavior, especially view `security_invoker` semantics.
 
 **Baseline capture status:** applied migration ledger, table columns, RLS policy names, key RPC definitions, function ACL differences, cash/report view definitions and security options, trigger inventory, and helper dependencies have now been captured read-only. A complete reproducible schema export (including every table constraint/index/sequence and all function bodies) is still required before drafting an executable migration.
+
+
+## Canonical staff Edge Function — operation-level review (read-only source review)
+
+Reviewed the captured deployed `manage-rt-staff` v6 source in this PR branch. It is a recovery snapshot, not approved deployment code.
+
+| Action | Current behavior in recovered v6 | Required hybrid-model change |
+|---|---|---|
+| `list` | Caller must pass legacy `get_my_role() = super_admin`; service-role client lists Auth users and joins profiles/roles in chunks | Keep list operation Super Admin-only; return trusted role, active state and effective permissions from a single authoritative source; avoid exposing unnecessary Auth metadata |
+| `create` | Creates Auth user, profile and legacy `admin` role; attempts compensating deletion on later insert failure | Require explicit base role and validated overrides; prohibit client-supplied protected roles; use transactional server-side workflow where possible; audit actor and target |
+| `update` | Only targets legacy `admin`; updates Auth full_name and profile | Permit only approved profile fields; keep profile changes separate from role/permission administration |
+| `update_email` | Updates Auth email then profile email; attempts rollback if profile update fails | Preserve verified email-change flow and reconcile rollback failure; audit the change |
+| `update_password` | Updates target password after length validation | Keep separate from role permissions; require a deliberate reset/update flow and audit actor/target without logging secrets |
+| `disable` / `enable` | Sets Auth ban duration; does not store an independent app active flag | Establish one canonical active-state source; ensure inactive users fail closed at database operations, not only sign-in |
+| `reset` | Generates recovery link; self-reset is blocked in this action | Keep Super Admin-only; never expose recovery tokens/links in logs or audit metadata |
+
+### Confirmed gaps to close before replacing the deployed function
+
+1. Authorization is a single legacy Super Admin check through `get_my_role()`; it does not yet validate hybrid permissions or the target's active state.
+2. New accounts are always assigned legacy `admin`, not one of the five approved role keys.
+3. Active state is inferred from Auth `banned_until`; no independent app lifecycle field or database-side active check exists in the captured baseline.
+4. The function does not write an explicit application audit event for create, update, email/password changes, disable/enable or reset.
+5. It does not guard against disabling the final active Super Admin as an invariant in the database. The current target-role check prevents managing a Super Admin through this function, but that is not a complete final-admin concurrency safeguard.
+6. Multi-step Auth/profile/role changes use compensating operations; rollback errors in some paths are not consistently surfaced. A new implementation must make partial-failure states explicit and recoverable.
+7. CORS currently allows all origins. Before deployment, scope origins to the actual portal origins and keep the authorization check independent of CORS.
+8. Existing self-protection is action-specific (disable/reset); the new implementation must also prevent self role/override changes and self activation escalation.
+
+### Canonical lifecycle design constraints
+
+- Use one implementation only: `manage-rt-staff` is the current frontend integration and should become the canonical function after the database contract is ready. The archived `admin-users-v2.ts` remains reference-only.
+- Do not delete `user_roles` rows to disable accounts. Role identity must remain intact when an account becomes inactive.
+- Keep account active state separate from base role and permission overrides.
+- The Edge Function must authenticate the bearer token with `auth.getUser()`, derive the actor from the verified user, and authorize the action using trusted database-side logic; never accept actor ID/role/permissions from the request body.
+- Use service-role access only after caller authorization, validate all target IDs and payloads, protect the final active Super Admin transactionally, and emit immutable audit events.
+- Do not deploy this recovered/refactored function until the database contract, tests, origin allowlist and failure-recovery behavior are reviewed.
+
+**Stage status:** Edge Function action/lifecycle review completed. No Edge Function was deployed or changed in Supabase. The source file remains an archival baseline pending a tested replacement.
