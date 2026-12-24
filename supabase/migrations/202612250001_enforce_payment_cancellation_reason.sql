@@ -105,3 +105,38 @@ BEGIN
   RAISE EXCEPTION 'Alasan pembatalan wajib disertakan.';
 END;
 $function$;
+
+
+-- Database-level invariant: every payment batch may contain bills from only
+-- one billing period. The deferred trigger validates the completed batch at
+-- transaction commit, after all detail rows have been inserted.
+CREATE OR REPLACE FUNCTION private.validasi_satu_periode_pembayaran_batch()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_period_count integer;
+BEGIN
+  SELECT count(DISTINCT t.periode_iuran_id)
+    INTO v_period_count
+  FROM public.pembayaran_iuran_batch_detail d
+  JOIN public.tagihan_iuran t ON t.id = d.tagihan_iuran_id
+  WHERE d.pembayaran_batch_id = NEW.pembayaran_batch_id;
+
+  IF v_period_count > 1 THEN
+    RAISE EXCEPTION 'Satu pembayaran gabungan hanya boleh memuat tagihan dari satu periode iuran.';
+  END IF;
+
+  RETURN NEW;
+END;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_validasi_satu_periode_pembayaran_batch
+  ON public.pembayaran_iuran_batch_detail;
+
+CREATE CONSTRAINT TRIGGER trg_validasi_satu_periode_pembayaran_batch
+AFTER INSERT OR UPDATE ON public.pembayaran_iuran_batch_detail
+DEFERRABLE INITIALLY DEFERRED
+FOR EACH ROW
+EXECUTE FUNCTION private.validasi_satu_periode_pembayaran_batch();
