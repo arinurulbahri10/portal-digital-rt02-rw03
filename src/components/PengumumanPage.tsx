@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Archive, CalendarDays, Clock3, Edit3, FileText, MapPin, Megaphone, Plus, Printer, Search, Send, Tag, Trash2, UserRound, Save, X } from "lucide-react";
+import { ArrowLeft, Archive, CalendarDays, Clock3, Edit3, FileText, MapPin, Megaphone, Plus, Printer, Search, Send, Tag, Trash2, UserRound, Save } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { PageHeading } from "./PageHeading";
 import "./PengumumanPage.css";
