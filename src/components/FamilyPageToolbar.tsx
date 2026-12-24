@@ -1,5 +1,6 @@
 import { ArrowUp, CheckCircle2, Download, FileText, Filter, LayoutDashboard, Plus, Search, UsersRound } from "lucide-react";
 import type { Role } from "../types";
+import { canManageFamilies, canImportExportFamilies } from "../auth/roleAccess";
 
 type FamilyPageToolbarProps = {
   role: Role | null;
@@ -39,12 +40,12 @@ export function FamilyPageToolbar({
           {role === "super_admin" && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}
         </div>
         {advancedOpen && <div className="family-advanced-filter"><label>Jenis hunian<select value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label></div>}
-        {role === "super_admin" && <div className="family-admin-tools">
+        {canImportExportFamilies(role) && <div className="family-admin-tools">
           <button className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/> Template</button>
           <label className="secondary-button upload-button"><ArrowUp size={16}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
           <button className="secondary-button" onClick={onExport}><Download size={16}/> Ekspor</button>
         </div>}
-        {role === "super_admin" && <button className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>}
+        {canManageFamilies(role) && <button className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>}
       </div>
     </div>
   );
