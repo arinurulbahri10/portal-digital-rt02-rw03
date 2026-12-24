@@ -34,7 +34,7 @@ type Props = {
 };
 
 export function FinancialReportPage({
-  reportMonth, reportMonths, reportCash, reportOpening, reportIncome, reportExpense,
+  role, reportMonth, reportMonths, reportCash, reportOpening, reportIncome, reportExpense,
   reportClosing, settings, officers, categories, cashDisplayDescription, onMonthChange, onExportPdf,
 }: Props) {
   const categoryName = (id: number) => categories.find(category => category.id === id)?.nama_kategori || "—";
