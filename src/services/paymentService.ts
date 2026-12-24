@@ -40,5 +40,6 @@ export function cancelPaymentRecord(client: SupabaseClient, input: CancelPayment
       })
     : client.rpc("batalkan_pembayaran_iuran", {
         p_pembayaran_id: input.paymentId,
+        p_alasan: input.reason,
       });
 }
