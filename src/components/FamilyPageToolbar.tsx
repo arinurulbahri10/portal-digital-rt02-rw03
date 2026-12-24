@@ -1,5 +1,6 @@
 import { ArrowUp, CheckCircle2, Download, FileText, Filter, LayoutDashboard, Plus, Search, UsersRound } from "lucide-react";
 import type { Role } from "../types";
+import { canManageModule } from "../utils/roleAccess";
 
 type FamilyPageToolbarProps = {
   role: Role | null;
@@ -44,7 +45,7 @@ export function FamilyPageToolbar({
           <label className="secondary-button upload-button"><ArrowUp size={16}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
           <button className="secondary-button" onClick={onExport}><Download size={16}/> Ekspor</button>
         </div>}
-        {role === "super_admin" && <button className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>}
+        {canManageModule(role, "Data Keluarga") && <button className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>}
       </div>
     </div>
   );
