@@ -50,7 +50,6 @@ const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
     "cash.read",
     "reports.read",
     "announcements.read",
-    "announcements.manage",
     "audit.read",
   ],
   bendahara: [
