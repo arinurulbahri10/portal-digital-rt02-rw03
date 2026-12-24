@@ -1,6 +1,6 @@
 import type { Dispatch, FormEvent, SetStateAction } from "react";
 import { supabase } from "../lib/supabase";
-import type { Notice } from "../types";
+import type { Notice, Role } from "../types";
 import { dateID } from "../utils/format";
 import { buildPeriodCode } from "../utils/billingCodes";
 import {
@@ -30,6 +30,7 @@ type PeriodFeeRow = {
 };
 
 type Props = {
+  role: Role | null;
   periodForm: PeriodForm;
   periodFeeRows: PeriodFeeRow[];
   selectedRecipients: number[];
@@ -43,6 +44,7 @@ type Props = {
 };
 
 export function useCreatePeriod({
+  role,
   periodForm,
   periodFeeRows,
   selectedRecipients,
@@ -56,7 +58,7 @@ export function useCreatePeriod({
 }: Props) {
   async function createPeriod(e: FormEvent) {
     e.preventDefault();
-    if (!supabase) return;
+    if (!supabase || (role !== "super_admin" && role !== "bendahara")) return;
 
     const rows = periodFeeRows.map(row => ({
       ...row,
