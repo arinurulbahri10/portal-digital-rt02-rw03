@@ -600,7 +600,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         <ActionDialogs cancelReasonPayment={cancelReasonPayment} cancelReasonDraft={cancelReasonDraft} onCancelReasonChange={setCancelReasonDraft} onCancelReasonClose={()=>{setCancelReasonPayment(null);setCancelReasonDraft("");}} onSubmitCancelReason={submitCancelReason} confirmation={confirmation} onCloseConfirmation={()=>setConfirmation(null)} onConfirmAction={(action)=>{setConfirmation(null);void Promise.resolve().then(action).catch((error: unknown)=>{setNotice({type:"error",text:error instanceof Error ? "Tindakan gagal: "+error.message : "Terjadi kesalahan saat menjalankan tindakan. Silakan coba lagi."});});}} />
         <Suspense fallback={<div className="panel" role="status" aria-live="polite">Memuat halaman...</div>}>
         {active==="Lainnya"&&<MobileMoreMenu role={role} onNavigate={(target)=>{setActive(target);setSearch("");if(target==="Kategori Kas")setSidebarOpen(false);}} onSignOut={requestSignOut} />}
-        {active==="Pengumuman"&&canViewModule(role,"Pengumuman")&&<PengumumanPage />}
+        {active==="Pengumuman"&&canViewModule(role,"Pengumuman")&&<PengumumanPage role={role} />}
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
         {active==="Dashboard"&&canViewModule(role,"Dashboard")&&<DashboardPage
           accountName={accountName}
