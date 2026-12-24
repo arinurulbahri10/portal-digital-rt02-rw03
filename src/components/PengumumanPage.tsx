@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Archive, CalendarDays, Clock3, Edit3, FileText, MapPin, Megaphone, Plus, Printer, Search, Send, Tag, Trash2, UserRound, Save } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { PageHeading } from "./PageHeading";
+import type { Role } from "../types";
+import { canCreateAnnouncement, canManageAnnouncement } from "../auth/roleAccess";
 import "./PengumumanPage.css";
 
 type Announcement = {
@@ -33,7 +35,7 @@ function displayDate(value: string) {
     .format(new Date(value + "T00:00:00Z"));
 }
 
-export function PengumumanPage() {
+export function PengumumanPage({ role }: { role: Role | null }) {
   const [items, setItems] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -98,6 +100,7 @@ export function PengumumanPage() {
 
   async function saveAnnouncement(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!canCreateAnnouncement(role) || (editingId !== null && !canManageAnnouncement(role))) return;
     if (!supabase || saving) return;
     setSaving(true);
     setError("");
@@ -147,7 +150,7 @@ export function PengumumanPage() {
   }
 
   async function deleteAnnouncement(item: Announcement) {
-    if (!supabase || !window.confirm(`Hapus pengumuman "${item.judul}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+    if (!canManageAnnouncement(role) || !supabase || !window.confirm(`Hapus pengumuman "${item.judul}"? Tindakan ini tidak dapat dibatalkan.`)) return;
     try {
       const { error: deleteError } = await supabase
         .from("pengumuman_rt")
@@ -222,7 +225,7 @@ export function PengumumanPage() {
           <Search size={17} />
           <input aria-label="Cari pengumuman" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari pengumuman..." />
         </div>
-        <button type="button" className="announcement-primary" onClick={openCreate}><Plus size={17} /> Buat Pengumuman</button>
+        {canCreateAnnouncement(role) && <button type="button" className="announcement-primary" onClick={openCreate}><Plus size={17} /> Buat Pengumuman</button>}
       </div>
 
       <div className="announcement-filters" role="group" aria-label="Filter pengumuman">
@@ -262,7 +265,7 @@ export function PengumumanPage() {
                 <div className="announcement-owner">Penanggung jawab: {item.penanggung_jawab}</div>
                 <div className="announcement-actions">
                   <button type="button" onClick={() => setPrintItem(item)}><Printer size={15} /> Cetak Surat</button>
-                  <button type="button" onClick={() => openEdit(item)}><Edit3 size={15} /> Edit</button>
+                  {canManageAnnouncement(role) && <button type="button" onClick={() => openEdit(item)}><Edit3 size={15} /> Edit</button>}
                   {item.status === "diterbitkan"
                     ? <button type="button" onClick={() => void updateStatus(item, "arsip")}><Archive size={15} /> Arsipkan</button>
                     : <button type="button" onClick={() => void updateStatus(item, "diterbitkan")}><Send size={15} /> Terbitkan</button>}
