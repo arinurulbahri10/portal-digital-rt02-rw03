@@ -512,3 +512,56 @@
   .announcement-editor-page .announcement-form-grid { grid-template-columns:minmax(0,1fr); }
   .announcement-editor-page .announcement-schedule-controls { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
 }
+
+/* Mobile form focus and writing-area refinement (PR #97). */
+@media (max-width: 760px) {
+  .announcement-editor-page .announcement-form input,
+  .announcement-editor-page .announcement-form select,
+  .announcement-editor-page .announcement-form textarea {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    transform: none;
+    transition: none;
+  }
+
+  .announcement-editor-page .family-field-control:focus-within {
+    transform: none;
+  }
+
+  .announcement-editor-page .announcement-textarea-control {
+    display: grid;
+    grid-template-columns: 17px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    min-height: 340px;
+    padding: 14px;
+  }
+
+  .announcement-editor-page .announcement-textarea-control textarea {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 310px;
+    height: 310px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .announcement-editor-page .announcement-textarea-control {
+    min-height: 340px;
+  }
+
+  .announcement-editor-page .announcement-textarea-control textarea {
+    min-height: 310px;
+    height: 310px;
+  }
+}
