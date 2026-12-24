@@ -162,3 +162,58 @@ This is a partial frontend inventory only. The remaining operational components,
 ## Permission resolver hardening (PR branch only)
 
 The UI permission resolver now accepts an explicit `isActive` input and returns an empty permission set for inactive accounts or unknown roles. It applies explicit denies after base-role permissions and grants, so deny precedence is consistent for every role. Protected capabilities remain non-grantable through per-account overrides. This is presentation logic only; server-side enforcement remains mandatory, and current application callers have not yet been migrated to consume this resolver.
+
+
+## Database authorization inventory — production schema snapshot (read-only, 2026-12-24)
+
+### RLS coverage
+
+All 17 inspected application tables in `public` have RLS enabled. Policy counts:
+
+| Table | Policies | Current high-level rule |
+|---|---:|---|
+| `audit_logs` | 2 | Super Admin insert/view |
+| `jenis_iuran` | 4 | Staff read; Super Admin manage |
+| `kategori_kas` | 4 | Staff read; Super Admin manage |
+| `keluarga` | 2 | Staff read; Super Admin manage |
+| `pembayaran_iuran` | 1 | Staff read |
+| `pembayaran_iuran_batch` | 1 | Staff read |
+| `pembayaran_iuran_batch_detail` | 1 | Staff read |
+| `pengaturan_rt` | 3 | Staff read; Super Admin write |
+| `pengecualian_iuran_kk` | 3 | Super Admin read/insert/update |
+| `pengumuman_rt` | 4 | Staff read/insert/update/delete |
+| `periode_iuran` | 3 | Staff create/read; draft update |
+| `periode_iuran_penerima` | 3 | Staff read; recipient changes limited to draft |
+| `profiles` | 3 | Super Admin read/manage under current policies |
+| `riwayat_pengecualian_iuran_kk` | 1 | Super Admin read |
+| `susunan_pengurus_rt` | 3 | Staff read; Super Admin write |
+| `tagihan_iuran` | 1 | Staff read |
+| `transaksi_kas` | 1 | Staff read |
+
+**Critical gap:** `user_roles` has RLS enabled but zero policies. The inspected grants show `service_role` access only (no direct `authenticated` table grants), so do not solve this by adding broad client-side read/write policies. The future design should expose only narrowly scoped, authenticated self-role/effective-permission reads and trusted admin mutations through server-controlled functions.
+
+### Current role helpers and enforcement limitations
+
+- `private.is_admin()` returns true only when the current user's `user_roles.role = 'super_admin'`.
+- `private.is_staff()` returns true for `super_admin` and legacy `admin`; it does not distinguish Ketua RT, Bendahara, Sekretaris or Admin/Petugas.
+- Neither helper checks an independent active flag or permission overrides. They are therefore not sufficient for the approved hybrid model.
+- `public.get_my_role()` returns only `super_admin`, `admin` or NULL. This is the compatibility boundary that must be migrated carefully after all callers are inventoried.
+- Existing RLS policies largely use the broad `is_staff()` predicate. In particular, staff currently share access to household reads, dues period creation/closing, payment recording, cash transaction recording and announcement mutations. This is materially broader than the proposed role matrix.
+- Existing `SECURITY DEFINER` routines for billing, payment recording, cash transactions and period closing call `is_staff()`; payment/cash cancellation, exceptions and household deletion call `is_admin()`. These checks must be replaced with action-specific permission checks, not a blanket new `is_staff()`.
+- `private.hapus_keluarga` explicitly checks the Super Admin role before deletion. Preserve this stronger restriction unless a separately approved policy says otherwise.
+- All inspected public wrapper RPCs are non-`SECURITY DEFINER` SQL wrappers delegating to private routines. Several wrappers are executable by `authenticated`; one-argument overloads of batch payment creation/cancellation were only granted to postgres in the inspected ACL snapshot. Preserve and test overload-level grants individually.
+- The current helpers query role rows only. Auth ban state is managed separately by `manage-rt-staff`; session/JWT invalidation and already-issued access must be tested before defining inactive-account guarantees.
+
+### Source-of-truth and migration gap
+
+Supabase reports 21 applied project migrations, from `20261129000241` through `20261215161526`. The expected `supabase/migrations/*.sql` files were not found at the expected paths in the GitHub `main` branch. Therefore, migration history is not currently recoverable from those repository paths. Before adding any new migration, the team must establish a canonical migration baseline/source path from the existing deployed schema/history; do not fabricate or replay old migrations based only on migration names.
+
+### Implementation decisions required by this audit
+
+1. Build a permission-to-operation matrix for every RLS policy, RPC, Edge Function and UI action.
+2. Design one trusted database permission resolver that checks active state, base role, overrides and deny precedence. Keep it in a non-exposed schema and tightly scope EXECUTE grants.
+3. Migrate policies and `SECURITY DEFINER` functions to action-specific permission keys, including explicit deny handling.
+4. Preserve existing data and compatibility while the frontend transitions from `get_my_role()` to a structured effective-access response.
+5. Reconcile the migration baseline and test on an isolated non-production database before any production deployment.
+
+No SQL, RLS policy, grant, function, table, account or data was changed in this audit.
