@@ -170,7 +170,7 @@ export function PengumumanPage() {
               <span className="announcement-modal-heading-icon"><Megaphone size={22} /></span>
               <div>
                 <h2 id="announcement-form-title">{editingId === null ? "Buat Pengumuman" : "Edit Pengumuman"}</h2>
-                <p>Lengkapi informasi pengumuman berikut. Pengumuman akan langsung diterbitkan setelah disimpan.</p>
+                <p>Lengkapi detail pengumuman.</p>
               </div>
             </div>
             <button type="button" className="announcement-back-button" aria-label="Kembali ke Pengumuman" title="Kembali ke Pengumuman" onClick={() => { setFormOpen(false); setEditingId(null); setForm(emptyForm); }}>
