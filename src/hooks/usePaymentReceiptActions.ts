@@ -79,13 +79,22 @@ export function usePaymentReceiptActions({
     const bill = bills.find((item) => item.id === payment.tagihan_iuran_id);
     if (!bill) return;
     const family = families.find((item) => item.id_kk === bill.id_kk);
-    const sameReceipt = payment.nomor_bukti
+    // Batch identity is authoritative; receipt number is only a legacy fallback.
+    const batchId = payment.batch_id;
+    const sameReceipt = batchId
       ? payments.filter(
           (item) =>
-            item.nomor_bukti === payment.nomor_bukti &&
+            item.batch_id === batchId &&
             String(item.status_pembayaran || "").toLowerCase() === "tercatat",
         )
-      : [payment];
+      : payment.nomor_bukti
+        ? payments.filter(
+            (item) =>
+              !item.batch_id &&
+              item.nomor_bukti === payment.nomor_bukti &&
+              String(item.status_pembayaran || "").toLowerCase() === "tercatat",
+          )
+        : [payment];
 
     const receiptItems = sameReceipt
       .map((row) => {
@@ -123,7 +132,7 @@ export function usePaymentReceiptActions({
     const remaining = receiptItems.reduce((sum, item) => sum + item.remaining, 0);
     const allPaid = receiptItems.every((item) => item.remaining <= 0);
     setReceipt({
-      batchId: Math.abs(payment.id),
+      batchId: batchId ?? Math.abs(payment.id),
       number: payment.nomor_bukti || "KWT-" + Math.abs(payment.id),
       date: payment.tanggal_bayar,
       family: familyName(bill.id_kk),
