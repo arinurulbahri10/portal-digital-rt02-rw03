@@ -593,3 +593,29 @@ The initial frontend inventory has been extended across the main application she
 - Navigation and direct route state are presentation concerns only. Sensitive services, RPCs, RLS policies and Edge Functions must each enforce the relevant action permission.
 
 **Stage status:** expanded frontend role-consumer trace completed for the identified high-impact pages and hooks. Full repository-wide confirmation of every service write path and all data-loading routes remains part of integration testing; no application production code was changed by this audit.
+
+
+## Frontend service write-path inventory — targeted service scan (main, read-only)
+
+The service layer exposes these database mutations. Each call must be paired with a matching permission check at the trusted RPC/RLS boundary and a client affordance check after the effective-access response is integrated.
+
+| Service | Current write surface | Required permission / restriction |
+|---|---|---|
+| `familyService.ts` | `keluarga` INSERT/UPDATE, bulk INSERT for import, `hapus_keluarga` RPC | `families.manage` for approved create/update/import; delete remains Super Admin-only |
+| `duesTypeService.ts` | `jenis_iuran` INSERT/UPDATE/DELETE | Keep Super Admin-only until dues-type configuration has its own explicitly approved permission; do not silently treat it as ordinary period management |
+| `periodService.ts` | Create `periode_iuran`; insert/delete `periode_iuran_penerima`; delete `periode_iuran`; call `tutup_periode_iuran` and `buat_tagihan_iuran` RPCs | `dues.manage` for draft/recipient/publish/close actions; period deletion requires separate verification because the live grant/policy inventory does not show authenticated DELETE permission on `periode_iuran` |
+| `paymentService.ts` | Call `catat_pembayaran_iuran_batch` and payment/batch cancellation RPCs | `payments.manage` for recording; cancellation stays separately protected |
+| `cashService.ts` | Call `catat_transaksi_kas` RPC | `cash.manage`; opening balance remains Super Admin-only |
+| `cashCategoryService.ts` | `kategori_kas` INSERT/UPDATE/DELETE | `cash.categories.manage`, Super Admin-only baseline |
+| `exceptionService.ts` | `pengecualian_iuran_kk` INSERT/UPDATE | `exceptions.manage`, preserve current Super Admin-only policy |
+| `settingsService.ts` | Call `simpan_pengaturan_rt_dan_pengurus` RPC | Split `settings.manage` and `officers.manage` only after the combined RPC is safely redesigned |
+| `adminService.ts` | Invoke `manage-rt-staff` Edge Function | Super Admin-only `staff.manage` / `access.manage`; trusted Edge Function enforcement |
+
+### Service-to-policy mismatches to verify
+
+- `periodService.ts` contains a period DELETE call, but the live table ACL snapshot did not show authenticated DELETE on `periode_iuran`, and the live RLS policy inventory has no DELETE policy for that table. Treat this as an unverified/likely blocked code path; do not add a new grant or policy until its actual caller and business need are confirmed.
+- The batch-payment service selects an overload based on cancellation reason. The overload chosen by each caller must be matched against the exact deployed signature and EXECUTE ACL; do not infer permissions from the function name alone.
+- Several service functions intentionally have no client role guard. This is acceptable only when the RPC/RLS boundary is correct; the UI migration should add permission-based affordances without weakening server enforcement.
+- The frontend import path and direct table writes must be tested with each intended role, including denied requests through the API directly.
+
+**Stage status:** key service write paths are mapped to permission domains. The inventory is targeted at known data-mutating services; remaining non-mutating reads and less-used hooks are not yet exhaustively classified.
