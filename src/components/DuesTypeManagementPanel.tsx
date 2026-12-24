@@ -48,7 +48,7 @@ export function DuesTypeManagementPanel({
           <div className="panel-heading">
             <div className="billing-section-title">
               <span className="billing-section-icon"><ReceiptText size={20}/></span>
-              <div><h3>Kelola Jenis Tagihan</h3><p>Kelola jenis iuran warga</p></div>
+              <div><h3>{canManage ? "Kelola Jenis Tagihan" : "Jenis Iuran"}</h3><p>{canManage ? "Kelola jenis iuran warga" : "Daftar jenis iuran yang tersedia"}</p></div>
             </div>
           </div>
           {canManage && <form className="data-form dues-type-form family-form" onSubmit={onSubmit}>
@@ -67,7 +67,6 @@ export function DuesTypeManagementPanel({
             {types.length===0?emptyState:types.map(t=><article className="dues-type-compact-row" key={t.id}><div className="dues-type-compact-copy"><div className="dues-type-compact-title"><b>{t.nama_iuran}</b><span className={"status-pill "+(t.aktif?"payment-paid":"payment-unpaid")}>{t.aktif?"Aktif":"Nonaktif"}</span></div><div className="dues-type-compact-meta"><span>{t.kode_iuran||"Tanpa kode"}</span><i>·</i><span>{t.kategori==="rutin"?"Rutin":t.kategori==="kegiatan"?"Kegiatan":"Insidental"} / {t.frekuensi==="bulanan"?"Bulanan":t.frekuensi==="tahunan"?"Tahunan":"Sekali"}</span><i>·</i><span>{categories.find(x=>x.id===t.kategori_kas_id)?.nama_kategori||"—"}</span></div></div>{canManage && <div className="dues-type-compact-actions"><button type="button" className="dues-type-icon-action" aria-label={"Edit "+t.nama_iuran} onClick={()=>{onExpandedActionsChange(null);editType(t);}}><Pencil size={16}/></button><button type="button" className="dues-type-icon-action" aria-label={"Tindakan "+t.nama_iuran} aria-expanded={expandedDuesActions===t.id} onClick={()=>onExpandedActionsChange(expandedDuesActions===t.id?null:t.id)}><MoreVertical size={17}/></button>{expandedDuesActions===t.id&&<div className="dues-type-action-menu"><button type="button" onClick={()=>{onExpandedActionsChange(null);onToggle(t.id,t.aktif);}}>{t.aktif?"Nonaktifkan":"Aktifkan"}</button>{!periods.some(p=>p.jenis_iuran_id===t.id)&&<button type="button" className="danger-text" onClick={()=>{onExpandedActionsChange(null);onDelete(t.id,t.nama_iuran);}}>Hapus</button>}</div>}</div>}</article>)}
           </div>
         </section>
-    </section>
     </div>
   );
 }

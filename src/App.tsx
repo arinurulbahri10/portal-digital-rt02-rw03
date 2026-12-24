@@ -246,7 +246,7 @@ function App() {
       setNotice({ type: "warning", text: "Akses halaman tersebut tidak tersedia untuk peran akun ini." });
       return;
     }
-    if (role && (active === "Pengaturan" || active === "Kategori Kas" || active === "Peran & Akses") && role !== "super_admin") {
+    if (role && (active === "Pengaturan" || active === "Kategori Kas") && role !== "super_admin") {
       setActive("Dashboard");
       setNotice({ type: "warning", text: "Menu tersebut hanya dapat diakses Super Admin." });
     }
