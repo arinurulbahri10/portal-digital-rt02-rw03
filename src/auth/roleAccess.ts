@@ -36,7 +36,7 @@ export function visibleRolePages(role: Role | null): readonly string[] {
 }
 
 export function canManageFamilies(role: Role | null): boolean {
-  return role === "super_admin" || role === "sekretaris" || role === "admin";
+  return role === "super_admin" || role === "sekretaris";
 }
 
 export function canImportExportFamilies(role: Role | null): boolean {
@@ -44,7 +44,7 @@ export function canImportExportFamilies(role: Role | null): boolean {
 }
 
 export function canDeleteFamilies(role: Role | null): boolean {
-  return role === "super_admin" || role === "admin";
+  return role === "super_admin";
 }
 
 export function canRecordPayments(role: Role | null): boolean {
