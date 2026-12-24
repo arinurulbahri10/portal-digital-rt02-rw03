@@ -8210,16 +8210,9 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Brand Logo Icon — centralized sizing for the portal header mark. */
+/* Brand Logo Icon — keep the existing 44px mark; enlarge only the icon. */
 :root {
   --brand-logo-icon-size: 34px;
-  --brand-logo-mark-size: 48px;
-}
-.mobile-brand-mark {
-  box-sizing: border-box;
-  width: var(--brand-logo-mark-size);
-  height: var(--brand-logo-mark-size);
-  flex: 0 0 var(--brand-logo-mark-size);
 }
 .mobile-brand-mark > svg {
   width: var(--brand-logo-icon-size);
