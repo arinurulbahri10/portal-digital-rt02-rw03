@@ -30,6 +30,9 @@ jobs:
     steps:
       - name: Checkout UI/UX preview branch
         uses: actions/checkout@v4
+        with:
+          # Build the exact PR head commit; do not rely on a synthetic merge ref.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Checkout current production source
         uses: actions/checkout@v4
