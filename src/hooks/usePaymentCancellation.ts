@@ -36,6 +36,17 @@ export function usePaymentCancellation({
   function confirmCancelPayment(payment: Payment, cleanReason = "") {
     const batchId = (payment as Payment & { batch_id?: number }).batch_id;
     const isBatch = Boolean(batchId);
+    const relatedPayments = isBatch
+      ? payments.filter(
+          (item) =>
+            item.batch_id === batchId &&
+            String(item.status_pembayaran || "").toLowerCase() === "tercatat",
+        )
+      : [payment];
+    const displayedTotal = relatedPayments.reduce(
+      (sum, item) => sum + Number(item.nominal_bayar || 0),
+      0,
+    );
     requestConfirmation({
       title: "Batalkan Pembayaran?",
       message: isBatch
