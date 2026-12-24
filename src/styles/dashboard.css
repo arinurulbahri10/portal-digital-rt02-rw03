@@ -1359,3 +1359,166 @@
     flex-basis: 23px;
   }
 }
+
+
+/* Balance card reference alignment — isolated to the mobile balance card. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-balance-card {
+    position: relative;
+    min-height: 184px;
+    box-sizing: border-box;
+    padding: 18px 20px 19px;
+    overflow: hidden;
+    background: linear-gradient(118deg, #0878e9 0%, #0755ba 55%, #082f78 100%);
+  }
+
+  .finance-mobile-dashboard .finance-balance-top {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 56px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-title {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #7dd3fc 0%, #38bdf8 100%);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25);
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon svg {
+    width: 31px;
+    height: 31px;
+    stroke-width: 2.25;
+  }
+
+  .finance-mobile-dashboard .finance-live-pill {
+    position: relative;
+    z-index: 3;
+    flex: none;
+    padding: 7px 10px;
+    font-size: 9px;
+    line-height: 1.1;
+  }
+
+  .finance-mobile-dashboard .finance-mobile-dashboard .finance-balance-card > strong,
+  .finance-mobile-dashboard .finance-balance-card > strong {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 12px 0 6px;
+    color: #fff;
+    font-size: clamp(30px, 8.1vw, 39px);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -1.25px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card > small {
+    position: relative;
+    z-index: 2;
+    display: block;
+    max-width: 78%;
+    color: #e1efff;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+
+  .finance-mobile-dashboard .finance-wallet-ornament {
+    position: absolute;
+    z-index: 1;
+    right: 23px;
+    bottom: 23px;
+    display: grid;
+    place-items: center;
+    width: 91px;
+    height: 91px;
+    color: #b9e7ff;
+    opacity: .62;
+    transform: rotate(-10deg);
+    pointer-events: none;
+  }
+
+  .finance-mobile-dashboard .finance-wallet-ornament svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.55;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card::after {
+    content: "";
+    position: absolute;
+    right: -17px;
+    bottom: -30px;
+    width: 88px;
+    height: 88px;
+    border-radius: 28px;
+    background: rgba(0, 116, 232, .55);
+    transform: rotate(38deg);
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-balance-card {
+    min-height: 176px;
+    padding: 16px 16px 17px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-title {
+    gap: 9px;
+    font-size: 14px;
+  }
+
+  .finance-mobile-dashboard .finance-live-pill {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card > strong {
+    font-size: clamp(27px, 7.8vw, 32px);
+    letter-spacing: -1px;
+  }
+
+  .finance-mobile-dashboard .finance-wallet-ornament {
+    right: 15px;
+    bottom: 18px;
+    width: 78px;
+    height: 78px;
+  }
+}
