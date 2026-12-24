@@ -53,14 +53,14 @@ export function DashboardPage({
       <DashboardWelcome accountName={accountName} isOnline={isOnline} loading={loading} onRefresh={onRefresh} />
       <div className="finance-mobile-dashboard">
         <MobileFinanceSummary balance={balance} loading={loading} databaseConnected={databaseConnected} totalIncome={totalIncome} totalExpense={totalExpense} />
+        <section className="finance-shortcuts" aria-label="Akses cepat">
+          <button type="button" onClick={() => onNavigate("Data Keluarga")}><span className="shortcut-icon"><Users size={21} strokeWidth={2}/></span><span>Data keluarga</span></button>
+          <button type="button" onClick={() => onNavigate("Pembayaran")}><span className="shortcut-icon"><ReceiptText size={21} strokeWidth={2}/></span><span>Pembayaran</span></button>
+          <button type="button" onClick={() => onNavigate("Buku Kas")}><span className="shortcut-icon"><BookOpen size={21} strokeWidth={2}/></span><span>Buku kas</span></button>
+          <button type="button" onClick={() => onNavigate("Laporan")}><span className="shortcut-icon"><Activity size={21} strokeWidth={2}/></span><span>Laporan</span></button>
+        </section>
         <DashboardFinanceCharts financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} totalIncome={totalIncome} totalExpense={totalExpense} />
         <DashboardRecentActivity cash={cash} cashDisplayDescription={cashDisplayDescription} onViewAll={onViewCash} />
-        <section className="finance-shortcuts">
-          <button onClick={() => onNavigate("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button>
-          <button onClick={() => onNavigate("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button>
-          <button onClick={() => onNavigate("Buku Kas")}><BookOpen size={22}/><span>Buku kas</span></button>
-          <button onClick={() => onNavigate("Laporan")}><Activity size={22}/><span>Laporan</span></button>
-        </section>
       </div>
       <div className="finance-desktop-dashboard">
         <DashboardStats balance={balance} totalIncome={totalIncome} totalExpense={totalExpense} familyCount={familyCount} />
