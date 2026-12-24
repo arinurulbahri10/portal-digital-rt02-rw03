@@ -11,10 +11,10 @@ type Props = {
 
 export function DashboardDesktopAnalytics({
   financeMonths,
-  maxTrend,
   incomeByCategory,
   expenseByCategory
 }: Props) {
+  const maxTrend = Math.max(1, ...financeMonths.flatMap(month => [month.income, month.expense]));
   return (
               <section className="desktop-finance-analytics">
                 <article className="panel desktop-trend-panel"><div className="panel-heading"><div><h3>Tren Keuangan</h3><p>Pemasukan dan pengeluaran per bulan</p></div><span className="finance-chart-tag">6 bulan</span></div>
