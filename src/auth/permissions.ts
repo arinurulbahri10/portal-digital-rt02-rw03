@@ -86,6 +86,7 @@ const ROLE_PERMISSIONS: Record<StaffRole, readonly Permission[]> = {
 };
 
 const PROTECTED_PERMISSIONS: readonly Permission[] = [
+  "families.delete",
   "staff.manage",
   "access.manage",
   "settings.manage",
