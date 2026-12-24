@@ -8208,3 +8208,21 @@ button { -webkit-tap-highlight-color: transparent; }
   .receipt-export-card .receipt-export-totals > div:nth-child(2) b { font-size: 11px; }
   .receipt-export-card .receipt-export-footer { padding: 12px 15px 15px; }
 }
+
+
+/* Brand Logo Icon — centralized sizing for the portal header mark. */
+:root {
+  --brand-logo-icon-size: 34px;
+  --brand-logo-mark-size: 48px;
+}
+.mobile-brand-mark {
+  box-sizing: border-box;
+  width: var(--brand-logo-mark-size);
+  height: var(--brand-logo-mark-size);
+  flex: 0 0 var(--brand-logo-mark-size);
+}
+.mobile-brand-mark > svg {
+  width: var(--brand-logo-icon-size);
+  height: var(--brand-logo-icon-size);
+  flex: 0 0 var(--brand-logo-icon-size);
+}
