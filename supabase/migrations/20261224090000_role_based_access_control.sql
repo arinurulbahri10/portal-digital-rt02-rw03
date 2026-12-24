@@ -606,4 +606,21 @@ END;
 $function$;
 
 
+-- Cash book is readable by the Chair, Treasurer, Secretary, and Super Admin.
+-- Petugas and legacy admin must not gain cash visibility merely from being staff.
+CREATE OR REPLACE FUNCTION private.can_view_cash()
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
+AS $ SELECT private.has_any_role(ARRAY['super_admin','ketua_rt','bendahara','sekretaris']::text[]); $;
+
+GRANT EXECUTE ON FUNCTION private.can_view_cash() TO authenticated;
+
+DROP POLICY IF EXISTS admin_baca_kategori_kas ON public.kategori_kas;
+CREATE POLICY pengurus_baca_kategori_kas ON public.kategori_kas
+  FOR SELECT TO authenticated USING (private.can_view_cash());
+
+DROP POLICY IF EXISTS admin_baca_transaksi_kas ON public.transaksi_kas;
+CREATE POLICY pengurus_baca_transaksi_kas ON public.transaksi_kas
+  FOR SELECT TO authenticated USING (private.can_view_cash());
+
+
 COMMIT;
