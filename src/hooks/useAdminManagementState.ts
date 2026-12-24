@@ -6,6 +6,7 @@ export function useAdminManagementState() {
     nama_lengkap: "",
     email: "",
     password: "",
+    role: "petugas",
   });
   const [adminBusy, setAdminBusy] = useState(false);
 
