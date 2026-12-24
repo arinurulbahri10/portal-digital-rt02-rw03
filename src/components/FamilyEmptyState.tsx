@@ -3,7 +3,7 @@ import { Plus, UsersRound } from "lucide-react";
 type FamilyEmptyStateProps = {
   hasFamilies: boolean;
   description: string;
-  onAdd: () => void;
+  onAdd?: () => void;
   onReset: () => void;
 };
 
