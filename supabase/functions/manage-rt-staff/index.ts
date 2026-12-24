@@ -88,7 +88,7 @@ Deno.serve(async (req: Request) => {
       const email = String(body.email || "").trim().toLowerCase();
       const password = String(body.password || "");
       const role = String(body.role || "petugas");
-      const allowedRoles = ["admin", "ketua_rt", "bendahara", "sekretaris", "petugas"];
+      const allowedRoles = ["ketua_rt", "bendahara", "sekretaris", "petugas"];
       if (!nama || nama.length > 100 || !email || password.length < 8)
         return reply({ error: "Nama (maksimal 100 karakter), email, dan kata sandi minimal 8 karakter wajib diisi." }, 400);
       if (!allowedRoles.includes(role))
