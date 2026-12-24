@@ -89,8 +89,8 @@ export function usePaymentCancellation({
   function submitCancelReason() {
     if (!cancelReasonPayment) return;
     const reason = cancelReasonDraft.trim();
-    if (reason.length < 5) {
-      setNotice({ type: "error", text: "Alasan pembatalan wajib diisi minimal 5 karakter." });
+    if (reason.length <= 5) {
+      setNotice({ type: "error", text: "Alasan pembatalan wajib lebih dari 5 karakter (minimal 6 karakter)." });
       return;
     }
     const payment = cancelReasonPayment;
