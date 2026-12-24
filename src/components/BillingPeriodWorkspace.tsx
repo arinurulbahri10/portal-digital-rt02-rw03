@@ -1,4 +1,5 @@
 import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coins, Info, LockKeyhole, Plus, Send, UsersRound } from "lucide-react";
+import { canManageModule } from "../utils/roleAccess";
 type BillingPeriod = {
   id: number;
   nama_periode: string;
@@ -65,7 +66,7 @@ export function BillingPeriodWorkspace({
             {(selectedPeriod.status_periode === "draft" || selectedPeriod.status_periode === "diterbitkan" || selectedPeriod.status_periode === "aktif") && (selectedPeriod.status_periode === "draft" ? <button type="button" className="primary-small" onClick={() => onIssuePeriod(selectedPeriod.id)}><Send size={15}/> Terbitkan Tagihan</button> : <button type="button" className="secondary-button billing-close-period" onClick={() => onClosePeriod(selectedPeriod.id)}><LockKeyhole size={15}/> Tutup Periode</button>)}
           </div>
         </div>
-      </div> : <div className="billing-selected-period-empty"><CalendarDays size={25}/><strong>Belum ada periode tagihan</strong><span>Buat periode baru untuk mulai menerbitkan tagihan warga.</span>{role && <button type="button" className="primary-small" onClick={onCreatePeriod}><Plus size={15}/> Buat Periode</button>}</div>}
+      </div> : <div className="billing-selected-period-empty"><CalendarDays size={25}/><strong>Belum ada periode tagihan</strong><span>Buat periode baru untuk mulai menerbitkan tagihan warga.</span>{canManageModule(role as any, "Iuran & Tagihan") && <button type="button" className="primary-small" onClick={onCreatePeriod}><Plus size={15}/> Buat Periode</button>}</div>}
       {!activePeriodCount && totalPeriodCount > 0 && <div className="billing-no-active-period"><Info size={15}/><div><strong>Tidak ada periode aktif</strong><small>Belum ada periode iuran yang diterbitkan untuk saat ini.</small></div></div>}
     </>
   );
