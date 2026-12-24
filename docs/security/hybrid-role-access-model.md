@@ -157,3 +157,8 @@ The initial frontend trace confirms the current role model is still a two-state 
 - `src/hooks/useAuthSession.ts` manages authentication/session identity and display name; it does not resolve the authorization role.
 
 This is a partial frontend inventory only. The remaining operational components, service functions, SQL migrations, RPCs, RLS policies and grants must be enumerated before implementation can be considered complete. No application code was changed in this inventory step.
+
+
+## Permission resolver hardening (PR branch only)
+
+The UI permission resolver now accepts an explicit `isActive` input and returns an empty permission set for inactive accounts or unknown roles. It applies explicit denies after base-role permissions and grants, so deny precedence is consistent for every role. Protected capabilities remain non-grantable through per-account overrides. This is presentation logic only; server-side enforcement remains mandatory, and current application callers have not yet been migrated to consume this resolver.
