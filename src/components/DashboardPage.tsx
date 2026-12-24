@@ -64,7 +64,7 @@ export function DashboardPage({
       </div>
       <div className="finance-desktop-dashboard">
         <DashboardStats balance={balance} totalIncome={totalIncome} totalExpense={totalExpense} familyCount={familyCount} />
-        <DashboardDesktopAnalytics financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} />
+        <DashboardDesktopAnalytics financeMonths={financeMonths.slice(-6)} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} />
         <DashboardActivityAndShortcuts cash={cash} cashDisplayDescription={cashDisplayDescription} onViewCash={onViewCash} onNavigate={onNavigate} />
       </div>
     </>
