@@ -42,7 +42,7 @@ export function usePaymentCancellation({
       details: [
         "Kwitansi: " + (payment.nomor_bukti || "—"),
         "Nominal: " + money(payment.nominal_bayar),
-        ...(isBatch ? ["Alasan: " + cleanReason] : []),
+        "Alasan: " + cleanReason,
       ],
       confirmLabel: "Ya, Batalkan Pembayaran",
       tone: "danger",
@@ -77,13 +77,8 @@ export function usePaymentCancellation({
       setNotice({ type: "error", text: "Pembayaran ini sudah dibatalkan atau tidak aktif." });
       return;
     }
-    const isBatch = Boolean((payment as Payment & { batch_id?: number }).batch_id);
-    if (isBatch) {
-      setCancelReasonPayment(payment);
-      setCancelReasonDraft("");
-      return;
-    }
-    confirmCancelPayment(payment);
+    setCancelReasonPayment(payment);
+    setCancelReasonDraft("");
   }
 
   function submitCancelReason() {
