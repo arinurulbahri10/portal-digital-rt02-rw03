@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { Bill, Family, Notice } from "../types";
+import type { Bill, Family, Notice, Role } from "../types";
 import type { Receipt as ReceiptData } from "../types";
 import { supabase } from "../lib/supabase";
 import { recordBatchPayment, fetchPaymentBatchReceipt } from "../services/paymentService";
@@ -22,6 +22,7 @@ type PaymentForm = {
 };
 
 type Props = {
+  role: Role | null;
   selectedPaymentItems: SelectedPaymentItem[];
   selectedPaymentBill: Bill | null;
   selectedPaymentFamily: Family | null;
@@ -41,6 +42,7 @@ type Props = {
 };
 
 export function useRecordPayment({
+  role,
   selectedPaymentItems,
   selectedPaymentBill,
   selectedPaymentFamily,
@@ -60,7 +62,7 @@ export function useRecordPayment({
 }: Props) {
   async function recordPayment() {
     const client = supabase;
-    if (!client || !selectedPaymentItems.length || paymentSaving) return;
+    if (!client || (role !== "super_admin" && role !== "bendahara" && role !== "petugas") || !selectedPaymentItems.length || paymentSaving) return;
     const invalid = selectedPaymentItems.find(item =>
       !Number.isFinite(item.amount) || item.amount <= 0 || item.amount > item.remaining
     );
