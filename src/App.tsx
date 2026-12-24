@@ -261,7 +261,7 @@ function App() {
     setAccountMenuOpen,
   });
 
-  const { cancelReasonPayment, setCancelReasonPayment, cancelReasonDraft, setCancelReasonDraft, requestCancelPayment, submitCancelReason } = usePaymentCancellation({ supabase, role, setNotice, requestConfirmation, loadData });
+  const { cancelReasonPayment, setCancelReasonPayment, cancelReasonDraft, setCancelReasonDraft, requestCancelPayment, submitCancelReason } = usePaymentCancellation({ supabase, role, payments, setNotice, requestConfirmation, loadData });
   const { saveDuesType, toggleDuesType, deleteDuesType } = useDuesTypeManagement({
     role, types, categories, typeForm, setTypeForm, duesTypeSaving, setDuesTypeSaving,
     setNotice, requestConfirmation, loadData,
