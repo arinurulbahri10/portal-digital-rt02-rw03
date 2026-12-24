@@ -8,7 +8,6 @@ import {
   Layers,
   LogOut,
   Megaphone,
-  MessageCircle,
   Settings,
   ShieldCheck,
   Tags,
@@ -76,9 +75,9 @@ export function MobileMoreMenu({ role, onNavigate, onSignOut }: MobileMoreMenuPr
       <section className="mobile-more-group" aria-labelledby="mobile-more-information">
         <h3 id="mobile-more-information"><Megaphone size={18} />Informasi RT</h3>
         <div className="mobile-more-list">
-          <button type="button" className="mobile-more-item mobile-more-icon-red" onClick={() => setComingSoonMenu("Pengumuman")}>
-            <span className="mobile-more-icon"><MessageCircle size={22} /></span>
-            <span className="mobile-more-copy"><b>Pengumuman</b><small>Info dan pengumuman resmi RT</small><em>Segera Hadir</em></span>
+          <button type="button" className="mobile-more-item mobile-more-icon-red" onClick={() => onNavigate("Pengumuman")}>
+            <span className="mobile-more-icon"><Megaphone size={22} /></span>
+            <span className="mobile-more-copy"><b>Pengumuman</b><small>Kelola informasi dan pengumuman resmi RT</small></span>
             <ChevronRight className="mobile-more-chevron" size={19} />
           </button>
           <button type="button" className="mobile-more-item mobile-more-icon-purple" onClick={() => setComingSoonMenu("Agenda & Rapat")}>
