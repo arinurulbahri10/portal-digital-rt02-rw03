@@ -143,3 +143,17 @@ All four Auth accounts had a recorded sign-in on 2026-12-23 or 2026-12-24. This 
 - [ ] Replace mixed Auth-ban / role-row-deletion active-state handling with one canonical lifecycle model.
 - [ ] Confirm and test how active sessions/JWTs are invalidated for inactive accounts.
 - [ ] Inventory all frontend role consumers and SQL/RLS/RPC dependencies before changing role helpers.
+
+
+## Frontend authorization inventory (read-only, main branch)
+
+The initial frontend trace confirms the current role model is still a two-state model:
+
+- `src/hooks/usePortalDataLoader.ts` calls `get_my_role()`, casts the result to the legacy `Role` type, and signs the user out if the RPC returns an error or an empty role. There is no structured active-state or per-account override payload in this loader.
+- `src/App.tsx` uses direct checks such as `role === "super_admin"` to gate category management, payment cancellation, settings account management and exceptions. Several other operational controls are shown to any non-null role, so UI visibility is not a complete role matrix.
+- `src/components/AccountAccessPage.tsx` currently labels every non-Super-Admin account as "Admin / Petugas" and displays a generic active pill; it does not render a real effective permission set or independently sourced active state.
+- `src/components/PortalSidebar.tsx` only applies a special visibility check to the Pengecualian Iuran menu; the remaining menu list is not filtered by role-specific permissions.
+- `src/hooks/useAdminAccountManagement.ts` delegates staff management to service functions and only has a client-side `role === "super_admin"` guard. The Edge Function must remain the actual authorization boundary.
+- `src/hooks/useAuthSession.ts` manages authentication/session identity and display name; it does not resolve the authorization role.
+
+This is a partial frontend inventory only. The remaining operational components, service functions, SQL migrations, RPCs, RLS policies and grants must be enumerated before implementation can be considered complete. No application code was changed in this inventory step.
