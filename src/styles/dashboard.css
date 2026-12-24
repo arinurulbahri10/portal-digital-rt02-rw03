@@ -1813,13 +1813,13 @@
 }
 
 
-/* Mobile dashboard income/expense cards: soften only the card backgrounds. */
+/* Mobile dashboard income/expense cards: override the shared stat-card surface only. */
 @media (max-width: 600px) {
-  .finance-mobile-dashboard .mobile-income-stat {
-    background: #e8f8ef;
+  .finance-mobile-dashboard .finance-mini-stats article.mobile-income-stat {
+    background-color: #e8f8ef !important;
   }
 
-  .finance-mobile-dashboard .mobile-expense-stat {
-    background: #fdecec;
+  .finance-mobile-dashboard .finance-mini-stats article.mobile-expense-stat {
+    background-color: #fdecec !important;
   }
 }
