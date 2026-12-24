@@ -6,12 +6,14 @@ import {
   listAdminAccounts,
   setAdminAccountActive,
   updateAdminAccountPassword,
+  updateAdminAccountRole,
 } from "../services/adminService";
 
 type AdminForm = {
   nama_lengkap: string;
   email: string;
   password: string;
+  role: string;
 };
 
 type ConfirmationConfig = {
@@ -80,10 +82,11 @@ export function useAdminAccountManagement({
         nama: adminForm.nama_lengkap,
         email: adminForm.email,
         password: adminForm.password,
+        role: adminForm.role,
       });
       if (data?.success) {
         setNotice({ type: "success", text: "Akun Admin berhasil dibuat." });
-        setAdminForm({ nama_lengkap: "", email: "", password: "" });
+        setAdminForm({ nama_lengkap: "", email: "", password: "", role: "petugas" });
         await loadAdminUsers();
       }
     } catch (error) {
@@ -109,6 +112,14 @@ export function useAdminAccountManagement({
     if (data?.success) setNotice({ type: "success", text: "Kata sandi Admin berhasil diperbarui." });
   }
 
+  async function updateAdminRole(userId: string, nextRole: string) {
+    const data = await manageAdminUsers("set_role", { id: userId, role: nextRole });
+    if (data?.success) {
+      setNotice({ type: "success", text: "Peran akun berhasil diperbarui." });
+      await loadAdminUsers();
+    }
+  }
+
   function toggleAdminUser(userId: string, active: boolean) {
     requestConfirmation({
       title: active ? "Aktifkan Akun Admin?" : "Nonaktifkan Akun Admin?",
@@ -127,5 +138,5 @@ export function useAdminAccountManagement({
     });
   }
 
-  return { loadAdminUsers, createAdmin, resetAdminPassword, toggleAdminUser };
+  return { loadAdminUsers, createAdmin, resetAdminPassword, toggleAdminUser, updateAdminRole };
 }
