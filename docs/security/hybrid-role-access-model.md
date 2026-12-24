@@ -222,3 +222,48 @@ No SQL, RLS policy, grant, function, table, account or data was changed in this 
 ## Runtime override input hardening
 
 The UI resolver now validates override records at runtime against the known permission catalog and the allowed `grant | deny` effects before applying them. Unknown permission identifiers and malformed effects are ignored. This protects UI state from malformed persisted/API data; it does not replace server-side schema validation and authorization.
+
+
+## Permission-to-operation matrix — implementation baseline (PR #106)
+
+This matrix translates the approved role direction and the read-only database inventory into permission keys. It is a design/control map, not a claim that production enforcement has already changed. Existing broad `is_staff()` policies and routines remain in place until reviewed migrations are prepared and approved.
+
+| Domain / data surface | Read operations | Mutating operations | Protected boundary / notes |
+|---|---|---|---|
+| Dashboard and operational summaries | `dashboard.read` | None; dashboard aggregates must not mutate source records | Aggregate access must not bypass source-table RLS or expose data beyond the user's permitted domains. |
+| `keluarga` | `families.read` | Create/update: `families.manage`; delete remains Super Admin-only pending separate approval | Preserve the existing stronger `private.hapus_keluarga` Super Admin restriction. |
+| `jenis_iuran`, `periode_iuran`, `periode_iuran_penerima`, `tagihan_iuran` | `dues.read` | Type/period/recipient/billing lifecycle: `dues.manage` | Publishing/closing a period must be separately checked at the trusted RPC boundary; never rely on a hidden UI button. |
+| `pembayaran_iuran`, `pembayaran_iuran_batch`, `pembayaran_iuran_batch_detail` | `payments.read` | Record/allocate payment: `payments.manage`; cancellation/reversal remains protected and must be explicitly mapped before implementation | Validate every RPC overload and its EXECUTE grants individually. Do not broaden authenticated grants. |
+| `transaksi_kas`, cash-book views | `cash.read` | Record income/expense: `cash.manage` | Cash transaction cancellation/reversal must have its own explicit policy decision; current audit found stronger Super Admin checks for cancellation. |
+| `kategori_kas` | `cash.read` | Category create/update/delete: `cash.categories.manage` | Keep category administration Super Admin-only; never imply `cash.manage` includes category administration. |
+| Financial report views / export | `reports.read` | Publish official report: `reports.publish` | Export must respect the same row/data permissions as the underlying report. |
+| `pengumuman_rt` | `announcements.read` | Create/edit/delete: `announcements.manage` | Ketua RT review/publish flow must be specified before splitting review from authoring; do not infer this from a menu label. |
+| `pengaturan_rt` | `settings.read` | System settings: `settings.manage` | The proposed Secretary draft-maintenance workflow is not yet a separate permission; keep writes denied until an explicit workflow is defined. |
+| `susunan_pengurus_rt` | `settings.read` (read-only) | Officer roster maintenance: `officers.manage` | Keep distinct from account roles and permissions. Roster title is not an authorization source. |
+| `pengecualian_iuran_kk`, `riwayat_pengecualian_iuran_kk` | Read and mutate: `exceptions.manage` | Same | Existing policy is Super Admin-only; preserve that restriction unless a separate approval changes it. |
+| `profiles`, `user_roles`, staff Auth lifecycle | Self identity/effective-access response only, through a narrowly scoped trusted endpoint | Create/update/deactivate staff and role/override changes: `staff.manage` and `access.manage` as applicable | No broad direct authenticated table access. Prevent self-escalation and protect the final active Super Admin. |
+| `audit_logs` | `audit.read` scoped by domain/role | Audit event writes only from trusted server/database code | Clients must not be able to forge or edit audit history. |
+
+### Existing broad policy/function families that require conversion
+
+The current deployed inventory identifies these broad enforcement surfaces. Exact policy and routine names must be taken from the canonical migration/schema baseline before writing SQL; this document intentionally does not invent object names.
+
+- Table RLS policies using `private.is_staff()`: replace with domain/action-specific permission predicates for read, insert, update and delete.
+- Billing-period and recipient SECURITY DEFINER routines: require `dues.manage` at the routine boundary, including publish/close transitions.
+- Payment-recording routines: require `payments.manage`; cancellation/reversal must retain its stronger protection until a separately approved permission is defined.
+- Cash-recording routines: require `cash.manage`; category administration requires `cash.categories.manage`; cancellation/reversal remains separately protected.
+- Announcement mutation policies/routines: require `announcements.manage`; read remains `announcements.read`.
+- Household mutation: require `families.manage` for approved create/update paths; deletion remains Super Admin-only.
+- Exception mutation and audit access: preserve current Super Admin-only enforcement pending an explicit policy decision for narrower roles.
+- Staff management Edge Function: authorize every operation server-side; role and override writes must not trust client-supplied actor identity or permissions.
+
+### Rollout guardrails
+
+1. Do not replace `private.is_staff()` globally with a single generic permission check. Each policy and SECURITY DEFINER routine must name the exact operation permission it requires.
+2. Keep unknown roles, missing permission rows, malformed overrides, inactive accounts and unresolved legacy identities denied by default.
+3. Preserve current stronger restrictions for household deletion, exceptions, payment/cash cancellation and protected account administration until an explicit matrix decision is recorded.
+4. Do not create authenticated CRUD policies on `user_roles`. Expose only a self-scoped effective-access read and trusted Super Admin mutation operations.
+5. Before SQL implementation, capture exact policy/function signatures, overload grants, views and dependencies from the canonical deployed schema and replay the migration on an isolated database.
+6. Test direct table requests and direct RPC/Edge Function calls for both allow and deny cases; a hidden frontend control is not a security test.
+
+**Stage status:** permission-to-operation design baseline documented. Exact deployed object-to-permission mapping and SQL implementation remain pending canonical schema recovery. No production schema or data was modified.
