@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Archive, CalendarDays, Clock3, Edit3, FileText, MapPin, Megaphone, Plus, Printer, Search, Send, Tag, Trash2, UserRound, Save } from "lucide-react";
 import { supabase } from "../lib/supabase";
+import type { Role } from "../types";
+import { canManageModule } from "../utils/roleAccess";
 import { PageHeading } from "./PageHeading";
 import "./PengumumanPage.css";
 
@@ -33,7 +35,8 @@ function displayDate(value: string) {
     .format(new Date(value + "T00:00:00Z"));
 }
 
-export function PengumumanPage() {
+export function PengumumanPage({ role }: { role: Role | null }) {
+  const canManage = canManageModule(role, "Pengumuman");
   const [items, setItems] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -77,12 +80,14 @@ export function PengumumanPage() {
   }), [items, filter, query]);
 
   function openCreate() {
+    if (!canManage) return;
     setEditingId(null);
     setForm(emptyForm);
     setFormOpen(true);
   }
 
   function openEdit(item: Announcement) {
+    if (!canManage) return;
     setEditingId(item.id);
     setForm({
       judul: item.judul,
@@ -98,7 +103,7 @@ export function PengumumanPage() {
 
   async function saveAnnouncement(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!supabase || saving) return;
+    if (!supabase || !canManage || saving) return;
     setSaving(true);
     setError("");
     try {
@@ -133,7 +138,7 @@ export function PengumumanPage() {
   }
 
   async function updateStatus(item: Announcement, status: "diterbitkan" | "arsip") {
-    if (!supabase) return;
+    if (!supabase || !canManage) return;
     try {
       const { error: updateError } = await supabase
         .from("pengumuman_rt")
@@ -147,7 +152,7 @@ export function PengumumanPage() {
   }
 
   async function deleteAnnouncement(item: Announcement) {
-    if (!supabase || !window.confirm(`Hapus pengumuman "${item.judul}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+    if (!canManage || !supabase || !window.confirm(`Hapus pengumuman "${item.judul}"? Tindakan ini tidak dapat dibatalkan.`)) return;
     try {
       const { error: deleteError } = await supabase
         .from("pengumuman_rt")
@@ -222,7 +227,7 @@ export function PengumumanPage() {
           <Search size={17} />
           <input aria-label="Cari pengumuman" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cari pengumuman..." />
         </div>
-        <button type="button" className="announcement-primary" onClick={openCreate}><Plus size={17} /> Buat Pengumuman</button>
+        {canManage && <button type="button" className="announcement-primary" onClick={openCreate}><Plus size={17} /> Buat Pengumuman</button>}
       </div>
 
       <div className="announcement-filters" role="group" aria-label="Filter pengumuman">
@@ -262,11 +267,13 @@ export function PengumumanPage() {
                 <div className="announcement-owner">Penanggung jawab: {item.penanggung_jawab}</div>
                 <div className="announcement-actions">
                   <button type="button" onClick={() => setPrintItem(item)}><Printer size={15} /> Cetak Surat</button>
-                  <button type="button" onClick={() => openEdit(item)}><Edit3 size={15} /> Edit</button>
-                  {item.status === "diterbitkan"
-                    ? <button type="button" onClick={() => void updateStatus(item, "arsip")}><Archive size={15} /> Arsipkan</button>
-                    : <button type="button" onClick={() => void updateStatus(item, "diterbitkan")}><Send size={15} /> Terbitkan</button>}
-                  <button type="button" className="danger" onClick={() => void deleteAnnouncement(item)}><Trash2 size={15} /> Hapus</button>
+                  {canManage && <>
+                    <button type="button" onClick={() => openEdit(item)}><Edit3 size={15} /> Edit</button>
+                    {item.status === "diterbitkan"
+                      ? <button type="button" onClick={() => void updateStatus(item, "arsip")}><Archive size={15} /> Arsipkan</button>
+                      : <button type="button" onClick={() => void updateStatus(item, "diterbitkan")}><Send size={15} /> Terbitkan</button>}
+                    <button type="button" className="danger" onClick={() => void deleteAnnouncement(item)}><Trash2 size={15} /> Hapus</button>
+                  </>}
                 </div>
               </article>
             ))}
