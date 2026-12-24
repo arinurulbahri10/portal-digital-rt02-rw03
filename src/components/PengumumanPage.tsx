@@ -279,48 +279,7 @@ export function PengumumanPage() {
       )}
       {printItem && <AnnouncementPrintDocument item={printItem} sequence={String(items.filter((entry) => new Date(entry.created_at).getFullYear() === new Date(printItem.created_at).getFullYear() && entry.created_at <= printItem.created_at).length).padStart(3, "0")} onClose={closePrint} />}
 
-      {formOpen && (
-        <div className="announcement-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}>
-          <section className="announcement-modal" role="dialog" aria-modal="true" aria-labelledby="announcement-form-title">
-            <header><div className="announcement-modal-heading"><span className="announcement-modal-heading-icon"><Megaphone size={22} /></span><div><h3 id="announcement-form-title">{editingId === null ? "Buat Pengumuman" : "Edit Pengumuman"}</h3><p>Pengumuman akan langsung diterbitkan setelah disimpan.</p></div></div><button type="button" aria-label="Tutup" onClick={() => setFormOpen(false)}><X size={20} /></button></header>
-            <form className="announcement-form portal-form-system" onSubmit={saveAnnouncement}>
-              <label className="wide">
-                <span className="family-field-label">Judul Pengumuman <i className="required-indicator">*</i></span>
-                <span className="family-field-control"><FileText size={18} /><input required maxLength={160} value={form.judul} onChange={(event) => setForm({ ...form, judul: event.target.value })} /></span>
-              </label>
-              <label className="wide">
-                <span className="family-field-label">Kategori</span>
-                <span className="family-field-control"><Tag size={18} /><select value={form.kategori} onChange={(event) => setForm({ ...form, kategori: event.target.value })}>{categories.map((category) => <option key={category}>{category}</option>)}</select></span>
-              </label>
-              <div className="announcement-form-grid announcement-form-schedule-grid">
-                <label>
-                  <span className="family-field-label">Tanggal / Waktu (opsional)</span>
-                  <span className="announcement-schedule-controls">
-                    <span className="family-field-control"><CalendarDays size={18} /><input aria-label="Tanggal" type="date" value={form.tanggal} onChange={(event) => setForm({ ...form, tanggal: event.target.value })} /></span>
-                    <span className="family-field-control"><Clock3 size={18} /><input aria-label="Waktu" value={form.waktu} onChange={(event) => setForm({ ...form, waktu: event.target.value })} /></span>
-                  </span>
-                </label>
-                <label>
-                  <span className="family-field-label">Penanggung Jawab</span>
-                  <span className="family-field-control"><UserRound size={18} /><input maxLength={120} value={form.penanggung_jawab} onChange={(event) => setForm({ ...form, penanggung_jawab: event.target.value })} /></span>
-                </label>
-              </div>
-              <label className="wide">
-                <span className="family-field-label">Lokasi (opsional)</span>
-                <span className="family-field-control"><MapPin size={18} /><input maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} /></span>
-              </label>
-              <label className="wide">
-                <span className="family-field-label">Isi Pengumuman <i className="required-indicator">*</i></span>
-                <span className="family-field-control announcement-textarea-control"><FileText size={18} /><textarea required rows={5} maxLength={5000} value={form.isi} onChange={(event) => setForm({ ...form, isi: event.target.value })} /></span>
-              </label>
-              <footer className="form-actions wide">
-                <button type="submit" className="primary-small" disabled={saving}><Save size={16} />{saving ? "Menyimpan..." : editingId === null ? "Terbitkan Pengumuman" : "Simpan Perubahan"}</button>
-                <button type="button" className="secondary-button" onClick={() => setFormOpen(false)}><X size={16} />Batal</button>
-              </footer>
-            </form>
-          </section>
-        </div>
-      )}
+
     </section>
   );
 }
