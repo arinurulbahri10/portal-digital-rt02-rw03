@@ -131,7 +131,7 @@ Deno.serve(async (req: Request) => {
 
     if (action === "set_role") {
       const nextRole = String(body.role || "");
-      const allowedRoles = ["admin", "ketua_rt", "bendahara", "sekretaris", "petugas"];
+      const allowedRoles = ["ketua_rt", "bendahara", "sekretaris", "petugas"];
       if (!allowedRoles.includes(nextRole))
         return reply({ error: "Peran akun tidak valid." }, 400);
       const { error } = await admin.from("user_roles")
