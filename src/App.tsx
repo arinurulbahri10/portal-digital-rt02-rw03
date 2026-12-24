@@ -241,12 +241,12 @@ function App() {
       "Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran",
       "Buku Kas", "Laporan", "Pengumuman", "Pengecualian Iuran",
     ];
-    if (guardedModules.includes(active as PortalModule) && !canViewModule(role, active as PortalModule)) {
+    if (role && guardedModules.includes(active as PortalModule) && !canViewModule(role, active as PortalModule)) {
       setActive("Dashboard");
       setNotice({ type: "warning", text: "Akses halaman tersebut tidak tersedia untuk peran akun ini." });
       return;
     }
-    if ((active === "Pengaturan" || active === "Kategori Kas" || active === "Peran & Akses") && role !== "super_admin") {
+    if (role && (active === "Pengaturan" || active === "Kategori Kas" || active === "Peran & Akses") && role !== "super_admin") {
       setActive("Dashboard");
       setNotice({ type: "warning", text: "Menu tersebut hanya dapat diakses Super Admin." });
     }
@@ -722,7 +722,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onPaymentAmountChange={(billId, value) => setPaymentAmounts(current => ({ ...current, [billId]: value }))}
           onSubmit={reviewPayment}
         />}
-        {canManageModule(role,"Pembayaran")&&<PaymentFamilyPicker
+        {canManageModule(role,"Pembayaran")&&<><PaymentFamilyPicker
           open={paymentFamilyPickerOpen}
           bills={openPaymentBills.filter(bill => (paymentEntryTypeFilter === "semua" || paymentCategoryForBill(bill) === paymentEntryTypeFilter) && [familyName(bill.id_kk), familyCode(bill.id_kk, ""), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
           families={families}
@@ -737,7 +737,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           paymentStatus={bill => getPaymentPickerStatus(bill, paidByBill[bill.id] || 0, jakartaToday)}
           isDisabled={bill => selectedPaymentBills.length > 0 && selectedPaymentBills[0].id_kk !== bill.id_kk && !selectedPaymentBillIds.includes(bill.id)}
           formatMoney={money}
-        /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} />}
+        /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /></>}
         <PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} /><PaymentHistoryPanel
           toolbar={<PaymentHistoryToolbar filteredCount={filteredPayments.length} totalCount={payments.length} paymentTypeFilter={paymentTypeFilter} onPaymentTypeFilterChange={setPaymentTypeFilter} paymentSearch={paymentSearch} onPaymentSearchChange={setPaymentSearch} paymentPeriodFilter={paymentPeriodFilter} onPaymentPeriodFilterChange={setPaymentPeriodFilter} paymentMethodFilter={paymentMethodFilter} onPaymentMethodFilterChange={setPaymentMethodFilter} periods={periods} />}
           desktopContent={renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status","Kwitansi"],filteredPayments.map(p=>{const bill=billForPayment(p.tagihan_iuran_id);return <PaymentHistoryDesktopRow key={p.id} payment={p} familyName={bill?familyName(bill.id_kk):"—"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />}))}
