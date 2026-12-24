@@ -569,7 +569,7 @@
     transform: none;
   }
 
-  /* Expand both the writing field and its border on mobile. */
+  /* Keep the mobile writing field spacious without making the form excessively tall. */
   .announcement-editor-page .announcement-textarea-control {
     display: grid !important;
     grid-template-columns: 17px minmax(0, 1fr);
@@ -578,7 +578,7 @@
     box-sizing: border-box;
     width: 100%;
     height: auto !important;
-    min-height: 440px !important;
+    min-height: 360px !important;
     padding: 14px;
     overflow: visible;
   }
@@ -590,8 +590,8 @@
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    min-height: 410px !important;
-    height: 410px !important;
+    min-height: 330px !important;
+    height: 330px !important;
     padding: 0;
     font-size: 16px;
     line-height: 1.6;
@@ -604,11 +604,11 @@
 @media (max-width: 390px) {
   .announcement-editor-page .announcement-textarea-control {
     height: auto !important;
-    min-height: 440px !important;
+    min-height: 360px !important;
   }
 
   .announcement-editor-page .announcement-textarea-control textarea {
-    min-height: 410px !important;
-    height: 410px !important;
+    min-height: 330px !important;
+    height: 330px !important;
   }
 }
