@@ -1761,3 +1761,53 @@
     height: 27px;
   }
 }
+
+
+/* Single organic corner shape matching the supplied reference (no backing layer). */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-balance-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card::before,
+  .finance-mobile-dashboard .finance-balance-card::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .finance-mobile-dashboard .finance-balance-corner-ornament {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    display: block;
+    width: 88px;
+    height: 62px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .finance-mobile-dashboard .finance-balance-corner-ornament path {
+    fill: #1688f5;
+  }
+
+  .finance-mobile-dashboard .finance-wallet-ornament {
+    z-index: 2;
+  }
+
+  .finance-mobile-dashboard .finance-balance-top,
+  .finance-mobile-dashboard .finance-balance-card > strong,
+  .finance-mobile-dashboard .finance-balance-card > small {
+    position: relative;
+    z-index: 3;
+  }
+}
+
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-balance-corner-ornament {
+    width: 78px;
+    height: 55px;
+  }
+}
