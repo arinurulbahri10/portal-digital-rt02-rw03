@@ -3,6 +3,7 @@ import { Building2, Eye, Home, MoreVertical, Pencil, Trash2, Users } from "lucid
 import type { Family, Role } from "../types";
 import { FamilyEmptyState } from "./FamilyEmptyState";
 import { FamilyMobileSummary } from "./FamilyMobileSummary";
+import { canManageFamilies, canDeleteFamilies } from "../auth/roleAccess";
 
 type Props = {
   families: Family[];
@@ -45,7 +46,7 @@ export function FamilyResponsiveList({
     <>
       <div className="family-table-desktop">
         {filteredFamilies.length === 0
-          ? <FamilyEmptyState hasFamilies={families.length > 0} description={emptyDescription} onAdd={onAddFamily} onReset={onResetFilters} />
+          ? <FamilyEmptyState hasFamilies={families.length > 0} description={emptyDescription} onAdd={canManageFamilies(role) ? onAddFamily : undefined} onReset={onResetFilters} />
           : renderTable(
               role === "super_admin"
                 ? ["Kode KK", "Kepala Keluarga", "Blok / Rumah", "Anggota", "Hunian", "Status", "Aksi"]
