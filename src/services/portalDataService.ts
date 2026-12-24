@@ -21,7 +21,7 @@ export async function fetchPortalData(client: SupabaseClient, role: Role) {
 
   const [families, periods, bills, cash, categories, payments, batchDetails, batches, types, settings, officers, recipients] = baseQueries;
   const firstError = baseQueries.find((query) => query.error)?.error;
-  const exceptions = role === "super_admin"
+  const exceptions = role === "super_admin" || role === "ketua_rt"
     ? await client.from("pengecualian_iuran_kk").select("id,id_kk,jenis_perlakuan,nominal_khusus,alasan,aktif,berlaku_mulai,berlaku_sampai").order("id",{ascending:false})
     : null;
 
