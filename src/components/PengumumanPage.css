@@ -496,21 +496,61 @@
   .announcement-editor-page { gap:14px; padding-bottom:22px; }
   .announcement-editor-heading { gap:13px; }
   .announcement-editor-page .announcement-form {
-    gap:13px;
+    gap:14px;
     padding:15px;
     border-radius:14px;
   }
-  .announcement-editor-page .announcement-form-grid {
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  /* Stack schedule and owner fields on phones to prevent narrow-column overlap. */
+  .announcement-editor-page .announcement-form-grid,
+  .announcement-editor-page .announcement-form-schedule-grid {
+    grid-template-columns:minmax(0,1fr);
+    gap:13px;
+  }
+  .announcement-editor-page .announcement-schedule-controls {
+    grid-template-columns:repeat(2,minmax(0,1fr));
     gap:9px;
   }
-  .announcement-editor-page .announcement-textarea-control { min-height:250px; }
-  .announcement-editor-page .announcement-textarea-control textarea { min-height:224px; height:224px; }
-  .announcement-editor-actions { position:sticky; bottom:0; z-index:3; margin:0 -15px -15px; padding:12px 15px calc(12px + env(safe-area-inset-bottom)); background:rgba(251,253,255,.97); backdrop-filter:blur(12px); }
-}
-@media(max-width:390px) {
-  .announcement-editor-page .announcement-form-grid { grid-template-columns:minmax(0,1fr); }
-  .announcement-editor-page .announcement-schedule-controls { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .announcement-editor-page .family-field-control {
+    min-width:0;
+    overflow:hidden;
+  }
+  .announcement-editor-page .family-field-control input,
+  .announcement-editor-page .family-field-control select {
+    flex:1 1 auto;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+  }
+  .announcement-editor-page .announcement-textarea-control {
+    display:grid;
+    grid-template-columns:17px minmax(0,1fr);
+    align-items:start;
+    gap:10px;
+    min-height:330px;
+    padding:14px;
+  }
+  .announcement-editor-page .announcement-textarea-control textarea {
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    min-height:300px !important;
+    height:300px !important;
+    max-width:100%;
+    padding:0;
+    font-size:16px;
+    line-height:1.6;
+    resize:vertical;
+  }
+  .announcement-editor-actions {
+    position:sticky;
+    bottom:0;
+    z-index:3;
+    margin:0 -15px -15px;
+    padding:12px 15px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(251,253,255,.97);
+    backdrop-filter:blur(12px);
+  }
 }
 
 /* Mobile form focus and writing-area refinement (PR #97). */
