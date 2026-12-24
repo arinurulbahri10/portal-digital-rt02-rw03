@@ -4,9 +4,9 @@ export type PortalModule =
   | "Dashboard" | "Data Keluarga" | "Iuran & Tagihan" | "Pembayaran"
   | "Buku Kas" | "Laporan" | "Pengumuman" | "Pengecualian Iuran" | "Pengaturan";
 
-type Access = { view: PortalModule[]; manage: PortalModule[] };
+type Access = { view: readonly PortalModule[]; manage: readonly PortalModule[] };
 
-const allModules: PortalModule[] = [
+const allModules: readonly PortalModule[] = [
   "Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran",
   "Buku Kas", "Laporan", "Pengumuman", "Pengecualian Iuran", "Pengaturan",
 ];
@@ -19,34 +19,34 @@ const access: Record<Exclude<Role, "admin">, Access> = {
   },
   bendahara: {
     view: ["Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran", "Buku Kas", "Laporan", "Pengumuman"],
-    manage: ["Iuran & Tagihan", "Pembayaran", "Buku Kas", "Laporan"],
+    manage: ["Iuran & Tagihan", "Pembayaran", "Buku Kas"],
   },
   sekretaris: {
     view: ["Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran", "Buku Kas", "Laporan", "Pengumuman"],
     manage: ["Data Keluarga", "Pengumuman"],
   },
   petugas: {
-    view: ["Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran", "Buku Kas", "Pengumuman"],
+    view: ["Dashboard", "Data Keluarga", "Iuran & Tagihan", "Pembayaran"],
     manage: ["Pembayaran"],
   },
 };
 
-// Legacy "admin" remains recognized until the matching database migration is applied.
+// Legacy access is intentionally conservative until every account is migrated.
 export function canViewModule(role: Role | null, module: PortalModule): boolean {
   if (!role) return false;
-  if (role === "admin") return true;
+  if (role === "admin") return module !== "Pengaturan" && module !== "Pengecualian Iuran";
   return access[role].view.includes(module);
 }
 
 export function canManageModule(role: Role | null, module: PortalModule): boolean {
   if (!role) return false;
-  if (role === "admin") return false;
+  if (role === "admin") return module === "Pembayaran";
   return access[role].manage.includes(module);
 }
 
 export function getVisibleModules(role: Role | null): PortalModule[] {
   if (!role) return [];
-  return (role === "admin" ? allModules.filter((item) => item !== "Pengecualian Iuran" && item !== "Pengaturan") : access[role].view);
+  return allModules.filter((module) => canViewModule(role, module));
 }
 
 export function getRoleLabel(role: Role | null): string {
