@@ -267,3 +267,8 @@ The current deployed inventory identifies these broad enforcement surfaces. Exac
 6. Test direct table requests and direct RPC/Edge Function calls for both allow and deny cases; a hidden frontend control is not a security test.
 
 **Stage status:** permission-to-operation design baseline documented. Exact deployed object-to-permission mapping and SQL implementation remain pending canonical schema recovery. No production schema or data was modified.
+
+
+## Role-baseline safety adjustment
+
+The typed UI baseline deliberately keeps `ketua_rt` announcement access at `announcements.read` only for now. The role description calls for review/oversight, while the current `announcements.manage` key represents broad create/update/delete access and does not distinguish review or publication. Granting that broad key would exceed the clearly defined scope. A separate review/publish permission and workflow must be specified before Ketua RT receives any announcement mutation capability. This is a conservative UI baseline only; database enforcement remains unchanged.
