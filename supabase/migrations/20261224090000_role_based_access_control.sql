@@ -82,7 +82,7 @@ RETURNS text LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO ''
 AS $$
   SELECT ur.role FROM public.user_roles ur
   WHERE ur.user_id = (SELECT auth.uid()) LIMIT 1;
-$;
+$$;
 
 GRANT EXECUTE ON FUNCTION private.has_any_role(text[]) TO authenticated;
 GRANT EXECUTE ON FUNCTION private.can_manage_billing() TO authenticated;
