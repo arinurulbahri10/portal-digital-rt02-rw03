@@ -272,3 +272,73 @@ The current deployed inventory identifies these broad enforcement surfaces. Exac
 ## Role-baseline safety adjustment
 
 The typed UI baseline deliberately keeps `ketua_rt` announcement access at `announcements.read` only for now. The role description calls for review/oversight, while the current `announcements.manage` key represents broad create/update/delete access and does not distinguish review or publication. Granting that broad key would exceed the clearly defined scope. A separate review/publish permission and workflow must be specified before Ketua RT receives any announcement mutation capability. This is a conservative UI baseline only; database enforcement remains unchanged.
+
+
+## Canonical deployed schema inventory — follow-up read-only snapshot (2026-12-24)
+
+### Migration ledger recovered from Supabase
+
+The connected project migration ledger is readable and contains 21 applied migrations. This confirms the applied version history, but it does **not** provide the original SQL source files. The Git repository still lacks the matching historical migration files, so the ledger alone is not a reproducible source baseline.
+
+| Version | Applied migration |
+|---|---|
+| `20261129000241` | `add_authenticated_current_user_role_rpc` |
+| `20261129010239` | `add_super_admin_delete_keluarga_rpc` |
+| `20261129022931` | `create_kk_iuran_exemptions` |
+| `20261129082321` | `add_multi_invoice_payment_receipts` |
+| `20261129082345` | `add_secure_multi_invoice_payment_rpc` |
+| `20261129094327` | `atomic_rt_settings_and_officers_save` |
+| `20261129094946` | `seed_social_and_expense_cash_categories` |
+| `20261129095546` | `strengthen_cash_transaction_validation` |
+| `20261129100501` | `validate_official_dues_periods_from_2027` |
+| `20261129101025` | `enforce_cash_transaction_start_date` |
+| `20261129101502` | `allow_staff_read_fee_types_and_households` |
+| `20261129101525` | `move_batch_payment_definer_to_private_schema` |
+| `20261129102148` | `secure_batch_payment_cancellation_flow` |
+| `20261129102204` | `include_batch_payments_in_single_payment_validation` |
+| `20261201231407` | `restrict_announcement_access_to_staff` |
+| `20261205085044` | `allow_december_2026_test_period` |
+| `20261205122959` | `revoke_unneeded_anon_table_access` |
+| `20261215160828` | `jenis_iuran_kategori_kas_and_batch_cash_mapping` |
+| `20261215160903` | `route_single_iuran_payments_to_selected_cash_category` |
+| `20261215161244` | `ensure_batch_payment_cash_category_idempotency` |
+| `20261215161526` | `allow_batch_cash_transactions_per_category` |
+
+### Confirmed schema blockers before introducing role values
+
+- `public.user_roles.role` currently has a CHECK constraint allowing only `super_admin` and legacy `admin`. The four role values `ketua_rt`, `bendahara`, `sekretaris` and `admin_petugas` cannot be written until a reviewed migration changes this constraint.
+- `public.user_roles` currently contains only `id`, `user_id`, `role`, `created_at`; there is no active-state column or permission-override storage.
+- `public.user_roles` has RLS enabled, zero policies, and the inspected grants showed no direct authenticated table access. Keep that default-deny boundary; use narrowly scoped trusted functions rather than broad table grants.
+- `private.is_staff()` still returns true for `super_admin` and legacy `admin`; `private.is_admin()` still checks only `super_admin`. `public.get_my_role()` still exposes the legacy two-value result.
+- The deployed schema contains the existing public views `buku_kas`, `ringkasan_bulanan_kas`, `ringkasan_kategori_kas`, `ringkasan_saldo_kas` and `ringkasan_tahunan_kas`. Any future report permissions must preserve their underlying RLS behavior and avoid unintended data exposure.
+
+### Security-definer routines and overload-specific grants
+
+Read-only catalog inspection confirmed the following sensitive routines in `private` use `SECURITY DEFINER` and an empty `search_path`. Their current internal checks are not yet role-specific:
+
+| Routine | Current guard / behavior | Implementation treatment |
+|---|---|---|
+| `buat_tagihan_iuran(bigint)` | `private.is_staff()` | Require `dues.manage` |
+| `tutup_periode_iuran(bigint)` | `private.is_staff()` | Require `dues.manage` |
+| `catat_pembayaran_iuran(...)` | `private.is_staff()` | Require `payments.manage` |
+| `catat_pembayaran_iuran_batch(jsonb,text,text,date)` | `private.is_staff()` | Require `payments.manage` |
+| `catat_pembayaran_iuran_batch(jsonb,text,text)` | Delegates to four-argument overload | Preserve wrapper behavior and independently test EXECUTE grants |
+| `catat_transaksi_kas(...)` | `private.is_staff()`; additionally restricts saldo awal to Super Admin | Require `cash.manage`; preserve stricter saldo-awal rule |
+| `batalkan_pembayaran_iuran(bigint)` | `private.is_admin()` | Preserve Super Admin-only cancellation |
+| `batalkan_pembayaran_iuran_batch(bigint)` and `(...,text)` | `private.is_admin()` | Preserve Super Admin-only cancellation and reason/audit behavior |
+| `batalkan_transaksi_kas(bigint)` | `private.is_admin()` | Preserve Super Admin-only cancellation |
+| `hapus_keluarga(uuid)` | Explicit direct Super Admin role check | Preserve Super Admin-only deletion |
+| `catat_riwayat_pengecualian_iuran_kk()` | `private.is_admin()` | Preserve Super Admin-only exception history mutation |
+| `is_admin()`, `is_staff()` | Legacy role predicates | Replace only after all dependencies are migrated |
+
+Overload-specific ACL observations are important: the three-argument public batch-payment wrapper and the one-argument public batch-cancellation wrapper currently show postgres-only EXECUTE; their four-/two-argument counterparts show authenticated EXECUTE. Preserve these distinctions until client call sites and intended access are verified. Do not grant all overloads uniformly.
+
+### Operational risk findings
+
+1. The current generic staff predicate grants the same access to operationally distinct roles for billing, payment recording, cash recording and period closing. Role migration must update the RLS policies and SECURITY DEFINER routine guards together.
+2. Payment and cash cancellation intentionally remain Super Admin-only. Do not accidentally include them under `payments.manage` or `cash.manage`.
+3. `private.hapus_keluarga` independently checks the Super Admin role rather than relying only on `is_admin()`; preserve this check during refactoring.
+4. Trigger functions that synchronize payments and cash transactions are SECURITY DEFINER automation, not user entry points. Do not attach a staff permission check to a trigger that could break legitimate database-side synchronization; instead secure the initiating RPC and test the trigger side effects.
+5. Current migration history is available only as applied version/name metadata through the connected project. Exact original SQL still must be recovered from source control, backups, or an approved schema export before creating a canonical baseline. Do not synthesize historical migration files.
+
+**Stage status:** applied migration ledger, current role constraint, missing active/override storage, critical SECURITY DEFINER routines, and overload grant differences have been confirmed by read-only catalog inspection. No production DDL, DML, grants, policies, functions, accounts or data were changed.
