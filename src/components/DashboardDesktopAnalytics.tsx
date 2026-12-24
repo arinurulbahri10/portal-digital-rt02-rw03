@@ -11,7 +11,6 @@ type Props = {
 
 export function DashboardDesktopAnalytics({
   financeMonths,
-  maxTrend: _maxTrend,
   incomeByCategory,
   expenseByCategory
 }: Props) {
