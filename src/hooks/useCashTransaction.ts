@@ -1,5 +1,5 @@
 import type { Dispatch, FormEvent, SetStateAction } from "react";
-import type { Category, Notice } from "../types";
+import type { Category, Notice, Role } from "../types";
 import { supabase } from "../lib/supabase";
 import { recordCashTransaction } from "../services/cashService";
 import { money } from "../utils/format";
@@ -23,6 +23,7 @@ type Confirmation = {
 };
 
 type UseCashTransactionInput = {
+  role: Role | null;
   categories: Category[];
   cashForm: CashForm;
   setCashForm: Dispatch<SetStateAction<CashForm>>;
@@ -33,6 +34,7 @@ type UseCashTransactionInput = {
 };
 
 export function useCashTransaction({
+  role,
   categories,
   cashForm,
   setCashForm,
@@ -44,7 +46,7 @@ export function useCashTransaction({
   async function recordCash(event: FormEvent) {
     event.preventDefault();
     const client = supabase;
-    if (!client) return;
+    if (!client || (role !== "super_admin" && role !== "bendahara")) return;
 
     const category = categories.find(item => item.id === Number(cashForm.categoryId));
     if (!category) {
