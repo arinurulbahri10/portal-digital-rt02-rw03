@@ -162,6 +162,60 @@ export function PengumumanPage() {
 
   return (
     <section className="announcement-page">
+
+      {formOpen ? (
+        <section className="announcement-editor-page" aria-labelledby="announcement-form-title">
+          <div className="announcement-editor-heading">
+            <button type="button" className="announcement-back-button" onClick={() => { setFormOpen(false); setEditingId(null); setForm(emptyForm); }}>
+              <ArrowLeft size={17} /> Kembali ke Pengumuman
+            </button>
+            <div className="announcement-modal-heading">
+              <span className="announcement-modal-heading-icon"><Megaphone size={22} /></span>
+              <div>
+                <h2 id="announcement-form-title">{editingId === null ? "Buat Pengumuman" : "Edit Pengumuman"}</h2>
+                <p>Lengkapi informasi pengumuman berikut. Pengumuman akan langsung diterbitkan setelah disimpan.</p>
+              </div>
+            </div>
+          </div>
+          {error && <p className="announcement-error" role="alert">{error}</p>}
+          <form className="announcement-form portal-form-system" onSubmit={saveAnnouncement}>
+            <label className="wide">
+              <span className="family-field-label">Judul Pengumuman <i className="required-indicator">*</i></span>
+              <span className="family-field-control"><FileText size={18} /><input required maxLength={160} value={form.judul} onChange={(event) => setForm({ ...form, judul: event.target.value })} /></span>
+            </label>
+            <label className="wide">
+              <span className="family-field-label">Kategori</span>
+              <span className="family-field-control"><Tag size={18} /><select value={form.kategori} onChange={(event) => setForm({ ...form, kategori: event.target.value })}>{categories.map((category) => <option key={category}>{category}</option>)}</select></span>
+            </label>
+            <div className="announcement-form-grid announcement-form-schedule-grid">
+              <label>
+                <span className="family-field-label">Tanggal / Waktu (opsional)</span>
+                <span className="announcement-schedule-controls">
+                  <span className="family-field-control"><CalendarDays size={18} /><input aria-label="Tanggal" type="date" value={form.tanggal} onChange={(event) => setForm({ ...form, tanggal: event.target.value })} /></span>
+                  <span className="family-field-control"><Clock3 size={18} /><input aria-label="Waktu" value={form.waktu} onChange={(event) => setForm({ ...form, waktu: event.target.value })} /></span>
+                </span>
+              </label>
+              <label>
+                <span className="family-field-label">Penanggung Jawab</span>
+                <span className="family-field-control"><UserRound size={18} /><input maxLength={120} value={form.penanggung_jawab} onChange={(event) => setForm({ ...form, penanggung_jawab: event.target.value })} /></span>
+              </label>
+            </div>
+            <label className="wide">
+              <span className="family-field-label">Lokasi (opsional)</span>
+              <span className="family-field-control"><MapPin size={18} /><input maxLength={180} value={form.lokasi} onChange={(event) => setForm({ ...form, lokasi: event.target.value })} /></span>
+            </label>
+            <label className="wide">
+              <span className="family-field-label">Isi Pengumuman <i className="required-indicator">*</i></span>
+              <span className="family-field-control announcement-textarea-control"><FileText size={18} /><textarea required rows={8} maxLength={5000} value={form.isi} onChange={(event) => setForm({ ...form, isi: event.target.value })} /></span>
+            </label>
+            <footer className="announcement-editor-actions">
+              <button type="button" className="announcement-editor-cancel" onClick={() => { setFormOpen(false); setEditingId(null); setForm(emptyForm); }}>Batal</button>
+              <button type="submit" className="announcement-primary" disabled={saving}><Save size={16} />{saving ? "Menyimpan..." : editingId === null ? "Terbitkan Pengumuman" : "Simpan Perubahan"}</button>
+            </footer>
+          </form>
+        </section>
+      ) : (
+        <>
       <PageHeading icon={Megaphone} title="Pengumuman" description="Kelola informasi dan pengumuman resmi pengurus RT." />
       <div className="announcement-toolbar">
         <div className="announcement-search">
@@ -220,6 +274,9 @@ export function PengumumanPage() {
         )
       }
 
+
+        </>
+      )}
       {printItem && <AnnouncementPrintDocument item={printItem} sequence={String(items.filter((entry) => new Date(entry.created_at).getFullYear() === new Date(printItem.created_at).getFullYear() && entry.created_at <= printItem.created_at).length).padStart(3, "0")} onClose={closePrint} />}
 
       {formOpen && (
