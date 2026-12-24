@@ -1,7 +1,7 @@
 import ExcelJS from "@xlvane/exceljs";
 import { FAMILY_EXCEL_HEADERS } from "../constants/imports";
 import type { Family, ImportRow } from "../types";
-import { getFamilyHouseNumberError, isLikelyDuplicateFamily } from "./family";
+import { getFamilyHouseNumberError, isLikelyDuplicateFamily, normalizeImportedPhone } from "./family";
 
 export type FamilyExcelPreview = {
   rows: ImportRow[];
@@ -102,7 +102,7 @@ export async function parseFamilyExcel(file: File, families: Family[]): Promise<
         nama_kepala_keluarga: name,
         blok: str(val("blok")) || null,
         no_rumah: houseNumber || null,
-        no_hp: str(val("no_hp")) || null,
+        no_hp: normalizeImportedPhone(val("no_hp")),
         jenis_hunian: tenure === "kontrak" ? "kontrak" : "tetap",
         jumlah_anggota: Number.isInteger(count) && count > 0 ? count : 1,
         status_hunian: status === "tidak_aktif" ? "tidak_aktif" : "aktif",
