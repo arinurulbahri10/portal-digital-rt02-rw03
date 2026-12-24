@@ -60,6 +60,10 @@ BEGIN
 END;
 $function$;
 
+-- Restrict the new SECURITY DEFINER overload to authenticated callers.
+REVOKE ALL ON FUNCTION public.batalkan_pembayaran_iuran(bigint, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.batalkan_pembayaran_iuran(bigint, text) TO authenticated;
+
 -- Keep the old public signature fail-closed so older clients cannot bypass
 -- the required reason/audit path.
 CREATE OR REPLACE FUNCTION public.batalkan_pembayaran_iuran(p_pembayaran_id bigint)
@@ -131,6 +135,9 @@ BEGIN
   RETURN NEW;
 END;
 $function$;
+
+-- This function is invoked only by its database trigger, not as an RPC.
+REVOKE ALL ON FUNCTION private.validasi_satu_periode_pembayaran_batch() FROM PUBLIC, anon, authenticated;
 
 DROP TRIGGER IF EXISTS trg_validasi_satu_periode_pembayaran_batch
   ON public.pembayaran_iuran_batch_detail;
