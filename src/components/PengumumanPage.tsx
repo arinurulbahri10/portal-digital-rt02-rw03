@@ -166,9 +166,6 @@ export function PengumumanPage() {
       {formOpen ? (
         <section className="announcement-editor-page" aria-labelledby="announcement-form-title">
           <div className="announcement-editor-heading">
-            <button type="button" className="announcement-back-button" onClick={() => { setFormOpen(false); setEditingId(null); setForm(emptyForm); }}>
-              <ArrowLeft size={17} /> Kembali ke Pengumuman
-            </button>
             <div className="announcement-modal-heading">
               <span className="announcement-modal-heading-icon"><Megaphone size={22} /></span>
               <div>
@@ -176,6 +173,9 @@ export function PengumumanPage() {
                 <p>Lengkapi informasi pengumuman berikut. Pengumuman akan langsung diterbitkan setelah disimpan.</p>
               </div>
             </div>
+            <button type="button" className="announcement-back-button" aria-label="Kembali ke Pengumuman" title="Kembali ke Pengumuman" onClick={() => { setFormOpen(false); setEditingId(null); setForm(emptyForm); }}>
+              <ArrowLeft size={19} />
+            </button>
           </div>
           {error && <p className="announcement-error" role="alert">{error}</p>}
           <form className="announcement-form portal-form-system" onSubmit={saveAnnouncement}>
