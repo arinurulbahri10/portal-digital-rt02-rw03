@@ -101,13 +101,21 @@ export function resolveEffectivePermissions(
   const effective = new Set<Permission>(
     typedRole === "super_admin" ? ALL_PERMISSIONS : ROLE_PERMISSIONS[typedRole],
   );
+  // Treat persisted/API-provided overrides as untrusted runtime data even
+  // though the TypeScript contract is narrow.
+  const validOverrides = overrides.filter(
+    (item) =>
+      item &&
+      PERMISSIONS.includes(item.permission) &&
+      (item.effect === "grant" || item.effect === "deny"),
+  );
   const denied = new Set(
-    overrides
+    validOverrides
       .filter((item) => item.effect === "deny")
       .map((item) => item.permission),
   );
 
-  for (const item of overrides) {
+  for (const item of validOverrides) {
     if (item.effect === "grant" && !denied.has(item.permission)) {
       if (!PROTECTED_PERMISSIONS.includes(item.permission)) {
         effective.add(item.permission);
