@@ -107,6 +107,8 @@ CREATE POLICY sekretaris_update_keluarga ON public.keluarga
 -- Billing setup and period management: Treasurer and Super Admin.
 -- Existing Super Admin-only policies remain permissive; this policy grants the
 -- Treasurer the same controlled management rights for future billing setup.
+CREATE POLICY billing_staff_read_jenis_iuran ON public.jenis_iuran
+  FOR SELECT TO authenticated USING (private.is_staff());
 CREATE POLICY billing_manage_jenis_iuran ON public.jenis_iuran
   FOR ALL TO authenticated
   USING (private.can_manage_billing())
