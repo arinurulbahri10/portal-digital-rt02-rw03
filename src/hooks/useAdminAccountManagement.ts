@@ -56,7 +56,7 @@ export function useAdminAccountManagement({
           : action === "update_password"
             ? updateAdminAccountPassword(supabase, payload as { id: string; password: string })
             : action === "set_role"
-              ? updateAdminAccountRole(supabase, payload as { id: string; role: string })
+              ? updateAdminAccountRole(supabase, String(payload.id || ""), String(payload.role || ""))
               : setAdminAccountActive(supabase, String(payload.id || ""), action === "enable")
     );
     if (error) {
