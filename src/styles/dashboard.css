@@ -1286,3 +1286,121 @@
   .finance-mobile-dashboard .finance-category-list>div span{font-size:9px}
   .finance-mobile-dashboard .finance-category-list>div b{font-size:10px}
 }
+
+
+/* Dashboard layout cleanup — isolated to Dashboard, retains approved palette. */
+.finance-mobile-dashboard,
+.finance-desktop-dashboard {
+  min-width: 0;
+  width: 100%;
+}
+.finance-mobile-dashboard {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.finance-mobile-dashboard > .finance-balance-card,
+.finance-mobile-dashboard > .finance-mini-stats,
+.finance-mobile-dashboard > .finance-shortcuts,
+.finance-mobile-dashboard > .panel,
+.finance-mobile-dashboard > .finance-donut-grid {
+  min-width: 0;
+  margin-top: 0;
+}
+.finance-mobile-dashboard .finance-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 9px;
+}
+.finance-mobile-dashboard .finance-shortcuts button {
+  display: flex;
+  min-width: 0;
+  min-height: 78px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  text-align: center;
+}
+.finance-mobile-dashboard .finance-shortcuts .shortcut-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 11px;
+}
+.finance-mobile-dashboard .finance-shortcuts button > span:last-child {
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.finance-mobile-dashboard .finance-chart-panel,
+.finance-mobile-dashboard .finance-donut-panel,
+.finance-mobile-dashboard .finance-activity {
+  min-width: 0;
+  margin-top: 0;
+}
+.finance-mobile-dashboard .finance-section-head,
+.finance-mobile-dashboard .finance-section-head > div,
+.finance-mobile-dashboard .finance-activity-row > div {
+  min-width: 0;
+}
+.finance-mobile-dashboard .finance-activity-row {
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+}
+.finance-mobile-dashboard .finance-activity-row > strong {
+  max-width: min(35vw, 128px);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 601px) and (max-width: 760px) {
+  .finance-mobile-dashboard { gap: 16px; }
+  .finance-mobile-dashboard .finance-shortcuts { gap: 12px; }
+  .finance-mobile-dashboard .finance-shortcuts button { min-height: 86px; }
+}
+@media (max-width: 380px) {
+  .finance-mobile-dashboard { gap: 12px; }
+  .finance-mobile-dashboard .finance-shortcuts { gap: 6px; }
+  .finance-mobile-dashboard .finance-shortcuts button {
+    min-height: 72px;
+    padding-inline: 2px;
+  }
+  .finance-mobile-dashboard .finance-shortcuts .shortcut-icon {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+  .finance-mobile-dashboard .finance-shortcuts .shortcut-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+  .finance-mobile-dashboard .finance-activity-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+}
+@media (min-width: 761px) {
+  .finance-desktop-dashboard {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  .finance-desktop-dashboard > .stats-grid,
+  .finance-desktop-dashboard .desktop-finance-analytics,
+  .finance-desktop-dashboard > .lower-grid {
+    min-width: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .finance-desktop-dashboard > .stats-grid { gap: 14px; }
+  .finance-desktop-dashboard .desktop-finance-analytics,
+  .finance-desktop-dashboard > .lower-grid { gap: 14px; }
+  .finance-desktop-dashboard .stat-card,
+  .finance-desktop-dashboard .desktop-trend-panel,
+  .finance-desktop-dashboard .desktop-category-panels > .panel,
+  .finance-desktop-dashboard .lower-grid > .panel { min-width: 0; }
+}
