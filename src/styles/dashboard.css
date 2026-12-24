@@ -1522,3 +1522,92 @@
     height: 78px;
   }
 }
+
+
+/* Fine tuning pass: match reference proportions on the mobile balance card. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-balance-title {
+    gap: 10px;
+    font-size: 14px;
+    letter-spacing: -.15px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2.1;
+  }
+
+  .finance-mobile-dashboard .finance-balance-top {
+    min-height: 50px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card > strong {
+    margin-top: 10px;
+    font-size: clamp(28px, 7.6vw, 36px);
+    letter-spacing: -1.35px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card > small {
+    max-width: 76%;
+    font-size: 9.5px;
+    line-height: 1.45;
+  }
+
+  .finance-mobile-dashboard .finance-wallet-ornament {
+    right: 24px;
+    bottom: 22px;
+    width: 73px;
+    height: 73px;
+    opacity: .48;
+    transform: rotate(-10deg);
+  }
+
+  .finance-mobile-dashboard .finance-balance-card::after {
+    right: -12px;
+    bottom: -19px;
+    width: 72px;
+    height: 47px;
+    border-radius: 42px 0 0 0;
+    background: linear-gradient(135deg, rgba(17, 139, 255, .72), rgba(5, 74, 166, .35));
+    transform: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .finance-mobile-dashboard .finance-balance-title {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .finance-mobile-dashboard .finance-balance-card > strong {
+    font-size: clamp(26px, 7.2vw, 30px);
+    letter-spacing: -1px;
+  }
+
+  .finance-mobile-dashboard .finance-wallet-ornament {
+    right: 17px;
+    bottom: 18px;
+    width: 64px;
+    height: 64px;
+  }
+}
