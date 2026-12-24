@@ -1,0 +1,98 @@
+# Hybrid Role & Access Model — Portal Digital RT 02 RW 03
+
+Status: approved design direction; implementation is staged in this draft PR.
+Scope: application authorization and staff account lifecycle only.
+
+## Non-negotiable safety boundaries
+
+- No direct changes to the connected production Supabase project from this branch.
+- No account deletion, password reset, role reassignment, activation/deactivation, resident-data edits, payment edits, or cash-ledger edits as part of preparation.
+- No changes to `main`, deployment configuration, or production secrets.
+- Database changes must be delivered as reviewed migrations in this PR and applied only after explicit approval.
+- Existing users must retain a safe, least-privilege path during rollout; unknown or unmapped roles fail closed.
+
+## Approved model: hybrid
+
+Each staff account receives:
+1. One base role in `user_roles`.
+2. Optional per-account permission overrides for exceptional duties.
+3. An independent active/inactive account state.
+
+Effective permissions are calculated as:
+- inactive account: no application access;
+- active account: base-role permissions plus explicit grants;
+- explicit denies take precedence over grants;
+- protected Super Admin capabilities cannot be granted through an override;
+- the UI is not an authorization boundary: every sensitive operation must also be enforced by PostgreSQL RLS/RPC or a trusted Edge Function.
+
+## Base roles
+
+| System role | Intended holder | Responsibility |
+|---|---|---|
+| `super_admin` | Super Admin | System configuration, staff account lifecycle, role/override administration, security and protected settings |
+| `ketua_rt` | Ketua RT | Oversight, review of administration and finance, access to operational summaries and published reports |
+| `bendahara` | Bendahara | Dues periods and billing operations, payment recording, cash transactions, reconciliation and financial reports |
+| `sekretaris` | Sekretaris | Household administration, resident records, announcements and administrative documentation |
+| `admin_petugas` | Other appointed staff | Only the menus and actions explicitly assigned by the Super Admin |
+
+The office/title in `susunan_pengurus_rt` remains organizational data. It must not be treated as the authorization source by itself.
+
+## Initial permission matrix
+
+Legend: **Manage** = create/update the named operational data; **Read** = view only; **Override** = only when an explicit per-account grant exists; **—** = no access.
+
+| Capability | Super Admin | Ketua RT | Bendahara | Sekretaris | Admin/Petugas |
+|---|---|---|---|---|---|
+| Dashboard and operational summaries | Manage | Read | Read | Read | Override |
+| Household/resident data | Manage | Read | Read | Manage | Override |
+| Dues types and billing periods | Manage | Read | Manage | Read | Override |
+| Record/review payments | Manage | Read | Manage | Read | Override |
+| Cash book and categories | Manage | Read | Manage transactions; no category administration | Read | Override |
+| Financial reports | Publish/manage | Read/review | Prepare/read | Read | Override |
+| Announcements | Manage | Review/publish | Read | Manage | Override |
+| RT settings and officer roster | Manage | Read | Read | Maintain administrative draft only | — |
+| Staff accounts, roles and permission overrides | Manage | — | — | — | — |
+| Audit/security administration | Manage | Read relevant audit summaries | Read relevant finance history | Read relevant admin history | — |
+
+This is the proposed baseline for implementation and must be verified against every existing menu, action, RPC, Edge Function and RLS policy before it is enabled.
+
+## Account lifecycle rules
+
+- Active/inactive is separate from a person's office/title and separate from permission overrides.
+- Disabling a staff account must block future sign-in and sensitive operations; the rollout must also account for already-issued JWT/session validity.
+- A Super Admin cannot accidentally disable or remove the final active Super Admin.
+- Reactivation restores the account's configured base role and overrides; it must not silently elevate permissions.
+- Account list status must be sourced from trusted Auth/account state, not a client-editable profile field.
+
+## Required implementation stages
+
+1. Inventory all current role checks in React, SQL functions, RLS policies, Edge Functions and Auth account management.
+2. Introduce typed role and permission identifiers with deny-by-default evaluation.
+3. Add database structures and secure RPCs for base roles, active status and per-account overrides.
+4. Migrate existing accounts conservatively: preserve the current Super Admin; map other accounts only after identity/office matching is verified. Do not infer roles solely from display names.
+5. Enforce permissions server-side for each sensitive table/action; review SECURITY DEFINER functions, grants and search_path.
+6. Update account management UI to assign role, active state and overrides with confirmation and audit logging.
+7. Update the Peran & Akses page to show the effective role and permissions for the signed-in user.
+8. Add automated tests for allowed and denied operations, inactive accounts, override precedence, self-escalation, and final-Super-Admin protection.
+9. Validate migrations on an isolated/test database, run Supabase security advisors, build and CI, then review preview.
+10. Obtain explicit approval before any production migration, account changes, merge or deployment.
+
+## Acceptance criteria
+
+- Every protected action is denied by default unless explicitly allowed by the effective permission set.
+- A user cannot grant or modify their own role/overrides or activate their own account.
+- A normal staff account cannot access Super Admin account-management operations.
+- A denied override always wins over a base-role grant.
+- Inactive accounts cannot perform application operations, including through direct API/RPC calls.
+- Role changes, overrides, activation and deactivation are auditable.
+- Existing dues, payments, cash transactions and household records remain unchanged.
+- No production database change occurs as part of this PR's review phase.
+
+## Current audit observations
+
+- The current frontend role type is limited to `super_admin | admin`.
+- The current `get_my_role()` RPC collapses all staff into `admin`.
+- `private.is_admin()` checks only `super_admin`; `private.is_staff()` checks `super_admin` and `admin`.
+- `user_roles` has no RLS policies in the inspected production schema; this must be corrected with carefully scoped policies/RPCs rather than broad authenticated access.
+- The current staff-account UI only exposes Admin creation/activation and does not yet model role-specific permissions.
+- The production audit is read-only. These observations are a starting inventory, not authorization to modify production data.
