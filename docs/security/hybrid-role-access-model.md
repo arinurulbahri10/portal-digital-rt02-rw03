@@ -107,7 +107,7 @@ Two active Edge Functions were found in the connected Supabase project:
 
 These are two different account lifecycle implementations. They must be consolidated into one canonical, audited workflow before role migration. The current frontend calls `manage-rt-staff`; do not deploy or call the legacy `admin-users` function as part of the new design.
 
-The deployed source of `manage-rt-staff` was retrieved from Supabase but is not present at the expected path in the GitHub repository. Source control must become the canonical source before changing or redeploying this function. No Edge Function was changed or deployed during this audit.
+The deployed source of `manage-rt-staff` v6 has now been captured in `supabase/functions/manage-rt-staff/index.ts` on this PR branch as a source-control baseline. The deployed `admin-users` v2 source is archived at `docs/security/edge-function-snapshots/admin-users-v2.ts` for audit only and must not be deployed. The captured `manage-rt-staff` source is not yet approved for redeployment: it still creates legacy `admin` roles and relies on `get_my_role()` rather than the hybrid permission model. Refactoring, tests and review are required first. No Edge Function was changed or deployed in Supabase.
 
 ## Migration prerequisites
 
@@ -133,3 +133,13 @@ Auth/profile and active officer-roster records were compared on 2026-12-24:
 All four Auth accounts had a recorded sign-in on 2026-12-23 or 2026-12-24. This indicates recent account use, not proof of current appointment or work activity.
 
 **Identity reconciliation confirmed by the user on 2026-12-24:** Melisa Safitri (Auth/profile) and Melisa Sapitri (active officer roster) are the same person; the name spelling changed. The intended account-to-office mapping for the implementation plan is therefore `Melisa Safitri` → `bendahara`. This confirmation updates the design/reconciliation record only; no production role or account status was changed.
+
+
+## Source-control recovery and next security work
+
+- [x] Capture deployed `manage-rt-staff` v6 source in the PR branch at `supabase/functions/manage-rt-staff/index.ts`.
+- [x] Archive deployed `admin-users` v2 at `docs/security/edge-function-snapshots/admin-users-v2.ts`; this is reference-only and not a deployable source.
+- [ ] Refactor the canonical staff function to authorize each operation through trusted server-side permissions, validate target-account protections, and write audit events.
+- [ ] Replace mixed Auth-ban / role-row-deletion active-state handling with one canonical lifecycle model.
+- [ ] Confirm and test how active sessions/JWTs are invalidated for inactive accounts.
+- [ ] Inventory all frontend role consumers and SQL/RLS/RPC dependencies before changing role helpers.
