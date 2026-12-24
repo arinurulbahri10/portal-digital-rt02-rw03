@@ -342,3 +342,36 @@ Overload-specific ACL observations are important: the three-argument public batc
 5. Current migration history is available only as applied version/name metadata through the connected project. Exact original SQL still must be recovered from source control, backups, or an approved schema export before creating a canonical baseline. Do not synthesize historical migration files.
 
 **Stage status:** applied migration ledger, current role constraint, missing active/override storage, critical SECURITY DEFINER routines, and overload grant differences have been confirmed by read-only catalog inspection. No production DDL, DML, grants, policies, functions, accounts or data were changed.
+
+
+## Trigger dependency inventory and regression requirements
+
+Read-only trigger inspection found these enabled application triggers on `public` tables:
+
+| Table | Trigger | Function | Security implication |
+|---|---|---|---|
+| `pembayaran_iuran` | `trg_pembayaran_ke_buku_kas` | `private.sinkron_pembayaran_ke_buku_kas()` | Payment insert creates the corresponding cash-ledger entry automatically. |
+| `pembayaran_iuran` | `trg_sinkron_pembatalan_pembayaran_kas` | `private.sinkron_pembatalan_pembayaran_kas()` | Payment cancellation synchronizes the linked cash transaction. |
+| `pembayaran_iuran_batch` | `trg_pembayaran_batch_ke_buku_kas` | `private.sinkron_pembayaran_batch_ke_buku_kas()` | Batch payment workflow owns creation of categorized cash entries; trigger is currently a no-op placeholder. |
+| `pembayaran_iuran_batch` | `trg_pembatalan_pembayaran_batch_ke_kas` | `private.sinkron_pembatalan_pembayaran_batch_ke_kas()` | Batch cancellation synchronizes linked cash transactions. |
+| `pengecualian_iuran_kk` | `trg_catat_riwayat_pengecualian_iuran_kk` | `private.catat_riwayat_pengecualian_iuran_kk()` | Exception insert/update writes immutable-style history and currently requires Super Admin. |
+| `periode_iuran` | `trg_kunci_nominal_periode` | `private.kunci_nominal_periode()` | Protects period nominal/status transitions; must remain intact during role changes. |
+| `periode_iuran` | `trg_pastikan_periode_draft` | `private.pastikan_periode_draft()` | Forces new periods into draft state. |
+| `periode_iuran_penerima` | `trg_jaga_penerima_periode` | `private.jaga_penerima_periode()` | Protects recipient changes based on period lifecycle. |
+| `pengaturan_rt`, `susunan_pengurus_rt` | `trg_updated_*` | `private.catat_perubahan_pengaturan_rt()` | Maintains update metadata and must not be mistaken for the authorization guard. |
+| Several tables | `set_*_updated_at` | `private.set_updated_at()` | Timestamp maintenance only. |
+| `kategori_kas` | `trg_lindungi_kategori_kas` | `private.lindungi_kategori_kas()` | Preserves protected cash-category invariants. |
+| `transaksi_kas` | `trg_validasi_kategori_transaksi_kas` | `private.validasi_kategori_transaksi_kas()` | Validates category/type consistency and active category state. |
+
+### Required regression tests before any authorization migration
+
+- Payment insert still creates exactly the corresponding cash entry; batch payment still creates category-grouped cash entries.
+- Payment and batch cancellation remain Super Admin-only and correctly synchronize linked cash entries; unauthorized attempts leave both payment and cash records unchanged.
+- Cash transaction creation requires `cash.manage`; saldo awal remains Super Admin-only; category protection and automatic payment-category mapping remain unchanged.
+- Billing creation and period closing require `dues.manage`; only draft recipient edits remain possible; published/closed period invariants and nominal locking remain intact.
+- Exception history trigger remains protected and records the correct actor; no direct client path can forge history.
+- New role values are rejected before the reviewed role-constraint migration and accepted only after it; unmapped legacy accounts remain denied during transition.
+- Every public RPC overload is tested independently for intended EXECUTE permissions, including the currently restricted batch-payment/cancellation overloads.
+- Tests include direct PostgREST table operations and direct RPC invocation, not only frontend button visibility.
+
+**Stage status:** trigger dependencies and critical regression cases are now documented. No trigger, function, policy, grant or data was modified.
