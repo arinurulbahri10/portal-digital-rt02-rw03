@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { FormEvent } from "react";
-import type { Notice } from "../types";
+import type { Notice, Role } from "../types";
 
 type SelectedPaymentItem = {
   amount: number;
@@ -10,6 +10,7 @@ type SelectedPaymentItem = {
 };
 
 type Props = {
+  role: Role | null;
   selectedPaymentItems: SelectedPaymentItem[];
   paymentDate: string;
   setNotice: Dispatch<SetStateAction<Notice | null>>;
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export function useReviewPayment({
+  role,
   selectedPaymentItems,
   paymentDate,
   setNotice,
@@ -24,6 +26,7 @@ export function useReviewPayment({
 }: Props) {
   function reviewPayment(event: FormEvent) {
     event.preventDefault();
+    if (role !== "super_admin" && role !== "bendahara" && role !== "petugas") return;
 
     if (!selectedPaymentItems.length) {
       setNotice({ type: "error", text: "Pilih minimal satu tagihan." });
