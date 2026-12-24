@@ -217,3 +217,8 @@ Supabase reports 21 applied project migrations, from `20261129000241` through `2
 5. Reconcile the migration baseline and test on an isolated non-production database before any production deployment.
 
 No SQL, RLS policy, grant, function, table, account or data was changed in this audit.
+
+
+## Runtime override input hardening
+
+The UI resolver now validates override records at runtime against the known permission catalog and the allowed `grant | deny` effects before applying them. Unknown permission identifiers and malformed effects are ignored. This protects UI state from malformed persisted/API data; it does not replace server-side schema validation and authorization.
