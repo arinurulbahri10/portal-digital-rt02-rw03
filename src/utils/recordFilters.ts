@@ -92,18 +92,24 @@ export function filterBills(
     totalsByFamily.set(bill.id_kk, current);
   }
 
-  return bills.filter((bill) => {
-    const family = familyById.get(bill.id_kk);
-    const period = periodById.get(bill.periode_iuran_id)?.nama_periode || "Periode";
-    const matchesSearch =
-      !query ||
-      [family?.nama_kepala_keluarga, family?.kode_kk, period]
+  const matchingHouseholds = new Set<number>();
+  for (const [id_kk, totals] of totalsByFamily) {
+    const householdBills = bills.filter((bill) => bill.id_kk === id_kk);
+    const matchesSearch = !query || householdBills.some((bill) => {
+      const family = familyById.get(id_kk);
+      const period = periodById.get(bill.periode_iuran_id)?.nama_periode || "Periode";
+      return [family?.nama_kepala_keluarga, family?.kode_kk, period]
         .join(" ")
         .toLowerCase()
         .includes(query);
-    const totals = totalsByFamily.get(bill.id_kk)!;
-    const status = totals.paid >= totals.total ? "lunas" : totals.overdue ? "terlambat" : totals.paid > 0 ? "sebagian" : "belum";
+    });
+    const remaining = Math.max(0, totals.total - totals.paid);
+    const status = remaining === 0 ? "lunas" : totals.overdue ? "terlambat" : totals.paid > 0 ? "sebagian" : "belum";
     const matchesStatus = statusFilter === "semua" || status === statusFilter;
-    return matchesSearch && matchesStatus;
-  });
+    if (matchesSearch && matchesStatus) matchingHouseholds.add(id_kk);
+  }
+
+  // Keep every bill for a matched household so displayed totals and item details
+  // remain complete even when the search term matches only one dues type.
+  return bills.filter((bill) => matchingHouseholds.has(bill.id_kk));
 }
