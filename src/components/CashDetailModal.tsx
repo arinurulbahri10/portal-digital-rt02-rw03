@@ -14,6 +14,9 @@ type CashDetailModalProps = {
 export function CashDetailModal({ cash, categoryName, paymentInfo, onClose }: CashDetailModalProps) {
   if (!cash) return null;
   const expense = cash.jenis_transaksi === "pengeluaran";
+  const displayAmount = paymentInfo
+    ? paymentInfo.details.reduce((total, detail) => total + (Number(detail.amount) || 0), 0)
+    : Number(cash.nominal) || 0;
 
   return (
     <div className="cash-detail-backdrop" role="presentation" onClick={onClose}>
@@ -25,7 +28,7 @@ export function CashDetailModal({ cash, categoryName, paymentInfo, onClose }: Ca
         </div>
         <div className="cash-detail-amount-block">
           <TransactionTypeIcon type={expense ? "pengeluaran" : "pemasukan"} size="lg"/>
-          <strong className={expense ? "finance-expense" : "finance-income"}>{expense ? "− " : "+ "}{money(cash.nominal)}</strong>
+          <strong className={expense ? "finance-expense" : "finance-income"}>{expense ? "− " : "+ "}{money(displayAmount)}</strong>
           <span className={`status-pill ${/belum|batal|gagal/i.test(cash.status_transaksi) ? "payment-unpaid" : "payment-paid"}`}>{cash.status_transaksi}</span>
           <small>{expense ? "Pengeluaran" : "Pemasukan"}</small>
         </div>
