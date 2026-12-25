@@ -97,6 +97,7 @@ import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 import { usePortalLookups } from "./hooks/usePortalLookups";
 import { useBillStatus } from "./hooks/useBillStatus";
 import type { ConfirmationConfig } from "./utils/confirmation";
+import type { Bill } from "./types";
 
 function App() {
   const {
