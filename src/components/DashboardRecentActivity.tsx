@@ -21,7 +21,7 @@ export function DashboardRecentActivity({ cash, cashDisplayDescription, onViewAl
         <div className="finance-activity-row" key={key}>
           <TransactionTypeIcon type={item.jenis_transaksi === "pengeluaran" ? "pengeluaran" : "pemasukan"} size="sm" />
           <div><b>{cashDisplayDescription(item)}</b><small>{dateID(item.tanggal_transaksi)}</small></div>
-          <strong className={activity.item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}>
+          <strong className={item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}>
             {activity.item.jenis_transaksi === "pengeluaran" ? "−" : "+"}{money(nominal)}
           </strong>
         </div>
