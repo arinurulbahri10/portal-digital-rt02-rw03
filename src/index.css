@@ -8250,10 +8250,18 @@ form.data-form.billing-period-form > section.billing-period-info-group {
 
 
 /* PR #114 — pisahkan Informasi Periode dan Jenis Iuran menjadi dua kartu mandiri. */
+/* Form induk mengikuti lebar area konten seperti panel standar.
+   Paksa satu kolom agar kedua kartu anak selalu membentang penuh,
+   tidak mewarisi grid tiga kolom dari .data-form global. */
 form.data-form.billing-period-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   gap: var(--space-section, 18px);
-  margin-top: 0;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -8262,8 +8270,11 @@ form.data-form.billing-period-form {
 }
 form.data-form.billing-period-form > .billing-period-info-group,
 form.data-form.billing-period-form > .billing-period-fee-list {
+  grid-column: 1 / -1;
   box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 16px;
   border: 1px solid #e1eaf5;
@@ -8271,6 +8282,9 @@ form.data-form.billing-period-form > .billing-period-fee-list {
   background: #ffffff !important;
   background-image: none !important;
   box-shadow: 0 1px 2px rgba(31, 65, 112, 0.04);
+}
+form.data-form.billing-period-form > .billing-period-form-actions {
+  grid-column: 1 / -1;
 }
 .billing-period-info-heading,
 .billing-period-fee-heading {
