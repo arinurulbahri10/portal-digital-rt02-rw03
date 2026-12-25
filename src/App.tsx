@@ -721,6 +721,10 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           selectedPaymentFamily={selectedPaymentFamily ?? null}
           selectedPaymentPeriod={selectedPaymentPeriod ?? null}
           selectedPaymentItems={selectedPaymentItems}
+          paymentBillOptions={selectedPaymentBill ? openPaymentBills.filter(bill => bill.id_kk === selectedPaymentBill.id_kk) : []}
+          periods={periods}
+          types={types}
+          paidByBill={paidByBill}
           paymentAmounts={paymentAmounts}
           selectedPaymentAmount={selectedPaymentAmount}
           selectedPaymentRemaining={selectedPaymentRemaining}
