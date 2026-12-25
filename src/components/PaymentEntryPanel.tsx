@@ -19,7 +19,6 @@ type SelectedPaymentItem = {
 };
 
 type Props = {
-  paymentEntryTypeFilter: string;
   paymentForm: PaymentEntryFormValues;
   selectedPaymentBill: Bill | null;
   selectedPaymentBills: Bill[];
@@ -29,7 +28,6 @@ type Props = {
   paymentAmounts: Record<number, string>;
   selectedPaymentAmount: number;
   selectedPaymentRemaining: number;
-  onTypeFilterChange: (value: string) => void;
   onPaymentFormChange: (value: PaymentEntryFormValues) => void;
   onOpenFamilyPicker: () => void;
   onPaymentAmountChange: (billId: number, value: string) => void;
@@ -37,9 +35,9 @@ type Props = {
 };
 
 export function PaymentEntryPanel({
-  paymentEntryTypeFilter, paymentForm, selectedPaymentBill, selectedPaymentBills,
+  paymentForm, selectedPaymentBill, selectedPaymentBills,
   selectedPaymentFamily, selectedPaymentPeriod, selectedPaymentItems, paymentAmounts,
-  selectedPaymentAmount, selectedPaymentRemaining, onTypeFilterChange,
+  selectedPaymentAmount, selectedPaymentRemaining,
   onPaymentFormChange, onOpenFamilyPicker, onPaymentAmountChange, onSubmit,
 }: Props) {
   return (
@@ -51,19 +49,8 @@ export function PaymentEntryPanel({
         </div>
       </div>
       <form className="data-form payment-form" onSubmit={onSubmit}>
-        <label className="payment-field">
-          <span><ReceiptText size={15}/> Jenis Tagihan</span>
-          <select value={paymentEntryTypeFilter} onChange={event => {
-            onTypeFilterChange(event.target.value);
-            onPaymentFormChange({ ...paymentForm, billId: "", amount: "" });
-          }}>
-            <option value="semua">Semua Jenis</option>
-            <option value="kas">Kas RT Bulanan</option>
-            <option value="kegiatan">Iuran Kegiatan</option>
-          </select>
-        </label>
         <div className="payment-field payment-family-picker-field" aria-required="true">
-          <span><ReceiptText size={15}/> Pilih Keluarga / Tagihan <i className="required-indicator">*</i></span>
+          <span><ReceiptText size={15}/> Pilih Keluarga <i className="required-indicator">*</i></span>
           <button type="button" className={`payment-family-picker-trigger ${selectedPaymentBill ? "has-selection" : ""}`} onClick={onOpenFamilyPicker}>
             <span>{selectedPaymentBill ? <>
               <b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b>
