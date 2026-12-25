@@ -446,6 +446,29 @@ function App() {
     setReceiptOpen,
     paidByBill,
   });
+  const onToggleSelectedPaymentBill = (bill: Bill) => {
+    const isSelected = selectedPaymentBillIds.includes(bill.id);
+    const nextIds = isSelected
+      ? selectedPaymentBillIds.filter(id => id !== bill.id)
+      : [...selectedPaymentBillIds, bill.id];
+    setSelectedPaymentBillIds(nextIds);
+    setPaymentAmounts(current => {
+      const updated = { ...current };
+      if (isSelected) {
+        delete updated[bill.id];
+      } else {
+        updated[bill.id] = String(remainingForBill(bill));
+      }
+      return updated;
+    });
+    setPaymentForm(current => ({
+      ...current,
+      billId: String(nextIds[0] || ""),
+      amount: "",
+    }));
+    setReceipt(null);
+    setReceiptOpen(false);
+  };
 
   const { filteredAdminUsers, filteredExceptions } = useAdminPageData({
     adminUsers,
@@ -704,6 +727,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onPaymentFormChange={setPaymentForm}
           onOpenFamilyPicker={() => { setPaymentFamilySearch(""); setPaymentFamilyPickerOpen(true); }}
           onPaymentAmountChange={(billId, value) => setPaymentAmounts(current => ({ ...current, [billId]: value }))}
+          onToggleSelectedBill={onToggleSelectedPaymentBill}
           onSubmit={reviewPayment}
         />
           </>}
