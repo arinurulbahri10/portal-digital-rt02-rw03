@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarCheck, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, Plus, Save, Trash2, UsersRound, X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { Family } from "../types";
@@ -82,6 +82,14 @@ export function BillingPeriodForm({
   const [monthPickerOpen, setMonthPickerOpen] = useState(false);
   const [pickerYear, setPickerYear] = useState(() => getDateParts(periodForm.tanggal_mulai).year);
   const [expandedFeeIndex, setExpandedFeeIndex] = useState(0);
+
+  useEffect(() => {
+    if (open) {
+      setMonthPickerOpen(false);
+      setPickerYear(getDateParts(periodForm.tanggal_mulai).year);
+      setExpandedFeeIndex(0);
+    }
+  }, [open, periodForm.tanggal_mulai]);
 
   if (!open) return null;
 
