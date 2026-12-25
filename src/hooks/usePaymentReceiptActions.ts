@@ -101,13 +101,25 @@ export function usePaymentReceiptActions({
         const rowBill = bills.find((item) => item.id === row.tagihan_iuran_id);
         if (!rowBill) return null;
         const cumulative = payments
-          .filter(
-            (item) =>
-              item.tagihan_iuran_id === rowBill.id &&
-              String(item.status_pembayaran || "").toLowerCase() === "tercatat" &&
-              (item.tanggal_bayar < row.tanggal_bayar ||
-                (item.tanggal_bayar === row.tanggal_bayar && item.id <= row.id)),
-          )
+          .filter((item) => {
+            if (
+              item.tagihan_iuran_id !== rowBill.id ||
+              String(item.status_pembayaran || "").toLowerCase() !== "tercatat"
+            ) return false;
+            if (item.tanggal_bayar < row.tanggal_bayar) return true;
+            if (item.tanggal_bayar > row.tanggal_bayar) return false;
+
+            // Batch detail IDs are synthetic negative IDs in the UI mapper.
+            // Compare batch headers instead so detail insertion order cannot
+            // reverse the chronological order of same-day batch payments.
+            if (row.batch_id != null && item.batch_id != null) {
+              return item.batch_id <= row.batch_id;
+            }
+
+            // Preserve legacy ordering for standalone payments and mixed
+            // legacy/batch records where no shared sequence is available.
+            return item.id <= row.id;
+          })
           .reduce((sum, item) => sum + Number(item.nominal_bayar || 0), 0);
         const total = Number(rowBill.nominal_tagihan);
         const period = periods.find((item) => item.id === rowBill.periode_iuran_id);
