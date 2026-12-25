@@ -8,6 +8,7 @@ import { PageHeading } from "./PageHeading";
 import { CashEntryForm, type CashEntryFormValues } from "./CashEntryForm";
 import { CashCategoryBreakdown } from "./CashCategoryBreakdown";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
+import { groupCashTransactions } from "../utils/groupCashTransactions";
 
 type Props = {
   cash: Cash[];
@@ -48,6 +49,7 @@ export function CashManagementPage(props: Props) {
   } = props;
 
   const exportCashCSV = () => downloadCSV("buku-kas-rt-02-rw-03.csv", buildCashCsvRows(cash, categories));
+  const groupedFilteredCash = groupCashTransactions(filteredCash);
 
   return (
     <div className="cash-page-layout">
@@ -69,7 +71,7 @@ export function CashManagementPage(props: Props) {
       <CashEntryForm open={cashFormOpen} value={cashForm} categories={categories} role={role} onChange={onCashFormChange} onSubmit={onCashSubmit}/>
       <CashCategoryBreakdown cash={cash} categories={categories}/>
       <section className="panel cash-ledger-panel">
-        <div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Menampilkan {filteredCash.length} dari {cash.length} transaksi.</p></div><button className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={14}/> Ekspor CSV</button></div>
+        <div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Menampilkan {groupedFilteredCash.length} dari {groupCashTransactions(cash).length} transaksi.</p></div><button className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={14}/> Ekspor CSV</button></div>
         <div className="cash-filter-toolbar">
           <div className="cash-search-row">
             <div className="search-box"><Search size={16}/><input value={cashSearch} onChange={event => onCashSearchChange(event.target.value)} placeholder="Cari transaksi..."/></div>
@@ -86,18 +88,18 @@ export function CashManagementPage(props: Props) {
           </div>}
         </div>
         <div className="desktop-record-table">
-          {renderTable(["Tanggal","Kategori","Jenis","Keterangan","Nominal","Status"], filteredCash.map(item => <tr key={item.id}>
+          {renderTable(["Tanggal","Kategori","Jenis","Keterangan","Nominal","Status"], groupedFilteredCash.map(({ item, nominal, key }) => <tr key={key}>
             <td>{dateID(item.tanggal_transaksi)}</td><td>{categories.find(category => category.id === item.kategori_id)?.nama_kategori || "—"}</td>
             <td><span className={item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}>{item.jenis_transaksi === "pengeluaran" ? "Pengeluaran" : "Pemasukan"}</span></td>
             <td>{cashDisplayDescription(item)}</td>
-            <td className={item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}>{item.jenis_transaksi === "pengeluaran" ? "− " : "+ "}{money(item.nominal)}</td>
+            <td className={item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}>{item.jenis_transaksi === "pengeluaran" ? "− " : "+ "}{money(nominal)}</td>
             <td><span className={`status-pill ${/belum|batal|gagal/i.test(item.status_transaksi) ? "payment-unpaid" : /lunas|selesai|tercatat/i.test(item.status_transaksi) ? "payment-paid" : ""}`}>{item.status_transaksi}</span></td>
           </tr>))}
         </div>
         <div className="mobile-record-list cash-mobile-list">
-          {filteredCash.length === 0 ? <p className="muted small">Tidak ada transaksi yang cocok dengan pencarian atau filter.</p> : filteredCash.map(item =>
-            <article className="mobile-record-card cash-mobile-card" key={item.id} role="button" tabIndex={0}
-              aria-label={`Lihat detail transaksi ${categories.find(category => category.id === item.kategori_id)?.nama_kategori || item.jenis_transaksi}, ${money(item.nominal)}`}
+          {filteredCash.length === 0 ? <p className="muted small">Tidak ada transaksi yang cocok dengan pencarian atau filter.</p> : groupedFilteredCash.map(({ item, nominal, key }) =>
+            <article className="mobile-record-card cash-mobile-card" key={key} role="button" tabIndex={0}
+              aria-label={`Lihat detail transaksi ${categories.find(category => category.id === item.kategori_id)?.nama_kategori || item.jenis_transaksi}, ${money(nominal)}` }
               onClick={() => onSelectedCashChange(item.id)}
               onKeyDown={(event: KeyboardEvent<HTMLElement>) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelectedCashChange(item.id); } }}>
               <TransactionTypeIcon type={item.jenis_transaksi === "pengeluaran" ? "pengeluaran" : "pemasukan"} size="sm"/>
@@ -106,7 +108,7 @@ export function CashManagementPage(props: Props) {
                 <small>{dateID(item.tanggal_transaksi)} · {item.metode_pembayaran || "—"}</small>
                 <p className="mobile-record-description">{cashDisplayDescription(item)}</p>
               </div>
-              <b className={`cash-record-amount ${item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}`}>{item.jenis_transaksi === "pengeluaran" ? "− " : "+ "}{money(item.nominal)}</b>
+              <b className={`cash-record-amount ${item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}`}>{item.jenis_transaksi === "pengeluaran" ? "− " : "+ "}{money(nominal)}</b>
               <span className="cash-card-open-hint"><ChevronRight size={15}/></span>
             </article>
           )}

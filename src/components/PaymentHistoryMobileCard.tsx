@@ -1,4 +1,4 @@
-import { ReceiptText } from "lucide-react";
+import { ReceiptText, UsersRound } from "lucide-react";
 import type { Payment } from "../types";
 import { dateID, money } from "../utils/format";
 
@@ -31,15 +31,27 @@ export function PaymentHistoryMobileCard({
       : "";
 
   return (
-    <article className="mobile-record-card">
-      <div className="mobile-record-head">
-        <b>{familyName}</b>
+    <article className="payment-history-card">
+      <div className="payment-history-card-top">
+        <div className="payment-history-family">
+          <span className="payment-history-family-icon"><UsersRound size={17}/></span>
+          <div>
+            <div className="payment-history-family-name">{familyName}</div>
+            <small className="payment-history-date">{dateID(payment.tanggal_bayar)}</small>
+          </div>
+        </div>
         <span className={`status-pill ${statusClass}`}>{payment.status_pembayaran}</span>
       </div>
-      <small>{periodName} · {dateID(payment.tanggal_bayar)}</small>
-      <div className="mobile-record-compact-meta">
-        <span>{payment.metode_pembayaran || "—"} · {isBatch ? `${payments.length} rincian` : "Pembayaran"}</span>
-        <b>{money(total)}</b>
+      <div className="payment-history-amount-row">
+        <div className="payment-history-amount-label">
+          <small>Total pembayaran</small>
+          <small>{isBatch ? `${payments.length} rincian pembayaran` : "1 pembayaran"}</small>
+        </div>
+        <strong className="payment-history-amount">{money(total)}</strong>
+      </div>
+      <div className="payment-history-meta">
+        <div><small>Periode</small><b>{periodName}</b></div>
+        <div><small>Metode pembayaran</small><b>{payment.metode_pembayaran || "—"}</b></div>
       </div>
       <div className="payment-receipt-actions">
         <button type="button" className="text-button" onClick={onViewReceipt}>
@@ -47,7 +59,7 @@ export function PaymentHistoryMobileCard({
         </button>
         {canCancel ? (
           <button type="button" className="text-button danger-text" onClick={onCancel}>
-            Batalkan Pembayaran
+            Batalkan
           </button>
         ) : null}
       </div>

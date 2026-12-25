@@ -1,6 +1,7 @@
 import type { Cash } from "../types";
 import { money, dateID } from "../utils/format";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
+import { groupCashTransactions } from "../utils/groupCashTransactions";
 
 type DashboardRecentActivityProps = {
   cash: Cash[];
@@ -9,18 +10,19 @@ type DashboardRecentActivityProps = {
 };
 
 export function DashboardRecentActivity({ cash, cashDisplayDescription, onViewAll }: DashboardRecentActivityProps) {
+  const activities = groupCashTransactions(cash);
   return (
     <section className="panel finance-activity">
       <div className="finance-section-head">
         <div><h3>Aktivitas terbaru</h3><p>Transaksi kas terakhir</p></div>
         <button className="text-button" onClick={onViewAll}>Lihat semua</button>
       </div>
-      {cash.slice(0, 4).map(item => (
-        <div className="finance-activity-row" key={item.id}>
+      {activities.slice(0, 4).map(({ item, nominal, key }) => (
+        <div className="finance-activity-row" key={key}>
           <TransactionTypeIcon type={item.jenis_transaksi === "pengeluaran" ? "pengeluaran" : "pemasukan"} size="sm" />
           <div><b>{cashDisplayDescription(item)}</b><small>{dateID(item.tanggal_transaksi)}</small></div>
           <strong className={item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}>
-            {item.jenis_transaksi === "pengeluaran" ? "−" : "+"}{money(item.nominal)}
+            {item.jenis_transaksi === "pengeluaran" ? "−" : "+"}{money(nominal)}
           </strong>
         </div>
       ))}

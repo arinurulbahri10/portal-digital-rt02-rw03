@@ -10,6 +10,8 @@ interface PaymentFormState {
 }
 
 interface UsePaymentFamilySelectionParams {
+  availableBills: Bill[];
+  selectedBillIds: number[];
   setSelectedBillIds: Dispatch<SetStateAction<number[]>>;
   setPaymentAmounts: Dispatch<SetStateAction<Record<number, string>>>;
   setPaymentForm: Dispatch<SetStateAction<PaymentFormState>>;
@@ -19,9 +21,13 @@ interface UsePaymentFamilySelectionParams {
 }
 
 /**
- * Updates the selected bills and related payment-entry state from the family picker.
+ * Selects or clears every outstanding bill belonging to exactly one household.
+ * State setters are deliberately called independently (not from inside another
+ * state updater) so React Strict Mode cannot replay nested side effects.
  */
 export function usePaymentFamilySelection({
+  availableBills,
+  selectedBillIds,
   setSelectedBillIds,
   setPaymentAmounts,
   setPaymentForm,
@@ -30,27 +36,39 @@ export function usePaymentFamilySelection({
   paidByBill,
 }: UsePaymentFamilySelectionParams) {
   return (bill: Bill) => {
-    const paid = paidByBill[bill.id] || 0;
-    const remaining = Math.max(0, Number(bill.nominal_tagihan) - paid);
+    const householdBills = availableBills.filter(
+      item => item.id_kk === bill.id_kk &&
+        Number(item.nominal_tagihan) > (paidByBill[item.id] || 0),
+    );
+    const householdBillIds = [...new Set(householdBills.map(item => item.id))];
+    if (householdBillIds.length === 0) return;
 
-    setSelectedBillIds((current) => {
-      const next = current.includes(bill.id)
-        ? current.filter((id) => id !== bill.id)
-        : [...current, bill.id];
+    const isOnlyThisHouseholdSelected =
+      selectedBillIds.length === householdBillIds.length &&
+      householdBillIds.every(id => selectedBillIds.includes(id));
+    const nextIds = isOnlyThisHouseholdSelected ? [] : householdBillIds;
 
-      setPaymentAmounts((currentAmounts) => {
-        const updated = { ...currentAmounts };
-        if (next.includes(bill.id) && updated[bill.id] === undefined) {
-          updated[bill.id] = String(remaining);
-        }
-        if (!next.includes(bill.id)) delete updated[bill.id];
-        return updated;
-      });
-
-      setPaymentForm((form) => ({ ...form, billId: String(next[0] || ""), amount: "" }));
-      return next;
+    setSelectedBillIds(nextIds);
+    setPaymentAmounts(currentAmounts => {
+      const updated = { ...currentAmounts };
+      selectedBillIds.forEach(id => { delete updated[id]; });
+      householdBillIds.forEach(id => { delete updated[id]; });
+      if (nextIds.length > 0) {
+        householdBills.forEach(item => {
+          const remaining = Math.max(
+            0,
+            Number(item.nominal_tagihan) - (paidByBill[item.id] || 0),
+          );
+          updated[item.id] = String(remaining);
+        });
+      }
+      return updated;
     });
-
+    setPaymentForm(form => ({
+      ...form,
+      billId: String(nextIds[0] || ""),
+      amount: "",
+    }));
     setReceipt(null);
     setReceiptOpen(false);
   };

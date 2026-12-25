@@ -25,6 +25,7 @@ import { PaymentConfirmationModal } from "./components/PaymentConfirmationModal"
 import { PaymentFamilyPicker } from "./components/PaymentFamilyPicker";
 import { PaymentHistoryPanel } from "./components/PaymentHistoryPanel";
 import { PaymentEntryPanel } from "./components/PaymentEntryPanel";
+import { PaymentWorkspaceTabs } from "./components/PaymentWorkspaceTabs";
 import { PageHeading } from "./components/PageHeading";
 const CategoryManagementPage = lazy(() => import("./components/CategoryManagementPage").then(module => ({ default: module.CategoryManagementPage })));
 import { MobileBottomNav } from "./components/MobileBottomNav";
@@ -32,7 +33,6 @@ import { MobileMoreMenu } from "./components/MobileMoreMenu";
 import { PengumumanPage } from "./components/PengumumanPage";
 import { Topbar } from "./components/Topbar";
 
-import type { Bill } from "./types";
 import { money, dateID, getJakartaToday } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
@@ -91,13 +91,13 @@ import { buildDuesCode } from "./utils/billingCodes";
 import { useCashPaymentDisplay } from "./hooks/useCashPaymentDisplay";
 import { calculatePaidByBill } from "./utils/paymentTotals";
 import { getPaymentPickerStatus } from "./utils/billStatus";
-import { getPaymentCategoryForBill } from "./utils/paymentCategory";
 import { useFamilyPageData } from "./hooks/useFamilyPageData";
 import { usePaymentHistoryData } from "./hooks/usePaymentHistoryData";
 import { useSelectedFamilySummary } from "./hooks/useSelectedFamilySummary";
 import { usePortalLookups } from "./hooks/usePortalLookups";
 import { useBillStatus } from "./hooks/useBillStatus";
 import type { ConfirmationConfig } from "./utils/confirmation";
+import type { Bill } from "./types";
 
 function App() {
   const {
@@ -151,7 +151,6 @@ function App() {
     paymentMethodFilter, setPaymentMethodFilter,
     paymentPeriodFilter, setPaymentPeriodFilter,
     paymentTypeFilter, setPaymentTypeFilter,
-    paymentEntryTypeFilter, setPaymentEntryTypeFilter,
     paymentFamilyPickerOpen, setPaymentFamilyPickerOpen,
     paymentFamilySearch, setPaymentFamilySearch,
     paymentForm, setPaymentForm,
@@ -337,15 +336,6 @@ function App() {
     types,
   });
 
-  const onTogglePaymentBill = usePaymentFamilySelection({
-    setSelectedBillIds: setSelectedPaymentBillIds,
-    setPaymentAmounts,
-    setPaymentForm,
-    setReceipt,
-    setReceiptOpen,
-    paidByBill,
-  });
-
   const { recordPayment } = useRecordPayment({
     selectedPaymentItems,
     selectedPaymentBill,
@@ -447,6 +437,40 @@ function App() {
     billSearch,
     billStatusFilter,
   });
+  const onTogglePaymentBill = usePaymentFamilySelection({
+    availableBills: openPaymentBills,
+    selectedBillIds: selectedPaymentBillIds,
+    setSelectedBillIds: setSelectedPaymentBillIds,
+    setPaymentAmounts,
+    setPaymentForm,
+    setReceipt,
+    setReceiptOpen,
+    paidByBill,
+  });
+  const onToggleSelectedPaymentBill = (bill: Bill) => {
+    const isSelected = selectedPaymentBillIds.includes(bill.id);
+    const nextIds = isSelected
+      ? selectedPaymentBillIds.filter(id => id !== bill.id)
+      : [...selectedPaymentBillIds, bill.id];
+    setSelectedPaymentBillIds(nextIds);
+    setPaymentAmounts(current => {
+      const updated = { ...current };
+      if (isSelected) {
+        delete updated[bill.id];
+      } else {
+        updated[bill.id] = String(remainingForBill(bill));
+      }
+      return updated;
+    });
+    setPaymentForm(current => ({
+      ...current,
+      billId: String(nextIds[0] || ""),
+      amount: "",
+    }));
+    setReceipt(null);
+    setReceiptOpen(false);
+  };
+
   const { filteredAdminUsers, filteredExceptions } = useAdminPageData({
     adminUsers,
     adminSearch,
@@ -463,7 +487,6 @@ function App() {
     });
   };
 
-  const paymentCategoryForBill = (bill: Bill | undefined) => getPaymentCategoryForBill(bill, periods, types);
   const filteredPayments = usePaymentHistoryData({
     payments,
     bills,
@@ -689,25 +712,39 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
 <DuesTypeManagementPanel role={role} typeForm={typeForm} types={types} categories={categories} periods={periods} duesTypeSaving={duesTypeSaving} expandedDuesActions={expandedDuesActions} onTypeFormChange={setTypeForm} onExpandedActionsChange={setExpandedDuesActions} onSubmit={saveDuesType} onToggle={toggleDuesType} onDelete={deleteDuesType} buildCode={buildDuesCode} renderTable={renderTable} />
 </>}</>}
 
-        {active==="Pembayaran"&&<><PageHeading icon={WalletCards} title="Pembayaran" description="Catat dan pantau pembayaran iuran warga"/><PaymentOverviewCards transactionCount={paymentStats.count} totalIncome={paymentStats.income} paidHouseholds={paymentStats.paid} formatMoney={money} /><PaymentEntryPanel
-          paymentEntryTypeFilter={paymentEntryTypeFilter}
+        {active==="Pembayaran"&&<><PageHeading icon={WalletCards} title="Pembayaran" description="Catat dan pantau pembayaran iuran warga"/><PaymentWorkspaceTabs
+          entryContent={<>
+            <PaymentOverviewCards transactionCount={paymentStats.count} totalIncome={paymentStats.income} paidHouseholds={paymentStats.paid} formatMoney={money} />
+            <PaymentEntryPanel
           paymentForm={paymentForm}
           selectedPaymentBill={selectedPaymentBill}
           selectedPaymentBills={selectedPaymentBills}
           selectedPaymentFamily={selectedPaymentFamily ?? null}
           selectedPaymentPeriod={selectedPaymentPeriod ?? null}
           selectedPaymentItems={selectedPaymentItems}
+          paymentBillOptions={selectedPaymentBill ? openPaymentBills.filter(bill => bill.id_kk === selectedPaymentBill.id_kk) : []}
+          periods={periods}
+          types={types}
+          paidByBill={paidByBill}
           paymentAmounts={paymentAmounts}
           selectedPaymentAmount={selectedPaymentAmount}
           selectedPaymentRemaining={selectedPaymentRemaining}
-          onTypeFilterChange={setPaymentEntryTypeFilter}
           onPaymentFormChange={setPaymentForm}
           onOpenFamilyPicker={() => { setPaymentFamilySearch(""); setPaymentFamilyPickerOpen(true); }}
           onPaymentAmountChange={(billId, value) => setPaymentAmounts(current => ({ ...current, [billId]: value }))}
+          onToggleSelectedBill={onToggleSelectedPaymentBill}
           onSubmit={reviewPayment}
-        /><PaymentFamilyPicker
+        />
+          </>}
+          historyContent={<PaymentHistoryPanel
+          toolbar={<PaymentHistoryToolbar filteredCount={groupPaymentHistory(filteredPayments).length} totalCount={groupPaymentHistory(payments).length} paymentTypeFilter={paymentTypeFilter} onPaymentTypeFilterChange={setPaymentTypeFilter} paymentSearch={paymentSearch} onPaymentSearchChange={setPaymentSearch} paymentPeriodFilter={paymentPeriodFilter} onPaymentPeriodFilterChange={setPaymentPeriodFilter} paymentMethodFilter={paymentMethodFilter} onPaymentMethodFilterChange={setPaymentMethodFilter} periods={periods} />}
+          desktopContent={renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status","Kwitansi"],groupPaymentHistory(filteredPayments).map(group=>{const p=group[0];const bill=billForPayment(p.tagihan_iuran_id);const batch=Boolean(p.batch_id);return <PaymentHistoryDesktopRow key={batch?`batch-${p.batch_id}`:p.id} payments={group} familyName={bill?familyName(bill.id_kk):"—"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />}))}
+          mobileContent={groupPaymentHistory(filteredPayments).length===0?<p className="muted small">Tidak ada pembayaran yang cocok dengan pencarian atau metode.</p>:groupPaymentHistory(filteredPayments).map(group=>{const p=group[0];const bill=billForPayment(p.tagihan_iuran_id);return <PaymentHistoryMobileCard key={p.batch_id?`batch-${p.batch_id}`:p.id} payments={group} familyName={bill?familyName(bill.id_kk):"Keluarga"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />})}
+        />}
+        />
+        <PaymentFamilyPicker
           open={paymentFamilyPickerOpen}
-          bills={openPaymentBills.filter(bill => (paymentEntryTypeFilter === "semua" || paymentCategoryForBill(bill) === paymentEntryTypeFilter) && [familyName(bill.id_kk), familyCode(bill.id_kk, ""), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
+          bills={openPaymentBills.filter(bill => [familyName(bill.id_kk), familyCode(bill.id_kk, ""), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
           families={families}
           periods={periods}
           selectedBillIds={selectedPaymentBillIds}
@@ -720,11 +757,8 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           paymentStatus={bill => getPaymentPickerStatus(bill, paidByBill[bill.id] || 0, jakartaToday)}
           isDisabled={bill => selectedPaymentBills.length > 0 && selectedPaymentBills[0].id_kk !== bill.id_kk && !selectedPaymentBillIds.includes(bill.id)}
           formatMoney={money}
-        /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} /><PaymentHistoryPanel
-          toolbar={<PaymentHistoryToolbar filteredCount={groupPaymentHistory(filteredPayments).length} totalCount={groupPaymentHistory(payments).length} paymentTypeFilter={paymentTypeFilter} onPaymentTypeFilterChange={setPaymentTypeFilter} paymentSearch={paymentSearch} onPaymentSearchChange={setPaymentSearch} paymentPeriodFilter={paymentPeriodFilter} onPaymentPeriodFilterChange={setPaymentPeriodFilter} paymentMethodFilter={paymentMethodFilter} onPaymentMethodFilterChange={setPaymentMethodFilter} periods={periods} />}
-          desktopContent={renderTable(["Tanggal","Keluarga","Periode","Nominal","Metode","Status","Kwitansi"],groupPaymentHistory(filteredPayments).map(group=>{const p=group[0];const bill=billForPayment(p.tagihan_iuran_id);const batch=Boolean(p.batch_id);return <PaymentHistoryDesktopRow key={batch?`batch-${p.batch_id}`:p.id} payments={group} familyName={bill?familyName(bill.id_kk):"—"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />}))}
-          mobileContent={groupPaymentHistory(filteredPayments).length===0?<p className="muted small">Tidak ada pembayaran yang cocok dengan pencarian atau metode.</p>:groupPaymentHistory(filteredPayments).map(group=>{const p=group[0];const bill=billForPayment(p.tagihan_iuran_id);return <PaymentHistoryMobileCard key={p.batch_id?`batch-${p.batch_id}`:p.id} payments={group} familyName={bill?familyName(bill.id_kk):"Keluarga"} periodName={bill?periodName(bill.periode_iuran_id):"—"} canCancel={role==="super_admin"&&String(p.status_pembayaran||"").toLowerCase()==="tercatat"} onViewReceipt={()=>openPaymentReceipt(p)} onCancel={()=>requestCancelPayment(p)} />})}
-        /></>}
+        /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} />
+        </>}
 
         {active==="Buku Kas"&&<CashManagementPage cash={cash} categories={categories} role={role} balance={balance} opening={opening} totalIncome={totalIncome} totalExpense={totalExpense} filteredCash={filteredCash} cashSearch={cashSearch} cashTypeFilter={cashTypeFilter} cashCategoryFilter={cashCategoryFilter} cashFiltersOpen={cashFiltersOpen} cashFormOpen={cashFormOpen} cashForm={cashForm} selectedCashId={selectedCashId} cashDisplayDescription={cashDisplayDescription} renderTable={renderTable} onCashSearchChange={setCashSearch} onCashTypeFilterChange={setCashTypeFilter} onCashCategoryFilterChange={setCashCategoryFilter} onCashFiltersOpenChange={setCashFiltersOpen} onCashFormOpenChange={setCashFormOpen} onCashFormChange={setCashForm} onCashSubmit={recordCash} onSelectedCashChange={setSelectedCashId} />}
         {active==="Pengecualian Iuran"&&<ExceptionManagementPage role={role} exceptionForm={exceptionForm} families={families} exceptionSearch={exceptionSearch} exceptionStatusFilter={exceptionStatusFilter} filteredExceptions={filteredExceptions} familyName={familyName} onFormChange={setExceptionForm} onSave={saveException} onSearchChange={setExceptionSearch} onStatusFilterChange={setExceptionStatusFilter} onToggle={toggleException} renderTable={renderTable} />}
