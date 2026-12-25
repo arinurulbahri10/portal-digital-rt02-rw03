@@ -1,6 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 import type { Bill, Family, Payment, Period, Receipt } from "../types";
 import { buildReceiptBlob, buildReceiptShareMessage } from "../utils/receiptExport";
+import { isPaymentAtOrBeforeReceiptRow } from "../utils/paymentReceipt";
 
 type Notice = { type: "success" | "error" | "warning"; text: string };
 
@@ -101,13 +102,7 @@ export function usePaymentReceiptActions({
         const rowBill = bills.find((item) => item.id === row.tagihan_iuran_id);
         if (!rowBill) return null;
         const cumulative = payments
-          .filter(
-            (item) =>
-              item.tagihan_iuran_id === rowBill.id &&
-              String(item.status_pembayaran || "").toLowerCase() === "tercatat" &&
-              (item.tanggal_bayar < row.tanggal_bayar ||
-                (item.tanggal_bayar === row.tanggal_bayar && item.id <= row.id)),
-          )
+          .filter((item) => isPaymentAtOrBeforeReceiptRow(item, { ...row, tagihan_iuran_id: rowBill.id }))
           .reduce((sum, item) => sum + Number(item.nominal_bayar || 0), 0);
         const total = Number(rowBill.nominal_tagihan);
         const period = periods.find((item) => item.id === rowBill.periode_iuran_id);

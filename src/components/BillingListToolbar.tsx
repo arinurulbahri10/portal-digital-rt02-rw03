@@ -12,7 +12,7 @@ export function BillingListToolbar({ search, onSearchChange, statusFilter, onSta
     <div className="billing-filter-toolbar">
       <div className="search-box"><Search size={15}/><input value={search} onChange={event => onSearchChange(event.target.value)} placeholder="Cari nama / kode KK / periode"/></div>
       <select aria-label="Filter status tagihan" value={statusFilter} onChange={event => onStatusFilterChange(event.target.value)}>
-        <option value="semua">Semua status</option><option value="lunas">Lunas</option><option value="sebagian">Bayar sebagian</option><option value="belum">Belum bayar</option>
+        <option value="semua">Semua status</option><option value="lunas">Lunas</option><option value="sebagian">Bayar sebagian</option><option value="belum">Belum bayar</option><option value="terlambat">Terlambat</option>
       </select>
     </div>
   );
