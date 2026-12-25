@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarCheck, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, Plus, Save, Trash2, UsersRound, X } from "lucide-react";
+import { CalendarCheck, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, FileText, Hash, ListChecks, Plus, Save, Trash2, UsersRound, Wallet, X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { Family } from "../types";
 import { buildPeriodCode } from "../utils/billingCodes";
@@ -124,7 +124,7 @@ export function BillingPeriodForm({
   };
 
   return (
-    <form className="data-form billing-period-form" onSubmit={onSubmit}>
+    <form className="data-form billing-period-form portal-form-system" onSubmit={onSubmit}>
       <section className="wide billing-period-info-group">
         <div className="billing-period-info-heading"><CalendarDays size={19}/> Informasi Periode</div>
         <div className="billing-period-info-fields">
@@ -148,7 +148,7 @@ export function BillingPeriodForm({
             <div className="billing-period-range-hint">
               <CalendarCheck size={14}/>
               <span>{formatPeriodDate(periodForm.tanggal_mulai)} – {formatPeriodDate(periodForm.tanggal_akhir)}</span>
-              <small>Rentang tanggal otomatis</small>
+              <span className="billing-period-range-auto">Otomatis</span>
             </div>
             {monthPickerOpen && (
               <div className="billing-month-picker-popover" role="dialog" aria-label="Pilih bulan dan tahun periode">
@@ -173,22 +173,26 @@ export function BillingPeriodForm({
             )}
           </div>
           <label>
-            <span className="billing-period-field-label"><Clock3 size={15}/> Jatuh Tempo <i className="required-indicator">*</i></span>
-            <input
-              required
-              type="date"
-              min={periodForm.tanggal_mulai}
-              max={periodForm.tanggal_akhir}
-              value={periodForm.tanggal_jatuh_tempo}
-              onChange={e => onPeriodFormChange({ ...periodForm, tanggal_jatuh_tempo: e.target.value })}
-            />
+            <span className="family-field-label">Jatuh Tempo <i className="required-indicator">*</i></span>
+            <span className="family-field-control"><Clock3 size={18}/>
+              <input
+                required
+                type="date"
+                min={periodForm.tanggal_mulai}
+                max={periodForm.tanggal_akhir}
+                value={periodForm.tanggal_jatuh_tempo}
+                onChange={e => onPeriodFormChange({ ...periodForm, tanggal_jatuh_tempo: e.target.value })}
+              />
+            </span>
           </label>
           <label>
-            <span className="billing-period-field-label"><UsersRound size={15}/> Target Penerima <i className="required-indicator">*</i></span>
-            <select required value={periodForm.target_penerima} onChange={e => onPeriodFormChange({ ...periodForm, target_penerima: e.target.value })}>
-              <option value="semua_kk">Semua KK aktif</option>
-              <option value="kk_tertentu">KK tertentu</option>
-            </select>
+            <span className="family-field-label">Target Penerima <i className="required-indicator">*</i></span>
+            <span className="family-field-control"><UsersRound size={18}/>
+              <select required value={periodForm.target_penerima} onChange={e => onPeriodFormChange({ ...periodForm, target_penerima: e.target.value })}>
+                <option value="semua_kk">Semua KK aktif</option>
+                <option value="kk_tertentu">KK tertentu</option>
+              </select>
+            </span>
           </label>
         </div>
       </section>
@@ -220,28 +224,30 @@ export function BillingPeriodForm({
               {isExpanded && (
                 <div className="billing-period-fee-fields">
                   <label className="wide">
-                    <span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span>
-                    <select required value={row.jenis_iuran_id} onChange={e => updateFeeRow(index, {
-                      jenis_iuran_id: e.target.value,
-                      kode_periode: buildPeriodCode(e.target.value, periodForm.tanggal_mulai, types),
-                      nama_periode: row.nama_periode.trim() || ((types.find(type => String(type.id) === e.target.value)?.nama_iuran || "Tagihan") + " " + selectedMonthLabel),
-                    })}>
-                      <option value="">Pilih jenis iuran</option>
-                      {types.filter(type => type.aktif).map(type => <option key={type.id} value={type.id}>{type.nama_iuran}</option>)}
-                    </select>
+                    <span className="family-field-label">Jenis Iuran <i className="required-indicator">*</i></span>
+                    <span className="family-field-control"><ListChecks size={18}/>
+                      <select required value={row.jenis_iuran_id} onChange={e => updateFeeRow(index, {
+                        jenis_iuran_id: e.target.value,
+                        kode_periode: buildPeriodCode(e.target.value, periodForm.tanggal_mulai, types),
+                        nama_periode: row.nama_periode.trim() || ((types.find(type => String(type.id) === e.target.value)?.nama_iuran || "Tagihan") + " " + selectedMonthLabel),
+                      })}>
+                        <option value="">Pilih jenis iuran</option>
+                        {types.filter(type => type.aktif).map(type => <option key={type.id} value={type.id}>{type.nama_iuran}</option>)}
+                      </select>
+                    </span>
                   </label>
                   <label>
-                    <span className="billing-period-field-label">Kode Periode</span>
-                    <input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/>
+                    <span className="family-field-label">Kode Periode</span>
+                    <span className="family-field-control"><Hash size={18}/><input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/></span>
                   </label>
                   <label>
-                    <span className="billing-period-field-label">Nama Tagihan <i className="required-indicator">*</i></span>
-                    <input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/>
+                    <span className="family-field-label">Nama Tagihan <i className="required-indicator">*</i></span>
+                    <span className="family-field-control"><FileText size={18}/><input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/></span>
                     <small className="billing-period-field-help">Nama yang akan ditampilkan pada tagihan warga.</small>
                   </label>
                   <label>
-                    <span className="billing-period-field-label">Nominal per KK <i className="required-indicator">*</i></span>
-                    <input required type="number" min="1" step="1" inputMode="numeric" value={row.nominal} onChange={e => updateFeeRow(index, { nominal: e.target.value })} placeholder="Masukkan nominal"/>
+                    <span className="family-field-label">Nominal per KK <i className="required-indicator">*</i></span>
+                    <span className="family-field-control"><Wallet size={18}/><input required type="number" min="1" step="1" inputMode="numeric" value={row.nominal} onChange={e => updateFeeRow(index, { nominal: e.target.value })} placeholder="Masukkan nominal"/></span>
                   </label>
                 </div>
               )}
