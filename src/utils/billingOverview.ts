@@ -42,7 +42,6 @@ export function calculateBillingOverview(
   let overdueAmount = 0;
 
   for (const householdBills of householdGroups.values()) {
-    let householdTotal = 0;
     let householdPaid = 0;
     let householdRemaining = 0;
     let firstOverdueBill: Bill | null = null;
@@ -50,7 +49,6 @@ export function calculateBillingOverview(
     for (const bill of householdBills) {
       const amountPaid = Number(paidByBill[bill.id] || 0);
       const billRemaining = getBillRemaining(bill, amountPaid);
-      householdTotal += Number(bill.nominal_tagihan || 0);
       householdPaid += amountPaid;
       householdRemaining += billRemaining;
       remaining += billRemaining;
