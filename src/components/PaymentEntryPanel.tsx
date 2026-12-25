@@ -40,6 +40,11 @@ export function PaymentEntryPanel({
   selectedPaymentAmount, selectedPaymentRemaining,
   onPaymentFormChange, onOpenFamilyPicker, onPaymentAmountChange, onSubmit,
 }: Props) {
+  const selectedPeriodLabels = [...new Set(selectedPaymentItems.map(item => item.period))];
+  const periodSummary = selectedPeriodLabels.length > 1
+    ? `${selectedPeriodLabels.length} periode`
+    : selectedPaymentPeriod?.nama_periode || "Periode";
+
   return (
     <section className="panel payment-entry-panel">
       <div className="panel-heading payment-entry-heading">
@@ -66,7 +71,7 @@ export function PaymentEntryPanel({
           </div>
           <div className="payment-summary-person">
             <span className="payment-summary-avatar">{(selectedPaymentFamily?.nama_kepala_keluarga || "K").trim().split(/\s+/).slice(0, 2).map(value => value[0]).join("").toUpperCase()}</span>
-            <div><b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk || "KK " + selectedPaymentBill.id_kk} · {selectedPaymentPeriod?.nama_periode || "Periode"}</small></div>
+            <div><b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk || "KK " + selectedPaymentBill.id_kk} · {periodSummary}</small></div>
           </div>
           <div className="payment-batch-item-list">
             {selectedPaymentItems.map(item => <div className="payment-batch-item" key={item.bill.id}>
