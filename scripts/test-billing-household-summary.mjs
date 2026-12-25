@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import ts from "typescript";
-async function load(path){const source=await readFile(new URL(path,import.meta.url),"utf8");const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;return import("data:text/javascript;base64,"+Buffer.from(compiled).toString("base64"));}
+async function load(path){let source=await readFile(new URL(path,import.meta.url),"utf8");source=source.replace('import { getBillRemaining } from "./billStatus";', "const getBillRemaining=(bill,paid)=>Math.max(0,Number(bill.nominal_tagihan)-paid);");const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ES2022,target:ts.ScriptTarget.ES2022}}).outputText;return import("data:text/javascript;base64,"+Buffer.from(compiled).toString("base64"));}
 const [{calculateBillingOverview}]=await Promise.all([load("../src/utils/billingOverview.ts")]);
 const bill=(id,kk,period,amount,due="2027-02-01")=>({id,id_kk:kk,periode_iuran_id:period,nominal_tagihan:amount,tanggal_jatuh_tempo:due,status_tagihan:"belum"});
 test("ringkasan periode menghitung KK unik, bukan baris tagihan per jenis iuran",()=>{
