@@ -336,6 +336,7 @@ function App() {
   });
 
   const onTogglePaymentBill = usePaymentFamilySelection({
+    availableBills: openPaymentBills,
     setSelectedBillIds: setSelectedPaymentBillIds,
     setPaymentAmounts,
     setPaymentForm,
