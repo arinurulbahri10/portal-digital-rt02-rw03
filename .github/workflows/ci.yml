@@ -23,5 +23,7 @@ jobs:
         run: npm install
       - name: Verify Excel template and import compatibility
         run: node scripts/test-excel-compat.mjs
+      - name: Verify monthly billing period selection
+        run: node --test scripts/test-billing-period-selection.mjs
       - name: Build application
         run: npm run build
