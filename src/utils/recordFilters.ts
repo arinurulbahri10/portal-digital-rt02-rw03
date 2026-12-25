@@ -77,10 +77,21 @@ export function filterBills(
   const familyById = new Map(families.map((family) => [family.id_kk, family]));
   const periodById = new Map(periods.map((period) => [period.id, period]));
 
+  const totalsByFamily = new Map<number, { total: number; paid: number; overdue: boolean }>();
+  for (const bill of bills) {
+    const current = totalsByFamily.get(bill.id_kk) || { total: 0, paid: 0, overdue: false };
+    const amountPaid = Number(paidByBill[bill.id] || 0);
+    current.total += Number(bill.nominal_tagihan || 0);
+    current.paid += amountPaid;
+    current.overdue = current.overdue || (
+      Math.max(0, Number(bill.nominal_tagihan || 0) - amountPaid) > 0 &&
+      Boolean(bill.tanggal_jatuh_tempo) &&
+      bill.tanggal_jatuh_tempo! < new Date().toISOString().slice(0, 10)
+    );
+    totalsByFamily.set(bill.id_kk, current);
+  }
+
   return bills.filter((bill) => {
-    const paid = paidByBill[bill.id] || 0;
-    const status =
-      paid >= Number(bill.nominal_tagihan) ? "lunas" : paid > 0 ? "sebagian" : "belum";
     const family = familyById.get(bill.id_kk);
     const period = periodById.get(bill.periode_iuran_id)?.nama_periode || "Periode";
     const matchesSearch =
@@ -89,6 +100,8 @@ export function filterBills(
         .join(" ")
         .toLowerCase()
         .includes(query);
+    const totals = totalsByFamily.get(bill.id_kk)!;
+    const status = totals.paid >= totals.total ? "lunas" : totals.overdue ? "terlambat" : totals.paid > 0 ? "sebagian" : "belum";
     const matchesStatus = statusFilter === "semua" || status === statusFilter;
     return matchesSearch && matchesStatus;
   });
