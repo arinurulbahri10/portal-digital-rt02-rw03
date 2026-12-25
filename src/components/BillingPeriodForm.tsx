@@ -106,10 +106,16 @@ export function BillingPeriodForm({
       tanggal_akhir: range.end,
       tanggal_jatuh_tempo: toDateValue(pickerYear, monthIndex, dueDay),
     });
-    onPeriodFeeRowsChange(current => current.map(row => ({
-      ...row,
-      kode_periode: buildPeriodCode(row.jenis_iuran_id, range.start, types),
-    })));
+    onPeriodFeeRowsChange(current => current.map(row => {
+      const feeType = types.find(type => String(type.id) === row.jenis_iuran_id);
+      const previousAutoName = feeType ? feeType.nama_iuran + " " + selectedMonthLabel : "";
+      const nextAutoName = feeType ? feeType.nama_iuran + " " + MONTHS[monthIndex] + " " + pickerYear : "";
+      return {
+        ...row,
+        kode_periode: buildPeriodCode(row.jenis_iuran_id, range.start, types),
+        nama_periode: !row.nama_periode.trim() || row.nama_periode === previousAutoName ? nextAutoName : row.nama_periode,
+      };
+    }));
     setMonthPickerOpen(false);
   };
 
