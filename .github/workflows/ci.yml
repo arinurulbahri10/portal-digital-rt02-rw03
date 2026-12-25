@@ -25,6 +25,8 @@ jobs:
         run: node scripts/test-excel-compat.mjs
       - name: Verify monthly billing period selection
         run: node --test scripts/test-billing-period-selection.mjs
+      - name: Verify household-level billing groups
+        run: node --test scripts/test-billing-family-groups.mjs
       - name: Verify payment batch integrity and balances
         run: node --test scripts/test-payment-batch-integrity.mjs
       - name: Build application
