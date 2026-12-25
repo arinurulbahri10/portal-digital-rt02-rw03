@@ -31,6 +31,7 @@ type Props = {
   onPaymentFormChange: (value: PaymentEntryFormValues) => void;
   onOpenFamilyPicker: () => void;
   onPaymentAmountChange: (billId: number, value: string) => void;
+  onToggleSelectedBill: (bill: Bill) => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
 };
 
@@ -38,7 +39,7 @@ export function PaymentEntryPanel({
   paymentForm, selectedPaymentBill, selectedPaymentBills,
   selectedPaymentFamily, selectedPaymentPeriod, selectedPaymentItems, paymentAmounts,
   selectedPaymentAmount, selectedPaymentRemaining,
-  onPaymentFormChange, onOpenFamilyPicker, onPaymentAmountChange, onSubmit,
+  onPaymentFormChange, onOpenFamilyPicker, onPaymentAmountChange, onToggleSelectedBill, onSubmit,
 }: Props) {
   const selectedPeriodLabels = [...new Set(selectedPaymentItems.map(item => item.period))];
   const periodSummary = selectedPeriodLabels.length > 1
@@ -73,11 +74,27 @@ export function PaymentEntryPanel({
             <span className="payment-summary-avatar">{(selectedPaymentFamily?.nama_kepala_keluarga || "K").trim().split(/\s+/).slice(0, 2).map(value => value[0]).join("").toUpperCase()}</span>
             <div><b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk || "KK " + selectedPaymentBill.id_kk} · {periodSummary}</small></div>
           </div>
+          <div className="payment-batch-list-heading">
+            <b>Daftar Tagihan</b>
+            <small>Pilih tagihan yang akan dibayar</small>
+          </div>
           <div className="payment-batch-item-list">
-            {selectedPaymentItems.map(item => <div className="payment-batch-item" key={item.bill.id}>
-              <div><b>{item.type}</b><small>{item.period} · Sisa {money(item.remaining)}</small></div>
-              <label><span>Nominal bayar</span><input type="number" min="1" max={item.remaining} value={paymentAmounts[item.bill.id] ?? String(item.remaining)} onChange={event => onPaymentAmountChange(item.bill.id, event.target.value)}/></label>
-            </div>)}
+            {selectedPaymentItems.map(item => {
+              const checked = selectedPaymentBills.some(bill => bill.id === item.bill.id);
+              return <div className={`payment-batch-item ${checked ? "is-selected" : "is-unselected"}`} key={item.bill.id}>
+                <label className="payment-batch-select">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggleSelectedBill(item.bill)}
+                    aria-label={`Pilih tagihan ${item.type} periode ${item.period}`}
+                  />
+                  <span className="payment-batch-checkmark" aria-hidden="true"/>
+                </label>
+                <div className="payment-batch-item-detail"><b>{item.type}</b><small>{item.period} · Sisa {money(item.remaining)}</small></div>
+                {checked && <label className="payment-batch-amount"><span>Nominal bayar</span><input type="number" min="1" max={item.remaining} value={paymentAmounts[item.bill.id] ?? String(item.remaining)} onChange={event => onPaymentAmountChange(item.bill.id, event.target.value)}/></label>}
+              </div>;
+            })}
           </div>
           <div className="payment-batch-total"><span>Total dibayarkan</span><b>{money(selectedPaymentAmount)}</b></div>
         </div>}
