@@ -22,7 +22,7 @@ export function DashboardRecentActivity({ cash, cashDisplayDescription, onViewAl
           <TransactionTypeIcon type={item.jenis_transaksi === "pengeluaran" ? "pengeluaran" : "pemasukan"} size="sm" />
           <div><b>{cashDisplayDescription(item)}</b><small>{dateID(item.tanggal_transaksi)}</small></div>
           <strong className={item.jenis_transaksi === "pengeluaran" ? "finance-expense" : "finance-income"}>
-            {activity.item.jenis_transaksi === "pengeluaran" ? "−" : "+"}{money(nominal)}
+            {item.jenis_transaksi === "pengeluaran" ? "−" : "+"}{money(nominal)}
           </strong>
         </div>
       ))}
