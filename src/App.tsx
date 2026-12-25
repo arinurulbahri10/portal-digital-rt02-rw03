@@ -1,7 +1,7 @@
 import {
   lazy, Suspense, useEffect, useMemo } from "react";
 import {
-WalletCards, CalendarDays, Plus
+WalletCards, CalendarDays, ChevronLeft, Plus
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { useAccountActions } from "./hooks/useAccountActions";
@@ -679,39 +679,66 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           remainingForBill={remainingForBill}
           onCloseDetail={() => setSelectedFamilyId(null)}
         />}
-        {active==="Iuran & Tagihan"&&<><BillingPageHeader activeTab={billingTab} onTabChange={setBillingTab} />
-        {billingTab==="periode"&&<>
-<section className="billing-period-workspace" aria-label="Pengelolaan periode tagihan">
-  <div className="billing-period-workspace-heading">
-    <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Periode Tagihan</h3><p>Kelola periode tagihan</p></div></div>
-    {role&&<button type="button" className="primary-small billing-create-period" onClick={()=>setShowPeriodForm(!showPeriodForm)}><Plus size={16}/> Buat Periode</button>}
-  </div>
-  <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={()=>setShowPeriodForm(false)} />
-  <BillingPeriodWorkspace
-    role={role}
-    selectedPeriod={selectedBillingPeriod}
-    selectedPeriodIndex={selectedBillingPeriodIndex}
-    sortedPeriods={sortedBillingPeriods}
-    selectedMonthLabel={selectedBillingMonthLabel}
-    selectedMonthPeriods={selectedBillingMonthPeriods}
-    types={types}
-    periodRecipients={periodRecipients}
-    activePeriodCount={activeBillingPeriods.length}
-    totalPeriodCount={periods.length}
-    onSelectPeriod={setSelectedBillingPeriodId}
-    onCreatePeriod={() => setShowPeriodForm(true)}
-    onIssuePeriod={issuePeriod}
-    onClosePeriod={closePeriod}
-    formatMoney={money}
-    formatDate={dateID}
-  />
-</section>
-<BillingOverviewCards summary={billSummary} />
-<BillingListPanel><BillingListToolbar search={billSearch} onSearchChange={setBillSearch} statusFilter={billStatusFilter} onStatusFilterChange={setBillStatusFilter} /><div className="billing-table-desktop">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:renderTable(["Kode KK","Nama Keluarga","Rincian Jenis Iuran","Total Tagihan","Terbayar","Sisa","Status"],groupBillsByFamily(filteredBills).map(group=>{const nominal=group.bills.reduce((sum,item)=>sum+Number(item.nominal_tagihan),0);const paid=group.bills.reduce((sum,item)=>sum+(paidByBill[item.id]||0),0);const remaining=Math.max(0,nominal-paid);const overdue=group.bills.some(item=>Math.max(0,Number(item.nominal_tagihan)-(paidByBill[item.id]||0))>0&&Boolean(item.tanggal_jatuh_tempo)&&item.tanggal_jatuh_tempo!<jakartaToday);const status=remaining===0?"Lunas":overdue?"Terlambat":paid>0?"Bayar sebagian":"Belum bayar";return <tr key={group.id_kk}><td>{familyCode(group.id_kk,String(group.id_kk))}</td><td>{familyName(group.id_kk)}</td><td>{group.bills.map(item=>periodName(item.periode_iuran_id)).join(", ")}</td><td>{money(nominal)}</td><td>{money(paid)}</td><td>{money(remaining)}</td><td><span className={"status-pill "+(status==="Lunas"?"payment-paid":status==="Bayar sebagian"?"payment-partial":status==="Terlambat"?"payment-overdue":"payment-unpaid")}>{status}</span></td></tr>}))}</div><div className="billing-cards-mobile">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:groupBillsByFamily(filteredBills).map(group=><BillingFamilyPeriodCard key={group.id_kk} bills={group.bills} familyName={familyName(group.id_kk)} familyCode={familyCode(group.id_kk)} periods={periods} paidByBill={paidByBill} today={jakartaToday} onOpenBill={setSelectedBillId} />)}</div></BillingListPanel>
-</>}
-{billingTab==="jenis"&&<>
-<DuesTypeManagementPanel role={role} typeForm={typeForm} types={types} categories={categories} periods={periods} duesTypeSaving={duesTypeSaving} expandedDuesActions={expandedDuesActions} onTypeFormChange={setTypeForm} onExpandedActionsChange={setExpandedDuesActions} onSubmit={saveDuesType} onToggle={toggleDuesType} onDelete={deleteDuesType} buildCode={buildDuesCode} renderTable={renderTable} />
-</>}</>}
+        {active==="Iuran & Tagihan"&&(
+  showPeriodForm ? (
+    <section className="billing-period-form-page" aria-label="Formulir buat periode tagihan">
+      <button
+        type="button"
+        className="secondary-button"
+        onClick={() => setShowPeriodForm(false)}
+        style={{ marginBottom: 14, minHeight: 42, display: "inline-flex", alignItems: "center", gap: 7 }}
+      >
+        <ChevronLeft size={18}/> Kembali
+      </button>
+      <PageHeading icon={CalendarDays} title="Buat Periode Tagihan" description="Lengkapi informasi periode dan jenis iuran yang akan ditagihkan"/>
+      <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={() => setShowPeriodForm(false)} />
+    </section>
+  ) : (
+    <>
+      <BillingPageHeader activeTab={billingTab} onTabChange={setBillingTab} />
+      {role && (
+        <button
+          type="button"
+          className="primary-small billing-create-period"
+          onClick={() => setShowPeriodForm(true)}
+          style={{ width: "100%", justifyContent: "center", minHeight: 48, margin: "0 0 16px" }}
+        >
+          <Plus size={16}/> Buat Periode
+        </button>
+      )}
+      {billingTab==="periode"&&<>
+        <section className="billing-period-workspace" aria-label="Pengelolaan periode tagihan">
+          <div className="billing-period-workspace-heading">
+            <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Periode Tagihan</h3><p>Kelola periode tagihan</p></div></div>
+          </div>
+          <BillingPeriodWorkspace
+            role={role}
+            selectedPeriod={selectedBillingPeriod}
+            selectedPeriodIndex={selectedBillingPeriodIndex}
+            sortedPeriods={sortedBillingPeriods}
+            selectedMonthLabel={selectedBillingMonthLabel}
+            selectedMonthPeriods={selectedMonthPeriods}
+            types={types}
+            periodRecipients={periodRecipients}
+            activePeriodCount={activeBillingPeriods.length}
+            totalPeriodCount={periods.length}
+            onSelectPeriod={setSelectedBillingPeriodId}
+            onCreatePeriod={() => setShowPeriodForm(true)}
+            onIssuePeriod={issuePeriod}
+            onClosePeriod={closePeriod}
+            formatMoney={money}
+            formatDate={dateID}
+          />
+        </section>
+        <BillingOverviewCards summary={billSummary} />
+        <BillingListPanel><BillingListToolbar search={billSearch} onSearchChange={setBillSearch} statusFilter={billStatusFilter} onStatusFilterChange={setBillStatusFilter} /><div className="billing-table-desktop">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:renderTable(["Kode KK","Nama Keluarga","Rincian Jenis Iuran","Total Tagihan","Terbayar","Sisa","Status"],groupBillsByFamily(filteredBills).map(group=>{const nominal=group.bills.reduce((sum,item)=>sum+Number(item.nominal_tagihan),0);const paid=group.bills.reduce((sum,item)=>sum+(paidByBill[item.id]||0),0);const remaining=Math.max(0,nominal-paid);const overdue=group.bills.some(item=>Math.max(0,Number(item.nominal_tagihan)-(paidByBill[item.id]||0))>0&&Boolean(item.tanggal_jatuh_tempo)&&item.tanggal_jatuh_tempo!<jakartaToday);const status=remaining===0?"Lunas":overdue?"Terlambat":paid>0?"Bayar sebagian":"Belum bayar";return <tr key={group.id_kk}><td>{familyCode(group.id_kk,String(group.id_kk))}</td><td>{familyName(group.id_kk)}</td><td>{group.bills.map(item=>periodName(item.periode_iuran_id)).join(", ")}</td><td>{money(nominal)}</td><td>{money(paid)}</td><td>{money(remaining)}</td><td><span className={"status-pill "+(status==="Lunas"?"payment-paid":status==="Bayar sebagian"?"payment-partial":status==="Terlambat"?"payment-overdue":"payment-unpaid")}>{status}</span></td></tr>}))}</div><div className="billing-cards-mobile">{filteredBills.length===0?<BillingEmptyState hasBills={bills.length>0} onReset={()=>{setBillSearch("");setBillStatusFilter("semua");}} />:groupBillsByFamily(filteredBills).map(group=><BillingFamilyPeriodCard key={group.id_kk} bills={group.bills} familyName={familyName(group.id_kk)} familyCode={familyCode(group.id_kk)} periods={periods} paidByBill={paidByBill} today={jakartaToday} onOpenBill={setSelectedBillId} />)}</div></BillingListPanel>
+      </>}
+      {billingTab==="jenis"&&<>
+        <DuesTypeManagementPanel role={role} typeForm={typeForm} types={types} categories={categories} periods={periods} duesTypeSaving={duesTypeSaving} expandedDuesActions={expandedDuesActions} onTypeFormChange={setTypeForm} onExpandedActionsChange={setExpandedDuesActions} onSubmit={saveDuesType} onToggle={toggleDuesType} onDelete={deleteDuesType} buildCode={buildDuesCode} renderTable={renderTable} />
+      </>}
+    </>
+  )
+)}
 
         {active==="Pembayaran"&&<><PageHeading icon={WalletCards} title="Pembayaran" description="Catat dan pantau pembayaran iuran warga"/><PaymentWorkspaceTabs
           entryContent={<>
