@@ -8496,3 +8496,109 @@ form.data-form.billing-period-form > .billing-period-form-actions {
   .billing-period-form-actions { display: grid; grid-template-columns: 1fr 1fr; }
   .billing-period-form-actions button { width: 100%; padding-inline: 8px; }
 }
+
+
+/* PR #114 — targeted mobile parity with the Family form.
+   Keep the two independent cards and custom period controls; normalize only
+   typography, field rhythm, and card spacing to the established Family form. */
+@media (max-width: 760px) {
+  form.data-form.billing-period-form {
+    gap: 14px !important;
+  }
+  form.data-form.billing-period-form > .billing-period-info-group,
+  form.data-form.billing-period-form > .billing-period-fee-list {
+    padding: 15px !important;
+    border-radius: 16px !important;
+  }
+  .billing-period-info-heading,
+  .billing-period-fee-heading,
+  .billing-period-fee-heading strong {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -.45px !important;
+  }
+  .billing-period-info-heading {
+    gap: 9px !important;
+    margin-bottom: 14px !important;
+  }
+  .billing-period-fee-heading {
+    margin-bottom: 13px !important;
+  }
+  .billing-period-fee-heading small {
+    margin-top: 5px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
+  }
+  .billing-period-form label,
+  .billing-period-form .billing-period-field-label {
+    gap: 7px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+  }
+  .billing-period-info-fields,
+  .billing-period-fee-fields {
+    gap: 13px !important;
+  }
+  .billing-period-info-fields input,
+  .billing-period-info-fields select,
+  .billing-period-fee-fields input,
+  .billing-period-fee-fields select,
+  .billing-period-month-trigger {
+    box-sizing: border-box !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    padding-inline: 12px !important;
+    border-radius: 11px !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+  }
+  .billing-period-range-hint {
+    margin-top: 8px !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  .billing-period-fee-card {
+    margin-top: 10px !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+  }
+  .billing-period-fee-toggle {
+    min-height: 44px !important;
+  }
+  .billing-period-fee-card-copy strong {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+  .billing-period-fee-card-copy small,
+  .billing-period-field-help {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+  }
+  .billing-period-form-actions {
+    gap: 10px !important;
+  }
+  .billing-period-form-actions button {
+    min-height: 48px !important;
+    border-radius: 11px !important;
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 430px) {
+  .billing-period-info-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .billing-period-info-fields > .billing-period-month-picker-wrap {
+    grid-column: 1 / -1 !important;
+  }
+  .billing-period-fee-fields {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+}
