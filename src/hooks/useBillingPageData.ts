@@ -16,10 +16,7 @@ interface UseBillingPageDataParams {
   billStatusFilter: string;
 }
 
-/**
- * Composes billing-period selection, period summaries and bill filtering
- * for the billing page without owning UI state or database operations.
- */
+/** Keeps the monthly Iuran workspace and its bills on the same period scope. */
 export function useBillingPageData({
   periods,
   selectedPeriodId,
@@ -36,11 +33,16 @@ export function useBillingPageData({
     [periods, selectedPeriodId],
   );
 
+  const selectedMonthPeriodIds = useMemo(
+    () => new Set(periodSelection.selectedMonthPeriods.map((period) => period.id)),
+    [periodSelection.selectedMonthPeriods],
+  );
+
   const selectedPeriodBills = useMemo(
-    () => periodSelection.selectedPeriod
-      ? bills.filter((bill) => bill.periode_iuran_id === periodSelection.selectedPeriod?.id)
+    () => selectedMonthPeriodIds.size
+      ? bills.filter((bill) => selectedMonthPeriodIds.has(bill.periode_iuran_id))
       : [],
-    [bills, periodSelection.selectedPeriod],
+    [bills, selectedMonthPeriodIds],
   );
 
   const billingOverview = useMemo(
