@@ -25,6 +25,10 @@ type Props = {
   selectedPaymentFamily: Family | null;
   selectedPaymentPeriod: Period | null;
   selectedPaymentItems: SelectedPaymentItem[];
+  paymentBillOptions: Bill[];
+  periods: Period[];
+  types: { id: number; nama_iuran: string }[];
+  paidByBill: Record<number, number>;
   paymentAmounts: Record<number, string>;
   selectedPaymentAmount: number;
   selectedPaymentRemaining: number;
@@ -37,7 +41,7 @@ type Props = {
 
 export function PaymentEntryPanel({
   paymentForm, selectedPaymentBill, selectedPaymentBills,
-  selectedPaymentFamily, selectedPaymentPeriod, selectedPaymentItems, paymentAmounts,
+  selectedPaymentFamily, selectedPaymentPeriod, selectedPaymentItems, paymentBillOptions, periods, types, paidByBill, paymentAmounts,
   selectedPaymentAmount, selectedPaymentRemaining,
   onPaymentFormChange, onOpenFamilyPicker, onPaymentAmountChange, onToggleSelectedBill, onSubmit,
 }: Props) {
@@ -79,20 +83,24 @@ export function PaymentEntryPanel({
             <small>Pilih tagihan yang akan dibayar</small>
           </div>
           <div className="payment-batch-item-list">
-            {selectedPaymentItems.map(item => {
-              const checked = selectedPaymentBills.some(bill => bill.id === item.bill.id);
-              return <div className={`payment-batch-item ${checked ? "is-selected" : "is-unselected"}`} key={item.bill.id}>
+            {paymentBillOptions.map(bill => {
+              const checked = selectedPaymentBills.some(selected => selected.id === bill.id);
+              const period = periods.find(item => item.id === bill.periode_iuran_id);
+              const type = types.find(item => item.id === period?.jenis_iuran_id)?.nama_iuran || "Iuran";
+              const remaining = Math.max(0, Number(bill.nominal_tagihan) - (paidByBill[bill.id] || 0));
+              return <div className={`payment-batch-item ${checked ? "is-selected" : "is-unselected"}`} key={bill.id}>
                 <label className="payment-batch-select">
                   <input
                     type="checkbox"
                     checked={checked}
-                    onChange={() => onToggleSelectedBill(item.bill)}
-                    aria-label={`Pilih tagihan ${item.type} periode ${item.period}`}
+                    disabled={checked && selectedPaymentBills.length === 1}
+                    onChange={() => onToggleSelectedBill(bill)}
+                    aria-label={`Pilih tagihan ${type} periode ${period?.nama_periode || "Periode"}`}
                   />
                   <span className="payment-batch-checkmark" aria-hidden="true"/>
                 </label>
-                <div className="payment-batch-item-detail"><b>{item.type}</b><small>{item.period} · Sisa {money(item.remaining)}</small></div>
-                {checked && <label className="payment-batch-amount"><span>Nominal bayar</span><input type="number" min="1" max={item.remaining} value={paymentAmounts[item.bill.id] ?? String(item.remaining)} onChange={event => onPaymentAmountChange(item.bill.id, event.target.value)}/></label>}
+                <div className="payment-batch-item-detail"><b>{type}</b><small>{period?.nama_periode || "Periode"} · Sisa {money(remaining)}</small></div>
+                {checked && <label className="payment-batch-amount"><span>Nominal bayar</span><input type="number" min="1" max={remaining} value={paymentAmounts[bill.id] ?? String(remaining)} onChange={event => onPaymentAmountChange(bill.id, event.target.value)}/></label>}
               </div>;
             })}
           </div>
