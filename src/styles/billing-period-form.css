@@ -1228,3 +1228,96 @@
     padding-bottom: 0 !important;
   }
 }
+
+
+/* Shared Form Design System adoption — scoped to the create-period form only.
+   Keep period-specific composition, month picker, fee cards and mobile paired
+   date/recipient controls owned by this stylesheet. */
+.billing-period-form.portal-form-system {
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  color: var(--portal-form-text) !important;
+}
+
+.billing-period-form .billing-period-info-fields > label,
+.billing-period-form .billing-period-fee-fields > label {
+  display: grid !important;
+  align-content: start !important;
+  gap: var(--portal-form-label-control-gap, 5px) !important;
+  min-width: 0 !important;
+  color: var(--portal-form-label, #40516b) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: var(--portal-form-label-size, 12px) !important;
+  font-weight: var(--portal-form-label-weight, 650) !important;
+  line-height: 1.35 !important;
+}
+
+.billing-period-form .billing-period-field-label {
+  color: var(--portal-form-label, #40516b) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: var(--portal-form-label-size, 12px) !important;
+  font-weight: var(--portal-form-label-weight, 650) !important;
+  line-height: 1.35 !important;
+}
+
+.billing-period-form .billing-period-info-fields > label input,
+.billing-period-form .billing-period-info-fields > label select,
+.billing-period-form .billing-period-fee-fields > label input,
+.billing-period-form .billing-period-fee-fields > label select {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: var(--portal-form-control-height, 42px) !important;
+  min-height: var(--portal-form-control-height, 42px) !important;
+  padding-inline: var(--portal-form-control-padding-x, 11px) !important;
+  border: 1px solid var(--portal-form-border, #d5e0ee) !important;
+  border-radius: var(--portal-form-control-radius, 10px) !important;
+  background: var(--portal-form-field-surface, #fbfcfe) !important;
+  color: var(--portal-form-text, #1b2f50) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: var(--portal-form-control-font-size, 15px) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+}
+
+.billing-period-form .billing-period-info-fields > label input:focus,
+.billing-period-form .billing-period-info-fields > label select:focus,
+.billing-period-form .billing-period-fee-fields > label input:focus,
+.billing-period-form .billing-period-fee-fields > label select:focus {
+  border-color: #78a8ed !important;
+  outline: 0 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.11) !important;
+}
+
+.billing-period-form .billing-period-fee-fields > label .billing-period-field-help {
+  margin-top: 1px !important;
+  color: #718096 !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+}
+
+/* The month selector is a custom interactive control, not a native input.
+   Keep its dedicated affordance and align its label with shared primitives. */
+.billing-period-form .billing-period-month-picker-wrap > .billing-period-field-label {
+  gap: var(--portal-form-label-control-gap, 5px) !important;
+  font-size: var(--portal-form-label-size, 12px) !important;
+  font-weight: var(--portal-form-label-weight, 650) !important;
+}
+
+@media (max-width: 600px) {
+  .billing-period-form .billing-period-info-fields > label input[type="date"],
+  .billing-period-form .billing-period-info-fields > label select {
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    font-size: 14px !important;
+  }
+
+  .billing-period-form .billing-period-fee-fields > label input,
+  .billing-period-form .billing-period-fee-fields > label select {
+    height: 42px !important;
+    min-height: 42px !important;
+    font-size: 16px !important;
+  }
+}
