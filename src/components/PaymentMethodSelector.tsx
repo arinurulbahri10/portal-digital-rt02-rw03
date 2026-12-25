@@ -1,4 +1,4 @@
-import { Banknote, Landmark, QrCode } from "lucide-react";
+import { Banknote, QrCode } from "lucide-react";
 
 type PaymentMethodSelectorProps = {
   value: string;
@@ -13,9 +13,6 @@ export function PaymentMethodSelector({ value, onChange }: PaymentMethodSelector
       </button>
       <button type="button" className={value === "qris" ? "active" : ""} onClick={() => onChange("qris")}>
         <QrCode size={22}/><b>QRIS</b><i>{value === "qris" ? "●" : "○"}</i>
-      </button>
-      <button type="button" className={value === "transfer" ? "active" : ""} onClick={() => onChange("transfer")}>
-        <Landmark size={22}/><b>Transfer</b><i>{value === "transfer" ? "●" : "○"}</i>
       </button>
     </div>
   );
