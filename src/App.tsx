@@ -152,7 +152,6 @@ function App() {
     paymentMethodFilter, setPaymentMethodFilter,
     paymentPeriodFilter, setPaymentPeriodFilter,
     paymentTypeFilter, setPaymentTypeFilter,
-    paymentEntryTypeFilter, setPaymentEntryTypeFilter,
     paymentFamilyPickerOpen, setPaymentFamilyPickerOpen,
     paymentFamilySearch, setPaymentFamilySearch,
     paymentForm, setPaymentForm,
@@ -694,7 +693,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           entryContent={<>
             <PaymentOverviewCards transactionCount={paymentStats.count} totalIncome={paymentStats.income} paidHouseholds={paymentStats.paid} formatMoney={money} />
             <PaymentEntryPanel
-          paymentEntryTypeFilter={paymentEntryTypeFilter}
           paymentForm={paymentForm}
           selectedPaymentBill={selectedPaymentBill}
           selectedPaymentBills={selectedPaymentBills}
@@ -704,7 +702,6 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           paymentAmounts={paymentAmounts}
           selectedPaymentAmount={selectedPaymentAmount}
           selectedPaymentRemaining={selectedPaymentRemaining}
-          onTypeFilterChange={setPaymentEntryTypeFilter}
           onPaymentFormChange={setPaymentForm}
           onOpenFamilyPicker={() => { setPaymentFamilySearch(""); setPaymentFamilyPickerOpen(true); }}
           onPaymentAmountChange={(billId, value) => setPaymentAmounts(current => ({ ...current, [billId]: value }))}
@@ -719,7 +716,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         />
         <PaymentFamilyPicker
           open={paymentFamilyPickerOpen}
-          bills={openPaymentBills.filter(bill => (paymentEntryTypeFilter === "semua" || paymentCategoryForBill(bill) === paymentEntryTypeFilter) && [familyName(bill.id_kk), familyCode(bill.id_kk, ""), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
+          bills={openPaymentBills.filter(bill => [familyName(bill.id_kk), familyCode(bill.id_kk, ""), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
           families={families}
           periods={periods}
           selectedBillIds={selectedPaymentBillIds}
