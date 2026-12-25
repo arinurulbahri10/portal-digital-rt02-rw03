@@ -33,7 +33,6 @@ import { MobileMoreMenu } from "./components/MobileMoreMenu";
 import { PengumumanPage } from "./components/PengumumanPage";
 import { Topbar } from "./components/Topbar";
 
-import type { Bill } from "./types";
 import { money, dateID, getJakartaToday } from "./utils/format";
 import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
