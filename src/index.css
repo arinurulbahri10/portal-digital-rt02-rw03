@@ -8222,3 +8222,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .billing-period-form .billing-period-fee-list {
   background-color: #ffffff !important;
 }
+
+
+/* PR #114 — target langsung kartu Informasi Periode yang menjadi anak form. */
+form.data-form.billing-period-form > section.billing-period-info-group {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
