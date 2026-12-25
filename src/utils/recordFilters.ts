@@ -72,6 +72,7 @@ export function filterBills(
   paidByBill: Record<number, number>,
   search: string,
   statusFilter: string,
+  today: string,
 ) {
   const query = search.trim().toLowerCase();
   const familyById = new Map(families.map((family) => [family.id_kk, family]));
@@ -86,7 +87,7 @@ export function filterBills(
     current.overdue = current.overdue || (
       Math.max(0, Number(bill.nominal_tagihan || 0) - amountPaid) > 0 &&
       Boolean(bill.tanggal_jatuh_tempo) &&
-      bill.tanggal_jatuh_tempo! < new Date().toISOString().slice(0, 10)
+      bill.tanggal_jatuh_tempo! < today
     );
     totalsByFamily.set(bill.id_kk, current);
   }
