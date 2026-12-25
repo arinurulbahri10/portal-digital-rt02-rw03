@@ -52,7 +52,7 @@ export function useBillingPageData({
 
   const filteredBills = useMemo(
     () => filterBills(selectedPeriodBills, families, periods, paidByBill, billSearch, billStatusFilter, today),
-    [selectedPeriodBills, families, periods, paidByBill, billSearch, billStatusFilter],
+    [selectedPeriodBills, families, periods, paidByBill, billSearch, billStatusFilter, today],
   );
 
   return {
