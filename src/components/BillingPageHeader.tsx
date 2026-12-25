@@ -1,4 +1,4 @@
-import { CalendarDays, Layers, ReceiptText } from "lucide-react";
+import { CalendarDays, Layers, Plus, ReceiptText } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 
 type BillingTab = "periode" | "jenis";
@@ -6,9 +6,10 @@ type BillingTab = "periode" | "jenis";
 type Props = {
   activeTab: BillingTab;
   onTabChange: (tab: BillingTab) => void;
+  onCreatePeriod: () => void;
 };
 
-export function BillingPageHeader({ activeTab, onTabChange }: Props) {
+export function BillingPageHeader({ activeTab, onTabChange, onCreatePeriod }: Props) {
   return (
     <>
       <PageHeading
@@ -26,6 +27,9 @@ export function BillingPageHeader({ activeTab, onTabChange }: Props) {
           </button>
         </nav>
       </div>
+      <button type="button" className="primary-small billing-page-create-period" onClick={onCreatePeriod}>
+        <Plus size={16}/> Buat Periode
+      </button>
     </>
   );
 }
