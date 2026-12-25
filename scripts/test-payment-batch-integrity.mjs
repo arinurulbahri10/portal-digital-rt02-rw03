@@ -11,11 +11,12 @@ async function loadTypeScriptModule(relativePath) {
   return import("data:text/javascript;base64," + Buffer.from(compiled).toString("base64"));
 }
 
-const [{ mapBatchPaymentDetails }, { calculatePaidByBill }, { calculateSelectedPaymentItems }] =
+const [{ mapBatchPaymentDetails }, { calculatePaidByBill }, { calculateSelectedPaymentItems }, { isPaymentAtOrBeforeReceiptRow }] =
   await Promise.all([
     loadTypeScriptModule("../src/utils/batchPaymentMapper.ts"),
     loadTypeScriptModule("../src/utils/paymentTotals.ts"),
     loadTypeScriptModule("../src/utils/selectedPayment.ts"),
+    loadTypeScriptModule("../src/utils/paymentReceipt.ts"),
   ]);
 
 test("memetakan setiap rincian batch ke tagihan asal tanpa kehilangan identitas batch", () => {
@@ -81,4 +82,37 @@ test("menghitung sisa dan nominal cicilan terpisah untuk setiap tagihan", () => 
   assert.equal(result.remaining, 125000);
   assert.equal(result.amount, 40000);
   assert.equal(result.after, 85000);
+});
+
+
+test("mengurutkan pembayaran batch pada tanggal sama berdasarkan ID batch, bukan ID detail sintetis", () => {
+  const earlierBatch = {
+    id: -900, batch_id: 12, tagihan_iuran_id: 101, tanggal_bayar: "2027-01-15",
+    nominal_bayar: 20000, status_pembayaran: "tercatat",
+  };
+  const laterBatchRow = {
+    id: -3, batch_id: 15, tagihan_iuran_id: 101, tanggal_bayar: "2027-01-15",
+    nominal_bayar: 30000, status_pembayaran: "tercatat",
+  };
+  const laterBatch = { ...laterBatchRow, id: -1, batch_id: 16, nominal_bayar: 10000 };
+
+  assert.equal(isPaymentAtOrBeforeReceiptRow(earlierBatch, laterBatchRow), true);
+  assert.equal(isPaymentAtOrBeforeReceiptRow(laterBatchRow, laterBatchRow), true);
+  assert.equal(isPaymentAtOrBeforeReceiptRow(laterBatch, laterBatchRow), false);
+});
+
+test("mengabaikan pembayaran batal dan pembayaran dari tagihan lain saat menghitung kwitansi", () => {
+  const receiptRow = {
+    id: -2, batch_id: 20, tagihan_iuran_id: 101, tanggal_bayar: "2027-01-15",
+    nominal_bayar: 25000, status_pembayaran: "tercatat",
+  };
+  assert.equal(isPaymentAtOrBeforeReceiptRow({
+    ...receiptRow, id: -1, batch_id: 19, nominal_bayar: 10000,
+  }, receiptRow), true);
+  assert.equal(isPaymentAtOrBeforeReceiptRow({
+    ...receiptRow, id: -3, batch_id: 18, status_pembayaran: "dibatalkan",
+  }, receiptRow), false);
+  assert.equal(isPaymentAtOrBeforeReceiptRow({
+    ...receiptRow, tagihan_iuran_id: 202, batch_id: 18,
+  }, receiptRow), false);
 });
