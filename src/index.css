@@ -8214,3 +8214,11 @@ button { -webkit-tap-highlight-color: transparent; }
 .billing-period-form {
   background: #ffffff;
 }
+
+
+/* PR #114 — pastikan kartu utama dan panel bagian formulir memakai latar putih. */
+.billing-period-form,
+.billing-period-form .billing-period-info-group,
+.billing-period-form .billing-period-fee-list {
+  background-color: #ffffff !important;
+}
