@@ -1,0 +1,50 @@
+/* Payment history refinement — isolated to the Pembayaran module. */
+.payment-history-panel{margin-top:16px;overflow:hidden}
+.payment-history-heading{display:grid;gap:16px;align-items:stretch}
+.payment-history-title{display:flex;align-items:center;gap:11px}
+.payment-history-icon{width:38px;height:38px;border-radius:11px;background:#eef4fa;color:#315f87;display:grid;place-items:center;flex:none}
+.payment-history-title h3{font:700 14px 'Plus Jakarta Sans',sans-serif;color:#30445e;margin:0 0 4px}
+.payment-history-title p{font-size:10px;color:#91a0b2;margin:0;line-height:1.5}
+.payment-history-toolbar{display:grid;gap:11px}
+.payment-type-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.payment-type-tabs button{min-height:34px;padding:0 13px;border:1px solid #e6ebf1;border-radius:9px;background:#fff;color:#718197;font:600 10px 'Plus Jakarta Sans',sans-serif}
+.payment-type-tabs button.active{background:#315f87;border-color:#315f87;color:#fff}
+.payment-history-toolbar .billing-filter-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 150px 135px;gap:8px;width:100%;min-width:0}
+.payment-history-toolbar .billing-filter-toolbar .search-box{height:40px;min-width:0;border-radius:9px;background:#fff}
+.payment-history-toolbar .billing-filter-toolbar .search-box input{width:100%;min-width:0;font-size:11px}
+.payment-history-toolbar .billing-filter-toolbar select{height:40px;min-width:0;width:100%;border-radius:9px;font-size:10px}
+.mobile-record-list{gap:9px}
+.payment-history-card{padding:14px;border:1px solid #e6ebf1;border-radius:13px;background:#fff;box-shadow:0 2px 8px #243b5306;min-width:0}
+.payment-history-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.payment-history-family{display:flex;align-items:center;gap:9px;min-width:0}
+.payment-history-family-icon{width:34px;height:34px;border-radius:10px;background:#f0f5fa;color:#527895;display:grid;place-items:center;flex:none}
+.payment-history-family-name{font:700 12px 'Plus Jakarta Sans',sans-serif;color:#344a62;line-height:1.4;overflow-wrap:anywhere}
+.payment-history-date{display:block;font-size:10px;color:#8d9bad;margin-top:3px}
+.payment-history-card .status-pill{flex:none;white-space:nowrap}
+.payment-history-amount-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding:11px 0;border-top:1px solid #edf1f5;border-bottom:1px solid #edf1f5}
+.payment-history-amount-label{display:grid;gap:4px}
+.payment-history-amount-label small,.payment-history-meta small{font-size:9px;color:#94a1b0}
+.payment-history-amount{font:800 17px 'Plus Jakarta Sans',sans-serif;color:#304b68;letter-spacing:-.35px;text-align:right;overflow-wrap:anywhere}
+.payment-history-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.payment-history-meta>div{display:grid;gap:4px;min-width:0}
+.payment-history-meta b{font-size:10px;color:#5a6e83;overflow-wrap:anywhere}
+.payment-history-card .payment-receipt-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #edf1f5}
+.payment-history-card .payment-receipt-actions .text-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 10px;border-radius:8px;background:#f1f6fb;color:#416987;font-size:10px}
+.payment-history-card .payment-receipt-actions .danger-text{margin-left:auto;background:#fff2f0;color:#b44f45}
+@media(max-width:760px){
+ .payment-history-panel{padding:14px;margin-top:13px}
+ .payment-history-heading{gap:13px}
+ .payment-history-toolbar{gap:10px}
+ .payment-history-toolbar .billing-filter-toolbar{grid-template-columns:minmax(0,1fr) minmax(112px,.72fr);gap:7px}
+ .payment-history-toolbar .billing-filter-toolbar .search-box{grid-column:1/-1}
+ .payment-history-toolbar .billing-filter-toolbar select{height:39px;font-size:10px;padding:0 8px}
+ .payment-type-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .payment-type-tabs button{padding:0 5px;min-width:0}
+ .mobile-record-list{margin-top:12px;gap:9px}
+}
+@media(max-width:360px){
+ .payment-history-card{padding:12px}
+ .payment-history-amount{font-size:15px}
+ .payment-history-family-name{font-size:11px}
+ .payment-history-card .payment-receipt-actions .text-button{padding:0 8px;font-size:9px}
+}
