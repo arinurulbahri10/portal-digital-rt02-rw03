@@ -148,7 +148,7 @@ export function BillingPeriodForm({
             <div className="billing-period-range-hint">
               <CalendarCheck size={14}/>
               <span>{formatPeriodDate(periodForm.tanggal_mulai)} – {formatPeriodDate(periodForm.tanggal_akhir)}</span>
-              <small>Rentang tanggal otomatis</small>
+              <span className="billing-period-range-auto">Otomatis</span>
             </div>
             {monthPickerOpen && (
               <div className="billing-month-picker-popover" role="dialog" aria-label="Pilih bulan dan tahun periode">
