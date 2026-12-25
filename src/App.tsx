@@ -717,7 +717,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
             selectedPeriodIndex={selectedBillingPeriodIndex}
             sortedPeriods={sortedBillingPeriods}
             selectedMonthLabel={selectedBillingMonthLabel}
-            selectedMonthPeriods={selectedMonthPeriods}
+            selectedMonthPeriods={selectedBillingMonthPeriods}
             types={types}
             periodRecipients={periodRecipients}
             activePeriodCount={activeBillingPeriods.length}
