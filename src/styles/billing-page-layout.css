@@ -2206,3 +2206,42 @@
 .billing-family-group-total b{font-size:13px;font-weight:800;color:var(--text-primary,#263c60);overflow-wrap:anywhere}
 @media(min-width:768px){.billing-family-group-card{display:none}}
 @media(max-width:767px){.billing-table-desktop{display:none!important}.billing-cards-mobile{display:flex!important;flex-direction:column;gap:12px}}
+
+
+/* Iuran page structure: separate the create flow from the billing overview. */
+.billing-page-create-period {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin: 2px 0 14px;
+  border-radius: 12px;
+}
+.billing-period-create-view {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+.billing-period-create-view-heading {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.billing-period-create-view-heading > .text-button {
+  justify-self: start;
+  min-height: 36px;
+  padding: 6px 8px;
+}
+@media (min-width: 761px) {
+  .billing-page-create-period {
+    width: auto;
+    min-width: 190px;
+    margin: 4px 0 18px;
+  }
+  .billing-period-create-view {
+    max-width: 860px;
+  }
+}
