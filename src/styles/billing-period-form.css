@@ -1665,3 +1665,37 @@ form.billing-period-form.portal-form-system .family-field-control:focus-within {
     margin: 0 !important;
   }
 }
+
+
+/* Keep the concise automatic-period note inline with the date range. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-range-hint {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    white-space: nowrap !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-range-hint > svg {
+    flex: 0 0 18px !important;
+    margin: 0 !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-range-hint > span:not(.billing-period-range-auto) {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-range-auto {
+    flex: 0 0 auto !important;
+    display: inline-block !important;
+    margin: 0 !important;
+    color: #7186a6 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    white-space: nowrap !important;
+  }
+}
