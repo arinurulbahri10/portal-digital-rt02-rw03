@@ -8230,3 +8230,20 @@ form.data-form.billing-period-form > section.billing-period-info-group {
   background-color: #ffffff !important;
   background-image: none !important;
 }
+
+
+/* PR #114 — final rhythm and typography polish for the period form. */
+@media (max-width: 760px) {
+  .page-standard-heading {
+    margin-bottom: var(--space-section);
+  }
+}
+.billing-period-info-heading,
+.billing-period-fee-heading {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+.billing-period-fee-heading small {
+  font-size: 9px !important;
+  line-height: 1.35 !important;
+}
