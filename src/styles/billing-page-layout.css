@@ -2186,3 +2186,23 @@
     font-size:11px;
   }
 }
+
+/* Household-level billing cards: each underlying bill remains independently selectable. */
+.billing-family-group-card{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--border-color,#dbe5f2);border-radius:18px;background:var(--surface,#fff);box-shadow:0 2px 8px rgba(30,64,175,.04)}
+.billing-family-group-head{display:flex;align-items:center;gap:10px;min-width:0}
+.billing-family-group-identity{display:flex;flex:1;flex-direction:column;min-width:0;gap:3px}
+.billing-family-group-identity b{font-size:15px;font-weight:800;color:var(--text-primary,#1e355b)}
+.billing-family-group-identity small{font-size:12px;color:var(--text-muted,#7889a5)}
+.billing-family-group-items{display:flex;flex-direction:column;border-top:1px solid var(--border-color,#e5edf7);border-bottom:1px solid var(--border-color,#e5edf7)}
+.billing-family-group-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 2px;border:0;border-bottom:1px solid var(--border-color,#edf2f8);background:transparent;text-align:left;color:inherit;cursor:pointer}
+.billing-family-group-item:last-child{border-bottom:0}
+.billing-family-group-item>span{display:flex;flex-direction:column;gap:4px;min-width:0}
+.billing-family-group-item b{font-size:13px;font-weight:750;color:var(--text-primary,#243b60)}
+.billing-family-group-item small{font-size:11px;line-height:1.45;color:var(--text-muted,#7b8ba5)}
+.billing-family-group-item svg{flex:none;color:var(--text-muted,#8292ad)}
+.billing-family-group-total{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.billing-family-group-total>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:10px 8px;border-radius:12px;background:var(--surface-muted,#f5f8fc)}
+.billing-family-group-total small{font-size:10px;color:var(--text-muted,#7b8ba5);white-space:nowrap}
+.billing-family-group-total b{font-size:13px;font-weight:800;color:var(--text-primary,#263c60);overflow-wrap:anywhere}
+@media(min-width:768px){.billing-family-group-card{display:none}}
+@media(max-width:767px){.billing-table-desktop{display:none!important}.billing-cards-mobile{display:flex!important;flex-direction:column;gap:12px}}
