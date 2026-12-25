@@ -21,37 +21,55 @@ type Props = {
 export function PaymentFamilyPicker({
   open, bills, families, periods, selectedBillIds, search,
   onSearchChange, onClose, onConfirm, onToggleBill,
-  remainingAmount, paymentStatus, isDisabled, formatMoney,
+  remainingAmount, paymentStatus, formatMoney,
 }: Props) {
   if (!open) return null;
+
+  const householdGroups = Array.from(
+    bills.reduce((groups, bill) => {
+      const current = groups.get(bill.id_kk) || [];
+      current.push(bill);
+      groups.set(bill.id_kk, current);
+      return groups;
+    }, new Map<number, Bill[]>()),
+    ([idKk, householdBills]) => ({ idKk, bills: householdBills }),
+  );
 
   return (
     <div className="payment-family-picker-backdrop" role="presentation" onClick={onClose}>
       <section className="payment-family-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="payment-family-picker-title" onClick={event => event.stopPropagation()}>
         <div className="payment-family-picker-grabber"/>
         <div className="payment-family-picker-header">
-          <div><span>Pilih tagihan yang akan dibayar</span><h3 id="payment-family-picker-title">Daftar Keluarga</h3></div>
+          <div><span>Pilih keluarga yang akan membayar</span><h3 id="payment-family-picker-title">Daftar Keluarga</h3></div>
           <button type="button" aria-label="Tutup daftar keluarga" onClick={onClose}><X size={20}/></button>
         </div>
         <div className="payment-family-picker-search"><Search size={17}/><input type="search" value={search} onChange={event => onSearchChange(event.target.value)} placeholder="Cari nama Kepala Keluarga / kode KK..."/></div>
         <div className="payment-family-picker-meta">
-          <b>{bills.length} tagihan tersedia</b><small>Hanya tagihan yang belum lunas</small>
+          <b>{householdGroups.length} keluarga tersedia</b><small>Memilih keluarga akan memuat seluruh tagihan yang belum lunas</small>
         </div>
         <div className="payment-family-picker-list">
-          {bills.map(bill => {
-            const family = families.find(item => item.id_kk === bill.id_kk);
-            const period = periods.find(item => item.id === bill.periode_iuran_id);
-            const status = paymentStatus(bill);
-            const selected = selectedBillIds.includes(bill.id);
+          {householdGroups.map(group => {
+            const family = families.find(item => item.id_kk === group.idKk);
+            const selectedCount = group.bills.filter(bill => selectedBillIds.includes(bill.id)).length;
+            const selected = selectedCount === group.bills.length;
+            const periodNames = [...new Set(group.bills.map(bill =>
+              periods.find(period => period.id === bill.periode_iuran_id)?.nama_periode || "Periode"
+            ))];
+            const totalRemaining = group.bills.reduce((total, bill) => total + remainingAmount(bill), 0);
+            const statuses = group.bills.map(paymentStatus);
+            const hasPartial = statuses.some(status => status.label === "Bayar sebagian");
+            const hasOverdue = statuses.some(status => status.label === "Terlambat");
+            const statusLabel = hasPartial ? "Ada pembayaran sebagian" : hasOverdue ? "Ada tagihan terlambat" : "Belum lunas";
+            const statusClass = hasPartial ? "is-partial" : hasOverdue ? "is-overdue" : "is-unpaid";
             return (
-              <button type="button" disabled={isDisabled(bill)} className={`payment-family-picker-row ${selected ? "is-selected" : ""}`} key={bill.id} onClick={() => onToggleBill(bill)}>
+              <button type="button" className={`payment-family-picker-row ${selected ? "is-selected" : ""}`} key={group.idKk} onClick={() => onToggleBill(group.bills[0])}>
                 <span className="payment-family-picker-avatar">{selected ? <CheckCircle2 size={18}/> : ((family?.nama_kepala_keluarga || "K").trim().split(/\s+/).slice(0, 2).map(value => value[0]).join("").toUpperCase())}</span>
-                <span className="payment-family-picker-info"><b>{family?.nama_kepala_keluarga || "Keluarga"}</b><small>{family?.kode_kk || "KK " + bill.id_kk} · {period?.nama_periode || "Periode"}</small><em className={status.className}>{status.label}</em></span>
-                <span className="payment-family-picker-amount"><b>{formatMoney(remainingAmount(bill))}</b><small>Sisa tagihan</small></span><ChevronRight size={17}/>
+                <span className="payment-family-picker-info"><b>{family?.nama_kepala_keluarga || "Keluarga"}</b><small>{family?.kode_kk || "KK " + group.idKk} · {group.bills.length} tagihan · {periodNames.join(", ")}</small><em className={statusClass}>{selectedCount > 0 && !selected ? selectedCount + " dari " + group.bills.length + " dipilih" : statusLabel}</em></span>
+                <span className="payment-family-picker-amount"><b>{formatMoney(totalRemaining)}</b><small>Total sisa</small></span><ChevronRight size={17}/>
               </button>
             );
           })}
-          {bills.length === 0 && <div className="payment-family-picker-empty"><Search size={24}/><b>Tidak ada tagihan ditemukan</b><span>Coba kata kunci nama atau kode KK yang lain.</span></div>}
+          {householdGroups.length === 0 && <div className="payment-family-picker-empty"><Search size={24}/><b>Tidak ada keluarga dengan tagihan terbuka</b><span>Coba kata kunci nama atau kode KK yang lain.</span></div>}
         </div>
         <div className="payment-family-picker-footer"><span>{selectedBillIds.length} tagihan dipilih</span><button type="button" disabled={!selectedBillIds.length} onClick={onConfirm}>Gunakan Pilihan</button></div>
       </section>
