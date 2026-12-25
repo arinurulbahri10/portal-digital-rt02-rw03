@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import "../styles/payment-history-redesign.css";
 
 type Props = {
   toolbar: ReactNode;
