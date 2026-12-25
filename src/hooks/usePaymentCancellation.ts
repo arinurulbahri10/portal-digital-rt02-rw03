@@ -16,6 +16,7 @@ type ConfirmationConfig = {
 type Options = {
   supabase: SupabaseClient | null;
   role: Role | null;
+  payments: Payment[];
   setNotice: (notice: Notice) => void;
   requestConfirmation: (config: ConfirmationConfig) => void;
   loadData: () => Promise<void>;
@@ -24,6 +25,7 @@ type Options = {
 export function usePaymentCancellation({
   supabase,
   role,
+  payments,
   setNotice,
   requestConfirmation,
   loadData,
@@ -34,6 +36,17 @@ export function usePaymentCancellation({
   function confirmCancelPayment(payment: Payment, cleanReason = "") {
     const batchId = (payment as Payment & { batch_id?: number }).batch_id;
     const isBatch = Boolean(batchId);
+    const relatedPayments = isBatch
+      ? payments.filter(
+          (item) =>
+            item.batch_id === batchId &&
+            String(item.status_pembayaran || "").toLowerCase() === "tercatat",
+        )
+      : [payment];
+    const displayedTotal = relatedPayments.reduce(
+      (sum, item) => sum + Number(item.nominal_bayar || 0),
+      0,
+    );
     requestConfirmation({
       title: "Batalkan Pembayaran?",
       message: isBatch
@@ -41,8 +54,9 @@ export function usePaymentCancellation({
         : "Pembayaran tunggal ini akan dibatalkan dan transaksi terkait di Buku Kas akan dikoreksi.",
       details: [
         "Kwitansi: " + (payment.nomor_bukti || "—"),
-        "Nominal: " + money(payment.nominal_bayar),
-        ...(isBatch ? ["Alasan: " + cleanReason] : []),
+        "Jumlah rincian: " + relatedPayments.length,
+        "Total nominal: " + money(displayedTotal),
+        "Alasan: " + cleanReason,
       ],
       confirmLabel: "Ya, Batalkan Pembayaran",
       tone: "danger",
@@ -77,20 +91,15 @@ export function usePaymentCancellation({
       setNotice({ type: "error", text: "Pembayaran ini sudah dibatalkan atau tidak aktif." });
       return;
     }
-    const isBatch = Boolean((payment as Payment & { batch_id?: number }).batch_id);
-    if (isBatch) {
-      setCancelReasonPayment(payment);
-      setCancelReasonDraft("");
-      return;
-    }
-    confirmCancelPayment(payment);
+    setCancelReasonPayment(payment);
+    setCancelReasonDraft("");
   }
 
   function submitCancelReason() {
     if (!cancelReasonPayment) return;
     const reason = cancelReasonDraft.trim();
-    if (reason.length < 5) {
-      setNotice({ type: "error", text: "Alasan pembatalan wajib diisi minimal 5 karakter." });
+    if (reason.length <= 5) {
+      setNotice({ type: "error", text: "Alasan pembatalan wajib lebih dari 5 karakter (minimal 6 karakter)." });
       return;
     }
     const payment = cancelReasonPayment;

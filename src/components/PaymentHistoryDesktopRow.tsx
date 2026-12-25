@@ -3,7 +3,7 @@ import type { Payment } from "../types";
 import { dateID, money } from "../utils/format";
 
 type Props = {
-  payment: Payment;
+  payments: Payment[];
   familyName: string;
   periodName: string;
   canCancel: boolean;
@@ -12,19 +12,21 @@ type Props = {
 };
 
 export function PaymentHistoryDesktopRow({
-  payment,
+  payments,
   familyName,
   periodName,
   canCancel,
   onViewReceipt,
   onCancel,
 }: Props) {
+  const payment = payments[0];
+  const total = payments.reduce((sum, item) => sum + Number(item.nominal_bayar || 0), 0);
   return (
     <tr>
       <td>{dateID(payment.tanggal_bayar)}</td>
       <td>{familyName}</td>
       <td>{periodName}</td>
-      <td>{money(payment.nominal_bayar)}</td>
+      <td>{money(total)}{payment.batch_id ? <small className="muted"> · {payments.length} rincian</small> : null}</td>
       <td>{payment.metode_pembayaran}</td>
       <td>
         <span className={`status-pill ${/belum|sebagian|parsial/i.test(payment.status_pembayaran) ? "payment-unpaid" : /lunas|tercatat/i.test(payment.status_pembayaran) ? "payment-paid" : ""}`}>
