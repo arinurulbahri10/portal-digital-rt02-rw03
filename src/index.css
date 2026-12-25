@@ -8247,3 +8247,37 @@ form.data-form.billing-period-form > section.billing-period-info-group {
   font-size: 9px !important;
   line-height: 1.35 !important;
 }
+
+
+/* PR #114 — pisahkan Informasi Periode dan Jenis Iuran menjadi dua kartu mandiri. */
+form.data-form.billing-period-form {
+  display: grid;
+  gap: var(--space-section, 18px);
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+form.data-form.billing-period-form > .billing-period-info-group,
+form.data-form.billing-period-form > .billing-period-fee-list {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #e1eaf5;
+  border-radius: 16px;
+  background: #ffffff !important;
+  background-image: none !important;
+  box-shadow: 0 1px 2px rgba(31, 65, 112, 0.04);
+}
+.billing-period-info-heading,
+.billing-period-fee-heading {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+.billing-period-fee-heading small {
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+}
