@@ -601,3 +601,131 @@
   .billing-period-form .billing-period-form-actions { gap: 8px !important; }
   .billing-period-form .billing-period-form-actions > button { padding-inline: 5px !important; font-size: 12px !important; }
 }
+
+
+/* Refinement after mobile preview review: remove nested panels and normalize fields. */
+.billing-period-form {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+}
+.billing-period-form .billing-period-info-group,
+.billing-period-form .billing-period-fee-list {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.billing-period-form .billing-period-info-group {
+  padding-bottom: 17px !important;
+  border-bottom: 1px solid #e2eaf5 !important;
+}
+.billing-period-form .billing-period-info-heading {
+  margin-bottom: 13px !important;
+}
+.billing-period-form .billing-period-info-fields {
+  min-width: 0 !important;
+  width: 100% !important;
+  gap: 15px !important;
+}
+.billing-period-form .billing-period-info-fields > *,
+.billing-period-form .billing-period-fee-fields > *,
+.billing-period-form .billing-period-month-picker-wrap {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.billing-period-form .billing-period-info-fields input,
+.billing-period-form .billing-period-info-fields select,
+.billing-period-form .billing-period-fee-fields input,
+.billing-period-form .billing-period-fee-fields select {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  font-size: 15px !important;
+}
+.billing-period-form .billing-period-info-fields input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding-inline: 11px !important;
+  text-align: left !important;
+}
+.billing-period-form .billing-period-field-label {
+  min-height: 19px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+.billing-period-field-help {
+  display: block;
+  margin-top: -2px;
+  color: #7a8da8;
+  font-size: 11px;
+  font-weight: 450;
+  line-height: 1.4;
+}
+.billing-period-form .billing-period-fee-list {
+  padding-top: 1px !important;
+}
+.billing-period-form .billing-period-fee-heading {
+  margin-bottom: 10px !important;
+}
+.billing-period-form .billing-period-fee-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px solid #d8e3f1 !important;
+  border-radius: 13px !important;
+  background: #fff !important;
+}
+.billing-period-form .billing-period-fee-card.is-expanded {
+  border-color: #b9d2f6 !important;
+}
+.billing-period-form .billing-period-fee-fields {
+  min-width: 0 !important;
+  padding: 13px !important;
+  border-top: 1px solid #e7edf6 !important;
+  background: #fff !important;
+}
+.billing-period-form .billing-period-fee-fields > label {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  gap: 7px !important;
+}
+.billing-period-form .billing-period-fee-fields .wide {
+  grid-column: 1 / -1 !important;
+}
+.billing-period-form .billing-period-month-trigger {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.billing-period-form .billing-period-range-hint {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.billing-period-form .billing-period-form-actions {
+  margin-top: 2px !important;
+  padding-top: 15px !important;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important;
+  scroll-margin-bottom: 120px;
+}
+@media (max-width: 600px) {
+  .billing-period-form .billing-period-info-fields {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .billing-period-form .billing-period-fee-fields {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
