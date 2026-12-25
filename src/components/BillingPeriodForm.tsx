@@ -218,6 +218,7 @@ export function BillingPeriodForm({
                     <select required value={row.jenis_iuran_id} onChange={e => updateFeeRow(index, {
                       jenis_iuran_id: e.target.value,
                       kode_periode: buildPeriodCode(e.target.value, periodForm.tanggal_mulai, types),
+                      nama_periode: row.nama_periode.trim() || ((types.find(type => String(type.id) === e.target.value)?.nama_iuran || "Tagihan") + " " + selectedMonthLabel),
                     })}>
                       <option value="">Pilih jenis iuran</option>
                       {types.filter(type => type.aktif).map(type => <option key={type.id} value={type.id}>{type.nama_iuran}</option>)}
@@ -228,8 +229,9 @@ export function BillingPeriodForm({
                     <input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/>
                   </label>
                   <label>
-                    <span className="billing-period-field-label">Nama Periode <i className="required-indicator">*</i></span>
+                    <span className="billing-period-field-label">Nama Tagihan <i className="required-indicator">*</i></span>
                     <input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/>
+                    <small className="billing-period-field-help">Nama yang akan ditampilkan pada tagihan warga.</small>
                   </label>
                   <label>
                     <span className="billing-period-field-label">Nominal per KK <i className="required-indicator">*</i></span>
