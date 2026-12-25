@@ -415,7 +415,7 @@ function App() {
       statusFilter: familyFilter,
       housingFilter: familyHousingFilter,
     });
-  const { remainingForBill, billStatusLabel, billStatusClass } = useBillStatus({ paidByBill, today: jakartaToday });
+  const { remainingForBill } = useBillStatus({ paidByBill, today: jakartaToday });
   const {
     sortedPeriods: sortedBillingPeriods,
     activePeriods: activeBillingPeriods,
