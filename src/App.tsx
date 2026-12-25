@@ -335,16 +335,6 @@ function App() {
     types,
   });
 
-  const onTogglePaymentBill = usePaymentFamilySelection({
-    availableBills: openPaymentBills,
-    setSelectedBillIds: setSelectedPaymentBillIds,
-    setPaymentAmounts,
-    setPaymentForm,
-    setReceipt,
-    setReceiptOpen,
-    paidByBill,
-  });
-
   const { recordPayment } = useRecordPayment({
     selectedPaymentItems,
     selectedPaymentBill,
@@ -446,6 +436,16 @@ function App() {
     billSearch,
     billStatusFilter,
   });
+  const onTogglePaymentBill = usePaymentFamilySelection({
+    availableBills: openPaymentBills,
+    setSelectedBillIds: setSelectedPaymentBillIds,
+    setPaymentAmounts,
+    setPaymentForm,
+    setReceipt,
+    setReceiptOpen,
+    paidByBill,
+  });
+
   const { filteredAdminUsers, filteredExceptions } = useAdminPageData({
     adminUsers,
     adminSearch,
