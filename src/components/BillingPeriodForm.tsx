@@ -1,4 +1,5 @@
-import { CalendarCheck, CalendarDays, Clock3, Plus, Save, Trash2, UsersRound, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CalendarCheck, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, Plus, Save, Trash2, UsersRound, X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { Family } from "../types";
 import { buildPeriodCode } from "../utils/billingCodes";
@@ -41,6 +42,30 @@ type Props = {
   onClose: () => void;
 };
 
+const MONTHS = [
+  "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+  "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+];
+
+const toDateValue = (year: number, monthIndex: number, day: number) =>
+  year + "-" + String(monthIndex + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+
+const getMonthRange = (year: number, monthIndex: number) => ({
+  start: toDateValue(year, monthIndex, 1),
+  end: toDateValue(year, monthIndex, new Date(year, monthIndex + 1, 0).getDate()),
+});
+
+const getDateParts = (value: string, fallbackDay = 10) => {
+  const parts = value.split("-").map(Number);
+  return { year: parts[0] || 2027, monthIndex: Number.isFinite(parts[1]) && parts[1] > 0 ? parts[1] - 1 : 0, day: parts[2] || fallbackDay };
+};
+
+const formatPeriodDate = (value: string) => {
+  if (!value) return "";
+  const { year, monthIndex, day } = getDateParts(value);
+  return String(day).padStart(2, "0") + " " + MONTHS[monthIndex] + " " + year;
+};
+
 export function BillingPeriodForm({
   open,
   periodForm,
@@ -54,34 +79,197 @@ export function BillingPeriodForm({
   onSubmit,
   onClose,
 }: Props) {
+  const [monthPickerOpen, setMonthPickerOpen] = useState(false);
+  const [pickerYear, setPickerYear] = useState(() => getDateParts(periodForm.tanggal_mulai).year);
+  const [expandedFeeIndex, setExpandedFeeIndex] = useState(0);
+
+  useEffect(() => {
+    if (open) {
+      setMonthPickerOpen(false);
+      setPickerYear(getDateParts(periodForm.tanggal_mulai).year);
+      setExpandedFeeIndex(0);
+    }
+  }, [open, periodForm.tanggal_mulai]);
+
   if (!open) return null;
+
+  const selectedDate = getDateParts(periodForm.tanggal_mulai);
+  const selectedMonthLabel = MONTHS[selectedDate.monthIndex] + " " + selectedDate.year;
+
+  const selectMonth = (monthIndex: number) => {
+    const range = getMonthRange(pickerYear, monthIndex);
+    const currentDue = getDateParts(periodForm.tanggal_jatuh_tempo, 10);
+    const dueDay = Math.min(currentDue.day, new Date(pickerYear, monthIndex + 1, 0).getDate());
+    onPeriodFormChange({
+      ...periodForm,
+      tanggal_mulai: range.start,
+      tanggal_akhir: range.end,
+      tanggal_jatuh_tempo: toDateValue(pickerYear, monthIndex, dueDay),
+    });
+    onPeriodFeeRowsChange(current => current.map(row => {
+      const feeType = types.find(type => String(type.id) === row.jenis_iuran_id);
+      const previousAutoName = feeType ? feeType.nama_iuran + " " + selectedMonthLabel : "";
+      const nextAutoName = feeType ? feeType.nama_iuran + " " + MONTHS[monthIndex] + " " + pickerYear : "";
+      return {
+        ...row,
+        kode_periode: buildPeriodCode(row.jenis_iuran_id, range.start, types),
+        nama_periode: !row.nama_periode.trim() || row.nama_periode === previousAutoName ? nextAutoName : row.nama_periode,
+      };
+    }));
+    setMonthPickerOpen(false);
+  };
+
+  const updateFeeRow = (index: number, patch: Partial<PeriodFeeRow>) => {
+    onPeriodFeeRowsChange(current => current.map((item, i) => i === index ? { ...item, ...patch } : item));
+  };
 
   return (
     <form className="data-form billing-period-form" onSubmit={onSubmit}>
-      <div className="wide billing-period-info-group">
-        <div className="billing-period-info-heading">Informasi Periode</div>
-        <div className="billing-period-info-grid">
-          <label className="billing-period-start-field"><span className="billing-period-field-label"><CalendarDays size={14}/> Tanggal Mulai <i className="required-indicator">*</i></span><input required type="date" min="2026-12-01" value={periodForm.tanggal_mulai} onChange={e=>{const tanggal_mulai=e.target.value;onPeriodFormChange({...periodForm,tanggal_mulai});onPeriodFeeRowsChange(current=>current.map(row=>({...row,kode_periode:buildPeriodCode(row.jenis_iuran_id,tanggal_mulai,types)})));}}/></label>
-          <label className="billing-period-target-field"><span className="billing-period-field-label"><UsersRound size={14}/> Target Penerima</span><select value={periodForm.target_penerima} onChange={e=>onPeriodFormChange({...periodForm,target_penerima:e.target.value})}><option value="semua_kk">Semua KK aktif</option><option value="kk_tertentu">KK tertentu</option></select></label>
-          <label><span className="billing-period-field-label"><CalendarCheck size={14}/> Tanggal Akhir <i className="required-indicator">*</i></span><input required type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_akhir} onChange={e=>onPeriodFormChange({...periodForm,tanggal_akhir:e.target.value})}/></label>
-          <label><span className="billing-period-field-label"><Clock3 size={14}/> Jatuh Tempo</span><input type="date" min={periodForm.tanggal_mulai} value={periodForm.tanggal_jatuh_tempo} onChange={e=>onPeriodFormChange({...periodForm,tanggal_jatuh_tempo:e.target.value})}/></label>
-        </div>
-      </div>
-      <div className="wide billing-period-fee-list">
-        <div className="billing-period-fee-heading"><strong>Jenis Iuran dalam Periode</strong><small>{periodFeeRows.length} jenis</small></div>
-        {periodFeeRows.map((row,index)=><div className="billing-period-fee-row" key={index}>
-          <div className="billing-period-fee-row-heading"><strong>Jenis Iuran {index+1}</strong>{periodFeeRows.length>1&&<button type="button" className="text-button danger-text billing-period-remove-fee" onClick={()=>onPeriodFeeRowsChange(current=>current.filter((_,i)=>i!==index))}><Trash2 size={14}/> Hapus</button>}</div>
-          <label className="billing-period-fee-type-field"><span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span><select required value={row.jenis_iuran_id} onChange={e=>onPeriodFeeRowsChange(current=>current.map((item,i)=>i===index?{...item,jenis_iuran_id:e.target.value,kode_periode:buildPeriodCode(e.target.value,periodForm.tanggal_mulai,types)}:item))}><option value="">Pilih jenis iuran</option>{types.filter(t=>t.aktif).map(t=><option key={t.id} value={t.id}>{t.nama_iuran}</option>)}</select></label>
-          <label><span className="billing-period-field-label">Kode Periode</span><input readOnly value={row.kode_periode||buildPeriodCode(row.jenis_iuran_id,periodForm.tanggal_mulai,types)} placeholder="Otomatis setelah jenis iuran dipilih"/></label>
-          <label><span className="billing-period-field-label">Nama Periode <i className="required-indicator">*</i></span><input required value={row.nama_periode} onChange={e=>onPeriodFeeRowsChange(current=>current.map((item,i)=>i===index?{...item,nama_periode:e.target.value}:item))} placeholder="Kas RT Januari 2027"/></label>
-          <div className="billing-period-fee-bottom">
-            <label><span className="billing-period-field-label">Nominal per KK <i className="required-indicator">*</i></span><input required type="number" min="1" value={row.nominal} onChange={e=>onPeriodFeeRowsChange(current=>current.map((item,i)=>i===index?{...item,nominal:e.target.value}:item))} placeholder="Rp"/></label>
-            {index===periodFeeRows.length-1&&<button type="button" className="primary-small billing-period-add-fee" onClick={()=>onPeriodFeeRowsChange(current=>[...current,{jenis_iuran_id:"",kode_periode:"",nama_periode:"",nominal:""}])}><Plus size={14}/> Tambah Iuran</button>}
+      <section className="wide billing-period-info-group">
+        <div className="billing-period-info-heading"><CalendarDays size={19}/> Informasi Periode</div>
+        <div className="billing-period-info-fields">
+          <div className="billing-period-month-picker-wrap">
+            <label className="billing-period-field-label" htmlFor="billing-period-month-trigger">Periode Tagihan <i className="required-indicator">*</i></label>
+            <button
+              id="billing-period-month-trigger"
+              type="button"
+              className="billing-period-month-trigger"
+              aria-expanded={monthPickerOpen}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setPickerYear(selectedDate.year);
+                setMonthPickerOpen(value => !value);
+              }}
+            >
+              <CalendarDays size={18}/>
+              <span>{selectedMonthLabel}</span>
+              <ChevronDown size={17} className={monthPickerOpen ? "is-rotated" : ""}/>
+            </button>
+            <div className="billing-period-range-hint">
+              <CalendarCheck size={14}/>
+              <span>{formatPeriodDate(periodForm.tanggal_mulai)} – {formatPeriodDate(periodForm.tanggal_akhir)}</span>
+              <small>Rentang tanggal otomatis</small>
+            </div>
+            {monthPickerOpen && (
+              <div className="billing-month-picker-popover" role="dialog" aria-label="Pilih bulan dan tahun periode">
+                <div className="billing-month-picker-year">
+                  <button type="button" aria-label="Tahun sebelumnya" onClick={() => setPickerYear(year => year - 1)}><ChevronLeft size={18}/></button>
+                  <strong>{pickerYear}</strong>
+                  <button type="button" aria-label="Tahun berikutnya" onClick={() => setPickerYear(year => year + 1)}><ChevronRight size={18}/></button>
+                </div>
+                <div className="billing-month-picker-grid">
+                  {MONTHS.map((month, index) => (
+                    <button
+                      key={month}
+                      type="button"
+                      className={pickerYear === selectedDate.year && index === selectedDate.monthIndex ? "is-selected" : ""}
+                      aria-pressed={pickerYear === selectedDate.year && index === selectedDate.monthIndex}
+                      onClick={() => selectMonth(index)}
+                    >{month}</button>
+                  ))}
+                </div>
+                <button type="button" className="billing-month-picker-cancel" onClick={() => setMonthPickerOpen(false)}>Tutup</button>
+              </div>
+            )}
           </div>
-        </div>)}
+          <label>
+            <span className="billing-period-field-label"><Clock3 size={15}/> Jatuh Tempo <i className="required-indicator">*</i></span>
+            <input
+              required
+              type="date"
+              min={periodForm.tanggal_mulai}
+              max={periodForm.tanggal_akhir}
+              value={periodForm.tanggal_jatuh_tempo}
+              onChange={e => onPeriodFormChange({ ...periodForm, tanggal_jatuh_tempo: e.target.value })}
+            />
+          </label>
+          <label>
+            <span className="billing-period-field-label"><UsersRound size={15}/> Target Penerima <i className="required-indicator">*</i></span>
+            <select required value={periodForm.target_penerima} onChange={e => onPeriodFormChange({ ...periodForm, target_penerima: e.target.value })}>
+              <option value="semua_kk">Semua KK aktif</option>
+              <option value="kk_tertentu">KK tertentu</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section className="wide billing-period-fee-list">
+        <div className="billing-period-fee-heading">
+          <div><strong>Jenis Iuran dalam Periode</strong><small>Atur setiap jenis iuran secara terpisah.</small></div>
+          <span>{periodFeeRows.length} jenis</span>
+        </div>
+        {periodFeeRows.map((row, index) => {
+          const feeType = types.find(type => String(type.id) === row.jenis_iuran_id);
+          const isExpanded = expandedFeeIndex === index;
+          const feeName = feeType?.nama_iuran || "Jenis Iuran " + (index + 1);
+          const amount = row.nominal ? "Rp" + Number(row.nominal).toLocaleString("id-ID") + " / KK" : "Nominal belum diisi";
+          return (
+            <article className={"billing-period-fee-card" + (isExpanded ? " is-expanded" : "")} key={index}>
+              <div className="billing-period-fee-card-heading">
+                <button type="button" className="billing-period-fee-toggle" aria-expanded={isExpanded} onClick={() => setExpandedFeeIndex(isExpanded ? -1 : index)}>
+                  <span className="billing-period-fee-card-copy"><strong>{feeName}</strong><small>{amount}</small></span>
+                  {isExpanded ? <ChevronUp size={19}/> : <ChevronDown size={19}/>}
+                </button>
+                {periodFeeRows.length > 1 && (
+                  <button type="button" className="billing-period-remove-fee" aria-label={"Hapus " + feeName} onClick={() => {
+                    onPeriodFeeRowsChange(current => current.filter((_, i) => i !== index));
+                    setExpandedFeeIndex(current => current === index ? Math.max(0, index - 1) : current > index ? current - 1 : current);
+                  }}><Trash2 size={15}/></button>
+                )}
+              </div>
+              {isExpanded && (
+                <div className="billing-period-fee-fields">
+                  <label className="wide">
+                    <span className="billing-period-field-label">Jenis Iuran <i className="required-indicator">*</i></span>
+                    <select required value={row.jenis_iuran_id} onChange={e => updateFeeRow(index, {
+                      jenis_iuran_id: e.target.value,
+                      kode_periode: buildPeriodCode(e.target.value, periodForm.tanggal_mulai, types),
+                      nama_periode: row.nama_periode.trim() || ((types.find(type => String(type.id) === e.target.value)?.nama_iuran || "Tagihan") + " " + selectedMonthLabel),
+                    })}>
+                      <option value="">Pilih jenis iuran</option>
+                      {types.filter(type => type.aktif).map(type => <option key={type.id} value={type.id}>{type.nama_iuran}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    <span className="billing-period-field-label">Kode Periode</span>
+                    <input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/>
+                  </label>
+                  <label>
+                    <span className="billing-period-field-label">Nama Tagihan <i className="required-indicator">*</i></span>
+                    <input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/>
+                    <small className="billing-period-field-help">Nama yang akan ditampilkan pada tagihan warga.</small>
+                  </label>
+                  <label>
+                    <span className="billing-period-field-label">Nominal per KK <i className="required-indicator">*</i></span>
+                    <input required type="number" min="1" step="1" inputMode="numeric" value={row.nominal} onChange={e => updateFeeRow(index, { nominal: e.target.value })} placeholder="Masukkan nominal"/>
+                  </label>
+                </div>
+              )}
+            </article>
+          );
+        })}
+        <button type="button" className="billing-period-add-fee" onClick={() => {
+          onPeriodFeeRowsChange(current => [...current, { jenis_iuran_id: "", kode_periode: "", nama_periode: "", nominal: "" }]);
+          setExpandedFeeIndex(periodFeeRows.length);
+        }}><Plus size={17}/> Tambah Jenis Iuran</button>
+      </section>
+
+      {periodForm.target_penerima === "kk_tertentu" && (
+        <div className="wide recipient-picker">
+          <b>Pilih KK penerima ({selectedRecipients.length} dipilih)</b>
+          <div className="recipient-grid">{families.filter(family => family.status_hunian === "aktif").map(family => (
+            <label key={family.id_kk} className="recipient-option">
+              <input type="checkbox" checked={selectedRecipients.includes(family.id_kk)} onChange={e => onSelectedRecipientsChange(current => e.target.checked ? [...current, family.id_kk] : current.filter(id => id !== family.id_kk))}/>
+              <span>{family.nama_kepala_keluarga}<small>{family.kode_kk || "KK " + family.id_kk}</small></span>
+            </label>
+          ))}</div>
+        </div>
+      )}
+
+      <div className="form-actions billing-period-form-actions">
+        <button className="primary-small billing-period-save" type="submit"><Save size={16}/> Simpan Draft</button>
+        <button type="button" className="secondary-button billing-period-cancel danger-text" onClick={onClose}><X size={16}/> Batal</button>
       </div>
-      {periodForm.target_penerima==="kk_tertentu"&&<div className="wide recipient-picker"><b>Pilih KK penerima ({selectedRecipients.length} dipilih)</b><div className="recipient-grid">{families.filter(x=>x.status_hunian==="aktif").map(x=><label key={x.id_kk} className="recipient-option"><input type="checkbox" checked={selectedRecipients.includes(x.id_kk)} onChange={e=>onSelectedRecipientsChange(current=>e.target.checked?[...current,x.id_kk]:current.filter(v=>v!==x.id_kk))}/><span>{x.nama_kepala_keluarga}<small>{x.kode_kk||"KK "+x.id_kk}</small></span></label>)}</div></div>}
-      <div className="form-actions billing-period-form-actions"><button className="primary-small billing-period-save" type="submit"><Save size={16}/> Simpan Draft</button><button type="button" className="secondary-button billing-period-cancel danger-text" onClick={onClose}><X size={16}/> Batal</button></div>
     </form>
   );
 }
