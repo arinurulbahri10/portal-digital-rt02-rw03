@@ -28,29 +28,44 @@ export function calculateBillingOverview(
   today: string,
 ): BillingOverview {
   const overdueBills: Bill[] = [];
+  const householdGroups = new Map<number, Bill[]>();
+  for (const bill of selectedPeriodBills) {
+    const group = householdGroups.get(bill.id_kk) || [];
+    group.push(bill);
+    householdGroups.set(bill.id_kk, group);
+  }
+
   let paid = 0;
   let partial = 0;
   let unpaid = 0;
   let remaining = 0;
   let overdueAmount = 0;
 
-  for (const bill of selectedPeriodBills) {
-    const amountPaid = paidByBill[bill.id] || 0;
-    const billRemaining = getBillRemaining(bill, amountPaid);
+  for (const householdBills of householdGroups.values()) {
+    let householdTotal = 0;
+    let householdPaid = 0;
+    let householdRemaining = 0;
+    let firstOverdueBill: Bill | null = null;
 
-    if (billRemaining === 0) paid += 1;
-    if (amountPaid > 0 && billRemaining > 0) partial += 1;
-    if (amountPaid <= 0) unpaid += 1;
-    remaining += billRemaining;
+    for (const bill of householdBills) {
+      const amountPaid = Number(paidByBill[bill.id] || 0);
+      const billRemaining = getBillRemaining(bill, amountPaid);
+      householdTotal += Number(bill.nominal_tagihan || 0);
+      householdPaid += amountPaid;
+      householdRemaining += billRemaining;
+      remaining += billRemaining;
 
-    if (
-      billRemaining > 0 &&
-      Boolean(bill.tanggal_jatuh_tempo) &&
-      bill.tanggal_jatuh_tempo! < today
-    ) {
-      overdueBills.push(bill);
-      overdueAmount += billRemaining;
+      if (billRemaining > 0 && Boolean(bill.tanggal_jatuh_tempo) && bill.tanggal_jatuh_tempo! < today) {
+        firstOverdueBill ||= bill;
+        overdueAmount += billRemaining;
+      }
     }
+
+    if (householdRemaining === 0) paid += 1;
+    else if (householdPaid > 0) partial += 1;
+    else unpaid += 1;
+
+    if (firstOverdueBill) overdueBills.push(firstOverdueBill);
   }
 
   const openPaymentBills: Bill[] = [];
@@ -73,7 +88,7 @@ export function calculateBillingOverview(
   return {
     overdueBills,
     billSummary: {
-      total: selectedPeriodBills.length,
+      total: householdGroups.size,
       paid,
       partial,
       unpaid,
