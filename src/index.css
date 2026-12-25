@@ -8208,3 +8208,9 @@ button { -webkit-tap-highlight-color: transparent; }
   .receipt-export-card .receipt-export-totals > div:nth-child(2) b { font-size: 11px; }
   .receipt-export-card .receipt-export-footer { padding: 12px 15px 15px; }
 }
+
+
+/* PR #114 — gunakan latar putih pada kartu utama formulir Buat Periode. */
+.billing-period-form {
+  background: #ffffff;
+}
