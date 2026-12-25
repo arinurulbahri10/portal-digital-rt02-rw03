@@ -910,3 +910,33 @@
     bottom: calc(78px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+
+/* Correct iOS native date text alignment (the native pseudo-element needs its own rule). */
+.billing-period-form .billing-period-info-fields input[type="date"] {
+  text-align: left !important;
+  padding-inline-start: 13px !important;
+}
+.billing-period-form .billing-period-info-fields input[type="date"]::-webkit-date-and-time-value,
+.billing-period-form .billing-period-info-fields input[type="date"]::-webkit-datetime-edit {
+  text-align: left !important;
+  margin: 0 !important;
+}
+
+/* The form sheet already ends above the app bottom navigation.
+   Do not lift the sticky action bar a second time; that causes it to cover the fee heading. */
+@media (max-width: 600px) {
+  .billing-period-form .billing-period-form-actions {
+    bottom: 0 !important;
+    margin-top: 18px !important;
+    padding: 12px 0 max(10px, env(safe-area-inset-bottom)) !important;
+    background: #fff !important;
+    z-index: 30 !important;
+  }
+  .billing-period-form {
+    scroll-padding-bottom: 16px !important;
+  }
+  .billing-period-form .billing-period-fee-list {
+    padding-bottom: 18px !important;
+  }
+}
