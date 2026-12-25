@@ -41,6 +41,11 @@ export function PaymentConfirmationModal({
   onClose,
   onSave,
 }: Props) {
+  const selectedPeriodLabels = [...new Set(items.map(item => item.period))];
+  const periodSummary = selectedPeriodLabels.length > 1
+    ? `${selectedPeriodLabels.length} periode`
+    : selectedPaymentPeriod?.nama_periode || "Periode";
+
   if (!open || !selectedPaymentBill) return null;
 
   return (
@@ -53,7 +58,7 @@ export function PaymentConfirmationModal({
           </div>
           <div className="payment-confirm-person">
             <span className="payment-summary-avatar">{(selectedPaymentFamily?.nama_kepala_keluarga||"K").trim().split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase()}</span>
-            <div><b>{selectedPaymentFamily?.nama_kepala_keluarga||"Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk||"KK "+selectedPaymentBill.id_kk} · {selectedPaymentPeriod?.nama_periode||"Periode"}</small></div>
+            <div><b>{selectedPaymentFamily?.nama_kepala_keluarga||"Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk||"KK "+selectedPaymentBill.id_kk} · {periodSummary}</small></div>
           </div>
           <div className="payment-confirm-group">
             <h4><ReceiptText size={15}/> Rincian Tagihan ({items.length})</h4>
