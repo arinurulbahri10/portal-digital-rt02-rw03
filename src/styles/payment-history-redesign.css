@@ -65,3 +65,26 @@
  .payment-workspace-tabs button{min-height:46px;gap:6px;padding:8px 5px;font-size:11px}
  .payment-workspace-tabs button svg{width:16px;height:16px;flex:none}
 }
+
+
+/* Individual bill selection inside the payment entry summary. */
+.payment-batch-list-heading{display:grid;gap:3px;margin:15px 0 8px}
+.payment-batch-list-heading b{font:700 12px 'Plus Jakarta Sans',sans-serif;color:#344a62}
+.payment-batch-list-heading small{font-size:10px;color:#8b9bad}
+.payment-batch-item-list{display:grid;gap:8px}
+.payment-batch-item{display:flex;align-items:center;gap:10px;min-width:0;padding:11px;border:1px solid #e5ebf2;border-radius:11px;background:#fff}
+.payment-batch-item.is-selected{border-color:#b9d8f7;background:#f8fbff}
+.payment-batch-item.is-unselected{background:#fafbfd}
+.payment-batch-select{position:relative;display:grid;place-items:center;flex:none;width:24px;height:24px;cursor:pointer}
+.payment-batch-select input{position:absolute;width:1px;height:1px;opacity:0}
+.payment-batch-checkmark{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid #b8c4d1;border-radius:6px;background:#fff}
+.payment-batch-select input:checked+.payment-batch-checkmark{border-color:#0878e9;background:#0878e9}
+.payment-batch-select input:checked+.payment-batch-checkmark:after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.payment-batch-select input:focus-visible+.payment-batch-checkmark{outline:3px solid #8bc5ff;outline-offset:2px}
+.payment-batch-item-detail{display:grid;gap:4px;flex:1;min-width:0}
+.payment-batch-item-detail b{font-size:11px;color:#3c526b;overflow-wrap:anywhere}
+.payment-batch-item-detail small{font-size:9px;color:#91a0b2;line-height:1.4}
+.payment-batch-amount{display:grid;gap:4px;width:min(42%,145px);min-width:105px}
+.payment-batch-amount span{font-size:9px;color:#8392a4}
+.payment-batch-amount input{width:100%;min-width:0;height:36px;padding:0 8px;border:1px solid #dfe7ef;border-radius:8px;font:700 11px 'Plus Jakarta Sans',sans-serif;color:#344a62;background:#fff}
+@media(max-width:380px){.payment-batch-item{gap:7px;padding:9px}.payment-batch-amount{min-width:94px;width:40%}.payment-batch-item-detail b{font-size:10px}}
