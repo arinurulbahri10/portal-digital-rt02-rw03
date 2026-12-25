@@ -724,7 +724,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           onToggleBill={onTogglePaymentBill}
           remainingAmount={remainingForBill}
           paymentStatus={bill => getPaymentPickerStatus(bill, paidByBill[bill.id] || 0, jakartaToday)}
-          isDisabled={bill => selectedPaymentBills.length > 0 && (selectedPaymentBills[0].id_kk !== bill.id_kk || selectedPaymentBills[0].periode_iuran_id !== bill.periode_iuran_id) && !selectedPaymentBillIds.includes(bill.id)}
+          isDisabled={bill => selectedPaymentBills.length > 0 && selectedPaymentBills[0].id_kk !== bill.id_kk && !selectedPaymentBillIds.includes(bill.id)}
           formatMoney={money}
         /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} />
         </>}
