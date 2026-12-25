@@ -151,3 +151,81 @@ AFTER INSERT OR UPDATE ON public.pembayaran_iuran_batch_detail
 DEFERRABLE INITIALLY DEFERRED
 FOR EACH ROW
 EXECUTE FUNCTION private.validasi_satu_periode_pembayaran_batch();
+
+
+-- Close legacy direct-call paths that could bypass the audited public RPC.
+-- The single-payment private function has no supported caller after the
+-- reason-required public overload is installed.
+REVOKE ALL ON FUNCTION private.batalkan_pembayaran_iuran(bigint)
+  FROM PUBLIC, anon, authenticated;
+
+-- Keep the no-reason private batch overload unavailable to API roles.
+REVOKE ALL ON FUNCTION private.batalkan_pembayaran_iuran_batch(bigint)
+  FROM PUBLIC, anon, authenticated;
+
+-- Harden the audited private batch implementation itself as well as its
+-- public wrapper, so direct authenticated calls cannot use the old 5-char
+-- minimum. The authenticated role remains able to invoke this function
+-- through the public wrapper; it still performs its own Super Admin check.
+CREATE OR REPLACE FUNCTION private.batalkan_pembayaran_iuran_batch(
+  p_batch_id bigint,
+  p_alasan text
+) RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+DECLARE
+  v_status text;
+  v_nomor_kwitansi text;
+  v_total numeric(14,2);
+  v_user uuid;
+  v_alasan text;
+BEGIN
+  v_user := auth.uid();
+  v_alasan := nullif(btrim(p_alasan), '');
+
+  IF v_user IS NULL OR NOT private.is_admin() THEN
+    RAISE EXCEPTION 'Hanya Super Admin yang boleh membatalkan pembayaran iuran.';
+  END IF;
+  IF v_alasan IS NULL OR length(v_alasan) < 6 THEN
+    RAISE EXCEPTION 'Alasan pembatalan wajib lebih dari 5 karakter (minimal 6 karakter).';
+  END IF;
+  IF length(v_alasan) > 500 THEN
+    RAISE EXCEPTION 'Alasan pembatalan maksimal 500 karakter.';
+  END IF;
+
+  SELECT status_pembayaran, nomor_kwitansi, total_nominal
+    INTO v_status, v_nomor_kwitansi, v_total
+  FROM public.pembayaran_iuran_batch
+  WHERE id = p_batch_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Data pembayaran gabungan tidak ditemukan.';
+  END IF;
+  IF v_status <> 'tercatat' THEN
+    RAISE EXCEPTION 'Pembayaran gabungan bukan berstatus tercatat.';
+  END IF;
+
+  UPDATE public.pembayaran_iuran_batch
+  SET status_pembayaran = 'dibatalkan'
+  WHERE id = p_batch_id;
+
+  INSERT INTO public.audit_logs(user_id, aktivitas, nama_tabel, data_id, keterangan)
+  VALUES (
+    v_user,
+    'Pembatalan pembayaran iuran',
+    'pembayaran_iuran_batch',
+    p_batch_id::text,
+    'Kwitansi ' || v_nomor_kwitansi || ' · Total Rp ' || v_total::text || ' · Alasan: ' || v_alasan
+  );
+
+  RETURN true;
+END;
+$function$;
+
+-- The legacy one-argument public endpoint is deliberately fail-closed;
+-- revoke its authenticated grant so it is not presented as a usable RPC.
+REVOKE ALL ON FUNCTION public.batalkan_pembayaran_iuran(bigint)
+  FROM PUBLIC, anon, authenticated;
