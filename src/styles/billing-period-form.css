@@ -2216,3 +2216,16 @@ form.billing-period-form.portal-form-system .billing-period-fee-card > .billing-
     gap: 4px !important;
   }
 }
+
+/* PR #117 — balance the vertical inset inside the mobile billing panel.
+   Tighten the space below the blue header and below the required-fields note;
+   keep header geometry, field layout and all typography unchanged. */
+@media (max-width: 600px) {
+  .billing-period-panel > .billing-period-panel-heading {
+    margin-bottom: 7px !important;
+  }
+
+  .billing-period-panel > form.billing-period-form.portal-form-system {
+    padding-bottom: 8px !important;
+  }
+}
