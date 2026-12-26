@@ -50,7 +50,7 @@
 }
 
 /* Primary navigation between payment entry and transaction history.
-   Match the established Billing mobile tabs; this stylesheet loads after payment-layout.css. */
+   Match the final Billing tab dimensions and visual treatment. */
 .payment-workspace{display:grid;gap:14px;min-width:0}
 .payment-workspace-tabs{
  display:grid;
@@ -69,17 +69,18 @@
  display:inline-flex;
  align-items:center;
  justify-content:center;
- gap:7px;
+ gap:6px;
  width:100%;
  min-width:0;
- min-height:43px;
+ min-height:46px;
+ height:46px;
  padding:0 13px;
  border:1px solid #dce7f5;
- border-radius:24px;
+ border-radius:14px;
  background:linear-gradient(180deg,#fff 0%,#f6faff 100%);
  color:#172b4d;
  box-shadow:0 2px 5px rgba(24,67,122,.09);
- font:700 11px/1 'Plus Jakarta Sans',sans-serif;
+ font:700 12px/1 'Plus Jakarta Sans',sans-serif;
  text-decoration:none;
  white-space:nowrap;
  cursor:pointer;
@@ -91,7 +92,11 @@
  color:#fff;
  box-shadow:0 4px 10px rgba(17,105,210,.22);
 }
-.payment-workspace-tabs button svg{flex:none}
+.payment-workspace-tabs button svg{
+ width:17px;
+ height:17px;
+ flex:none;
+}
 .payment-workspace-tabs button:focus-visible{outline:2px solid #1478e8;outline-offset:2px}
 .payment-workspace-panel[hidden]{display:none!important}
 .payment-workspace-panel{min-width:0}
@@ -100,7 +105,15 @@
 @media(max-width:600px){
  .payment-workspace{gap:11px}
  .payment-workspace-tabs{gap:8px}
- .payment-workspace-tabs button{min-height:43px;gap:7px;padding:0 13px;font-size:11px}
+ .payment-workspace-tabs button{
+  min-height:46px;
+  height:46px;
+  gap:6px;
+  padding:0 13px;
+  font-size:12px;
+  border-radius:14px;
+ }
+ .payment-workspace-tabs button svg{width:17px;height:17px}
 }
  
 /* Individual bill selection inside the payment entry summary. */
