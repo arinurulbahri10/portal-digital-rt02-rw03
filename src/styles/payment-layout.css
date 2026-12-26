@@ -1559,3 +1559,24 @@
   flex: 0 0 var(--portal-form-icon-size, 18px) !important;
   color: #2878d7 !important;
 }
+
+
+/* PR #118 — exact mobile label primitives matched to Form Buat Tagihan.
+   This final scoped override neutralizes older responsive declarations above. */
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-form .payment-field > span {
+    gap: 4px !important;
+    color: #40516b !important;
+    font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+  }
+
+  .payment-entry-panel .payment-form .payment-field > span > svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    color: #2878d7 !important;
+  }
+}
