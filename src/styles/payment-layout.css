@@ -1413,3 +1413,117 @@
 .payment-family-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .payment-family-picker-footer span{font-size:12px;color:#64748b}
 .payment-family-picker-row:disabled{opacity:.42;cursor:not-allowed}
+
+/* Payment entry form — final scoped master alignment.
+   Keep the existing blue visual identity; normalize only field rhythm and control proportions. */
+.payment-entry-panel {
+  --payment-entry-field-gap: 12px;
+  --payment-entry-label-gap: 6px;
+  --payment-entry-control-height: 44px;
+}
+.payment-entry-panel .payment-form {
+  row-gap: var(--payment-entry-field-gap);
+}
+.payment-entry-panel .payment-form .payment-field {
+  min-width: 0;
+  gap: var(--payment-entry-label-gap);
+}
+.payment-entry-panel .payment-form .payment-field > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  line-height: 1.3;
+}
+.payment-entry-panel .payment-form .payment-field > span svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+.payment-entry-panel .payment-form .payment-field input,
+.payment-entry-panel .payment-form .payment-field select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--payment-entry-control-height);
+  height: var(--payment-entry-control-height);
+}
+.payment-entry-panel .payment-form .payment-family-picker-trigger {
+  box-sizing: border-box;
+  min-height: 46px;
+}
+.payment-entry-panel .payment-form .payment-remaining-card {
+  min-width: 0;
+}
+.payment-entry-panel .payment-form .payment-amount-hint {
+  margin-top: -5px;
+  line-height: 1.35;
+}
+.payment-entry-panel .payment-form .payment-method-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.payment-entry-panel .payment-form .payment-method-options button {
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+}
+.payment-entry-panel .payment-form .payment-form-actions {
+  margin-top: 2px;
+}
+.payment-entry-panel .payment-form .payment-form-actions .primary-small {
+  min-height: 48px;
+}
+
+@media (max-width: 760px) {
+  .payment-entry-panel .payment-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--payment-entry-field-gap);
+  }
+  .payment-entry-panel .payment-form .payment-field {
+    gap: var(--payment-entry-label-gap);
+  }
+  .payment-entry-panel .payment-form .payment-field > span {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .payment-entry-panel .payment-form .payment-field input,
+  .payment-entry-panel .payment-form .payment-field select {
+    min-height: var(--payment-entry-control-height);
+    height: var(--payment-entry-control-height);
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .payment-entry-panel .payment-form .payment-family-picker-trigger {
+    min-height: 46px;
+    height: auto;
+    padding: 8px 12px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options button {
+    justify-content: center;
+    min-height: 46px;
+    height: 46px;
+    padding-inline: 10px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options button b {
+    font-size: 12px;
+  }
+  .payment-entry-panel .payment-form .payment-form-actions .primary-small {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  .payment-entry-panel {
+    --payment-entry-field-gap: 11px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options {
+    gap: 6px;
+  }
+}
+
