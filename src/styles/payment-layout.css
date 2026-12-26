@@ -1721,3 +1721,19 @@
     min-height: 36px !important;
   }
 }
+
+/* PR #118 — emphasize the amount being recorded in the current payment. */
+.payment-entry-panel .payment-batch-total > span {
+  font-weight: 700 !important;
+}
+.payment-entry-panel .payment-batch-total > b {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  background: #1769d2 !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
