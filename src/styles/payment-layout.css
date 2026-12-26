@@ -1413,3 +1413,327 @@
 .payment-family-picker-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .payment-family-picker-footer span{font-size:12px;color:#64748b}
 .payment-family-picker-row:disabled{opacity:.42;cursor:not-allowed}
+
+/* Payment entry form — final scoped master alignment.
+   Keep the existing blue visual identity; normalize only field rhythm and control proportions. */
+.payment-entry-panel {
+  --payment-entry-field-gap: 12px;
+  --payment-entry-label-gap: 6px;
+  --payment-entry-control-height: 44px;
+}
+.payment-entry-panel .payment-form {
+  row-gap: var(--payment-entry-field-gap);
+}
+.payment-entry-panel .payment-form .payment-field {
+  min-width: 0;
+  gap: var(--payment-entry-label-gap);
+}
+.payment-entry-panel .payment-form .payment-field > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  line-height: 1.3;
+}
+.payment-entry-panel .payment-form .payment-field > span svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+.payment-entry-panel .payment-form .payment-field input,
+.payment-entry-panel .payment-form .payment-field select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--payment-entry-control-height);
+  height: var(--payment-entry-control-height);
+}
+.payment-entry-panel .payment-form .payment-family-picker-trigger {
+  box-sizing: border-box;
+  min-height: 46px;
+}
+.payment-entry-panel .payment-form .payment-remaining-card {
+  min-width: 0;
+}
+.payment-entry-panel .payment-form .payment-amount-hint {
+  margin-top: -5px;
+  line-height: 1.35;
+}
+.payment-entry-panel .payment-form .payment-method-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.payment-entry-panel .payment-form .payment-method-options button {
+  min-width: 0;
+  min-height: 44px;
+  height: 44px;
+}
+.payment-entry-panel .payment-form .payment-form-actions {
+  margin-top: 2px;
+}
+.payment-entry-panel .payment-form .payment-form-actions .primary-small {
+  min-height: 48px;
+}
+
+@media (max-width: 760px) {
+  .payment-entry-panel .payment-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--payment-entry-field-gap);
+  }
+  .payment-entry-panel .payment-form .payment-field {
+    gap: var(--payment-entry-label-gap);
+  }
+  .payment-entry-panel .payment-form .payment-field > span {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .payment-entry-panel .payment-form .payment-field input,
+  .payment-entry-panel .payment-form .payment-field select {
+    min-height: var(--payment-entry-control-height);
+    height: var(--payment-entry-control-height);
+    padding-inline: 12px;
+    font-size: 14px;
+  }
+  .payment-entry-panel .payment-form .payment-family-picker-trigger {
+    min-height: 46px;
+    height: auto;
+    padding: 8px 12px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options button {
+    justify-content: center;
+    min-height: 46px;
+    height: 46px;
+    padding-inline: 10px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options button b {
+    font-size: 12px;
+  }
+  .payment-entry-panel .payment-form .payment-form-actions .primary-small {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  .payment-entry-panel {
+    --payment-entry-field-gap: 11px;
+  }
+  .payment-entry-panel .payment-form .payment-method-options {
+    gap: 6px;
+  }
+}
+
+/* Payment form header edge alignment only.
+   Remove the responsive panel's restored top inset so the blue header sits flush
+   against the card's top inner edge. Header icon and title styles remain untouched. */
+@media (max-width: 600px) {
+  .payment-entry-panel {
+    padding-top: 0 !important;
+  }
+  .payment-entry-panel .payment-entry-heading {
+    margin-top: 0 !important;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+  }
+}
+
+
+
+/* PR #118 — align payment form label typography and icons with Form Buat Tagihan.
+   Keep the existing payment layout and controls unchanged. */
+.payment-entry-panel .payment-form .payment-field > span {
+  color: var(--portal-form-label, #40516b) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: var(--portal-form-label-size, 12px) !important;
+  font-weight: var(--portal-form-label-weight, 650) !important;
+  line-height: 1.35 !important;
+  gap: 5px !important;
+}
+.payment-entry-panel .payment-form .payment-field > span > svg {
+  width: var(--portal-form-icon-size, 18px) !important;
+  height: var(--portal-form-icon-size, 18px) !important;
+  flex: 0 0 var(--portal-form-icon-size, 18px) !important;
+  color: #2878d7 !important;
+}
+
+
+/* PR #118 — exact mobile label primitives matched to Form Buat Tagihan.
+   This final scoped override neutralizes older responsive declarations above. */
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-form .payment-field > span {
+    gap: 4px !important;
+    color: #40516b !important;
+    font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    line-height: 1.35 !important;
+  }
+
+  .payment-entry-panel .payment-form .payment-field > span > svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    color: #2878d7 !important;
+  }
+}
+
+
+/* PR #118 — group payment inputs into the same clear section pattern as the billing form. */
+.payment-entry-panel .payment-form .payment-form-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--payment-entry-field-gap, 12px);
+  min-width: 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #e2eaf5;
+}
+.payment-entry-panel .payment-form .payment-form-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  margin: 0 0 2px;
+  color: #25446e;
+}
+.payment-entry-panel .payment-form .payment-form-section-heading > svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  color: #3478e5;
+}
+.payment-entry-panel .payment-form .payment-form-section-heading h4 {
+  margin: 0;
+  color: #25446e;
+  font: 800 15px/1.3 var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+.payment-entry-panel .payment-form .payment-form-section .payment-field {
+  margin: 0;
+}
+.payment-entry-panel .payment-form .payment-form-section .payment-remaining-card {
+  margin: 0;
+}
+.payment-entry-panel .payment-form .payment-form-section .payment-amount-hint {
+  margin-top: -5px;
+}
+.payment-entry-panel .payment-form .payment-details-section {
+  padding-bottom: 16px;
+  border-bottom: 0;
+}
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-form .payment-form-section {
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  .payment-entry-panel .payment-form .payment-form-section-heading {
+    margin-bottom: 2px;
+  }
+  .payment-entry-panel .payment-form .payment-form-section-heading h4 {
+    font-size: 15px;
+  }
+}
+
+
+/* PR #118 — make Tunai and QRIS share the full method selector width equally. */
+.payment-entry-panel .payment-form .payment-method-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+.payment-entry-panel .payment-form .payment-method-options > button {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+}
+@media (max-width: 380px) {
+  .payment-entry-panel .payment-form .payment-method-options {
+    gap: 6px !important;
+  }
+}
+
+
+/* PR #118 — reset selected household from the payment form header. Match the billing form header control. */
+.payment-entry-panel .payment-entry-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+.payment-entry-panel .payment-entry-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.payment-entry-panel .payment-entry-icon,
+.payment-entry-panel .payment-entry-reset {
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+}
+.payment-entry-panel .payment-entry-reset {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 0 0 auto !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  background: rgba(255,255,255,.2) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  line-height: 1 !important;
+}
+.payment-entry-panel .payment-entry-reset svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  color: #fff !important;
+  stroke: #fff !important;
+}
+.payment-entry-panel .payment-entry-reset:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-entry-heading {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .payment-entry-panel .payment-entry-icon,
+  .payment-entry-panel .payment-entry-reset {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
+
+/* PR #118 — emphasize the amount being recorded in the current payment. */
+.payment-entry-panel .payment-batch-total > span {
+  font-weight: 700 !important;
+}
+.payment-entry-panel .payment-batch-total > b {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  background: #1769d2 !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
