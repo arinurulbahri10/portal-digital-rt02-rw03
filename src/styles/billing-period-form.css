@@ -1999,3 +1999,20 @@ form.billing-period-form.portal-form-system .billing-period-form-actions .billin
 form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-cancel {
   border: 1px solid #60a5fa !important;
 }
+
+
+/* PR #117 — align action button metrics with the Add Family form. */
+form.billing-period-form.portal-form-system .billing-period-form-actions button {
+  min-height: 46px !important;
+  height: 46px !important;
+  border-radius: var(--portal-radius-action) !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-form-actions button {
+    min-height: 46px !important;
+    height: 46px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+}
