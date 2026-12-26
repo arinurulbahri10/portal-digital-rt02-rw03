@@ -1877,3 +1877,18 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
 .billing-period-panel > form.billing-period-form.portal-form-system {
   border: 0 !important;
 }
+
+
+/* PR #117 — align the two section frames with the Payment Form content width.
+   The form-system horizontal inset is 10px; compensate only for these
+   bordered sections so their outer edges align with the payment form fields.
+   Keep the nested fee card and all field/action geometry unchanged. */
+@media (max-width: 600px) {
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-info-group,
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-fee-list {
+    box-sizing: border-box !important;
+    width: calc(100% + 20px) !important;
+    max-width: none !important;
+    margin-inline: -10px !important;
+  }
+}
