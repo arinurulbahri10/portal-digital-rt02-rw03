@@ -8597,14 +8597,3 @@ form.data-form.billing-period-form > .billing-period-form-actions {
   }
 }
 
-/* PR #123 follow-up — keep the mobile page canvas uniformly Ice Blue. */
-@media screen {
-  html,
-  body,
-  #root,
-  .app-shell,
-  .main-area {
-    background-color: #E3F1FD !important;
-    background-image: none !important;
-  }
-}
