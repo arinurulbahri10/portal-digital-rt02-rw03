@@ -1989,3 +1989,22 @@
     grid-column:1/-1!important;
   }
 }
+
+
+/* PR #120 — compact payment-history search and three aligned filters. */
+@media (max-width:760px) {
+ .payment-history-heading .payment-history-toolbar { display:flex!important; flex-direction:column!important; gap:9px!important; width:100%!important; min-width:0!important; }
+ .payment-history-search,.payment-history-search .search-box { box-sizing:border-box; width:100%; min-width:0; }
+ .payment-history-search .search-box { display:flex; align-items:center; gap:9px; height:40px; padding:0 10px; border:1px solid #CBD8E8; border-radius:12px; background:#fff; color:#647B9B; }
+ .payment-history-search .search-box svg { flex:0 0 18px; width:18px; height:18px; }
+ .payment-history-search .search-box input { box-sizing:border-box; width:100%; min-width:0; height:38px; padding:0; border:0; outline:0; background:transparent; color:#344A62; font:400 14px/1.2 'Plus Jakarta Sans',sans-serif; }
+ .payment-history-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; width:100%; min-width:0; }
+ .payment-history-filters select { box-sizing:border-box; width:100%; min-width:0; height:40px; padding:0 17px 0 7px; border:1px solid #CBD8E8; border-radius:12px; background-color:#fff; color:#344A62; font:500 10px/1.2 'Plus Jakarta Sans',sans-serif; text-overflow:ellipsis; }
+}
+@media (max-width:360px) { .payment-history-filters { gap:5px; } .payment-history-filters select { padding-left:5px; padding-right:14px; font-size:9px; } }
+@media (min-width:761px) {
+ .payment-history-heading .payment-history-toolbar { display:flex; flex-direction:column; gap:10px; width:min(620px,62%); min-width:0; }
+ .payment-history-search,.payment-history-search .search-box { width:100%; min-width:0; }
+ .payment-history-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+ .payment-history-filters select { min-width:0; height:40px; }
+}
