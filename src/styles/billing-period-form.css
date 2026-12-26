@@ -1746,3 +1746,50 @@ form.billing-period-form.portal-form-system .billing-period-info-heading svg {
   color:#1766d5 !important;
   stroke:#1766d5 !important;
 }
+/* Stage 3: match the fee-section heading to the Payment Form section label. */
+form.billing-period-form.portal-form-system .billing-period-fee-heading {
+  display:flex !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:8px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-heading-copy {
+  display:grid !important;
+  gap:4px !important;
+  min-width:0 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-heading-copy strong {
+  display:flex !important;
+  align-items:center !important;
+  gap:7px !important;
+  color:#1e4e8f !important;
+  font-size:13px !important;
+  font-weight:800 !important;
+  line-height:1.4 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-heading-copy strong svg {
+  width:16px !important;
+  height:16px !important;
+  flex:0 0 16px !important;
+  color:#1766d5 !important;
+  stroke:#1766d5 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-heading-copy small {
+  margin:0 !important;
+  color:#7185a3 !important;
+  font-size:11px !important;
+  font-weight:500 !important;
+  line-height:1.4 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-heading > span {
+  flex:0 0 auto !important;
+  color:#7185a3 !important;
+  font-size:11px !important;
+  font-weight:700 !important;
+  line-height:1.4 !important;
+}
+@media(max-width:600px) {
+  form.billing-period-form.portal-form-system .billing-period-fee-heading-copy strong {
+    font-size:13px !important;
+  }
+}
