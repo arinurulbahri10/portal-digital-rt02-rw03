@@ -1,6 +1,4 @@
-import { Layers, WalletCards } from "lucide-react";
-import { TransactionTypeIcon } from "./TransactionTypeIcon";
-
+import { ArrowDown, Layers, WalletCards } from "lucide-react";
 type PaymentOverviewCardsProps = {
   transactionCount: number;
   totalIncome: number;
@@ -21,7 +19,7 @@ export function PaymentOverviewCards({
         <div><small>Total Transaksi</small><b>{transactionCount}</b></div>
       </article>
       <article className="payment-overview-card payment-overview-income">
-        <TransactionTypeIcon type="pemasukan" size="sm"/>
+        <span className="payment-overview-icon"><ArrowDown size={19}/></span>
         <div><small>Total Pemasukan</small><b>{formatMoney(totalIncome)}</b></div>
       </article>
       <article className="payment-overview-card payment-overview-paid">

@@ -1737,3 +1737,132 @@
   font-weight: 800 !important;
   white-space: nowrap !important;
 }
+
+
+/* Payment overview cards — requested color configuration.
+   Preserve existing card dimensions, grid spacing, icon size and amount typography. */
+.payment-overview-grid .payment-overview-card {
+  box-sizing: border-box;
+  border: 1px solid;
+  border-radius: 24px;
+  opacity: 1;
+  box-shadow: 0 4px 12px rgba(30, 64, 120, 0.06);
+  text-align: center;
+}
+.payment-overview-grid .payment-overview-card:nth-child(1) {
+  background: #DCEAFF !important;
+  border-color: #B5D0FF !important;
+  color: #2164CF !important;
+}
+.payment-overview-grid .payment-overview-card:nth-child(1) b { color: #1858B8 !important; }
+.payment-overview-grid .payment-overview-card:nth-child(2) {
+  background: #DDF5E7 !important;
+  border-color: #AFE2C3 !important;
+  color: #12834B !important;
+}
+.payment-overview-grid .payment-overview-card:nth-child(2) b { color: #087A43 !important; }
+.payment-overview-grid .payment-overview-card:nth-child(3) {
+  background: #EDE3FF !important;
+  border-color: #D1BCFF !important;
+  color: #7742D9 !important;
+}
+.payment-overview-grid .payment-overview-card:nth-child(3) b { color: #6534C8 !important; }
+.payment-overview-grid .payment-overview-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 22px !important;
+  height: 22px !important;
+  flex: 0 0 22px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+.payment-overview-grid .payment-overview-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+  stroke: currentColor !important;
+}
+.payment-overview-grid .payment-overview-card small {
+  font-size: 14px;
+  font-weight: 600;
+  color: inherit !important;
+}
+.payment-overview-grid .payment-overview-card > div { gap: 8px; }
+.payment-overview-grid .payment-overview-card b {
+  color: inherit;
+  line-height: 1.2;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .payment-overview-grid .payment-overview-card {
+    border-radius: 24px !important;
+    box-shadow: 0 4px 12px rgba(30, 64, 120, 0.06) !important;
+  }
+  .payment-overview-grid .payment-overview-card small {
+    font-size: 9px !important;
+    font-weight: 600 !important;
+  }
+  .payment-overview-grid .payment-overview-card > div { gap: 8px !important; }
+}
+
+
+/* Payment workspace tabs — mirror the Billing mobile tab design exactly. */
+.payment-workspace-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.payment-workspace-tabs > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 0 13px;
+  border: 1px solid #dce7f5;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff 0%, #f6faff 100%);
+  color: #172b4d;
+  box-shadow: 0 2px 5px rgba(24, 67, 122, 0.09);
+  font: 700 11px/1 'Plus Jakarta Sans', sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.payment-workspace-tabs > button.active {
+  border-color: #1478e8;
+  background: linear-gradient(135deg, #1599f5, #0759c8);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(17, 105, 210, .22);
+}
+.payment-workspace-tabs > button svg {
+  flex: none;
+}
+.payment-workspace-tabs > button:focus-visible {
+  outline: 2px solid #1478e8;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .payment-workspace-tabs { gap: 8px; }
+  .payment-workspace-tabs > button {
+    min-height: 43px;
+    padding: 0 13px;
+    gap: 7px;
+    font-size: 11px;
+  }
+}
