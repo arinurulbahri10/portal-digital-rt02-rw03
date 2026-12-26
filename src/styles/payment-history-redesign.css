@@ -158,3 +158,45 @@
     stroke:#fff!important;
   }
 }
+
+
+/* Match mobile history header rhythm and height to the payment-entry master header.
+   Master: 13px 15px padding, 35px icon, 10px title gap, 16px/10px typography. */
+@media(max-width:760px){
+  .payment-history-panel .payment-history-banner{
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    min-height:61px!important;
+    padding:13px 15px!important;
+  }
+  .payment-history-panel .payment-history-title{
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    width:100%;
+    min-width:0;
+    margin:0!important;
+  }
+  .payment-history-panel .payment-history-icon{
+    width:35px!important;
+    height:35px!important;
+    flex:0 0 35px!important;
+    margin:0!important;
+  }
+  .payment-history-panel .payment-history-title h3{
+    margin:0!important;
+    font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif)!important;
+    font-size:16px!important;
+    font-weight:700!important;
+    line-height:1.2!important;
+    letter-spacing:0!important;
+  }
+  .payment-history-panel .payment-history-title p{
+    margin:3px 0 0!important;
+    font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif)!important;
+    font-size:10px!important;
+    font-weight:400!important;
+    line-height:1.25!important;
+  }
+}
