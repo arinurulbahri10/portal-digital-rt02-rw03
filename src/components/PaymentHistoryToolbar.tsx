@@ -40,25 +40,26 @@ export function PaymentHistoryToolbar({
         </div>
       </div>
       <div className="payment-history-toolbar">
-        <div className="payment-type-tabs">
-          <button type="button" className={paymentTypeFilter === "semua" ? "active" : ""} onClick={() => onPaymentTypeFilterChange("semua")}>Semua</button>
-          <button type="button" className={paymentTypeFilter === "kas" ? "active" : ""} onClick={() => onPaymentTypeFilterChange("kas")}>Kas RT</button>
-          <button type="button" className={paymentTypeFilter === "kegiatan" ? "active" : ""} onClick={() => onPaymentTypeFilterChange("kegiatan")}>Kegiatan</button>
+        <div className="payment-history-search">
         </div>
-        <div className="billing-filter-toolbar">
+        <div className="payment-history-filters">
+          <select aria-label="Filter jenis tagihan" value={paymentTypeFilter} onChange={event => onPaymentTypeFilterChange(event.target.value)}>
+            <option value="semua">Semua Tagihan</option>
+            <option value="kas">Kas RT</option>
+            <option value="kegiatan">Kegiatan</option>
+          </select>
           <div className="search-box">
             <Search size={15} />
             <input value={paymentSearch} onChange={event => onPaymentSearchChange(event.target.value)} placeholder="Cari nama / kode KK / kwitansi" />
           </div>
           <select aria-label="Filter periode pembayaran" value={paymentPeriodFilter} onChange={event => onPaymentPeriodFilterChange(event.target.value)}>
-            <option value="semua">Semua periode</option>
+            <option value="semua">Semua Periode</option>
             {periods.map(period => <option key={period.id} value={String(period.id)}>{period.nama_periode}</option>)}
           </select>
           <select aria-label="Filter metode pembayaran" value={paymentMethodFilter} onChange={event => onPaymentMethodFilterChange(event.target.value)}>
-            <option value="semua">Semua metode</option>
+            <option value="semua">Semua Metode</option>
             <option value="tunai">Tunai</option>
             <option value="qris">QRIS</option>
-            <option value="transfer">Transfer</option>
           </select>
         </div>
       </div>
