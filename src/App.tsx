@@ -1,7 +1,7 @@
 import {
   lazy, Suspense, useEffect, useMemo } from "react";
 import {
-WalletCards, CalendarDays, ArrowLeft, Plus
+WalletCards, CalendarDays, Plus
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
 import { useAccountActions } from "./hooks/useAccountActions";
