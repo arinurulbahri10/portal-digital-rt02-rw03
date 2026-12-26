@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronRight, ReceiptText, UsersRound, Wallet, WalletCards } from "lucide-react";
+import { CheckCircle2, ChevronRight, ReceiptText, UsersRound, Wallet, WalletCards, X } from "lucide-react";
 import type { Bill, Family, Period } from "../types";
 import { money } from "../utils/format";
 import { PaymentMethodSelector } from "./PaymentMethodSelector";
@@ -34,6 +34,7 @@ type Props = {
   selectedPaymentRemaining: number;
   onPaymentFormChange: (value: PaymentEntryFormValues) => void;
   onOpenFamilyPicker: () => void;
+  onResetSelectedFamily: () => void;
   onPaymentAmountChange: (billId: number, value: string) => void;
   onToggleSelectedBill: (bill: Bill) => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
@@ -43,7 +44,7 @@ export function PaymentEntryPanel({
   paymentForm, selectedPaymentBill, selectedPaymentBills,
   selectedPaymentFamily, selectedPaymentPeriod, selectedPaymentItems, paymentBillOptions, periods, types, paidByBill, paymentAmounts,
   selectedPaymentAmount, selectedPaymentRemaining,
-  onPaymentFormChange, onOpenFamilyPicker, onPaymentAmountChange, onToggleSelectedBill, onSubmit,
+  onPaymentFormChange, onOpenFamilyPicker, onResetSelectedFamily, onPaymentAmountChange, onToggleSelectedBill, onSubmit,
 }: Props) {
   const selectedPeriodLabels = [...new Set(selectedPaymentItems.map(item => item.period))];
   const periodSummary = selectedPeriodLabels.length > 1
@@ -57,6 +58,7 @@ export function PaymentEntryPanel({
           <span className="payment-entry-icon"><WalletCards size={21}/></span>
           <div><h3>Form Pembayaran Iuran</h3><p>Catat pembayaran iuran warga</p></div>
         </div>
+        <button type="button" className="payment-entry-reset" aria-label="Batalkan pilihan keluarga" title="Batalkan pilihan keluarga" onClick={onResetSelectedFamily}><X size={20}/></button>
       </div>
       <form className="data-form payment-form" onSubmit={onSubmit}>
         <section className="payment-form-section payment-information-section">
