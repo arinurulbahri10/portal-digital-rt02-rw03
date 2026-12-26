@@ -2031,59 +2031,65 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
 }
 
 
-/* PR #117 — canonical fee-card summary sizing and completion state.
-   The closed card is 80px overall, including its 1px outer border.
-   Expanded cards keep their natural content height. */
-form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded) {
+/* PR #117 — fixed header geometry in both collapsed and expanded states. */
+form.billing-period-form.portal-form-system .billing-period-fee-card-heading {
   box-sizing: border-box !important;
-  height: 80px !important;
-  min-height: 80px !important;
-  overflow: hidden !important;
-  box-shadow: none !important;
-}
-form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded) .billing-period-fee-card-heading {
-  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
   height: 78px !important;
   min-height: 78px !important;
   padding: 0 12px !important;
-  background: transparent !important;
-  box-shadow: none !important;
 }
-form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded) .billing-period-fee-toggle {
+form.billing-period-form.portal-form-system .billing-period-fee-toggle {
   box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
   height: 76px !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
+  min-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 4px 0 0 !important;
+  line-height: normal !important;
 }
 form.billing-period-form.portal-form-system .billing-period-fee-card-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  margin: 0 !important;
   gap: 3px !important;
 }
-form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete {
-  border-color: #b9e4c6 !important;
-  background: #e8f7ed !important;
-  box-shadow: none !important;
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy strong,
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy small {
+  display: block !important;
+  margin: 0 !important;
 }
-form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-heading {
-  background: #e8f7ed !important;
-  box-shadow: none !important;
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  margin: 0 4px 0 16px !important;
+  padding: 0 !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+  line-height: 1 !important;
 }
-form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-toggle {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy strong,
-form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy small,
-form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-toggle-icons {
-  color: #176b3a !important;
-}
-form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-toggle-icons svg:first-child {
-  color: #19864b !important;
-  stroke: #19864b !important;
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons svg {
+  display: block !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
 }
 
-
+/* Keep the expanded editor below the unchanged 80px card header. */
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded .billing-period-fee-card-heading {
+  height: 78px !important;
+  min-height: 78px !important;
+}
 /* PR #117 — canonical alignment for fee summary text and status controls. */
 form.billing-period-form.portal-form-system .billing-period-fee-card-heading {
   display: flex !important;
