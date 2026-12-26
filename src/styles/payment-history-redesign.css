@@ -313,3 +313,75 @@
     font-size:11px!important;
   }
 }
+
+
+/* Hard reset for filter controls: avoid inherited label styles from the global form system. */
+.payment-history-panel .payment-history-filters{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+  align-items:stretch!important;
+}
+.payment-history-panel .payment-history-filters .payment-filter-control{
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:0!important;
+  color:inherit!important;
+  font:inherit!important;
+  line-height:normal!important;
+}
+.payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-icon{
+  position:absolute!important;
+  display:block!important;
+  left:10px!important;
+  top:50%!important;
+  z-index:2!important;
+  width:15px!important;
+  height:15px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:translateY(-50%)!important;
+  color:#5F7892!important;
+  pointer-events:none!important;
+}
+.payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select{
+  appearance:auto!important;
+  -webkit-appearance:menulist!important;
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0 24px 0 32px!important;
+  border:1px solid #CBD8E8!important;
+  border-radius:12px!important;
+  background-color:#fff!important;
+  background-image:none!important;
+  color:#344A62!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:normal!important;
+  text-align:left!important;
+  text-indent:0!important;
+  white-space:nowrap!important;
+}
+@media(max-width:360px){
+  .payment-history-panel .payment-history-filters{gap:6px!important}
+  .payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-icon{
+    left:8px!important;width:14px!important;height:14px!important;
+  }
+  .payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select{
+    padding-left:27px!important;
+    padding-right:18px!important;
+    font-size:11px!important;
+  }
+}
