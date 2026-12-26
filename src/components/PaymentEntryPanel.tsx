@@ -110,7 +110,7 @@ export function PaymentEntryPanel({
           </div>
           <div className="payment-batch-total"><span>Total dibayarkan</span><b>{money(selectedPaymentAmount)}</b></div>
         </div>}
-        <div className="payment-remaining-card payment-batch-remaining"><small>Total sisa tagihan terpilih</small><b>{money(selectedPaymentRemaining)}</b></div>
+        <div className="payment-remaining-card payment-batch-remaining"><small>Total Tagihan</small><b>{money(selectedPaymentRemaining)}</b></div>
         <small className="payment-field-hint payment-amount-hint">Atur nominal pada setiap tagihan. Satu kwitansi hanya untuk satu KK.</small>
         </section>
         <section className="payment-form-section payment-details-section">
