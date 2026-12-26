@@ -43,7 +43,7 @@ export function PaymentHistoryToolbar({
       periods
         .filter(period => period.status_periode === "diterbitkan" || period.status_periode === "aktif")
         .map(period => String(period.tanggal_mulai || "").slice(0, 7))
-        .filter(month => /^\d{4}-\d{2}$/.test(month)),
+        .filter(month => /^\\d{4}-\\d{2}$/.test(month)),
     ),
   ).sort((a, b) => a.localeCompare(b));
   const formatMonth = (month: string) => {
@@ -79,7 +79,7 @@ export function PaymentHistoryToolbar({
           </div>
         </div>
         <div className="payment-history-filters">
-          <select aria-label="Filter tagihan" value={paymentTypeFilter} onChange={event => onPaymentTypeFilterChange(event.target.value)}>
+          <select className="payment-filter-select payment-filter-bill" aria-label="Filter tagihan" value={paymentTypeFilter} onChange={event => onPaymentTypeFilterChange(event.target.value)}>
             <option value="semua">Tagihan</option>
             {tagihanPeriods.map(period => (
               <option key={period.id} value={String(period.id)}>
@@ -87,7 +87,7 @@ export function PaymentHistoryToolbar({
               </option>
             ))}
           </select>
-          <select aria-label="Filter periode pembayaran" value={paymentPeriodFilter} onChange={event => onPaymentPeriodFilterChange(event.target.value)}>
+          <select className="payment-filter-select payment-filter-period" aria-label="Filter periode pembayaran" value={paymentPeriodFilter} onChange={event => onPaymentPeriodFilterChange(event.target.value)}>
             <option value="semua">Periode</option>
             {activeMonths.map(month => (
               <option key={month} value={month}>
@@ -95,7 +95,7 @@ export function PaymentHistoryToolbar({
               </option>
             ))}
           </select>
-          <select aria-label="Filter metode pembayaran" value={paymentMethodFilter} onChange={event => onPaymentMethodFilterChange(event.target.value)}>
+          <select className="payment-filter-select payment-filter-method" aria-label="Filter metode pembayaran" value={paymentMethodFilter} onChange={event => onPaymentMethodFilterChange(event.target.value)}>
             <option value="semua">Metode</option>
             <option value="tunai">Tunai</option>
             <option value="qris">QRIS</option>
