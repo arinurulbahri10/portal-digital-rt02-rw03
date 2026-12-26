@@ -49,24 +49,60 @@
  .payment-history-card .payment-receipt-actions .text-button{padding:0 8px;font-size:9px}
 }
 
-/* Primary navigation between payment entry and transaction history. */
+/* Primary navigation between payment entry and transaction history.
+   Match the established Billing mobile tabs; this stylesheet loads after payment-layout.css. */
 .payment-workspace{display:grid;gap:14px;min-width:0}
-.payment-workspace-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:4px;border:1px solid #dce7f4;border-radius:14px;background:#f7faff}
-.payment-workspace-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:48px;padding:9px 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#526b88;font:700 13px 'Plus Jakarta Sans',sans-serif;line-height:1.25;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
-.payment-workspace-tabs button.active{background:#0878e9;border-color:#0878e9;color:#fff;box-shadow:0 5px 13px #0878e926}
-.payment-workspace-tabs button:focus-visible{outline:3px solid #8bc5ff;outline-offset:2px}
+.payment-workspace-tabs{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ align-items:stretch;
+ gap:8px;
+ width:100%;
+ padding:0;
+ margin:0;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ box-shadow:none;
+}
+.payment-workspace-tabs button{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ width:100%;
+ min-width:0;
+ min-height:43px;
+ padding:0 13px;
+ border:1px solid #dce7f5;
+ border-radius:24px;
+ background:linear-gradient(180deg,#fff 0%,#f6faff 100%);
+ color:#172b4d;
+ box-shadow:0 2px 5px rgba(24,67,122,.09);
+ font:700 11px/1 'Plus Jakarta Sans',sans-serif;
+ text-decoration:none;
+ white-space:nowrap;
+ cursor:pointer;
+ transition:background .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.payment-workspace-tabs button.active{
+ border-color:#1478e8;
+ background:linear-gradient(135deg,#1599f5,#0759c8);
+ color:#fff;
+ box-shadow:0 4px 10px rgba(17,105,210,.22);
+}
+.payment-workspace-tabs button svg{flex:none}
+.payment-workspace-tabs button:focus-visible{outline:2px solid #1478e8;outline-offset:2px}
 .payment-workspace-panel[hidden]{display:none!important}
 .payment-workspace-panel{min-width:0}
 .payment-workspace-panel>.payment-overview-grid{margin-top:0}
 .payment-workspace-panel>.payment-history-panel{margin-top:0}
-@media(max-width:420px){
+@media(max-width:600px){
  .payment-workspace{gap:11px}
- .payment-workspace-tabs{gap:6px;padding:3px;border-radius:12px}
- .payment-workspace-tabs button{min-height:46px;gap:6px;padding:8px 5px;font-size:11px}
- .payment-workspace-tabs button svg{width:16px;height:16px;flex:none}
+ .payment-workspace-tabs{gap:8px}
+ .payment-workspace-tabs button{min-height:43px;gap:7px;padding:0 13px;font-size:11px}
 }
-
-
+ 
 /* Individual bill selection inside the payment entry summary. */
 .payment-batch-list-heading{display:grid;gap:3px;margin:15px 0 8px}
 .payment-batch-list-heading b{font:700 12px 'Plus Jakarta Sans',sans-serif;color:#344a62}
