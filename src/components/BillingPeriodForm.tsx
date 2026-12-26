@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarCheck, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, FileText, Hash, ListChecks, Plus, Save, Trash2, UsersRound, Wallet, X } from "lucide-react";
+import { CalendarCheck, CalendarDays, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, FileText, Hash, ListChecks, Plus, Save, Trash2, UsersRound, Wallet, X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { Family } from "../types";
 import { buildPeriodCode } from "../utils/billingCodes";
@@ -220,12 +220,21 @@ export function BillingPeriodForm({
           const isExpanded = expandedFeeIndex === index;
           const feeName = feeType?.nama_iuran || "Jenis Iuran " + (index + 1);
           const amount = row.nominal ? "Rp" + Number(row.nominal).toLocaleString("id-ID") + " / KK" : "Nominal belum diisi";
+          const isComplete = Boolean(
+            row.jenis_iuran_id &&
+            row.nama_periode.trim() &&
+            Number.isFinite(Number(row.nominal)) &&
+            Number(row.nominal) > 0
+          );
           return (
-            <article className={"billing-period-fee-card" + (isExpanded ? " is-expanded" : "")} key={index}>
+            <article className={"billing-period-fee-card" + (isExpanded ? " is-expanded" : "") + (isComplete ? " is-complete" : "")} key={index}>
               <div className="billing-period-fee-card-heading">
                 <button type="button" className="billing-period-fee-toggle" aria-expanded={isExpanded} onClick={() => setExpandedFeeIndex(isExpanded ? -1 : index)}>
                   <span className="billing-period-fee-card-copy"><strong>{feeName}</strong><small>{amount}</small></span>
-                  {isExpanded ? <ChevronUp size={19}/> : <ChevronDown size={19}/>}
+                  <span className="billing-period-fee-toggle-icons">
+                    {isComplete && <CheckCircle2 size={18} aria-label="Jenis iuran lengkap"/>}
+                    {isExpanded ? <ChevronUp size={19}/> : <ChevronDown size={19}/>}
+                  </span>
                 </button>
                 {periodFeeRows.length > 1 && (
                   <button type="button" className="billing-period-remove-fee" aria-label={"Hapus " + feeName} onClick={() => {
