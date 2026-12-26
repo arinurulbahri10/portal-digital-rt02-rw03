@@ -124,7 +124,17 @@ export function BillingPeriodForm({
   };
 
   return (
-    <form className="data-form billing-period-form portal-form-system" onSubmit={onSubmit}>
+    <section className="panel billing-period-panel">
+      <div className="panel-heading billing-period-panel-heading">
+        <div className="billing-period-panel-title">
+          <span className="billing-period-panel-icon"><CalendarDays size={21}/></span>
+          <div><h3>Form Periode Tagihan</h3><p>Buat dan atur periode tagihan iuran</p></div>
+        </div>
+        <button type="button" className="billing-period-form-back" aria-label="Kembali" title="Kembali" onClick={onClose}>
+          <ChevronLeft size={21}/>
+        </button>
+      </div>
+      <form className="data-form billing-period-form portal-form-system" onSubmit={onSubmit}>
       <section className="wide billing-period-info-group">
         <div className="billing-period-info-heading"><CalendarDays size={19}/> Informasi Periode</div>
         <div className="billing-period-info-fields">
@@ -276,6 +286,7 @@ export function BillingPeriodForm({
         <button className="primary-small billing-period-save" type="submit"><Save size={16}/> Simpan Draft</button>
         <button type="button" className="secondary-button billing-period-cancel danger-text" onClick={onClose}><X size={16}/> Batal</button>
       </div>
-    </form>
+      </form>
+    </section>
   );
 }
