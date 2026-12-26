@@ -137,3 +137,195 @@
 .payment-batch-amount span{font-size:9px;color:#8392a4}
 .payment-batch-amount input{width:100%;min-width:0;height:36px;padding:0 8px;border:1px solid #dfe7ef;border-radius:8px;font:700 11px 'Plus Jakarta Sans',sans-serif;color:#344a62;background:#fff}
 @media(max-width:380px){.payment-batch-item{gap:7px;padding:9px}.payment-batch-amount{min-width:94px;width:40%}.payment-batch-item-detail b{font-size:10px}}
+
+
+/* Keep the history header icon container consistent with the payment form.
+   This stylesheet is imported after payment-layout.css, so the scoped override
+   is intentionally placed last to prevent the legacy pale icon background. */
+@media(max-width:760px){
+  .payment-history-panel .payment-history-banner .payment-history-icon{
+    width:35px!important;
+    height:35px!important;
+    flex:0 0 35px!important;
+    border-radius:9px!important;
+    background:rgba(255,255,255,.16)!important;
+    color:#fff!important;
+  }
+  .payment-history-panel .payment-history-banner .payment-history-icon svg{
+    width:19px!important;
+    height:19px!important;
+    color:#fff!important;
+    stroke:#fff!important;
+  }
+}
+
+
+/* Match mobile history header rhythm and height to the payment-entry master header.
+   Master: 13px 15px padding, 35px icon, 10px title gap, 16px/10px typography. */
+@media(max-width:760px){
+  .payment-history-panel .payment-history-banner{
+    box-sizing:border-box!important;
+    display:flex!important;
+    align-items:center!important;
+    height:62px!important;
+    min-height:62px!important;
+    padding:13px 15px!important;
+  }
+  .payment-history-panel .payment-history-title{
+    display:flex!important;
+    align-items:center!important;
+    gap:10px!important;
+    width:100%;
+    min-width:0;
+    margin:0!important;
+  }
+  .payment-history-panel .payment-history-icon{
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    min-height:36px!important;
+    flex:0 0 36px!important;
+    margin:0!important;
+  }
+  .payment-history-panel .payment-history-title h3{
+    margin:0!important;
+    font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif)!important;
+    font-size:16px!important;
+    font-weight:700!important;
+    line-height:1.2!important;
+    letter-spacing:0!important;
+  }
+  .payment-history-panel .payment-history-title p{
+    margin:3px 0 0!important;
+    font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif)!important;
+    font-size:10px!important;
+    font-weight:500!important;
+    line-height:1.25!important;
+  }
+}
+
+
+/* Final mobile filter refinement — placed in the stylesheet loaded last. */
+.payment-history-panel .payment-history-filters{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:stretch;
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+.payment-history-panel .payment-history-filters select{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:42px;
+  min-height:42px;
+  margin:0;
+  padding:0 24px 0 10px;
+  border:1px solid #CBD8E8;
+  border-radius:12px;
+  background-color:#FFFFFF;
+  color:#344A62;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;
+  font-weight:500;
+  line-height:normal;
+  text-align:left;
+  vertical-align:middle;
+}
+@media(max-width:360px){
+  .payment-history-panel .payment-history-filters{gap:6px}
+  .payment-history-panel .payment-history-filters select{
+    padding-left:8px;
+    padding-right:19px;
+    font-size:11px;
+  }
+}
+
+
+
+/* Definitive non-overlapping layout: icon and native select occupy separate grid columns. */
+.payment-history-panel .payment-history-filters .payment-filter-control{
+  display:grid!important;
+  grid-template-columns:18px minmax(0,1fr)!important;
+  align-items:center!important;
+  column-gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:0 7px!important;
+  box-sizing:border-box!important;
+  border:1px solid #CBD8E8!important;
+  border-radius:12px!important;
+  background:#fff!important;
+}
+.payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-icon{
+  position:static!important;
+  display:block!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  justify-self:center!important;
+  align-self:center!important;
+  width:15px!important;
+  height:15px!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+  color:#5F7892!important;
+  pointer-events:none!important;
+}
+.payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select{
+  position:static!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:40px!important;
+  min-height:40px!important;
+  margin:0!important;
+  padding:0 15px 0 0!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  border-radius:0!important;
+  outline-offset:2px;
+  background:transparent!important;
+  color:#344A62!important;
+  font-family:'Plus Jakarta Sans',sans-serif!important;
+  font-size:12px!important;
+  font-weight:600!important;
+  line-height:normal!important;
+  text-align:left!important;
+  text-indent:0!important;
+  appearance:auto!important;
+  -webkit-appearance:menulist!important;
+  white-space:nowrap!important;
+}
+@media(max-width:360px){
+  .payment-history-panel .payment-history-filters .payment-filter-control{
+    grid-template-columns:15px minmax(0,1fr)!important;
+    column-gap:4px!important;
+    padding:0 5px!important;
+  }
+  .payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-icon{
+    width:14px!important;
+    height:14px!important;
+  }
+  .payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select{
+    font-size:11px!important;
+    padding-right:12px!important;
+  }
+}
+
+
+/* Refine Safari focus treatment for the payment-history native filters.
+   Keep a subtle, accessible focus cue without the oversized square outline. */
+.payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select:focus,
+.payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  border-color: #8BAFD8 !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, .10) !important;
+}

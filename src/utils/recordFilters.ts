@@ -1,5 +1,4 @@
 import type { Bill, Cash, Family, Payment, Period } from "../types";
-import { getPaymentCategoryForBill } from "./paymentCategory";
 
 export function filterCashTransactions(
   cash: Cash[],
@@ -33,7 +32,7 @@ export function filterPayments(
   bills: Bill[],
   families: Family[],
   periods: Period[],
-  types: any[],
+  _types: any[],
   search: string,
   methodFilter: string,
   periodFilter: string,
@@ -47,20 +46,21 @@ export function filterPayments(
   return payments.filter((payment) => {
     const bill = billById.get(payment.tagihan_iuran_id);
     const family = bill ? familyById.get(bill.id_kk) : undefined;
-    const period = periodById.get(bill?.periode_iuran_id ?? -1)?.nama_periode || "";
+    const periodRecord = periodById.get(bill?.periode_iuran_id ?? -1);
+    const period = periodRecord?.nama_periode || "";
     const matchesSearch =
       !query ||
-      [family?.nama_kepala_keluarga, family?.kode_kk, period, payment.nomor_bukti]
+      [family?.nama_kepala_keluarga, family?.kode_kk, period, periodRecord?.kode_periode, payment.nomor_bukti]
         .join(" ")
         .toLowerCase()
         .includes(query);
     const matchesMethod =
       methodFilter === "semua" || payment.metode_pembayaran === methodFilter;
     const matchesPeriod =
-      periodFilter === "semua" || String(bill?.periode_iuran_id) === periodFilter;
+      periodFilter === "semua" ||
+      String(periodRecord?.tanggal_mulai || "").slice(0, 7) === periodFilter;
     const matchesType =
-      typeFilter === "semua" ||
-      getPaymentCategoryForBill(bill, periods, types) === typeFilter;
+      typeFilter === "semua" || String(bill?.periode_iuran_id) === typeFilter;
     return matchesSearch && matchesMethod && matchesPeriod && matchesType;
   });
 }
