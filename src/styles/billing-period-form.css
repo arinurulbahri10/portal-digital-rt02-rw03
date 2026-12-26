@@ -609,15 +609,13 @@
   margin-top: 10px !important;
 }
 .billing-period-form .billing-period-fee-card-heading {
-  min-height: 76px !important;
   align-items: center !important;
   gap: 8px !important;
-  padding: 10px 12px !important;
+  padding: 0 12px !important;
 }
 .billing-period-form .billing-period-fee-toggle {
   min-width: 0 !important;
-  min-height: 54px !important;
-  padding: 4px 2px !important;
+  padding: 0 !important;
   gap: 8px !important;
 }
 .billing-period-form .billing-period-fee-card-copy {
@@ -835,15 +833,14 @@
   margin-top: 10px !important;
 }
 .billing-period-form .billing-period-fee-card-heading {
-  min-height: 78px !important;
-  padding: 8px 10px 8px 12px !important;
+  padding: 0 12px !important;
   background: #fff !important;
 }
 .billing-period-form .billing-period-fee-card.is-expanded .billing-period-fee-card-heading {
   background: #f4f7fc !important;
 }
 .billing-period-form .billing-period-fee-toggle {
-  min-height: 60px !important;
+  padding: 0 !important;
 }
 .billing-period-form .billing-period-fee-card-copy strong {
   font-size: 16px !important;
@@ -1868,5 +1865,383 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
     gap:5px !important;
     padding-inline:7px !important;
     font-size:12px !important;
+  }
+}
+
+/* Border refinement: keep the outer panel as the single form frame.
+   Remove only the redundant legacy .data-form border on this page.
+   Preserve background, padding, spacing, dimensions, section and field borders. */
+.billing-period-panel > form.billing-period-form.portal-form-system {
+  border: 0 !important;
+}
+
+
+/* PR #117 — simplify section hierarchy.
+   The outer panel is the form frame; section headings use spacing and a
+   subtle separator instead of nested full-width boxes. Keep fee cards framed. */
+.billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-info-group,
+.billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-fee-list {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 14px !important;
+}
+
+.billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-info-group {
+  border-bottom: 1px solid #e2ebf7 !important;
+}
+
+@media (max-width: 600px) {
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-info-group,
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-fee-list {
+    padding-inline: 13px !important;
+  }
+}
+
+
+/* PR #117 — match the Payment Form mobile content inset.
+   The outer billing panel already supplies the 12px side padding, so the
+   borderless inner form and section wrappers must not add another inset.
+   Keep the top rhythm aligned with the Payment Form heading-to-form gap. */
+@media (max-width: 600px) {
+  .billing-period-panel > form.billing-period-form.portal-form-system {
+    padding: 0 0 13px !important;
+    margin: 0 !important;
+    gap: 11px !important;
+  }
+
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-info-group,
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-fee-list {
+    padding-inline: 0 !important;
+  }
+}
+
+
+/* PR #117 — align expanded fee fields with the card's inner content edge.
+   Reduce only the horizontal inset of the expanded field group on mobile;
+   preserve vertical spacing, field dimensions, labels and controls. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-fee-fields {
+    padding-inline: 0 !important;
+  }
+}
+
+
+/* PR #117 — enforce identical rendered dimensions for every form field icon.
+   Prevent flex shrinking and inherited SVG sizing from changing the visual size. */
+form.billing-period-form.portal-form-system .family-field-control > svg,
+form.billing-period-form.portal-form-system .billing-period-month-trigger > svg:first-child,
+form.billing-period-form.portal-form-system .billing-period-info-heading > svg,
+form.billing-period-form.portal-form-system .billing-period-fee-heading-copy strong > svg {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  flex: 0 0 16px !important;
+  flex-shrink: 0 !important;
+}
+
+
+/* PR #117 — match mobile control text size with the Payment Form (13px).
+   Scope to editable/read-only field controls and the period month trigger;
+   preserve labels, helper text, headings, buttons, dimensions and spacing. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-info-fields input,
+  form.billing-period-form.portal-form-system .billing-period-info-fields select,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields input,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields select,
+  form.billing-period-form.portal-form-system .billing-period-month-trigger {
+    font-size: 13px !important;
+  }
+}
+
+
+/* PR #117 — match mobile control height with the Payment Form (42px).
+   Match the mobile Payment Form's 42px control height without changing
+   labels, typography, icons, spacing, or the form's section layout. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .family-field-control,
+  form.billing-period-form.portal-form-system .billing-period-month-trigger {
+    box-sizing: border-box !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label input,
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label select,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label input,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label select {
+    box-sizing: border-box !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
+}
+
+
+/* PR #117 — refine action button emphasis: softer save shadow and blue cancel outline. */
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-save {
+  box-shadow: 0 3px 8px rgba(20, 89, 183, .12) !important;
+}
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-cancel {
+  border: 1px solid #60a5fa !important;
+}
+
+
+/* PR #117 — align action button metrics with the Add Family form. */
+form.billing-period-form.portal-form-system .billing-period-form-actions button {
+  min-height: 46px !important;
+  height: 46px !important;
+  border-radius: var(--portal-radius-action) !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-form-actions button {
+    min-height: 46px !important;
+    height: 46px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+}
+
+
+/* PR #117 — match Add Family form action-button colors, icon colors and outline weights. */
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-save {
+  border: 1px solid #0756bd !important;
+  background: linear-gradient(105deg, #087df2 0%, #0754b8 100%) !important;
+  color: #fff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-cancel {
+  border: 1.5px solid #2563eb !important;
+  background: #fff !important;
+  color: #1746a2 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-form-actions button svg {
+  color: currentColor !important;
+}
+
+
+/* PR #117 — fixed header geometry in both collapsed and expanded states. */
+form.billing-period-form.portal-form-system .billing-period-fee-card-heading {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 78px !important;
+  min-height: 78px !important;
+  padding: 0 12px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 4px 0 0 !important;
+  line-height: normal !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  gap: 3px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy strong,
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy small {
+  display: block !important;
+  margin: 0 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  margin: 0 4px 0 16px !important;
+  padding: 0 !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+  line-height: 1 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons svg {
+  display: block !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+/* Keep the expanded editor below the unchanged 80px card header. */
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded .billing-period-fee-card-heading {
+  height: 78px !important;
+  min-height: 78px !important;
+}
+/* PR #117 — canonical alignment for fee summary text and status controls. */
+form.billing-period-form.portal-form-system .billing-period-fee-card-heading {
+  display: flex !important;
+  align-items: center !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  justify-content: initial !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 4px 0 0 !important;
+  line-height: normal !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  align-self: center !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  gap: 3px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy strong,
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy small {
+  display: block !important;
+  margin: 0 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+  margin: 0 4px 0 16px !important;
+  padding: 0 !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+  line-height: 1 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons svg {
+  display: block !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+/* PR #117 — state-based color treatment for fee cards only.
+   Keep the outer form panel and expanded editor/field controls unchanged. */
+form.billing-period-form.portal-form-system .billing-period-fee-card {
+  border-color: #d9e3f1 !important;
+  background: #fff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card > .billing-period-fee-card-heading {
+  background: #fff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded):not(.is-complete) .billing-period-fee-card-copy strong {
+  color: #203b60 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded):not(.is-complete) .billing-period-fee-card-copy small {
+  color: #7487a1 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded):not(.is-complete) .billing-period-fee-toggle-icons svg {
+  color: #55769d !important;
+}
+
+/* Expanded, incomplete: blue emphasis is limited to the card frame/header. */
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) {
+  border-color: #8db7ff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) > .billing-period-fee-card-heading {
+  background: #eff6ff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) .billing-period-fee-card-copy strong {
+  color: #203b60 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) .billing-period-fee-card-copy small {
+  color: #55749f !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) .billing-period-fee-toggle-icons svg {
+  color: #2563eb !important;
+}
+
+/* Complete state takes precedence over expanded/collapsed state. */
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete {
+  border-color: #b9e4c6 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete > .billing-period-fee-card-heading {
+  background: #e8f7ed !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy strong,
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy small {
+  color: #176b3a !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-toggle-icons svg {
+  color: #19864b !important;
+}
+
+/* Detail editor remains white; input borders and parent panel are untouched. */
+form.billing-period-form.portal-form-system .billing-period-fee-card > .billing-period-fee-fields {
+  background: #fff !important;
+}
+
+/* PR #117 — final mobile spacing polish for section headings and field labels.
+   Preserve the blue panel header, typography, control dimensions and colors. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-info-heading,
+  form.billing-period-form.portal-form-system .billing-period-fee-heading-copy strong {
+    gap: 7px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-info-heading {
+    margin-bottom: 12px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label {
+    gap: 4px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap > .billing-period-field-label {
+    gap: 4px !important;
+  }
+}
+
+/* PR #117 — balance the vertical inset inside the mobile billing panel.
+   Tighten the space below the blue header and below the required-fields note;
+   keep header geometry, field layout and all typography unchanged. */
+@media (max-width: 600px) {
+  .billing-period-panel > .billing-period-panel-heading {
+    margin-bottom: 7px !important;
+  }
+
+  .billing-period-panel > form.billing-period-form.portal-form-system {
+    padding-bottom: 8px !important;
+  }
+}
+
+/* PR #117 — make the month label/control spacing match the paired fields.
+   The month picker label and trigger are siblings, so the gap belongs on
+   their wrapper (unlike the nested labels used by the other fields). */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap > .billing-period-field-label {
+    margin: 0 !important;
   }
 }

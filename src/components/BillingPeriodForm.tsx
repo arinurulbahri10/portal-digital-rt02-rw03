@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarCheck, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, FileText, Hash, ListChecks, Plus, Save, Trash2, UsersRound, Wallet, X } from "lucide-react";
+import { CalendarCheck, CalendarDays, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, FileText, Hash, ListChecks, Plus, Save, Trash2, UsersRound, Wallet, X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { Family } from "../types";
 import { buildPeriodCode } from "../utils/billingCodes";
@@ -151,7 +151,7 @@ export function BillingPeriodForm({
                 setMonthPickerOpen(value => !value);
               }}
             >
-              <CalendarDays size={18}/>
+              <CalendarDays size={16}/>
               <span>{selectedMonthLabel}</span>
               <ChevronDown size={17} className={monthPickerOpen ? "is-rotated" : ""}/>
             </button>
@@ -184,7 +184,7 @@ export function BillingPeriodForm({
           </div>
           <label>
             <span className="family-field-label">Jatuh Tempo <i className="required-indicator">*</i></span>
-            <span className="family-field-control"><Clock3 size={18}/>
+            <span className="family-field-control"><Clock3 size={16}/>
               <input
                 required
                 type="date"
@@ -197,7 +197,7 @@ export function BillingPeriodForm({
           </label>
           <label>
             <span className="family-field-label">Target Penerima <i className="required-indicator">*</i></span>
-            <span className="family-field-control"><UsersRound size={18}/>
+            <span className="family-field-control"><UsersRound size={16}/>
               <select required value={periodForm.target_penerima} onChange={e => onPeriodFormChange({ ...periodForm, target_penerima: e.target.value })}>
                 <option value="semua_kk">Semua KK aktif</option>
                 <option value="kk_tertentu">KK tertentu</option>
@@ -220,12 +220,21 @@ export function BillingPeriodForm({
           const isExpanded = expandedFeeIndex === index;
           const feeName = feeType?.nama_iuran || "Jenis Iuran " + (index + 1);
           const amount = row.nominal ? "Rp" + Number(row.nominal).toLocaleString("id-ID") + " / KK" : "Nominal belum diisi";
+          const isComplete = Boolean(
+            row.jenis_iuran_id &&
+            row.nama_periode.trim() &&
+            Number.isFinite(Number(row.nominal)) &&
+            Number(row.nominal) > 0
+          );
           return (
-            <article className={"billing-period-fee-card" + (isExpanded ? " is-expanded" : "")} key={index}>
+            <article className={"billing-period-fee-card" + (isExpanded ? " is-expanded" : "") + (isComplete ? " is-complete" : "")} key={index}>
               <div className="billing-period-fee-card-heading">
                 <button type="button" className="billing-period-fee-toggle" aria-expanded={isExpanded} onClick={() => setExpandedFeeIndex(isExpanded ? -1 : index)}>
                   <span className="billing-period-fee-card-copy"><strong>{feeName}</strong><small>{amount}</small></span>
-                  {isExpanded ? <ChevronUp size={19}/> : <ChevronDown size={19}/>}
+                  <span className="billing-period-fee-toggle-icons">
+                    {isComplete && <CheckCircle2 size={18} aria-label="Jenis iuran lengkap"/>}
+                    {isExpanded ? <ChevronUp size={19}/> : <ChevronDown size={19}/>}
+                  </span>
                 </button>
                 {periodFeeRows.length > 1 && (
                   <button type="button" className="billing-period-remove-fee" aria-label={"Hapus " + feeName} onClick={() => {
@@ -238,7 +247,7 @@ export function BillingPeriodForm({
                 <div className="billing-period-fee-fields">
                   <label className="wide">
                     <span className="family-field-label">Jenis Iuran <i className="required-indicator">*</i></span>
-                    <span className="family-field-control"><ListChecks size={18}/>
+                    <span className="family-field-control"><ListChecks size={16}/>
                       <select required value={row.jenis_iuran_id} onChange={e => updateFeeRow(index, {
                         jenis_iuran_id: e.target.value,
                         kode_periode: buildPeriodCode(e.target.value, periodForm.tanggal_mulai, types),
@@ -251,16 +260,16 @@ export function BillingPeriodForm({
                   </label>
                   <label>
                     <span className="family-field-label">Kode Periode</span>
-                    <span className="family-field-control"><Hash size={18}/><input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/></span>
+                    <span className="family-field-control"><Hash size={16}/><input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/></span>
                   </label>
                   <label>
                     <span className="family-field-label">Nama Tagihan <i className="required-indicator">*</i></span>
-                    <span className="family-field-control"><FileText size={18}/><input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/></span>
+                    <span className="family-field-control"><FileText size={16}/><input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/></span>
                     <small className="billing-period-field-help">Nama yang akan ditampilkan pada tagihan warga.</small>
                   </label>
                   <label>
                     <span className="family-field-label">Nominal per KK <i className="required-indicator">*</i></span>
-                    <span className="family-field-control"><Wallet size={18}/><input required type="number" min="1" step="1" inputMode="numeric" value={row.nominal} onChange={e => updateFeeRow(index, { nominal: e.target.value })} placeholder="Masukkan nominal"/></span>
+                    <span className="family-field-control"><Wallet size={16}/><input required type="number" min="1" step="1" inputMode="numeric" value={row.nominal} onChange={e => updateFeeRow(index, { nominal: e.target.value })} placeholder="Masukkan nominal"/></span>
                   </label>
                 </div>
               )}
