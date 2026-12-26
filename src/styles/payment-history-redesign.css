@@ -329,3 +329,42 @@
   border-color: #8BAFD8 !important;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, .10) !important;
 }
+
+
+/* Transaction-first resident payment history cards — scoped to mobile cards only. */
+.payment-history-panel .mobile-record-list{display:grid;gap:14px}
+.payment-history-panel .payment-history-card{
+  padding:14px;
+  border:1px solid #BFDBFE;
+  border-radius:16px;
+  background:#EFF6FF;
+  box-shadow:none;
+}
+.payment-history-panel .payment-history-family-icon{width:42px;height:42px;border-radius:13px;background:#DBEAFE;color:#2563A6}
+.payment-history-panel .payment-history-family-name{font-size:15px;color:#304B68;font-weight:800}
+.payment-history-panel .payment-history-date{font-size:12px;color:#526B85;margin-top:4px}
+.payment-history-panel .payment-history-card-top{align-items:center;gap:8px;padding-bottom:11px;border-bottom:1px solid #BFDBFE}
+.payment-history-panel .payment-history-primary{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px;align-items:center;padding:13px 0}
+.payment-history-panel .payment-history-total{display:grid;gap:4px;min-width:0}
+.payment-history-panel .payment-history-total>small,.payment-history-panel .payment-history-summary small{font-size:11px;color:#526B85}
+.payment-history-panel .payment-history-amount{font-size:25px;line-height:1.15;color:#1E3A5F;text-align:left;letter-spacing:-.6px}
+.payment-history-panel .payment-history-summary{display:grid;gap:10px;padding-left:12px;border-left:2px solid #BFDBFE;min-width:0}
+.payment-history-panel .payment-history-summary>div{display:flex;align-items:center;gap:8px;color:#52769A;min-width:0}
+.payment-history-panel .payment-history-summary span{display:grid;gap:2px;min-width:0}
+.payment-history-panel .payment-history-summary b{font-size:12px;color:#1E3A5F;overflow-wrap:anywhere}
+.payment-history-panel .payment-history-items{padding:9px 11px 7px;border:1px solid #fff;border-radius:13px;background:rgba(255,255,255,.48)}
+.payment-history-panel .payment-history-items-heading{display:flex;align-items:center;gap:7px;margin:0 -2px 6px;color:#1D4F91}
+.payment-history-panel .payment-history-items-heading b{font-size:12px;font-weight:800}
+.payment-history-panel .payment-history-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px solid rgba(191,219,254,.75);font-size:12px;color:#30445E}
+.payment-history-panel .payment-history-item:first-of-type{border-top:0}
+.payment-history-panel .payment-history-item b{font-size:12px;color:#1E3A5F;white-space:nowrap}
+.payment-history-panel .payment-receipt-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin-top:12px;padding-top:0;border-top:0}
+.payment-history-panel .payment-receipt-actions .text-button{min-height:42px;padding:0 8px;border:1px solid #BFDBFE;border-radius:11px;background:#DBEAFE;color:#1D4F91;font-size:12px;font-weight:700}
+.payment-history-panel .payment-receipt-actions .danger-text{margin-left:0;border-color:#FECACA;background:#FEE2E2;color:#B91C1C}
+@media(max-width:380px){
+ .payment-history-panel .payment-history-card{padding:12px}
+ .payment-history-panel .payment-history-amount{font-size:22px}
+ .payment-history-panel .payment-history-family-name{font-size:13px}
+ .payment-history-panel .payment-history-summary b{font-size:11px}
+ .payment-history-panel .payment-receipt-actions .text-button{font-size:10px}
+}
