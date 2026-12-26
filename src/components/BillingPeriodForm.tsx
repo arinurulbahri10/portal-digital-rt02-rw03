@@ -151,7 +151,7 @@ export function BillingPeriodForm({
                 setMonthPickerOpen(value => !value);
               }}
             >
-              <CalendarDays size={18}/>
+              <CalendarDays size={16}/>
               <span>{selectedMonthLabel}</span>
               <ChevronDown size={17} className={monthPickerOpen ? "is-rotated" : ""}/>
             </button>
@@ -184,7 +184,7 @@ export function BillingPeriodForm({
           </div>
           <label>
             <span className="family-field-label">Jatuh Tempo <i className="required-indicator">*</i></span>
-            <span className="family-field-control"><Clock3 size={18}/>
+            <span className="family-field-control"><Clock3 size={16}/>
               <input
                 required
                 type="date"
@@ -197,7 +197,7 @@ export function BillingPeriodForm({
           </label>
           <label>
             <span className="family-field-label">Target Penerima <i className="required-indicator">*</i></span>
-            <span className="family-field-control"><UsersRound size={18}/>
+            <span className="family-field-control"><UsersRound size={16}/>
               <select required value={periodForm.target_penerima} onChange={e => onPeriodFormChange({ ...periodForm, target_penerima: e.target.value })}>
                 <option value="semua_kk">Semua KK aktif</option>
                 <option value="kk_tertentu">KK tertentu</option>
@@ -238,7 +238,7 @@ export function BillingPeriodForm({
                 <div className="billing-period-fee-fields">
                   <label className="wide">
                     <span className="family-field-label">Jenis Iuran <i className="required-indicator">*</i></span>
-                    <span className="family-field-control"><ListChecks size={18}/>
+                    <span className="family-field-control"><ListChecks size={16}/>
                       <select required value={row.jenis_iuran_id} onChange={e => updateFeeRow(index, {
                         jenis_iuran_id: e.target.value,
                         kode_periode: buildPeriodCode(e.target.value, periodForm.tanggal_mulai, types),
@@ -251,16 +251,16 @@ export function BillingPeriodForm({
                   </label>
                   <label>
                     <span className="family-field-label">Kode Periode</span>
-                    <span className="family-field-control"><Hash size={18}/><input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/></span>
+                    <span className="family-field-control"><Hash size={16}/><input readOnly value={row.kode_periode || buildPeriodCode(row.jenis_iuran_id, periodForm.tanggal_mulai, types)} placeholder="Otomatis setelah jenis iuran dipilih"/></span>
                   </label>
                   <label>
                     <span className="family-field-label">Nama Tagihan <i className="required-indicator">*</i></span>
-                    <span className="family-field-control"><FileText size={18}/><input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/></span>
+                    <span className="family-field-control"><FileText size={16}/><input required value={row.nama_periode} onChange={e => updateFeeRow(index, { nama_periode: e.target.value })} placeholder="Contoh: Kas RT Januari 2027"/></span>
                     <small className="billing-period-field-help">Nama yang akan ditampilkan pada tagihan warga.</small>
                   </label>
                   <label>
                     <span className="family-field-label">Nominal per KK <i className="required-indicator">*</i></span>
-                    <span className="family-field-control"><Wallet size={18}/><input required type="number" min="1" step="1" inputMode="numeric" value={row.nominal} onChange={e => updateFeeRow(index, { nominal: e.target.value })} placeholder="Masukkan nominal"/></span>
+                    <span className="family-field-control"><Wallet size={16}/><input required type="number" min="1" step="1" inputMode="numeric" value={row.nominal} onChange={e => updateFeeRow(index, { nominal: e.target.value })} placeholder="Masukkan nominal"/></span>
                   </label>
                 </div>
               )}
