@@ -2016,3 +2016,19 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
     font-weight: 700 !important;
   }
 }
+
+
+/* PR #117 — match Add Family form action-button colors, icon colors and outline weights. */
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-save {
+  border: 1px solid #0756bd !important;
+  background: linear-gradient(105deg, #087df2 0%, #0754b8 100%) !important;
+  color: #fff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-cancel {
+  border: 1.5px solid #2563eb !important;
+  background: #fff !important;
+  color: #1746a2 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-form-actions button svg {
+  color: currentColor !important;
+}
