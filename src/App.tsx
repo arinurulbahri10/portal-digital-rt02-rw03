@@ -448,6 +448,17 @@ function App() {
     setReceiptOpen,
     paidByBill,
   });
+  const resetSelectedPaymentFamily = () => {
+    setSelectedPaymentBillIds([]);
+    setPaymentAmounts({});
+    setPaymentForm(current => ({ ...current, billId: "", amount: "" }));
+    setPaymentFamilySearch("");
+    setPaymentFamilyPickerOpen(false);
+    setReceipt(null);
+    setReceiptOpen(false);
+    setPaymentConfirmOpen(false);
+  };
+
   const onToggleSelectedPaymentBill = (bill: Bill) => {
     const isSelected = selectedPaymentBillIds.includes(bill.id);
     const nextIds = isSelected
@@ -753,6 +764,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           selectedPaymentRemaining={selectedPaymentRemaining}
           onPaymentFormChange={setPaymentForm}
           onOpenFamilyPicker={() => { setPaymentFamilySearch(""); setPaymentFamilyPickerOpen(true); }}
+          onResetSelectedFamily={resetSelectedPaymentFamily}
           onPaymentAmountChange={(billId, value) => setPaymentAmounts(current => ({ ...current, [billId]: value }))}
           onToggleSelectedBill={onToggleSelectedPaymentBill}
           onSubmit={reviewPayment}
