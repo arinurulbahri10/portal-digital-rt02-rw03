@@ -1870,3 +1870,10 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
     font-size:12px !important;
   }
 }
+
+/* Border refinement: keep the outer panel as the single form frame.
+   Remove only the redundant legacy .data-form border on this page.
+   Preserve background, padding, spacing, dimensions, section and field borders. */
+.billing-period-panel > form.billing-period-form.portal-form-system {
+  border: 0 !important;
+}
