@@ -1905,3 +1905,21 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
     padding-inline: 13px !important;
   }
 }
+
+
+/* PR #117 — match the Payment Form mobile content inset.
+   The outer billing panel already supplies the 12px side padding, so the
+   borderless inner form and section wrappers must not add another inset.
+   Keep the top rhythm aligned with the Payment Form heading-to-form gap. */
+@media (max-width: 600px) {
+  .billing-period-panel > form.billing-period-form.portal-form-system {
+    padding: 0 0 13px !important;
+    margin: 0 !important;
+    gap: 11px !important;
+  }
+
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-info-group,
+  .billing-period-panel > form.billing-period-form.portal-form-system > .billing-period-fee-list {
+    padding-inline: 0 !important;
+  }
+}
