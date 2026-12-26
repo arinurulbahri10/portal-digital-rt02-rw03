@@ -2138,3 +2138,59 @@ form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons svg
   margin: 0 !important;
   vertical-align: middle !important;
 }
+
+/* PR #117 — state-based color treatment for fee cards only.
+   Keep the outer form panel and expanded editor/field controls unchanged. */
+form.billing-period-form.portal-form-system .billing-period-fee-card {
+  border-color: #d9e3f1 !important;
+  background: #fff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card > .billing-period-fee-card-heading {
+  background: #fff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded):not(.is-complete) .billing-period-fee-card-copy strong {
+  color: #203b60 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded):not(.is-complete) .billing-period-fee-card-copy small {
+  color: #7487a1 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded):not(.is-complete) .billing-period-fee-toggle-icons svg {
+  color: #55769d !important;
+}
+
+/* Expanded, incomplete: blue emphasis is limited to the card frame/header. */
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) {
+  border-color: #8db7ff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) > .billing-period-fee-card-heading {
+  background: #eff6ff !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) .billing-period-fee-card-copy strong {
+  color: #203b60 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) .billing-period-fee-card-copy small {
+  color: #55749f !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-expanded:not(.is-complete) .billing-period-fee-toggle-icons svg {
+  color: #2563eb !important;
+}
+
+/* Complete state takes precedence over expanded/collapsed state. */
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete {
+  border-color: #b9e4c6 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete > .billing-period-fee-card-heading {
+  background: #e8f7ed !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy strong,
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy small {
+  color: #176b3a !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-toggle-icons svg {
+  color: #19864b !important;
+}
+
+/* Detail editor remains white; input borders and parent panel are untouched. */
+form.billing-period-form.portal-form-system .billing-period-fee-card > .billing-period-fee-fields {
+  background: #fff !important;
+}
