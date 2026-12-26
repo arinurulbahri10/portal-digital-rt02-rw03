@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarCheck, CalendarDays, ListChecks, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, FileText, Hash, ListChecks, Plus, Save, Trash2, UsersRound, Wallet, X } from "lucide-react";
+import { CalendarCheck, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, FileText, Hash, ListChecks, Plus, Save, Trash2, UsersRound, Wallet, X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { Family } from "../types";
 import { buildPeriodCode } from "../utils/billingCodes";
@@ -210,8 +210,8 @@ export function BillingPeriodForm({
       <section className="wide billing-period-fee-list">
         <div className="billing-period-fee-heading">
           <div className="billing-period-fee-heading-copy">
-            <strong><ListChecks size={16}/> Jenis Iuran dalam Periode</strong>
-            <small>Atur setiap jenis iuran secara terpisah.</small>
+            <strong><ListChecks size={16}/> Atur Iuran Periode Ini</strong>
+            <small>Atur nominal dan ketentuan setiap jenis iuran.</small>
           </div>
           <span>{periodFeeRows.length} jenis</span>
         </div>
