@@ -1990,3 +1990,12 @@ form.billing-period-form.portal-form-system .billing-period-fee-heading-copy str
     max-height: 42px !important;
   }
 }
+
+
+/* PR #117 — refine action button emphasis: softer save shadow and blue cancel outline. */
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-save {
+  box-shadow: 0 3px 8px rgba(20, 89, 183, .12) !important;
+}
+form.billing-period-form.portal-form-system .billing-period-form-actions .billing-period-cancel {
+  border: 1px solid #60a5fa !important;
+}
