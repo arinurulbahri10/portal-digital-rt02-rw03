@@ -46,10 +46,7 @@ export function PaymentEntryPanel({
   selectedPaymentAmount, selectedPaymentRemaining,
   onPaymentFormChange, onOpenFamilyPicker, onResetSelectedFamily, onPaymentAmountChange, onToggleSelectedBill, onSubmit,
 }: Props) {
-  const selectedPeriodLabels = [...new Set(selectedPaymentItems.map(item => item.period))];
-  const periodSummary = selectedPeriodLabels.length > 1
-    ? `${selectedPeriodLabels.length} periode`
-    : selectedPaymentPeriod?.nama_periode || "Periode";
+  const selectedBillSummary = `${selectedPaymentBills.length} tagihan`;
 
   return (
     <section className="panel payment-entry-panel">
@@ -80,7 +77,7 @@ export function PaymentEntryPanel({
           </div>
           <div className="payment-summary-person">
             <span className="payment-summary-avatar">{(selectedPaymentFamily?.nama_kepala_keluarga || "K").trim().split(/\s+/).slice(0, 2).map(value => value[0]).join("").toUpperCase()}</span>
-            <div><b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk || "KK " + selectedPaymentBill.id_kk} · {periodSummary}</small></div>
+            <div><b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b><small>{selectedPaymentFamily?.kode_kk || "KK " + selectedPaymentBill.id_kk} · {selectedBillSummary}</small></div>
           </div>
           <div className="payment-batch-list-heading">
             <b>Daftar Tagihan</b>
