@@ -58,7 +58,7 @@ export function filterPayments(
       methodFilter === "semua" || payment.metode_pembayaran === methodFilter;
     const matchesPeriod =
       periodFilter === "semua" ||
-      (periodRecord?.tanggal_mulai || "") + "|" + (periodRecord?.tanggal_akhir || "") === periodFilter;
+      String(periodRecord?.tanggal_mulai || "").slice(0, 7) === periodFilter;
     const matchesType =
       typeFilter === "semua" || String(bill?.periode_iuran_id) === typeFilter;
     return matchesSearch && matchesMethod && matchesPeriod && matchesType;
