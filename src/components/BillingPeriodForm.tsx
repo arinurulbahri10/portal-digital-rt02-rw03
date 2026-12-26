@@ -136,7 +136,7 @@ export function BillingPeriodForm({
       </div>
       <form className="data-form billing-period-form portal-form-system" onSubmit={onSubmit}>
       <section className="wide billing-period-info-group">
-        <div className="billing-period-info-heading"><CalendarDays size={19}/> Informasi Periode</div>
+        <div className="billing-period-info-heading"><CalendarDays size={16}/> Informasi Periode</div>
         <div className="billing-period-info-fields">
           <div className="billing-period-month-picker-wrap">
             <label className="billing-period-field-label" htmlFor="billing-period-month-trigger">Periode Tagihan <i className="required-indicator">*</i></label>
