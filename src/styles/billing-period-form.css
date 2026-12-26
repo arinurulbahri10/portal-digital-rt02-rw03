@@ -2032,3 +2032,39 @@ form.billing-period-form.portal-form-system .billing-period-form-actions .billin
 form.billing-period-form.portal-form-system .billing-period-form-actions button svg {
   color: currentColor !important;
 }
+
+
+/* PR #117 — compact fee summary cards and clear completion feedback. */
+form.billing-period-form.portal-form-system .billing-period-fee-card-heading {
+  box-sizing: border-box !important;
+  min-height: 76px !important;
+  padding: 8px 12px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle {
+  box-sizing: border-box !important;
+  min-height: 58px !important;
+  padding-block: 6px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex: 0 0 auto !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete {
+  border-color: #b9e4c6 !important;
+  background: #f0faf3 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-heading {
+  background: #e8f7ed !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy strong,
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-card-copy small,
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-toggle-icons {
+  color: #176b3a !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete .billing-period-fee-toggle-icons svg:first-child {
+  color: #19864b !important;
+  stroke: #19864b !important;
+}
