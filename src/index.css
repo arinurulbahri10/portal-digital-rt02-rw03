@@ -3665,7 +3665,6 @@ button { -webkit-tap-highlight-color: transparent; }
 @media screen and (max-width: 600px) {
   :root {
     color-scheme: light;
-    background: #E3F1FD;
   }
   html, body, #root {
     min-height: 100%;
@@ -3677,7 +3676,6 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .app-shell {
     min-height: 100svh;
-    background: #E3F1FD;
   }
   .main-area {
     min-height: 100svh;
@@ -4341,7 +4339,7 @@ button { -webkit-tap-highlight-color: transparent; }
     font-family: var(--portal-font-family) !important;
   }
   body { background: var(--ui-bg); color: var(--ui-ink); }
-  .app-shell { min-height: 100vh; background: #E3F1FD; }
+  .app-shell { min-height: 100vh; }
   .sidebar {
     width: 252px;
     padding: 23px 15px;
@@ -4371,7 +4369,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .help-card b { color: #fff; }
   .help-card span { color: #aebfda; }
   .logout { color: #d3def0; border-top-color: rgba(255,255,255,.14); }
-  .main-area { margin-left: 252px; background: #E3F1FD; }
+  .main-area { margin-left: 252px; }
   .topbar {
     height: 76px;
     padding: 0 30px;
@@ -4494,7 +4492,6 @@ button { -webkit-tap-highlight-color: transparent; }
 @media screen and (max-width: 600px) {
   html, body, #root {
     min-height: 100%;
-    background: #f2f6fc;
   }
   body {
     -webkit-text-size-adjust: 100%;
@@ -4502,14 +4499,12 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .app-shell {
     min-height: 100dvh;
-    background: #f2f6fc;
   }
   .main-area {
     width: 100%;
     min-width: 0;
     margin-left: 0 !important;
     padding-bottom: 0;
-    background: #f2f6fc;
   }
   .topbar {
     position: sticky;
@@ -4804,7 +4799,7 @@ button { -webkit-tap-highlight-color: transparent; }
 
 /* REFERENCE ALIGNMENT — mobile dashboard and family list */
 @media screen and (max-width: 600px) {
-  body, #root, .app-shell, .main-area { background: #eaf5ff !important; }
+  html, body, #root, .app-shell, .main-area { background: var(--ui-bg); }
   .topbar {
     height: 76px;
     min-height: 76px;
