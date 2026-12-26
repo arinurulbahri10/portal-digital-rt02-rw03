@@ -1933,3 +1933,22 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
     padding-inline: 0 !important;
   }
 }
+
+
+/* PR #117 — enforce identical rendered dimensions for every form field icon.
+   Prevent flex shrinking and inherited SVG sizing from changing the visual size. */
+form.billing-period-form.portal-form-system .family-field-control > svg,
+form.billing-period-form.portal-form-system .billing-period-month-trigger > svg:first-child,
+form.billing-period-form.portal-form-system .billing-period-info-heading > svg,
+form.billing-period-form.portal-form-system .billing-period-fee-heading-copy strong > svg {
+  box-sizing: border-box !important;
+  display: block !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  max-width: 16px !important;
+  height: 16px !important;
+  min-height: 16px !important;
+  max-height: 16px !important;
+  flex: 0 0 16px !important;
+  flex-shrink: 0 !important;
+}
