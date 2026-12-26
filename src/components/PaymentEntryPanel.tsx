@@ -23,8 +23,6 @@ type Props = {
   selectedPaymentBill: Bill | null;
   selectedPaymentBills: Bill[];
   selectedPaymentFamily: Family | null;
-  selectedPaymentPeriod: Period | null;
-  selectedPaymentItems: SelectedPaymentItem[];
   paymentBillOptions: Bill[];
   periods: Period[];
   types: { id: number; nama_iuran: string }[];
@@ -42,7 +40,7 @@ type Props = {
 
 export function PaymentEntryPanel({
   paymentForm, selectedPaymentBill, selectedPaymentBills,
-  selectedPaymentFamily, selectedPaymentPeriod, selectedPaymentItems, paymentBillOptions, periods, types, paidByBill, paymentAmounts,
+  selectedPaymentFamily, paymentBillOptions, periods, types, paidByBill, paymentAmounts,
   selectedPaymentAmount, selectedPaymentRemaining,
   onPaymentFormChange, onOpenFamilyPicker, onResetSelectedFamily, onPaymentAmountChange, onToggleSelectedBill, onSubmit,
 }: Props) {
