@@ -167,7 +167,8 @@
     box-sizing:border-box!important;
     display:flex!important;
     align-items:center!important;
-    min-height:61px!important;
+    height:62px!important;
+    min-height:62px!important;
     padding:13px 15px!important;
   }
   .payment-history-panel .payment-history-title{
@@ -179,9 +180,11 @@
     margin:0!important;
   }
   .payment-history-panel .payment-history-icon{
-    width:35px!important;
-    height:35px!important;
-    flex:0 0 35px!important;
+    width:36px!important;
+    height:36px!important;
+    min-width:36px!important;
+    min-height:36px!important;
+    flex:0 0 36px!important;
     margin:0!important;
   }
   .payment-history-panel .payment-history-title h3{
