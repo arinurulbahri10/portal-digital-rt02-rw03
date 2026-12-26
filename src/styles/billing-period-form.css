@@ -2068,3 +2068,22 @@ form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete
   color: #19864b !important;
   stroke: #19864b !important;
 }
+
+
+/* PR #117 — set a compact, consistent 80px closed fee-card height.
+   Keep the expanded editor content at its natural height. */
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded) .billing-period-fee-card-heading {
+  box-sizing: border-box !important;
+  height: 80px !important;
+  min-height: 80px !important;
+  padding-block: 8px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded) .billing-period-fee-toggle {
+  box-sizing: border-box !important;
+  height: 62px !important;
+  min-height: 62px !important;
+  padding-block: 0 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card:not(.is-expanded) .billing-period-fee-card-copy {
+  gap: 3px !important;
+}
