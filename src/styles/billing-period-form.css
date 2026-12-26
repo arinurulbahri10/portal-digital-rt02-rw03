@@ -2194,3 +2194,25 @@ form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete
 form.billing-period-form.portal-form-system .billing-period-fee-card > .billing-period-fee-fields {
   background: #fff !important;
 }
+
+/* PR #117 — final mobile spacing polish for section headings and field labels.
+   Preserve the blue panel header, typography, control dimensions and colors. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-info-heading,
+  form.billing-period-form.portal-form-system .billing-period-fee-heading-copy strong {
+    gap: 7px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-info-heading {
+    margin-bottom: 12px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label {
+    gap: 4px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap > .billing-period-field-label {
+    gap: 4px !important;
+  }
+}
