@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, ChevronRight, FileText, ReceiptText, UsersRound, Wallet, WalletCards } from "lucide-react";
+import { CheckCircle2, ChevronRight, ReceiptText, UsersRound, Wallet, WalletCards } from "lucide-react";
 import type { Bill, Family, Period } from "../types";
 import { money } from "../utils/format";
 import { PaymentMethodSelector } from "./PaymentMethodSelector";
@@ -62,7 +62,7 @@ export function PaymentEntryPanel({
         <section className="payment-form-section payment-information-section">
           <div className="payment-form-section-heading"><UsersRound size={17}/><h4>Informasi Pembayaran</h4></div>
         <div className="payment-field payment-family-picker-field" aria-required="true">
-          <span><ReceiptText size={15}/> Pilih Keluarga <i className="required-indicator">*</i></span>
+          <span>Pilih Keluarga <i className="required-indicator">*</i></span>
           <button type="button" className={`payment-family-picker-trigger ${selectedPaymentBill ? "has-selection" : ""}`} onClick={onOpenFamilyPicker}>
             <span>{selectedPaymentBill ? <>
               <b>{selectedPaymentFamily?.nama_kepala_keluarga || "Keluarga"}</b>
@@ -114,15 +114,15 @@ export function PaymentEntryPanel({
         <section className="payment-form-section payment-details-section">
           <div className="payment-form-section-heading"><Wallet size={17}/><h4>Detail Pembayaran</h4></div>
         <label className="payment-field">
-          <span><CalendarDays size={15}/> Tanggal Pembayaran <i className="required-indicator">*</i></span>
+          <span>Tanggal Pembayaran <i className="required-indicator">*</i></span>
           <input required type="date" min="2026-12-01" value={paymentForm.date} onChange={event => onPaymentFormChange({ ...paymentForm, date: event.target.value })}/>
         </label>
         <div className="payment-field payment-method-field">
-          <span><WalletCards size={15}/> Metode Pembayaran</span>
+          <span>Metode Pembayaran</span>
           <PaymentMethodSelector value={paymentForm.method} onChange={method => onPaymentFormChange({ ...paymentForm, method })}/>
         </div>
         <label className="payment-field">
-          <span><FileText size={15}/> Keterangan <small>(opsional)</small></span>
+          <span>Keterangan <small>(opsional)</small></span>
           <input type="text" maxLength={180} value={paymentForm.note} placeholder="Contoh: Pembayaran iuran Januari 2027" onChange={event => onPaymentFormChange({ ...paymentForm, note: event.target.value })}/>
         </label>
         </section>
