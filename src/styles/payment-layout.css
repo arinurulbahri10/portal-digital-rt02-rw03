@@ -1541,3 +1541,21 @@
   }
 }
 
+
+
+/* PR #118 — align payment form label typography and icons with Form Buat Tagihan.
+   Keep the existing payment layout and controls unchanged. */
+.payment-entry-panel .payment-form .payment-field > span {
+  color: var(--portal-form-label, #40516b) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: var(--portal-form-label-size, 12px) !important;
+  font-weight: var(--portal-form-label-weight, 650) !important;
+  line-height: 1.35 !important;
+  gap: 5px !important;
+}
+.payment-entry-panel .payment-form .payment-field > span > svg {
+  width: var(--portal-form-icon-size, 18px) !important;
+  height: var(--portal-form-icon-size, 18px) !important;
+  flex: 0 0 var(--portal-form-icon-size, 18px) !important;
+  color: #2878d7 !important;
+}
