@@ -369,7 +369,12 @@
  .payment-history-panel .payment-receipt-actions .text-button{font-size:10px}
 }
 
-/* Improve search text readability without changing the search field dimensions. */
+/* Restore the approved payment-history search dimensions and typography. */
+.payment-history-panel .payment-history-search .search-box{
+  box-sizing:border-box!important;
+  height:40px!important;
+  min-height:40px!important;
+}
 .payment-history-panel .payment-history-search .search-box input{
-  font-size:13px!important;
+  font-size:11px!important;
 }
