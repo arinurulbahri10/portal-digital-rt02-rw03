@@ -1,4 +1,4 @@
-import { ReceiptText, Search } from "lucide-react";
+import { CalendarDays, CreditCard, FileText, ReceiptText, Search } from "lucide-react";
 import type { Bill, Payment, Period } from "../types";
 
 type PaymentHistoryToolbarProps = {
@@ -79,27 +79,36 @@ export function PaymentHistoryToolbar({
           </div>
         </div>
         <div className="payment-history-filters">
-          <select className="payment-filter-select payment-filter-bill" aria-label="Filter tagihan" value={paymentTypeFilter} onChange={event => onPaymentTypeFilterChange(event.target.value)}>
-            <option value="semua">Tagihan</option>
-            {tagihanPeriods.map(period => (
-              <option key={period.id} value={String(period.id)}>
-                {period.kode_periode || period.nama_periode}
-              </option>
-            ))}
-          </select>
-          <select className="payment-filter-select payment-filter-period" aria-label="Filter periode pembayaran" value={paymentPeriodFilter} onChange={event => onPaymentPeriodFilterChange(event.target.value)}>
-            <option value="semua">Periode</option>
-            {activeMonths.map(month => (
-              <option key={month} value={month}>
-                {formatMonth(month)}
-              </option>
-            ))}
-          </select>
-          <select className="payment-filter-select payment-filter-method" aria-label="Filter metode pembayaran" value={paymentMethodFilter} onChange={event => onPaymentMethodFilterChange(event.target.value)}>
-            <option value="semua">Metode</option>
-            <option value="tunai">Tunai</option>
-            <option value="qris">QRIS</option>
-          </select>
+          <label className="payment-filter-control">
+            <FileText className="payment-filter-icon" size={16} aria-hidden="true" />
+            <select className="payment-filter-select payment-filter-bill" aria-label="Filter tagihan" value={paymentTypeFilter} onChange={event => onPaymentTypeFilterChange(event.target.value)}>
+              <option value="semua">Tagihan</option>
+              {tagihanPeriods.map(period => (
+                <option key={period.id} value={String(period.id)}>
+                  {period.kode_periode || period.nama_periode}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="payment-filter-control">
+            <CalendarDays className="payment-filter-icon" size={16} aria-hidden="true" />
+            <select className="payment-filter-select payment-filter-period" aria-label="Filter periode pembayaran" value={paymentPeriodFilter} onChange={event => onPaymentPeriodFilterChange(event.target.value)}>
+              <option value="semua">Periode</option>
+              {activeMonths.map(month => (
+                <option key={month} value={month}>
+                  {formatMonth(month)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="payment-filter-control">
+            <CreditCard className="payment-filter-icon" size={16} aria-hidden="true" />
+            <select className="payment-filter-select payment-filter-method" aria-label="Filter metode pembayaran" value={paymentMethodFilter} onChange={event => onPaymentMethodFilterChange(event.target.value)}>
+              <option value="semua">Metode</option>
+              <option value="tunai">Tunai</option>
+              <option value="qris">QRIS</option>
+            </select>
+          </label>
         </div>
       </div>
     </div>
