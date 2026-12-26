@@ -1527,3 +1527,17 @@
   }
 }
 
+/* Payment form header edge alignment only.
+   Remove the responsive panel's restored top inset so the blue header sits flush
+   against the card's top inner edge. Header icon and title styles remain untouched. */
+@media (max-width: 600px) {
+  .payment-entry-panel {
+    padding-top: 0 !important;
+  }
+  .payment-entry-panel .payment-entry-heading {
+    margin-top: 0 !important;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+  }
+}
+
