@@ -269,3 +269,47 @@
     font-size:11px!important;
   }
 }
+
+
+/* Use real icon elements so filter icons never overlap native select text. */
+.payment-history-panel .payment-history-filters .payment-filter-control{
+  position:relative;
+  display:block;
+  min-width:0;
+  width:100%;
+}
+.payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-icon{
+  position:absolute;
+  z-index:1;
+  left:11px;
+  top:50%;
+  width:16px;
+  height:16px;
+  transform:translateY(-50%);
+  color:#5F7892;
+  pointer-events:none;
+  stroke-width:1.9;
+}
+.payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-select{
+  display:block;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding-left:34px!important;
+  padding-right:23px!important;
+  background-image:none!important;
+  font-weight:600!important;
+  text-align:left!important;
+}
+@media(max-width:360px){
+  .payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-icon{
+    left:8px;
+    width:14px;
+    height:14px;
+  }
+  .payment-history-panel .payment-history-filters .payment-filter-control .payment-filter-select{
+    padding-left:27px!important;
+    padding-right:18px!important;
+    font-size:11px!important;
+  }
+}
