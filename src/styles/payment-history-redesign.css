@@ -461,3 +461,14 @@
     padding-right:12px!important;
   }
 }
+
+
+/* Refine Safari focus treatment for the payment-history native filters.
+   Keep a subtle, accessible focus cue without the oversized square outline. */
+.payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select:focus,
+.payment-history-panel .payment-history-filters .payment-filter-control select.payment-filter-select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  border-color: #8BAFD8 !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, .10) !important;
+}
