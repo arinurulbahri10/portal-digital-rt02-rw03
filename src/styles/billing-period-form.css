@@ -1634,7 +1634,7 @@ form.billing-period-form.portal-form-system .billing-period-cancel {
   margin:0 !important;
   padding:0 !important;
   border:1px solid rgba(255,255,255,.18) !important;
-  border-radius:9px !important;
+  border-radius:10px !important;
   background:rgba(255,255,255,.2) !important;
   color:#fff !important;
   cursor:pointer !important;
@@ -1650,7 +1650,7 @@ form.billing-period-form.portal-form-system .billing-period-cancel {
   .billing-period-panel-title h3 { font-size:16px !important; }
   .billing-period-panel-title p { font-size:10px !important; }
   .billing-period-panel-icon { flex-basis:36px !important;width:36px !important;height:36px !important; }
-  .billing-period-form-back { flex-basis:34px !important;width:34px !important;height:34px !important;min-width:34px !important; }
+  .billing-period-form-back { flex-basis:36px !important;width:36px !important;height:36px !important;min-width:36px !important;border-radius:10px !important; }
 }
 
 /* Stage 1 refinement: keep the form title group left and the back control
@@ -1686,10 +1686,11 @@ form.billing-period-form.portal-form-system .billing-period-cancel {
     justify-content:space-between !important;
   }
   .billing-period-panel-heading > .billing-period-form-back {
-    flex-basis:34px !important;
-    width:34px !important;
-    height:34px !important;
-    min-width:34px !important;
+    flex-basis:36px !important;
+    width:36px !important;
+    height:36px !important;
+    min-width:36px !important;
+    border-radius:10px !important;
     align-self:center !important;
     margin-left:auto !important;
   }
