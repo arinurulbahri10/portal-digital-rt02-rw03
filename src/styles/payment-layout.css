@@ -1808,3 +1808,59 @@
   }
   .payment-overview-grid .payment-overview-card > div { gap: 8px !important; }
 }
+
+
+/* Match payment workspace navigation to the Billing page tab treatment. */
+.payment-workspace-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+.payment-workspace-tabs > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 10px;
+  border: 1px solid #dce7f5;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff 0%, #f6faff 100%);
+  color: #172b4d;
+  box-shadow: 0 2px 5px rgba(24, 67, 122, 0.09);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.payment-workspace-tabs > button.active {
+  border-color: #1478e8;
+  background: linear-gradient(135deg, #1599f5, #0759c8);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(17, 105, 210, 0.22);
+}
+.payment-workspace-tabs > button svg {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+}
+.payment-workspace-tabs > button:focus-visible {
+  outline: 2px solid #1478e8;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .payment-workspace-tabs { gap: 8px; }
+  .payment-workspace-tabs > button {
+    min-height: 46px;
+    padding: 0 6px;
+    gap: 6px;
+    font-size: 11px;
+  }
+}
