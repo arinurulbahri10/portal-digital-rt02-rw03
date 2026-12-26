@@ -368,3 +368,8 @@
  .payment-history-panel .payment-history-summary b{font-size:11px}
  .payment-history-panel .payment-receipt-actions .text-button{font-size:10px}
 }
+
+/* Improve search text readability without changing the search field dimensions. */
+.payment-history-panel .payment-history-search .search-box input{
+  font-size:13px!important;
+}
