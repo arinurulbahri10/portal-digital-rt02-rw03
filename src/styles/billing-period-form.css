@@ -1562,138 +1562,93 @@ form.billing-period-form.portal-form-system .billing-period-cancel {
 }
 
 
-/* PR #116 — Stage 1 refinement: match the Payment Form master header scale,
-   spacing and contrast while retaining the billing form's back action. */
-.billing-period-form-header {
+/* PR #116 — Stage 1: page heading outside the blue form panel;
+   blue panel header follows the Payment Entry panel hierarchy. */
+.billing-period-page-heading {
+  margin: 0 0 12px !important;
+}
+.billing-period-page-heading .page-standard-heading {
+  align-items: center !important;
+  gap: 10px !important;
+}
+.billing-period-panel {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 14px !important;
+  margin: 0 0 16px !important;
+  overflow: visible !important;
+}
+.billing-period-panel-heading {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
   gap: 10px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-  margin: 0 0 14px !important;
-  padding: 13px 15px !important;
-  border-radius: 16px !important;
-  background: linear-gradient(110deg, #1684ed 0%, #0753b7 58%, #123b86 100%) !important;
+  margin: -14px -14px 12px !important;
+  padding: 13px 14px !important;
+  border-radius: 14px 14px 0 0 !important;
+  background: linear-gradient(110deg,#1684ed 0%,#0753b7 58%,#123b86 100%) !important;
   color: #fff !important;
-  box-shadow: 0 5px 12px rgba(20, 89, 183, .16) !important;
 }
-
-.billing-period-form-header .page-standard-heading {
+.billing-period-panel-title {
   display: flex !important;
-  flex: 1 1 auto !important;
   align-items: center !important;
   gap: 9px !important;
+  flex: 1 1 auto !important;
   min-width: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: #fff !important;
 }
-
-.billing-period-form-header .page-standard-icon {
+.billing-period-panel-icon {
   display: grid !important;
   place-items: center !important;
-  flex: 0 0 35px !important;
-  width: 35px !important;
-  height: 35px !important;
-  border: 1px solid rgba(255,255,255,.12) !important;
-  border-radius: 9px !important;
+  flex: 0 0 39px !important;
+  width: 39px !important;
+  height: 39px !important;
+  border-radius: 10px !important;
   background: rgba(255,255,255,.16) !important;
   color: #fff !important;
 }
-
-.billing-period-form-header .page-standard-icon svg {
-  width: 20px !important;
-  height: 20px !important;
-  color: #fff !important;
-  stroke: #fff !important;
+.billing-period-panel-icon svg { color:#fff !important; stroke:#fff !important; }
+.billing-period-panel-title > div { min-width:0 !important; }
+.billing-period-panel-title h3 {
+  margin:0 !important;
+  color:#fff !important;
+  font-size:17px !important;
+  font-weight:800 !important;
+  line-height:1.25 !important;
 }
-
-.billing-period-form-header .page-standard-heading > div {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
+.billing-period-panel-title p {
+  margin:3px 0 0 !important;
+  color:#e6f2ff !important;
+  font-size:10.5px !important;
+  font-weight:500 !important;
+  line-height:1.35 !important;
 }
-
-.billing-period-form-header .page-standard-heading h2 {
-  margin: 0 !important;
-  color: #fff !important;
-  font-family: var(--portal-font-family, 'Plus Jakarta Sans', sans-serif) !important;
-  font-size: 18px !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-  letter-spacing: -.3px !important;
-}
-
-.billing-period-form-header .page-standard-heading p {
-  margin: 3px 0 0 !important;
-  color: #e6f2ff !important;
-  font-family: var(--portal-font-family, 'Plus Jakarta Sans', sans-serif) !important;
-  font-size: 11px !important;
-  font-weight: 500 !important;
-  line-height: 1.25 !important;
-}
-
 .billing-period-form-back {
-  display: inline-flex !important;
-  flex: 0 0 36px !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 1px solid rgba(255,255,255,.12) !important;
-  border-radius: 9px !important;
-  background: rgba(255,255,255,.2) !important;
-  color: #fff !important;
-  cursor: pointer !important;
-  transition: background-color .16s ease, transform .16s ease !important;
+  display:inline-flex !important;
+  flex:0 0 36px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  border-radius:9px !important;
+  background:rgba(255,255,255,.2) !important;
+  color:#fff !important;
+  cursor:pointer !important;
 }
-
-.billing-period-form-back svg {
-  width: 20px !important;
-  height: 20px !important;
-  color: #fff !important;
-  stroke: #fff !important;
-}
-
-.billing-period-form-back:active {
-  transform: scale(.97) !important;
-  background: rgba(255,255,255,.28) !important;
-}
-
-@media (min-width: 761px) {
-  .billing-period-form-header {
-    padding: 15px 17px !important;
+.billing-period-form-back svg { width:20px !important;height:20px !important;color:#fff !important;stroke:#fff !important; }
+.billing-period-form { margin:0 !important; }
+@media(max-width:600px) {
+  .billing-period-panel { padding:12px !important; }
+  .billing-period-panel-heading {
+    margin:-12px -12px 11px !important;
+    padding:12px !important;
   }
-  .billing-period-form-header .page-standard-icon,
-  .billing-period-form-back {
-    flex-basis: 40px !important;
-    width: 40px !important;
-    height: 40px !important;
-  }
-  .billing-period-form-header .page-standard-heading h2 {
-    font-size: 20px !important;
-  }
-  .billing-period-form-header .page-standard-heading p {
-    font-size: 12px !important;
-  }
-}
-
-@media (max-width: 380px) {
-  .billing-period-form-header {
-    gap: 8px !important;
-    padding: 12px 11px !important;
-  }
-  .billing-period-form-header .page-standard-heading {
-    gap: 8px !important;
-  }
-  .billing-period-form-header .page-standard-heading h2 {
-    font-size: 16px !important;
-  }
-  .billing-period-form-header .page-standard-heading p {
-    font-size: 10px !important;
-  }
+  .billing-period-panel-title h3 { font-size:16px !important; }
+  .billing-period-panel-title p { font-size:10px !important; }
+  .billing-period-panel-icon { flex-basis:36px !important;width:36px !important;height:36px !important; }
+  .billing-period-form-back { flex-basis:34px !important;width:34px !important;height:34px !important;min-width:34px !important; }
 }
