@@ -2082,3 +2082,31 @@ form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete
   color: #19864b !important;
   stroke: #19864b !important;
 }
+
+
+/* PR #117 — vertically center fee summary and give status/chevron clear separation. */
+form.billing-period-form.portal-form-system .billing-period-fee-card-heading {
+  display: flex !important;
+  align-items: center !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-self: center !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  margin-left: 12px !important;
+  margin-right: 2px !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+}
