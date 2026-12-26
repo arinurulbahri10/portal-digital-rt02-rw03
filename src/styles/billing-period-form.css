@@ -1952,3 +1952,17 @@ form.billing-period-form.portal-form-system .billing-period-fee-heading-copy str
   flex: 0 0 16px !important;
   flex-shrink: 0 !important;
 }
+
+
+/* PR #117 — match mobile control text size with the Payment Form (13px).
+   Scope to editable/read-only field controls and the period month trigger;
+   preserve labels, helper text, headings, buttons, dimensions and spacing. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-info-fields input,
+  form.billing-period-form.portal-form-system .billing-period-info-fields select,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields input,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields select,
+  form.billing-period-form.portal-form-system .billing-period-month-trigger {
+    font-size: 13px !important;
+  }
+}
