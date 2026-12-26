@@ -1,4 +1,4 @@
-import { CalendarDays, CheckCircle2, ChevronRight, FileText, ReceiptText, WalletCards } from "lucide-react";
+import { CalendarDays, CheckCircle2, ChevronRight, FileText, ReceiptText, UsersRound, Wallet, WalletCards } from "lucide-react";
 import type { Bill, Family, Period } from "../types";
 import { money } from "../utils/format";
 import { PaymentMethodSelector } from "./PaymentMethodSelector";
@@ -59,6 +59,8 @@ export function PaymentEntryPanel({
         </div>
       </div>
       <form className="data-form payment-form" onSubmit={onSubmit}>
+        <section className="payment-form-section payment-information-section">
+          <div className="payment-form-section-heading"><UsersRound size={17}/><h4>Informasi Pembayaran</h4></div>
         <div className="payment-field payment-family-picker-field" aria-required="true">
           <span><ReceiptText size={15}/> Pilih Keluarga <i className="required-indicator">*</i></span>
           <button type="button" className={`payment-family-picker-trigger ${selectedPaymentBill ? "has-selection" : ""}`} onClick={onOpenFamilyPicker}>
@@ -108,6 +110,9 @@ export function PaymentEntryPanel({
         </div>}
         <div className="payment-remaining-card payment-batch-remaining"><small>Total sisa tagihan terpilih</small><b>{money(selectedPaymentRemaining)}</b></div>
         <small className="payment-field-hint payment-amount-hint">Atur nominal pada setiap tagihan. Satu kwitansi hanya untuk satu KK.</small>
+        </section>
+        <section className="payment-form-section payment-details-section">
+          <div className="payment-form-section-heading"><Wallet size={17}/><h4>Detail Pembayaran</h4></div>
         <label className="payment-field">
           <span><CalendarDays size={15}/> Tanggal Pembayaran <i className="required-indicator">*</i></span>
           <input required type="date" min="2026-12-01" value={paymentForm.date} onChange={event => onPaymentFormChange({ ...paymentForm, date: event.target.value })}/>
@@ -120,6 +125,7 @@ export function PaymentEntryPanel({
           <span><FileText size={15}/> Keterangan <small>(opsional)</small></span>
           <input type="text" maxLength={180} value={paymentForm.note} placeholder="Contoh: Pembayaran iuran Januari 2027" onChange={event => onPaymentFormChange({ ...paymentForm, note: event.target.value })}/>
         </label>
+        </section>
         <div className="form-actions payment-form-actions"><button type="submit" className="primary-small"><CheckCircle2 size={16}/> Lanjutkan ke Konfirmasi</button></div>
       </form>
     </section>
