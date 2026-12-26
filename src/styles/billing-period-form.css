@@ -2229,3 +2229,19 @@ form.billing-period-form.portal-form-system .billing-period-fee-card > .billing-
     padding-bottom: 8px !important;
   }
 }
+
+/* PR #117 — make the month label/control spacing match the paired fields.
+   The month picker label and trigger are siblings, so the gap belongs on
+   their wrapper (unlike the nested labels used by the other fields). */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap > .billing-period-field-label {
+    margin: 0 !important;
+  }
+}
