@@ -43,7 +43,7 @@ export function PaymentHistoryToolbar({
       periods
         .filter(period => period.status_periode === "diterbitkan" || period.status_periode === "aktif")
         .map(period => String(period.tanggal_mulai || "").slice(0, 7))
-        .filter(month => /^\\d{4}-\\d{2}$/.test(month)),
+        .filter(month => /^\d{4}-\d{2}$/.test(month)),
     ),
   ).sort((a, b) => a.localeCompare(b));
   const formatMonth = (month: string) => {
