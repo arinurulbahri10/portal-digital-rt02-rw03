@@ -41,6 +41,15 @@ export function PaymentHistoryToolbar({
       </div>
       <div className="payment-history-toolbar">
         <div className="payment-history-search">
+          <div className="search-box">
+            <Search size={18} />
+            <input
+              value={paymentSearch}
+              onChange={event => onPaymentSearchChange(event.target.value)}
+              placeholder="Cari nama / kode KK / kwitansi"
+              aria-label="Cari riwayat pembayaran"
+            />
+          </div>
         </div>
         <div className="payment-history-filters">
           <select aria-label="Filter jenis tagihan" value={paymentTypeFilter} onChange={event => onPaymentTypeFilterChange(event.target.value)}>
@@ -48,10 +57,6 @@ export function PaymentHistoryToolbar({
             <option value="kas">Kas RT</option>
             <option value="kegiatan">Kegiatan</option>
           </select>
-          <div className="search-box">
-            <Search size={15} />
-            <input value={paymentSearch} onChange={event => onPaymentSearchChange(event.target.value)} placeholder="Cari nama / kode KK / kwitansi" />
-          </div>
           <select aria-label="Filter periode pembayaran" value={paymentPeriodFilter} onChange={event => onPaymentPeriodFilterChange(event.target.value)}>
             <option value="semua">Semua Periode</option>
             {periods.map(period => <option key={period.id} value={String(period.id)}>{period.nama_periode}</option>)}
