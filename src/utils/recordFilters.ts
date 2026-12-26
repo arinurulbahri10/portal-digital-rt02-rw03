@@ -1,5 +1,4 @@
 import type { Bill, Cash, Family, Payment, Period } from "../types";
-import { getPaymentCategoryForBill } from "./paymentCategory";
 
 export function filterCashTransactions(
   cash: Cash[],
