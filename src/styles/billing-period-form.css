@@ -1923,3 +1923,13 @@ form.billing-period-form.portal-form-system .billing-period-form-actions button 
     padding-inline: 0 !important;
   }
 }
+
+
+/* PR #117 — align expanded fee fields with the card's inner content edge.
+   Reduce only the horizontal inset of the expanded field group on mobile;
+   preserve vertical spacing, field dimensions, labels and controls. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-fee-fields {
+    padding-inline: 0 !important;
+  }
+}
