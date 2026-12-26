@@ -3668,7 +3668,6 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   html, body, #root {
     min-height: 100%;
-    background: #E3F1FD;
     overscroll-behavior-x: none;
   }
   body {
