@@ -137,3 +137,24 @@
 .payment-batch-amount span{font-size:9px;color:#8392a4}
 .payment-batch-amount input{width:100%;min-width:0;height:36px;padding:0 8px;border:1px solid #dfe7ef;border-radius:8px;font:700 11px 'Plus Jakarta Sans',sans-serif;color:#344a62;background:#fff}
 @media(max-width:380px){.payment-batch-item{gap:7px;padding:9px}.payment-batch-amount{min-width:94px;width:40%}.payment-batch-item-detail b{font-size:10px}}
+
+
+/* Keep the history header icon container consistent with the payment form.
+   This stylesheet is imported after payment-layout.css, so the scoped override
+   is intentionally placed last to prevent the legacy pale icon background. */
+@media(max-width:760px){
+  .payment-history-panel .payment-history-banner .payment-history-icon{
+    width:35px!important;
+    height:35px!important;
+    flex:0 0 35px!important;
+    border-radius:9px!important;
+    background:rgba(255,255,255,.16)!important;
+    color:#fff!important;
+  }
+  .payment-history-panel .payment-history-banner .payment-history-icon svg{
+    width:19px!important;
+    height:19px!important;
+    color:#fff!important;
+    stroke:#fff!important;
+  }
+}
