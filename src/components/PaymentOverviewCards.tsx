@@ -1,6 +1,4 @@
 import { ArrowDown, Layers, WalletCards } from "lucide-react";
-import { TransactionTypeIcon } from "./TransactionTypeIcon";
-
 type PaymentOverviewCardsProps = {
   transactionCount: number;
   totalIncome: number;
