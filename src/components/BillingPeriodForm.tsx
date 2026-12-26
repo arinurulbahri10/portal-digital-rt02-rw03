@@ -124,9 +124,19 @@ export function BillingPeriodForm({
   };
 
   return (
-    <form className="data-form billing-period-form portal-form-system" onSubmit={onSubmit}>
+    <section className="panel billing-period-panel">
+      <div className="panel-heading billing-period-panel-heading">
+        <div className="billing-period-panel-title">
+          <span className="billing-period-panel-icon"><CalendarDays size={21}/></span>
+          <div><h3>Form Periode Tagihan</h3><p>Buat dan atur periode tagihan iuran</p></div>
+        </div>
+        <button type="button" className="billing-period-form-back" aria-label="Kembali" title="Kembali" onClick={onClose}>
+          <ChevronLeft size={21}/>
+        </button>
+      </div>
+      <form className="data-form billing-period-form portal-form-system" onSubmit={onSubmit}>
       <section className="wide billing-period-info-group">
-        <div className="billing-period-info-heading"><CalendarDays size={19}/> Informasi Periode</div>
+        <div className="billing-period-info-heading"><CalendarDays size={16}/> Informasi Periode</div>
         <div className="billing-period-info-fields">
           <div className="billing-period-month-picker-wrap">
             <label className="billing-period-field-label" htmlFor="billing-period-month-trigger">Periode Tagihan <i className="required-indicator">*</i></label>
@@ -199,7 +209,10 @@ export function BillingPeriodForm({
 
       <section className="wide billing-period-fee-list">
         <div className="billing-period-fee-heading">
-          <div><strong>Jenis Iuran dalam Periode</strong><small>Atur setiap jenis iuran secara terpisah.</small></div>
+          <div className="billing-period-fee-heading-copy">
+            <strong><ListChecks size={16}/> Atur Iuran Periode Ini</strong>
+            <small>Atur nominal dan ketentuan setiap jenis iuran.</small>
+          </div>
           <span>{periodFeeRows.length} jenis</span>
         </div>
         {periodFeeRows.map((row, index) => {
@@ -276,6 +289,7 @@ export function BillingPeriodForm({
         <button className="primary-small billing-period-save" type="submit"><Save size={16}/> Simpan Draft</button>
         <button type="button" className="secondary-button billing-period-cancel danger-text" onClick={onClose}><X size={16}/> Batal</button>
       </div>
-    </form>
+      </form>
+    </section>
   );
 }
