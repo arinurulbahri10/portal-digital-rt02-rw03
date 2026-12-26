@@ -1966,3 +1966,27 @@ form.billing-period-form.portal-form-system .billing-period-fee-heading-copy str
     font-size: 13px !important;
   }
 }
+
+
+/* PR #117 — match mobile control height with the Payment Form (42px).
+   Match the mobile Payment Form's 42px control height without changing
+   labels, typography, icons, spacing, or the form's section layout. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .family-field-control,
+  form.billing-period-form.portal-form-system .billing-period-month-trigger {
+    box-sizing: border-box !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label input,
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label select,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label input,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label select {
+    box-sizing: border-box !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
+}
