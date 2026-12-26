@@ -2084,29 +2084,51 @@ form.billing-period-form.portal-form-system .billing-period-fee-card.is-complete
 }
 
 
-/* PR #117 — vertically center fee summary and give status/chevron clear separation. */
+/* PR #117 — canonical alignment for fee summary text and status controls. */
 form.billing-period-form.portal-form-system .billing-period-fee-card-heading {
   display: flex !important;
   align-items: center !important;
 }
 form.billing-period-form.portal-form-system .billing-period-fee-toggle {
-  display: flex !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
   align-items: center !important;
-  justify-content: space-between !important;
+  justify-content: initial !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 4px 0 0 !important;
+  line-height: normal !important;
 }
 form.billing-period-form.portal-form-system .billing-period-fee-card-copy {
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
+  align-items: flex-start !important;
   align-self: center !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  gap: 3px !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy strong,
+form.billing-period-form.portal-form-system .billing-period-fee-card-copy small {
+  display: block !important;
+  margin: 0 !important;
 }
 form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons {
   display: inline-flex !important;
+  flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 14px !important;
-  margin-left: 12px !important;
-  margin-right: 2px !important;
+  gap: 20px !important;
+  margin: 0 4px 0 16px !important;
+  padding: 0 !important;
   align-self: center !important;
   flex: 0 0 auto !important;
+  line-height: 1 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-fee-toggle-icons svg {
+  display: block !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
 }
