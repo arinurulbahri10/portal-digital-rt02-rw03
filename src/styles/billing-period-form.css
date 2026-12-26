@@ -1695,3 +1695,36 @@ form.billing-period-form.portal-form-system .billing-period-cancel {
     margin-left:auto !important;
   }
 }
+
+/* Lock both header icon tiles to the exact same rendered box dimensions. */
+.billing-period-panel-heading .billing-period-panel-icon,
+.billing-period-panel-heading .billing-period-form-back {
+  box-sizing:border-box !important;
+  flex:0 0 36px !important;
+  width:36px !important;
+  min-width:36px !important;
+  max-width:36px !important;
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  padding:0 !important;
+  border-radius:10px !important;
+}
+.billing-period-panel-heading .billing-period-panel-icon {
+  display:grid !important;
+  place-items:center !important;
+}
+.billing-period-panel-heading .billing-period-form-back {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  line-height:1 !important;
+  vertical-align:middle !important;
+  appearance:none !important;
+  -webkit-appearance:none !important;
+}
+.billing-period-panel-heading .billing-period-panel-icon svg,
+.billing-period-panel-heading .billing-period-form-back svg {
+  display:block !important;
+  flex:0 0 auto !important;
+}
