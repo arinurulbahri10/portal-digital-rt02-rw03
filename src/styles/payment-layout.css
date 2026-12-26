@@ -1655,3 +1655,69 @@
     gap: 6px !important;
   }
 }
+
+
+/* PR #118 — reset selected household from the payment form header. Match the billing form header control. */
+.payment-entry-panel .payment-entry-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+.payment-entry-panel .payment-entry-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.payment-entry-panel .payment-entry-icon,
+.payment-entry-panel .payment-entry-reset {
+  box-sizing: border-box !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+}
+.payment-entry-panel .payment-entry-reset {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 0 0 auto !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  background: rgba(255,255,255,.2) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  line-height: 1 !important;
+}
+.payment-entry-panel .payment-entry-reset svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex: 0 0 20px !important;
+  color: #fff !important;
+  stroke: #fff !important;
+}
+.payment-entry-panel .payment-entry-reset:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-entry-heading {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .payment-entry-panel .payment-entry-icon,
+  .payment-entry-panel .payment-entry-reset {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
