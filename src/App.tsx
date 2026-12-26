@@ -682,29 +682,16 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         {active==="Iuran & Tagihan"&&(
   showPeriodForm ? (
     <section className="billing-period-form-page" aria-label="Formulir buat periode tagihan">
-      <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 0 }}>
+      <div className="billing-period-form-header">
         <PageHeading icon={CalendarDays} title="Buat Periode Tagihan" description="Atur periode dan jenis iuran." />
         <button
           type="button"
+          className="billing-period-form-back"
           aria-label="Kembali"
           title="Kembali"
           onClick={() => setShowPeriodForm(false)}
-          style={{
-            flex: "0 0 44px",
-            width: 44,
-            height: 44,
-            marginTop: 2,
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            border: "none",
-            borderRadius: 12,
-            background: "#2563eb",
-            color: "#ffffff",
-            cursor: "pointer",
-          }}
         >
-          <ArrowLeft size={21} color="#ffffff" />
+          <ArrowLeft size={21} />
         </button>
       </div>
       <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={() => setShowPeriodForm(false)} />
