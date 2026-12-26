@@ -1728,3 +1728,21 @@ form.billing-period-form.portal-form-system .billing-period-cancel {
   display:block !important;
   flex:0 0 auto !important;
 }
+
+/* Stage 2: match the Informasi Periode label to Payment Form section headings. */
+form.billing-period-form.portal-form-system .billing-period-info-heading {
+  display:flex !important;
+  align-items:center !important;
+  gap:7px !important;
+  color:#1e4e8f !important;
+  font-size:13px !important;
+  font-weight:800 !important;
+  line-height:1.4 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-info-heading svg {
+  width:16px !important;
+  height:16px !important;
+  flex:0 0 16px !important;
+  color:#1766d5 !important;
+  stroke:#1766d5 !important;
+}
