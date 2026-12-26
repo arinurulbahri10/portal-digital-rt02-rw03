@@ -745,9 +745,8 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
   )
 )}
 
-        {active==="Pembayaran"&&<><PageHeading icon={WalletCards} title="Pembayaran" description="Catat dan pantau pembayaran iuran warga"/><PaymentWorkspaceTabs
+        {active==="Pembayaran"&&<><PageHeading icon={WalletCards} title="Pembayaran" description="Catat dan pantau pembayaran iuran warga"/><PaymentOverviewCards transactionCount={paymentStats.count} totalIncome={paymentStats.income} paidHouseholds={paymentStats.paid} formatMoney={money} /><PaymentWorkspaceTabs
           entryContent={<>
-            <PaymentOverviewCards transactionCount={paymentStats.count} totalIncome={paymentStats.income} paidHouseholds={paymentStats.paid} formatMoney={money} />
             <PaymentEntryPanel
           paymentForm={paymentForm}
           selectedPaymentBill={selectedPaymentBill}
