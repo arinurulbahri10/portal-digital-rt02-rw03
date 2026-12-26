@@ -1866,3 +1866,55 @@
     font-size: 11px;
   }
 }
+
+
+/* Mobile history banner — exact visual match with the payment entry header. */
+@media(max-width:760px){
+  .payment-history-panel{
+    padding:0 12px 13px!important;
+    border:1px solid #dce7f4;
+    border-radius:19px!important;
+    box-shadow:0 7px 18px rgba(28,74,135,.08);
+  }
+  .payment-history-heading{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px!important;
+    margin:0 0 12px!important;
+  }
+  .payment-history-banner{
+    box-sizing:border-box;
+    width:calc(100% + 24px);
+    margin:0 -12px;
+    padding:13px 15px;
+    border-radius:18px 18px 0 0;
+    background:linear-gradient(110deg,#1684ed 0%,#0753b7 58%,#123b86 100%);
+  }
+  .payment-history-title{gap:10px;align-items:center}
+  .payment-history-icon{
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:35px;
+    height:35px;
+    border-radius:9px;
+    background:rgba(255,255,255,.16);
+    color:#fff;
+  }
+  .payment-history-icon svg{width:19px;height:19px;color:#fff}
+  .payment-history-title h3{
+    margin:0!important;
+    color:#fff!important;
+    font-size:16px!important;
+    font-weight:700!important;
+    line-height:1.2!important;
+    letter-spacing:0;
+  }
+  .payment-history-title p{
+    margin:3px 0 0!important;
+    color:#e6f2ff!important;
+    font-size:10px!important;
+    line-height:1.25!important;
+  }
+}
