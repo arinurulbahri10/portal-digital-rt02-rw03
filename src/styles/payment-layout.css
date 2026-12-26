@@ -1635,3 +1635,23 @@
     font-size: 15px;
   }
 }
+
+
+/* PR #118 — make Tunai and QRIS share the full method selector width equally. */
+.payment-entry-panel .payment-form .payment-method-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  gap: 8px !important;
+}
+.payment-entry-panel .payment-form .payment-method-options > button {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+}
+@media (max-width: 380px) {
+  .payment-entry-panel .payment-form .payment-method-options {
+    gap: 6px !important;
+  }
+}
