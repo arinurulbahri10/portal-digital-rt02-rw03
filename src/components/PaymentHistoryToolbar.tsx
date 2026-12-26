@@ -38,20 +38,21 @@ export function PaymentHistoryToolbar({
       .filter((id): id is number => typeof id === "number"),
   );
   const tagihanPeriods = periods.filter(period => paidPeriodIds.has(period.id));
-  const dateRanges = Array.from(
-    new Map(tagihanPeriods.map(period => {
-      const value = period.tanggal_mulai + "|" + period.tanggal_akhir;
-      return [value, { value, start: period.tanggal_mulai, end: period.tanggal_akhir }] as const;
-    })).values(),
-  );
-  const formatDate = (value: string) => {
-    if (!value) return "—";
+  const activeMonths = Array.from(
+    new Set(
+      periods
+        .filter(period => period.status_periode === "diterbitkan" || period.status_periode === "aktif")
+        .map(period => String(period.tanggal_mulai || "").slice(0, 7))
+        .filter(month => /^\\d{4}-\\d{2}$/.test(month)),
+    ),
+  ).sort((a, b) => a.localeCompare(b));
+  const formatMonth = (month: string) => {
+    const [year, monthNumber] = month.split("-").map(Number);
     return new Intl.DateTimeFormat("id-ID", {
-      day: "2-digit",
       month: "short",
       year: "numeric",
       timeZone: "UTC",
-    }).format(new Date(value + "T00:00:00Z"));
+    }).format(new Date(Date.UTC(year, monthNumber - 1, 1)));
   };
 
   return (
@@ -88,9 +89,9 @@ export function PaymentHistoryToolbar({
           </select>
           <select aria-label="Filter periode pembayaran" value={paymentPeriodFilter} onChange={event => onPaymentPeriodFilterChange(event.target.value)}>
             <option value="semua">Periode</option>
-            {dateRanges.map(range => (
-              <option key={range.value} value={range.value}>
-                {formatDate(range.start)} – {formatDate(range.end)}
+            {activeMonths.map(month => (
+              <option key={month} value={month}>
+                {formatMonth(month)}
               </option>
             ))}
           </select>
