@@ -30,11 +30,13 @@ export function PaymentHistoryToolbar({
 }: PaymentHistoryToolbarProps) {
   return (
     <div className="panel-heading payment-history-heading">
-      <div className="payment-history-title">
-        <span className="payment-history-icon"><ReceiptText size={19} /></span>
-        <div>
-          <h3>Riwayat Pembayaran</h3>
-          <p>Menampilkan {filteredCount} dari {totalCount} catatan pembayaran</p>
+      <div className="payment-history-banner">
+        <div className="payment-history-title">
+          <span className="payment-history-icon"><ReceiptText size={19} /></span>
+          <div>
+            <h3>Riwayat Pembayaran</h3>
+            <p>Menampilkan {filteredCount} dari {totalCount} catatan pembayaran</p>
+          </div>
         </div>
       </div>
       <div className="payment-history-toolbar">
