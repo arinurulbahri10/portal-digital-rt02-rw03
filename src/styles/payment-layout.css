@@ -1918,3 +1918,52 @@
     line-height:1.25!important;
   }
 }
+
+
+/* Full-width alignment for the mobile payment history panel. */
+@media(max-width:760px){
+  .payment-history-panel{
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+  }
+  .payment-history-panel .payment-history-heading{
+    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    width:100%;
+    min-width:0;
+  }
+  .payment-history-panel .payment-history-banner{
+    box-sizing:border-box;
+    display:block;
+    width:calc(100% + 24px)!important;
+    max-width:none!important;
+    min-width:0;
+    flex:0 0 auto;
+    align-self:stretch;
+    margin-left:-12px!important;
+    margin-right:-12px!important;
+  }
+  .payment-history-panel .payment-history-heading .payment-history-toolbar,
+  .payment-history-panel .payment-history-heading .payment-type-tabs,
+  .payment-history-panel .payment-history-heading .billing-filter-toolbar,
+  .payment-history-panel .payment-history-heading .billing-filter-toolbar .search-box,
+  .payment-history-panel .mobile-record-list,
+  .payment-history-panel .payment-history-card{
+    box-sizing:border-box;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+  }
+  .payment-history-panel .payment-history-heading .payment-type-tabs{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  .payment-history-panel .payment-history-heading .billing-filter-toolbar{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .payment-history-panel .payment-history-heading .billing-filter-toolbar .search-box{
+    grid-column:1/-1!important;
+  }
+}
