@@ -33,6 +33,7 @@ import "./styles/isolated-component-layout.css";
 import "./styles/form-system.css";
 import "./styles/payment-history-redesign.css";
 import "./styles/payment-details-stage5.css";
+import "./styles/payment-form-stage6.css";
 import "./styles/page-canvas.css";
 
 // The isolated UI/UX preview must always load fresh assets.
