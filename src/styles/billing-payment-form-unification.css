@@ -1,449 +1,69 @@
-/* Shared visual alignment for Billing Period and Payment Entry forms only.
-   Keep page composition, business rules, and other modules untouched. */
-:root {
-  --portal-billing-payment-text: #172B4D;
-  --portal-billing-payment-label: #40516B;
-  --portal-billing-payment-muted: #64748B;
-  --portal-billing-payment-help: #8494A8;
-  --portal-billing-payment-border: #CBD5E1;
-  --portal-billing-payment-surface: #FFFFFF;
-  --portal-billing-payment-focus: #2563EB;
-  --portal-billing-payment-control-height: 44px;
-  --portal-billing-payment-control-radius: 10px;
-}
-
-/* Form headings: preserve the existing blue header surfaces. */
-.billing-period-panel-title h3,
-.payment-entry-title h3 {
-  font-family: var(--portal-font-family);
-  font-size: 16px !important;
-  line-height: 1.3 !important;
-  font-weight: 700 !important;
-}
-.billing-period-panel-title p,
-.payment-entry-title p {
-  font-family: var(--portal-font-family);
-  font-size: 12px !important;
-  line-height: 1.4 !important;
-  font-weight: 500 !important;
-}
-
-/* Shared section-heading hierarchy. */
-.billing-period-form .billing-period-info-heading,
-.billing-period-form .billing-period-fee-heading strong,
-.payment-form .payment-form-section-heading h4 {
-  font-family: var(--portal-font-family);
-  font-size: 14px !important;
-  line-height: 1.35 !important;
-  font-weight: 700 !important;
-  color: var(--portal-billing-payment-text) !important;
-}
-.billing-period-form .billing-period-info-heading svg,
-.payment-form .payment-form-section-heading svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
-}
-
-/* Labels and supporting copy. */
-.billing-period-form .billing-period-field-label,
-.billing-period-form .family-field-label,
-.payment-form .payment-field > span,
-.payment-form .payment-batch-amount > span {
-  font-family: var(--portal-font-family);
-  font-size: 12px !important;
-  line-height: 1.35 !important;
-  font-weight: 600 !important;
-  color: var(--portal-billing-payment-label) !important;
-}
-.billing-period-form .billing-period-field-help,
-.billing-period-form .billing-period-range-hint,
-.billing-period-form .billing-period-range-hint small,
-.payment-form .payment-field-hint,
-.payment-form .payment-family-picker-trigger > span:first-child small {
-  font-family: var(--portal-font-family);
-  font-size: 11px !important;
-  line-height: 1.4 !important;
-  color: var(--portal-billing-payment-help) !important;
-}
-
-/* Period form controls: month picker and icon-wrapped fields. */
-.billing-period-form .billing-period-month-trigger,
-.billing-period-form .family-field-control {
-  box-sizing: border-box !important;
-  min-height: var(--portal-billing-payment-control-height) !important;
-  height: var(--portal-billing-payment-control-height) !important;
-  border: 1px solid var(--portal-billing-payment-border) !important;
-  border-radius: var(--portal-billing-payment-control-radius) !important;
-  background: var(--portal-billing-payment-surface) !important;
-  color: var(--portal-billing-payment-text) !important;
-}
-.billing-period-form .billing-period-month-trigger {
-  padding-inline: 11px !important;
-  gap: 9px !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 14px !important;
-  line-height: 1.3 !important;
-  font-weight: 500 !important;
-}
-.billing-period-form .family-field-control {
-  gap: 8px !important;
-  padding-inline: 11px !important;
-}
-.billing-period-form .family-field-control > svg,
-.billing-period-form .billing-period-month-trigger > svg {
-  width: 16px !important;
-  height: 16px !important;
-  flex: 0 0 16px !important;
-}
-.billing-period-form .family-field-control > input,
-.billing-period-form .family-field-control > select,
-.billing-period-form .billing-period-info-fields input,
-.billing-period-form .billing-period-info-fields select,
-.billing-period-form .billing-period-fee-fields input,
-.billing-period-form .billing-period-fee-fields select {
-  box-sizing: border-box !important;
-  min-width: 0 !important;
-  height: 42px !important;
-  min-height: 42px !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 14px !important;
-  line-height: 1.3 !important;
-  font-weight: 500 !important;
-  color: var(--portal-billing-payment-text) !important;
-}
-.billing-period-form .family-field-control:focus-within,
-.billing-period-form .billing-period-month-trigger:focus-visible,
-.billing-period-form .billing-period-info-fields input:focus,
-.billing-period-form .billing-period-info-fields select:focus,
-.billing-period-form .billing-period-fee-fields input:focus,
-.billing-period-form .billing-period-fee-fields select:focus {
-  border-color: var(--portal-billing-payment-focus) !important;
-  outline: 0 !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12) !important;
-}
-.billing-period-form input::placeholder {
-  color: var(--portal-billing-payment-help) !important;
-  opacity: 1;
-}
-
-/* Payment form controls. */
-.payment-form .payment-field > input,
-.payment-form .payment-field > select,
-.payment-form .payment-family-picker-trigger,
-.payment-form .payment-batch-amount > input {
-  box-sizing: border-box !important;
-  min-width: 0 !important;
-  min-height: var(--portal-billing-payment-control-height) !important;
-  height: var(--portal-billing-payment-control-height) !important;
-  border: 1px solid var(--portal-billing-payment-border) !important;
-  border-radius: var(--portal-billing-payment-control-radius) !important;
-  background: var(--portal-billing-payment-surface) !important;
-  color: var(--portal-billing-payment-text) !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 14px !important;
-  line-height: 1.3 !important;
-  font-weight: 500 !important;
-}
-.payment-form .payment-field > input,
-.payment-form .payment-field > select {
-  padding-inline: 11px !important;
-}
-.payment-form .payment-family-picker-trigger {
-  padding-inline: 11px !important;
-  text-align: left;
-}
-.payment-form .payment-family-picker-trigger > span:first-child b {
-  font-size: 14px !important;
-  line-height: 1.3 !important;
-  font-weight: 600 !important;
-}
-.payment-form .payment-family-picker-action {
-  color: var(--portal-billing-payment-focus) !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-}
-.payment-form .payment-field > input:focus,
-.payment-form .payment-field > select:focus,
-.payment-form .payment-family-picker-trigger:focus-visible,
-.payment-form .payment-batch-amount > input:focus {
-  border-color: var(--portal-billing-payment-focus) !important;
-  outline: 0 !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12) !important;
-}
-.payment-form .payment-field > input::placeholder,
-.payment-form .payment-batch-amount > input::placeholder {
-  color: var(--portal-billing-payment-help) !important;
-  opacity: 1;
-}
-
-/* Payment method choices share the same control geometry and readable type. */
-.payment-form .payment-method-options button {
-  min-height: var(--portal-billing-payment-control-height) !important;
-  height: var(--portal-billing-payment-control-height) !important;
-  border-radius: var(--portal-billing-payment-control-radius) !important;
-  font-family: var(--portal-font-family) !important;
-}
-.payment-form .payment-method-options button svg {
-  width: 16px !important;
-  height: 16px !important;
-}
-.payment-form .payment-method-options button b {
-  font-size: 12px !important;
-  line-height: 1.25 !important;
-  font-weight: 600 !important;
-}
-.payment-form .payment-method-options button.active {
-  border-color: var(--portal-billing-payment-focus) !important;
-  background: #EFF6FF !important;
-  color: var(--portal-billing-payment-focus) !important;
-}
-
-/* Consistent primary and secondary action sizing, without changing their behavior. */
-.billing-period-form .billing-period-form-actions > button,
-.payment-form .payment-form-actions > button {
-  box-sizing: border-box !important;
-  min-height: 48px !important;
-  height: 48px !important;
-  border-radius: 11px !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 14px !important;
-  font-weight: 700 !important;
-}
-.billing-period-form .billing-period-form-actions > button svg,
-.payment-form .payment-form-actions > button svg {
-  width: 16px !important;
-  height: 16px !important;
-}
-
-/* Keep the approved selected-fee green state and the existing mobile layout intact. */
+/* PR #125 — compact vertical rhythm shared by Billing Period and Payment forms.
+   Tighten mobile spacing without changing typography, colors, control sizes,
+   form structure, or business behavior. */
 @media (max-width: 600px) {
-  .billing-period-form .billing-period-info-fields,
-  .billing-period-form .billing-period-fee-fields,
-  .payment-form {
-    min-width: 0;
+  /* Section heading to first field. */
+  form.billing-period-form.portal-form-system .billing-period-info-heading,
+  form.billing-period-form.portal-form-system .billing-period-fee-heading {
+    margin-bottom: 14px !important;
   }
-  .billing-period-form .billing-period-info-fields > label,
-  .billing-period-form .billing-period-fee-fields > label,
+
+  .payment-form .payment-form-section-heading {
+    margin-bottom: 14px !important;
+  }
+
+  /* Field groups and label/control spacing. */
+  form.billing-period-form.portal-form-system .billing-period-info-fields {
+    row-gap: 12px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label,
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap {
+    gap: 6px !important;
+  }
+
+  .payment-form .payment-form-section {
+    row-gap: 12px !important;
+  }
+
   .payment-form .payment-field {
-    min-width: 0;
-  }
-}
-
-/* PR #125 refinement — match the live Payment form proportions and surfaces. */
-/* Keep the period form on the same clean white surface as Payment. */
-.billing-period-panel .billing-period-form {
-  background: #FFFFFF !important;
-}
-.billing-period-form .billing-period-info-group,
-.billing-period-form .billing-period-fee-list {
-  background: #FFFFFF !important;
-}
-.billing-period-form .billing-period-info-group {
-  border-color: transparent !important;
-}
-
-/* The Payment form is the visual reference for both blue form headers. */
-.billing-period-panel-heading,
-.payment-entry-heading {
-  background: linear-gradient(110deg, #1680EA 0%, #123F91 100%) !important;
-}
-
-/* Normalize every period-form field shell and direct control to 44px. */
-.billing-period-form .billing-period-month-trigger,
-.billing-period-form .family-field-control,
-.billing-period-form .billing-period-info-fields input,
-.billing-period-form .billing-period-info-fields select,
-.billing-period-form .billing-period-fee-fields input,
-.billing-period-form .billing-period-fee-fields select {
-  min-height: 44px !important;
-  height: 44px !important;
-  border-radius: 10px !important;
-  border-width: 1px !important;
-}
-.billing-period-form .family-field-control > input,
-.billing-period-form .family-field-control > select {
-  min-height: 42px !important;
-  height: 42px !important;
-}
-.billing-period-form .billing-period-month-trigger {
-  padding-inline: 11px !important;
-}
-.billing-period-form .billing-period-info-fields input,
-.billing-period-form .billing-period-info-fields select,
-.billing-period-form .billing-period-fee-fields input,
-.billing-period-form .billing-period-fee-fields select {
-  padding-inline: 11px !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-}
-.billing-period-form .billing-period-info-heading svg,
-.billing-period-form .billing-period-field-label svg,
-.billing-period-form .family-field-control > svg,
-.billing-period-form .billing-period-month-trigger > svg,
-.billing-period-form .billing-period-range-hint svg,
-.billing-period-form .billing-period-fee-heading svg,
-.billing-period-form .billing-period-add-fee svg,
-.billing-period-form .billing-period-form-actions > button svg {
-  width: 16px !important;
-  height: 16px !important;
-  flex: 0 0 16px !important;
-}
-
-/* Match the Payment form action height and corner radius. */
-.billing-period-form .billing-period-form-actions > button {
-  min-height: 48px !important;
-  height: 48px !important;
-  border-radius: 11px !important;
-}
-
-/* Section headings: use the Payment form as the shared visual reference. */
-.billing-period-form .billing-period-info-group,
-.billing-period-form .billing-period-fee-list,
-.payment-form .payment-form-section {
-  padding-top: 12px !important;
-}
-.billing-period-form .billing-period-info-heading,
-.billing-period-form .billing-period-fee-heading strong,
-.payment-form .payment-form-section-heading {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  margin: 0 0 16px !important;
-  padding: 0 !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 16px !important;
-  line-height: 1.35 !important;
-  font-weight: 700 !important;
-  color: #172B4D !important;
-}
-.billing-period-form .billing-period-fee-heading strong {
-  margin-bottom: 0 !important;
-}
-.billing-period-form .billing-period-info-heading > svg,
-.billing-period-form .billing-period-fee-heading strong > svg,
-.payment-form .payment-form-section-heading > svg {
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  flex: 0 0 18px !important;
-  color: #3478F6 !important;
-  stroke-width: 2 !important;
-}
-.billing-period-form .billing-period-fee-heading-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.payment-form .payment-form-section-heading h4 {
-  margin: 0 !important;
-  padding: 0 !important;
-  font: inherit !important;
-  color: inherit !important;
-}
-
-
-/* PR #125 — final cascade correction for Billing Period form.
-   The legacy billing stylesheet contains later, higher-specificity mobile and
-   form-system selectors. Match/ exceed those selectors so the shared tokens
-   actually win in the rendered Billing Period form. */
-form.billing-period-form.portal-form-system {
-  background: #FFFFFF !important;
-}
-
-form.billing-period-form.portal-form-system .billing-period-info-group,
-form.billing-period-form.portal-form-system .billing-period-fee-list {
-  background: #FFFFFF !important;
-  border-color: transparent !important;
-}
-
-form.billing-period-form.portal-form-system .billing-period-info-heading,
-form.billing-period-form.portal-form-system .billing-period-fee-heading strong {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  margin: 0 0 16px !important;
-  padding: 0 !important;
-  color: #172B4D !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  line-height: 1.35 !important;
-}
-
-form.billing-period-form.portal-form-system .billing-period-info-heading > svg,
-form.billing-period-form.portal-form-system .billing-period-fee-heading strong > svg {
-  display: block !important;
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  flex: 0 0 18px !important;
-  color: #3478F6 !important;
-  stroke-width: 2 !important;
-}
-
-/* 44px outer controls; inner input remains 42px inside icon wrappers. */
-form.billing-period-form.portal-form-system .billing-period-month-trigger,
-form.billing-period-form.portal-form-system .family-field-control,
-form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
-form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
-form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
-form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select {
-  box-sizing: border-box !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  max-height: 44px !important;
-  border-radius: 10px !important;
-}
-
-form.billing-period-form.portal-form-system .family-field-control > input,
-form.billing-period-form.portal-form-system .family-field-control > select {
-  height: 42px !important;
-  min-height: 42px !important;
-  max-height: 42px !important;
-  font-size: 14px !important;
-}
-
-form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
-form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
-form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
-form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select,
-form.billing-period-form.portal-form-system .billing-period-month-trigger {
-  background: #FFFFFF !important;
-  color: #172B4D !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  border-color: #CBD5E1 !important;
-}
-
-form.billing-period-form.portal-form-system .billing-period-field-label,
-form.billing-period-form.portal-form-system .family-field-label {
-  color: #40516B !important;
-  font-family: var(--portal-font-family) !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
-}
-
-/* Mobile legacy rules previously expanded date/select and icon-wrapped fields
-   to 54px / 16px. Keep the same 44px control geometry on mobile too. */
-@media (max-width: 600px) {
-  form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
-  form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
-  form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
-  form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select,
-  form.billing-period-form.portal-form-system .family-field-control {
-    height: 44px !important;
-    min-height: 44px !important;
-    max-height: 44px !important;
-    font-size: 14px !important;
+    margin-bottom: 0 !important;
   }
 
-  form.billing-period-form.portal-form-system .family-field-control > input,
-  form.billing-period-form.portal-form-system .family-field-control > select {
-    height: 42px !important;
-    min-height: 42px !important;
-    max-height: 42px !important;
-    font-size: 14px !important;
+  .payment-form .payment-field > span {
+    margin-bottom: 0 !important;
+  }
+
+  /* Supporting notes should sit closer to the control they explain. */
+  form.billing-period-form.portal-form-system .billing-period-range-hint {
+    margin-top: 8px !important;
+    padding-block: 9px !important;
+  }
+
+  .payment-form .payment-field-hint {
+    margin-top: 4px !important;
+  }
+
+  /* Bring the two major sections closer without removing their divider. */
+  form.billing-period-form.portal-form-system .billing-period-info-group {
+    padding-bottom: 14px !important;
+  }
+
+  form.billing-period-form.portal-form-system .billing-period-fee-list {
+    padding-top: 12px !important;
+  }
+
+  .payment-form .payment-form-section + .payment-form-section {
+    margin-top: 20px !important;
+  }
+
+  /* Slightly reduce the gap before actions and required-field notes. */
+  form.billing-period-form.portal-form-system .billing-period-form-actions {
+    margin-top: 0 !important;
+  }
+
+  .payment-form .payment-form-actions {
+    margin-top: 4px !important;
   }
 }
