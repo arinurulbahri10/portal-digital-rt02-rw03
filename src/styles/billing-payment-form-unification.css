@@ -504,3 +504,164 @@ form.billing-period-form.portal-form-system .family-field-label {
     margin-top: 4px !important;
   }
 }
+
+/* ==========================================================================
+   SHARED FORM DESIGN SYSTEM — CANONICAL TOKENS / TYPOGRAPHY LOCK
+   Billing Period + Payment Entry only.
+   Change these tokens only after explicit design approval.
+   Geometry/spacing refinements must never redefine typography or text colors.
+   ========================================================================== */
+:root {
+  /* Typography scale */
+  --bp-form-title-size: 16px;
+  --bp-form-title-weight: 700;
+  --bp-form-title-line-height: 1.3;
+
+  --bp-form-subtitle-size: 12px;
+  --bp-form-subtitle-weight: 500;
+  --bp-form-subtitle-line-height: 1.4;
+
+  --bp-form-section-size: 16px;
+  --bp-form-section-weight: 700;
+  --bp-form-section-line-height: 1.35;
+
+  --bp-form-label-size: 12px;
+  --bp-form-label-weight: 600;
+  --bp-form-label-line-height: 1.35;
+
+  --bp-form-input-size: 14px;
+  --bp-form-input-weight: 500;
+  --bp-form-input-line-height: 1.3;
+
+  --bp-form-support-size: 12px;
+  --bp-form-support-weight: 400;
+  --bp-form-support-line-height: 1.4;
+
+  --bp-form-helper-size: 11px;
+  --bp-form-helper-weight: 400;
+  --bp-form-helper-line-height: 1.4;
+
+  --bp-form-action-size: 14px;
+  --bp-form-action-weight: 700;
+
+  --bp-form-choice-size: 12px;
+  --bp-form-choice-weight: 600;
+
+  /* Canonical text colors */
+  --bp-form-color-primary: #172B4D;
+  --bp-form-color-label: #40516B;
+  --bp-form-color-secondary: #64748B;
+  --bp-form-color-helper: #8494A8;
+
+  /* Canonical control geometry — independent from typography */
+  --bp-form-control-height: 44px;
+  --bp-form-control-radius: 10px;
+  --bp-form-control-border-width: 1px;
+  --bp-form-action-height: 48px;
+  --bp-form-action-radius: 11px;
+}
+
+/* Header title and subtitle */
+.billing-period-panel-title h3,
+.payment-entry-title h3 {
+  font-size: var(--bp-form-title-size) !important;
+  line-height: var(--bp-form-title-line-height) !important;
+  font-weight: var(--bp-form-title-weight) !important;
+}
+.billing-period-panel-title p,
+.payment-entry-title p {
+  font-size: var(--bp-form-subtitle-size) !important;
+  line-height: var(--bp-form-subtitle-line-height) !important;
+  font-weight: var(--bp-form-subtitle-weight) !important;
+}
+
+/* Section headings: one shared specification for both forms */
+form.billing-period-form.portal-form-system .billing-period-info-heading,
+form.billing-period-form.portal-form-system .billing-period-fee-heading strong,
+.payment-form .payment-form-section-heading,
+.payment-form .payment-form-section-heading h4 {
+  font-size: var(--bp-form-section-size) !important;
+  line-height: var(--bp-form-section-line-height) !important;
+  font-weight: var(--bp-form-section-weight) !important;
+  color: var(--bp-form-color-primary) !important;
+}
+.payment-form .payment-form-section-heading h4 {
+  font: inherit !important;
+}
+
+/* Field labels */
+form.billing-period-form.portal-form-system .billing-period-field-label,
+form.billing-period-form.portal-form-system .family-field-label,
+.payment-form .payment-field > span,
+.payment-form .payment-batch-amount > span {
+  font-size: var(--bp-form-label-size) !important;
+  line-height: var(--bp-form-label-line-height) !important;
+  font-weight: var(--bp-form-label-weight) !important;
+  color: var(--bp-form-color-label) !important;
+}
+
+/* Editable values and selected family value */
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select,
+form.billing-period-form.portal-form-system .family-field-control > input,
+form.billing-period-form.portal-form-system .family-field-control > select,
+form.billing-period-form.portal-form-system .billing-period-month-trigger,
+.payment-form .payment-field > input,
+.payment-form .payment-field > select,
+.payment-form .payment-family-picker-trigger,
+.payment-form .payment-family-picker-trigger > span:first-child b,
+.payment-form .payment-batch-amount > input {
+  font-size: var(--bp-form-input-size) !important;
+  line-height: var(--bp-form-input-line-height) !important;
+  font-weight: var(--bp-form-input-weight) !important;
+  color: var(--bp-form-color-primary) !important;
+}
+
+/* Supporting descriptions and helper notes remain distinct, but standardized */
+form.billing-period-form.portal-form-system .billing-period-range-hint,
+form.billing-period-form.portal-form-system .billing-period-range-hint small,
+.payment-form .payment-family-picker-trigger > span:first-child small {
+  font-size: var(--bp-form-support-size) !important;
+  line-height: var(--bp-form-support-line-height) !important;
+  font-weight: var(--bp-form-support-weight) !important;
+  color: var(--bp-form-color-secondary) !important;
+}
+form.billing-period-form.portal-form-system .billing-period-field-help,
+.payment-form .payment-field-hint {
+  font-size: var(--bp-form-helper-size) !important;
+  line-height: var(--bp-form-helper-line-height) !important;
+  font-weight: var(--bp-form-helper-weight) !important;
+  color: var(--bp-form-color-helper) !important;
+}
+
+/* Actions and payment choices */
+form.billing-period-form.portal-form-system .billing-period-form-actions > button,
+.payment-form .payment-form-actions > button {
+  font-size: var(--bp-form-action-size) !important;
+  font-weight: var(--bp-form-action-weight) !important;
+}
+.payment-form .payment-method-options button b {
+  font-size: var(--bp-form-choice-size) !important;
+  font-weight: var(--bp-form-choice-weight) !important;
+}
+
+/* Geometry consumes geometry tokens only; it does not set font properties. */
+form.billing-period-form.portal-form-system .billing-period-month-trigger,
+form.billing-period-form.portal-form-system .family-field-control,
+.payment-form .payment-field > input,
+.payment-form .payment-field > select,
+.payment-form .payment-family-picker-trigger,
+.payment-form .payment-batch-amount > input,
+.payment-form .payment-method-options button {
+  min-height: var(--bp-form-control-height) !important;
+  height: var(--bp-form-control-height) !important;
+  border-radius: var(--bp-form-control-radius) !important;
+}
+form.billing-period-form.portal-form-system .billing-period-form-actions > button,
+.payment-form .payment-form-actions > button {
+  min-height: var(--bp-form-action-height) !important;
+  height: var(--bp-form-action-height) !important;
+  border-radius: var(--bp-form-action-radius) !important;
+}
