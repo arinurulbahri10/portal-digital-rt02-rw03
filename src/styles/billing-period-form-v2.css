@@ -69,3 +69,90 @@
 .billing-period-v2-cancel{border:1.5px solid #2563eb;background:#fff;color:#1746a2}
 @media(max-width:600px){.billing-period-v2-form{gap:16px;padding:14px}.billing-period-v2-section{padding-bottom:15px}.billing-period-v2-section-heading{margin-bottom:12px}.billing-period-v2-section-heading strong{font-size:14px}.billing-period-v2-fields,.billing-period-v2-fee-fields{grid-template-columns:minmax(0,1fr);gap:11px}.billing-period-v2-control{min-height:44px}.billing-period-v2-control input,.billing-period-v2-control select{height:42px}.billing-period-v2-full{grid-column:auto}.billing-period-v2-recipient-grid{grid-template-columns:minmax(0,1fr)}.billing-period-v2-actions{grid-template-columns:minmax(0,1fr)}.billing-period-v2-header{padding:13px 15px}.billing-period-v2-panel{border-radius:19px}.billing-period-v2-header{border-radius:18px 18px 0 0}}
 @media(max-width:360px){.billing-period-v2-form{padding:12px}.billing-period-v2-heading-copy strong{font-size:15px}.billing-period-v2-date-hint{flex-wrap:wrap}}
+
+
+/* Master Form V1.0 parity — scoped refinements for Billing Period V2 only. */
+.billing-period-v2-header{
+  background:linear-gradient(110deg,#1684ed 0%,#0753b7 62%,#123b86 100%);
+}
+.billing-period-v2-back{position:relative;isolation:isolate}
+.billing-period-v2-back::before{
+  content:"";
+  position:absolute;
+  inset:-4px;
+}
+.billing-period-v2-section-heading>span{width:22px;height:22px;flex-basis:22px}
+.billing-period-v2-section-heading>span svg{width:18px;height:18px;stroke-width:1.9}
+.billing-period-v2-section-heading strong{font-size:15px;font-weight:800;line-height:1.3}
+.billing-period-v2-section-heading small{font-size:12px;line-height:1.4}
+.billing-period-v2-field{gap:5px;color:#526782;font-size:12px;font-weight:800;line-height:1.3}
+.billing-period-v2-field>label,
+.billing-period-v2-field>span:first-child{min-height:18px}
+.billing-period-v2-month>label{display:block;color:#526782;font-size:12px;font-weight:800;line-height:1.3}
+.billing-period-v2-control{
+  min-height:44px;
+  padding-inline:11px;
+  border-color:#cbd9e9;
+  background:#fbfdff;
+  color:#172b4d;
+}
+.billing-period-v2-control>svg{width:16px;height:16px;flex:0 0 16px}
+.billing-period-v2-control input,
+.billing-period-v2-control select{
+  height:42px;
+  color:#172b4d;
+  font-size:13px;
+  font-weight:650;
+  line-height:1.4;
+}
+.billing-period-v2-month>.billing-period-v2-control{height:44px}
+.billing-period-v2-month>.billing-period-v2-control span{font-size:13px;font-weight:650}
+.billing-period-v2-date-hint{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 8px;
+  min-height:36px;
+  margin-top:2px;
+  padding:7px 10px;
+  border:1px solid #dbe3ef;
+  border-radius:10px;
+  background:#f8fbff;
+  color:#64748b;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.4;
+}
+.billing-period-v2-date-hint svg{width:14px;height:14px;flex:0 0 14px}
+.billing-period-v2-date-hint span{min-width:0;overflow-wrap:anywhere}
+.billing-period-v2-date-hint small{margin-left:auto;font-size:10px;white-space:nowrap}
+.billing-period-v2-fee-head{min-height:58px}
+.billing-period-v2-fee-toggle{min-height:56px}
+.billing-period-v2-fee-toggle strong{font-size:13px;line-height:1.3}
+.billing-period-v2-fee-toggle small{font-size:11px;line-height:1.3}
+.billing-period-v2-add{min-height:44px;font-size:12px}
+.billing-period-v2-add>svg{width:16px;height:16px}
+.billing-period-v2-actions{gap:10px;padding-top:2px;padding-bottom:4px}
+.billing-period-v2-actions button{min-height:48px;font-size:13px}
+.billing-period-v2-actions button>svg{width:16px;height:16px;flex:0 0 16px}
+@media(max-width:600px){
+  .billing-period-v2-form{gap:15px;padding:14px 14px 24px}
+  .billing-period-v2-section{padding-bottom:14px}
+  .billing-period-v2-section-heading{margin-bottom:12px}
+  .billing-period-v2-fields,.billing-period-v2-fee-fields{gap:11px}
+  .billing-period-v2-control{min-height:44px}
+  .billing-period-v2-control input,.billing-period-v2-control select{height:42px}
+  .billing-period-v2-date-hint{margin-top:2px}
+  .billing-period-v2-fee-head{min-height:56px}
+  .billing-period-v2-fee-toggle{min-height:54px}
+  .billing-period-v2-actions{grid-template-columns:minmax(0,1fr);gap:10px}
+  .billing-period-v2-actions button{min-height:48px}
+}
+@media(max-width:360px){
+  .billing-period-v2-form{padding-inline:12px}
+  .billing-period-v2-heading-copy strong{font-size:15px}
+  .billing-period-v2-date-hint{align-items:flex-start}
+  .billing-period-v2-date-hint small{margin-left:auto}
+  .billing-period-v2-section-heading small{overflow-wrap:anywhere}
+}
