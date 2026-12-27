@@ -93,7 +93,10 @@ export function PaymentFamilyPicker({
         </div>
         <div className="payment-family-picker-footer">
           <span>{selectedBillIds.length} tagihan dipilih</span>
-          <button type="button" disabled={!selectedBillIds.length} onClick={onConfirm}>Gunakan Pilihan</button>
+          <div className="payment-family-picker-footer-actions">
+            <button type="button" className="payment-family-picker-cancel" onClick={onClose}>Batalkan</button>
+            <button type="button" className="payment-family-picker-confirm" disabled={!selectedBillIds.length} onClick={onConfirm}>Gunakan Pilihan</button>
+          </div>
         </div>
       </section>
     </div>
