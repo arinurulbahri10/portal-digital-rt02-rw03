@@ -471,6 +471,12 @@ form.billing-period-form.portal-form-system .family-field-label {
     row-gap: 12px !important;
   }
 
+  /* Keep the first field close to its section title on mobile.
+     The section grid gap supplies the intended 12px rhythm. */
+  .payment-form .payment-form-section-heading {
+    margin-bottom: 0 !important;
+  }
+
   .payment-form .payment-field {
     margin-bottom: 0 !important;
   }
