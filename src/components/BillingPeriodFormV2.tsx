@@ -52,7 +52,7 @@ export function BillingPeriodFormV2({open,periodForm,periodFeeRows,selectedRecip
     </header>
     <form className="billing-period-v2-form" onSubmit={onSubmit}>
       <section className="billing-period-v2-section">
-        <div className="billing-period-v2-section-heading"><span><CalendarDays size={16}/></span><div><strong>Informasi periode</strong><small>Atur bulan, jatuh tempo, dan sasaran tagihan.</small></div></div>
+        <div className="billing-period-v2-section-heading"><span><CalendarDays size={16}/></span><div><strong>Informasi periode</strong></div></div>
         <div className="billing-period-v2-fields">
           <div className="billing-period-v2-field billing-period-v2-month">
             <label htmlFor="billing-period-v2-month">Periode tagihan <i>*</i></label>
@@ -70,7 +70,7 @@ export function BillingPeriodFormV2({open,periodForm,periodFeeRows,selectedRecip
       </section>
 
       <section className="billing-period-v2-section">
-        <div className="billing-period-v2-section-heading"><span><ListChecks size={16}/></span><div><strong>Daftar tagihan periode</strong><small>Atur jenis iuran, nama tagihan, dan nominal per KK.</small></div><em>{periodFeeRows.length} jenis</em></div>
+        <div className="billing-period-v2-section-heading"><span><ListChecks size={16}/></span><div><strong>Daftar tagihan periode</strong></div><em>{periodFeeRows.length} jenis</em></div>
         <div className="billing-period-v2-fees">{periodFeeRows.map((row,index)=>{
           const type=types.find(t=>String(t.id)===row.jenis_iuran_id), expandedNow=expanded===index;
           const name=type?.nama_iuran||"Jenis iuran "+(index+1);
@@ -90,7 +90,7 @@ export function BillingPeriodFormV2({open,periodForm,periodFeeRows,selectedRecip
       </section>
 
       {periodForm.target_penerima==="kk_tertentu"&&<section className="billing-period-v2-section billing-period-v2-recipients">
-        <div className="billing-period-v2-section-heading"><span><UsersRound size={16}/></span><div><strong>Pilih KK penerima</strong><small>{selectedRecipients.length} keluarga dipilih</small></div></div>
+        <div className="billing-period-v2-section-heading"><span><UsersRound size={16}/></span><div><strong>Pilih KK penerima</strong></div></div>
         <div className="billing-period-v2-recipient-grid">{families.filter(f=>f.status_hunian==="aktif").map(f=><label key={f.id_kk} className="billing-period-v2-recipient"><input type="checkbox" checked={selectedRecipients.includes(f.id_kk)} onChange={e=>onSelectedRecipientsChange(current=>e.target.checked?[...current,f.id_kk]:current.filter(id=>id!==f.id_kk))}/><span><strong>{f.nama_kepala_keluarga}</strong><small>{f.kode_kk||"KK "+f.id_kk}</small></span></label>)}</div>
       </section>}
       <footer className="billing-period-v2-actions"><button className="billing-period-v2-save" type="submit"><Save size={16}/> Simpan Draft</button><button type="button" className="billing-period-v2-cancel" onClick={onClose}><X size={16}/> Batal</button></footer>
