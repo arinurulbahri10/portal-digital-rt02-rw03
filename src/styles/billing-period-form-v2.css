@@ -156,3 +156,118 @@
   .billing-period-v2-date-hint small{margin-left:auto}
   .billing-period-v2-section-heading small{overflow-wrap:anywhere}
 }
+
+
+/* Header parity with the final mobile cascade of MASTER FORM V1.0.
+   Scoped exclusively to Billing Period Form V2. */
+.billing-period-v2-header{
+  box-sizing:border-box;
+  min-height:62px;
+  padding:13px 15px;
+  gap:10px;
+  background:linear-gradient(110deg,#1684ed 0%,#0753b7 58%,#123b86 100%);
+}
+.billing-period-v2-identity{
+  gap:9px;
+  flex:1 1 auto;
+  min-width:0;
+  align-items:center;
+}
+.billing-period-v2-icon{
+  box-sizing:border-box;
+  width:36px;
+  height:36px;
+  min-width:36px;
+  flex:0 0 36px;
+  border-radius:10px;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+}
+.billing-period-v2-icon svg{
+  display:block;
+  width:19px;
+  height:19px;
+  stroke-width:2;
+  color:#fff;
+}
+.billing-period-v2-heading-copy{
+  flex:1 1 auto;
+  min-width:0;
+  gap:3px;
+}
+.billing-period-v2-heading-copy strong{
+  margin:0;
+  color:#fff;
+  font-size:clamp(12px,3.8vw,16px);
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:-.25px;
+}
+.billing-period-v2-heading-copy small{
+  margin:0;
+  color:#e6f2ff;
+  font-size:10px;
+  font-weight:500;
+  line-height:1.2;
+}
+.billing-period-v2-back{
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  min-width:36px;
+  max-width:36px;
+  height:36px;
+  min-height:36px;
+  max-height:36px;
+  flex:0 0 36px;
+  margin:0 0 0 auto;
+  padding:0;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;
+  background:rgba(255,255,255,.2);
+  color:#fff;
+  line-height:1;
+  appearance:none;
+  -webkit-appearance:none;
+  cursor:pointer;
+}
+.billing-period-v2-back svg{
+  display:block;
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  color:#fff;
+  stroke:#fff;
+  stroke-width:2;
+}
+.billing-period-v2-back:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+@media(max-width:600px){
+  .billing-period-v2-header{
+    min-height:62px;
+    padding:13px 15px;
+    gap:10px;
+  }
+  .billing-period-v2-identity{gap:9px}
+  .billing-period-v2-icon,
+  .billing-period-v2-back{
+    width:36px;
+    min-width:36px;
+    height:36px;
+    min-height:36px;
+    flex-basis:36px;
+  }
+  .billing-period-v2-heading-copy strong{
+    font-size:clamp(12px,3.8vw,16px);
+    line-height:1.2;
+  }
+  .billing-period-v2-heading-copy small{
+    margin-top:3px;
+    font-size:10px;
+    line-height:1.2;
+  }
+}
