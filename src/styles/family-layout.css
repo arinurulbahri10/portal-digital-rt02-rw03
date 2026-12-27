@@ -218,7 +218,7 @@
     color: #10264a !important;
     font-size: 16px !important;
     line-height: 1.1 !important;
-    font-weight: 850 !important;
+    font-weight:800 !important;
     white-space: nowrap !important;
     font-variant-numeric: tabular-nums !important;
   }
@@ -447,9 +447,9 @@
 .content > section.panel:has(.family-page-heading) .family-form-title-copy h3 {
   margin: 0;
   color: #172f59;
-  font-size: 20px;
-  line-height: 1.25;
-  font-weight: 750;
+  font-size: var(--portal-font-page-title);
+  line-height: var(--portal-line-height-heading);
+  font-weight: var(--portal-weight-heading);
 }
 .content > section.panel:has(.family-page-heading) .family-form-title-copy p {
   margin: 0;

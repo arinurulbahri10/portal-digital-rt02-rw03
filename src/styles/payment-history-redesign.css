@@ -190,16 +190,16 @@
   .payment-history-panel .payment-history-title h3{
     margin:0!important;
     font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif)!important;
-    font-size:16px!important;
-    font-weight:700!important;
+    font-size:var(--portal-font-panel-title)!important;
+    font-weight:var(--portal-weight-bold)!important;
     line-height:1.2!important;
     letter-spacing:0!important;
   }
   .payment-history-panel .payment-history-title p{
     margin:3px 0 0!important;
     font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif)!important;
-    font-size:10px!important;
-    font-weight:500!important;
+    font-size:var(--portal-font-micro)!important;
+    font-weight:var(--portal-weight-medium)!important;
     line-height:1.25!important;
   }
 }

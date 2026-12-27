@@ -5,6 +5,6 @@ body,
 #root,
 .app-shell,
 .main-area {
-  background-color: #E3F1FD !important;
+  background-color: var(--portal-surface-page) !important;
   background-image: none !important;
 }

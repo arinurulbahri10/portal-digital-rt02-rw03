@@ -3,7 +3,7 @@
 
 
 .app-shell{min-height:100vh}
-.sidebar{width:252px;background:#fff;border-right:1px solid #e9edf2;position:fixed;inset:0 auto 0 0;padding:25px 17px;display:flex;flex-direction:column;z-index:5}
+.sidebar{width:252px;background:var(--portal-surface-card);border-right:1px solid #e9edf2;position:fixed;inset:0 auto 0 0;padding:25px 17px;display:flex;flex-direction:column;z-index:5}
 .side-brand{display:flex;align-items:center;gap:11px;padding:0 8px 29px}
 .side-brand strong,.side-brand span{display:block}
 .side-brand strong{font:800 14px 'Plus Jakarta Sans'}
@@ -22,7 +22,7 @@
 .logout{width:100%;border-top:1px solid #edf0f3;border-radius:0;padding-top:17px}
 
 .main-area{margin-left:252px;min-height:100vh}
-.topbar{height:83px;background:#fff;border-bottom:1px solid #e9edf2;padding:0 36px;display:flex;align-items:center;justify-content:space-between}
+.topbar{height:83px;background:var(--portal-surface-card);border-bottom:1px solid #e9edf2;padding:0 36px;display:flex;align-items:center;justify-content:space-between}
 .topbar-left,.topbar-right,.user-chip{display:flex;align-items:center}
 .topbar-right{gap:23px}
 .user-chip{gap:9px}
