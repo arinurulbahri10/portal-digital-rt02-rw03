@@ -810,3 +810,13 @@ form.billing-period-form.portal-form-system .family-field-control > select {
     margin-bottom: 0 !important;
   }
 }
+
+/* PR #125 — normalize the top inset of the Detail Pembayaran section.
+   Use a compact 24px top inset; keep its heading-to-field gap at 8px
+   and leave the preceding Informasi Pembayaran section untouched. */
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-form-section.payment-details-section {
+    margin-top: 0 !important;
+    padding-top: 24px !important;
+  }
+}
