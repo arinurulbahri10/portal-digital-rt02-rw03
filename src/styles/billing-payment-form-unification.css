@@ -665,3 +665,27 @@ form.billing-period-form.portal-form-system .billing-period-form-actions > butto
   height: var(--bp-form-action-height) !important;
   border-radius: var(--bp-form-action-radius) !important;
 }
+
+/* PR #125 — final field-height alignment only.
+   Outer controls are 44px; inputs nested inside icon shells are 42px.
+   This block intentionally does not alter typography, colors, spacing, or radius. */
+form.billing-period-form.portal-form-system .billing-period-month-trigger,
+form.billing-period-form.portal-form-system .family-field-control,
+.payment-form .payment-field > input,
+.payment-form .payment-field > select,
+.payment-form .payment-family-picker-trigger,
+.payment-form .payment-batch-amount > input,
+.payment-form .payment-method-options button {
+  box-sizing: border-box !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+}
+
+form.billing-period-form.portal-form-system .family-field-control > input,
+form.billing-period-form.portal-form-system .family-field-control > select {
+  box-sizing: border-box !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+}
