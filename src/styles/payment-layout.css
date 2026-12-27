@@ -2715,23 +2715,7 @@
   stroke: #1769d2 !important;
 }
 
-/* Footer button color follows its real disabled attribute, driven by selectedBillIds. */
-.payment-family-picker-sheet .payment-family-picker-footer > button:disabled {
-  background-color: #f0f4f9 !important;
-  background-image: none !important;
-  border-color: #f0f4f9 !important;
-  color: #91a2b8 !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-}
-.payment-family-picker-sheet .payment-family-picker-footer > button:not(:disabled) {
-  background-color: #1769d2 !important;
-  background-image: none !important;
-  border-color: #1769d2 !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
-}
+/* Footer action colors are defined on the nested cancel/confirm buttons below. */
 
 
 /* Stage 3 correction — paired cancel/confirm actions in the KK picker footer. */
