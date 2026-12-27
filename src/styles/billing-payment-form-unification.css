@@ -341,3 +341,109 @@
   font: inherit !important;
   color: inherit !important;
 }
+
+
+/* PR #125 — final cascade correction for Billing Period form.
+   The legacy billing stylesheet contains later, higher-specificity mobile and
+   form-system selectors. Match/ exceed those selectors so the shared tokens
+   actually win in the rendered Billing Period form. */
+form.billing-period-form.portal-form-system {
+  background: #FFFFFF !important;
+}
+
+form.billing-period-form.portal-form-system .billing-period-info-group,
+form.billing-period-form.portal-form-system .billing-period-fee-list {
+  background: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+form.billing-period-form.portal-form-system .billing-period-info-heading,
+form.billing-period-form.portal-form-system .billing-period-fee-heading strong {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  color: #172B4D !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+form.billing-period-form.portal-form-system .billing-period-info-heading > svg,
+form.billing-period-form.portal-form-system .billing-period-fee-heading strong > svg {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  flex: 0 0 18px !important;
+  color: #3478F6 !important;
+  stroke-width: 2 !important;
+}
+
+/* 44px outer controls; inner input remains 42px inside icon wrappers. */
+form.billing-period-form.portal-form-system .billing-period-month-trigger,
+form.billing-period-form.portal-form-system .family-field-control,
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select {
+  box-sizing: border-box !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  border-radius: 10px !important;
+}
+
+form.billing-period-form.portal-form-system .family-field-control > input,
+form.billing-period-form.portal-form-system .family-field-control > select {
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  font-size: 14px !important;
+}
+
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select,
+form.billing-period-form.portal-form-system .billing-period-month-trigger {
+  background: #FFFFFF !important;
+  color: #172B4D !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  border-color: #CBD5E1 !important;
+}
+
+form.billing-period-form.portal-form-system .billing-period-field-label,
+form.billing-period-form.portal-form-system .family-field-label {
+  color: #40516B !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* Mobile legacy rules previously expanded date/select and icon-wrapped fields
+   to 54px / 16px. Keep the same 44px control geometry on mobile too. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select,
+  form.billing-period-form.portal-form-system .family-field-control {
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    font-size: 14px !important;
+  }
+
+  form.billing-period-form.portal-form-system .family-field-control > input,
+  form.billing-period-form.portal-form-system .family-field-control > select {
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    font-size: 14px !important;
+  }
+}
