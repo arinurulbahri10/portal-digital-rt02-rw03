@@ -432,3 +432,15 @@
   .billing-period-v2-section-heading strong{font-size:var(--portal-font-section-title,16px)}
   .billing-period-v2-section-heading small{font-size:var(--portal-font-panel-subtitle,12px)}
 }
+
+
+/* MASTER FORM V1.0 — payment label parity.
+   Applied only to Form Periode Tagihan V2; no shared tokens or other text styles changed. */
+.billing-period-v2-field,
+.billing-period-v2-month>label{
+  color:#193B76;
+  font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);
+  font-size:13px;
+  font-weight:700;
+  line-height:1.3;
+}
