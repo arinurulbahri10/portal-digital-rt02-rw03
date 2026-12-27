@@ -738,7 +738,7 @@
     margin: 18px 0 7px;
     color: #fff;
     font-size: clamp(29px, 8.2vw, 37px);
-    font-weight: 850;
+    font-weight:800;
     letter-spacing: -1.1px;
     line-height: 1.12;
   }
@@ -781,7 +781,7 @@
   .finance-mobile-dashboard .finance-mini-stats b {
     color: #0f172a;
     font-size: 20px;
-    font-weight: 850;
+    font-weight:800;
   }
   .finance-mobile-dashboard .finance-section-head h3 {
     color: #0f172a;
@@ -1430,7 +1430,7 @@
     margin: 12px 0 6px;
     color: #fff;
     font-size: clamp(30px, 8.1vw, 39px);
-    font-weight: 850;
+    font-weight:800;
     line-height: 1.08;
     letter-spacing: -1.25px;
     font-variant-numeric: tabular-nums;
