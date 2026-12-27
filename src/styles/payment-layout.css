@@ -2732,3 +2732,78 @@
   font-weight: 600 !important;
   box-shadow: none !important;
 }
+
+
+/* Stage 3 correction — paired cancel/confirm actions in the KK picker footer. */
+.payment-family-picker-sheet .payment-family-picker-footer {
+  grid-template-columns: minmax(88px, .36fr) minmax(0, 1fr);
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > .payment-family-picker-cancel {
+  border: 1px solid #f0f4f9 !important;
+  background: #f0f4f9 !important;
+  color: #536a86 !important;
+  box-shadow: none !important;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > .payment-family-picker-confirm:not(:disabled) {
+  border: 1px solid #1769d2 !important;
+  background: #1769d2 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > .payment-family-picker-confirm:disabled {
+  border: 1px solid #f0f4f9 !important;
+  background: #f0f4f9 !important;
+  color: #91a2b8 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+@media (max-width: 760px) {
+  .payment-family-picker-sheet .payment-family-picker-footer {
+    grid-template-columns: minmax(76px, .34fr) minmax(0, 1fr) !important;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: 7px;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions > button {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding-inline: 7px;
+    font-size: 11px !important;
+  }
+}
+@media (max-width: 360px) {
+  .payment-family-picker-sheet .payment-family-picker-footer {
+    grid-template-columns: minmax(68px, .32fr) minmax(0, 1fr) !important;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions {
+    gap: 6px;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions > button {
+    padding-inline: 5px;
+    font-size: 10px !important;
+  }
+}
