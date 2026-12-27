@@ -380,3 +380,55 @@
     flex-basis:36px;
   }
 }
+
+
+/* Section heading parity with MASTER FORM V1.0.
+   Scoped to Billing Period V2; overrides earlier local/mobile declarations. */
+.billing-period-v2-section-heading{
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+  color:#25446E;
+}
+.billing-period-v2-section-heading>span{
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  display:grid;
+  place-items:center;
+  color:#0875DF;
+}
+.billing-period-v2-section-heading>span svg{
+  display:block;
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  stroke-width:1.9;
+  color:#0875DF;
+}
+.billing-period-v2-section-heading>div{
+  gap:6px;
+}
+.billing-period-v2-section-heading strong{
+  font-family:var(--portal-font-family);
+  font-size:var(--portal-font-section-title,16px);
+  font-weight:var(--portal-weight-heading,750);
+  line-height:var(--portal-line-height-heading,1.25);
+  color:#25446E;
+}
+.billing-period-v2-section-heading small{
+  font-family:var(--portal-font-family);
+  font-size:var(--portal-font-panel-subtitle,12px);
+  font-weight:500;
+  line-height:1.4;
+  color:#64748B;
+}
+@media(max-width:600px){
+  .billing-period-v2-section-heading{gap:10px;margin-bottom:12px}
+  .billing-period-v2-section-heading>span,
+  .billing-period-v2-section-heading>span svg{
+    width:22px;height:22px;flex-basis:22px
+  }
+  .billing-period-v2-section-heading strong{font-size:var(--portal-font-section-title,16px)}
+  .billing-period-v2-section-heading small{font-size:var(--portal-font-panel-subtitle,12px)}
+}
