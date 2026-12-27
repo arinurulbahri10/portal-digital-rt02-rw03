@@ -8160,17 +8160,24 @@ button { -webkit-tap-highlight-color: transparent; }
   background: #f2f6fc;
 }
 .receipt-export-card .receipt-export-totals > div {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  column-gap: 12px;
   min-width: 0;
 }
-.receipt-export-card .receipt-export-totals span { min-width: 0; font-size: 10px; color: #71839a; }
-.receipt-export-card .receipt-export-totals b {
+.receipt-export-card .receipt-export-totals span {
   min-width: 0;
+  color: #71839a;
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.receipt-export-card .receipt-export-totals b {
+  min-width: max-content;
   color: #29476d;
   font-size: 11px;
+  line-height: 1.35;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -8197,8 +8204,8 @@ button { -webkit-tap-highlight-color: transparent; }
   .receipt-export-card .receipt-item-values > span { gap: 4px; font-size: 9px; }
   .receipt-export-card .receipt-item-values > span > b { font-size: 9px; letter-spacing: -0.35px; }
   .receipt-export-card .receipt-export-totals { max-width: calc(100% - 30px); margin-inline: 15px; padding: 11px; }
-  .receipt-export-card .receipt-export-totals span,
-  .receipt-export-card .receipt-export-totals b { font-size: 9px; }
+  .receipt-export-card .receipt-export-totals span { font-size: 9px; }
+  .receipt-export-card .receipt-export-totals b { font-size: 10px; }
   .receipt-export-card .receipt-export-totals > div:nth-child(2) b { font-size: 11px; }
   .receipt-export-card .receipt-export-footer { padding: 12px 15px 15px; }
 }
