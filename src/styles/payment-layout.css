@@ -2619,3 +2619,54 @@
     font-size: 12px !important;
   }
 }
+
+
+/* Stage 3 — approved color polishing for the family picker modal. */
+.payment-family-picker-header button {
+  background: #e8f1ff;
+  border-color: #bbd3f5;
+  color: #245a9a;
+}
+.payment-family-picker-row {
+  background: #ffffff;
+  border-bottom-color: #d7e3f1;
+  color: #193b68;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.payment-family-picker-row.is-selected {
+  background: #e5f0ff;
+  border-bottom-color: #3981e8;
+}
+.payment-family-picker-avatar {
+  background: #e8f1ff;
+}
+.payment-family-picker-row.is-selected .payment-family-picker-avatar {
+  background: #d5e7ff;
+  color: #1769d2;
+}
+.payment-family-picker-row.is-selected .payment-family-picker-avatar svg {
+  color: #1769d2;
+  stroke: #1769d2;
+}
+.payment-family-picker-info > b {
+  color: #193b68;
+}
+.payment-family-picker-info > small {
+  color: #607895;
+}
+.payment-family-picker-row.is-selected .payment-family-picker-info > small {
+  color: #42658e;
+}
+.payment-family-picker-footer button {
+  border-color: #1769d2;
+  background: #1769d2;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+.payment-family-picker-footer button:disabled {
+  border-color: #f0f4f9;
+  background: #f0f4f9;
+  color: #91a2b8;
+  box-shadow: none;
+}
