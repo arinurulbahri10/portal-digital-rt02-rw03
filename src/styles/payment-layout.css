@@ -2008,3 +2008,54 @@
  .payment-history-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
  .payment-history-filters select { min-width:0; height:40px; }
 }
+
+/* Shared Form Design System adoption — Payment Entry.
+   Standard controls consume the same semantic tokens as other shared forms.
+   The family picker remains content-sized because its selected state has two lines. */
+.payment-entry-panel .payment-form .payment-field input,
+.payment-entry-panel .payment-form .payment-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--portal-form-control-height, 42px) !important;
+  height: var(--portal-form-control-height, 42px) !important;
+  padding-inline: var(--portal-form-control-padding-x, 11px) !important;
+  border: 1px solid var(--portal-form-border, #d5e0ee) !important;
+  border-radius: var(--portal-form-control-radius, 10px) !important;
+  background: var(--portal-form-field-surface, #fbfcfe) !important;
+  color: var(--portal-form-text, #1b2f50) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: var(--portal-form-control-font-size, 15px) !important;
+  font-weight: 500 !important;
+}
+
+.payment-entry-panel .payment-form .payment-field input::placeholder {
+  color: var(--portal-form-placeholder, #8291a5) !important;
+  opacity: 1;
+}
+
+.payment-entry-panel .payment-form .payment-field input:focus,
+.payment-entry-panel .payment-form .payment-field select:focus {
+  border-color: #78a8ed !important;
+  outline: 0;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, .11) !important;
+}
+
+.payment-entry-panel .payment-form .payment-family-picker-trigger {
+  min-height: 46px !important;
+  height: auto !important;
+  border: 1px solid var(--portal-form-border, #d5e0ee) !important;
+  border-radius: var(--portal-form-control-radius, 10px) !important;
+  background: var(--portal-form-field-surface, #fbfcfe) !important;
+  color: var(--portal-form-text, #1b2f50) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+}
+
+.payment-entry-panel .payment-form .payment-method-options > button {
+  min-height: var(--portal-form-control-height, 42px) !important;
+  height: var(--portal-form-control-height, 42px) !important;
+  border-radius: var(--portal-form-control-radius, 10px) !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+}
+
