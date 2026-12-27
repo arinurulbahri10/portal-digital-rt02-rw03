@@ -229,3 +229,70 @@
     min-width: 0;
   }
 }
+
+/* PR #125 refinement — match the live Payment form proportions and surfaces. */
+/* Keep the period form on the same clean white surface as Payment. */
+.billing-period-panel .billing-period-form {
+  background: #FFFFFF !important;
+}
+.billing-period-form .billing-period-info-group,
+.billing-period-form .billing-period-fee-list {
+  background: #FFFFFF !important;
+}
+.billing-period-form .billing-period-info-group {
+  border-color: transparent !important;
+}
+
+/* The Payment form is the visual reference for both blue form headers. */
+.billing-period-panel-heading,
+.payment-entry-heading {
+  background: linear-gradient(110deg, #1680EA 0%, #123F91 100%) !important;
+}
+
+/* Normalize every period-form field shell and direct control to 44px. */
+.billing-period-form .billing-period-month-trigger,
+.billing-period-form .family-field-control,
+.billing-period-form .billing-period-info-fields input,
+.billing-period-form .billing-period-info-fields select,
+.billing-period-form .billing-period-fee-fields input,
+.billing-period-form .billing-period-fee-fields select {
+  min-height: 44px !important;
+  height: 44px !important;
+  border-radius: 10px !important;
+  border-width: 1px !important;
+}
+.billing-period-form .family-field-control > input,
+.billing-period-form .family-field-control > select {
+  min-height: 42px !important;
+  height: 42px !important;
+}
+.billing-period-form .billing-period-month-trigger {
+  padding-inline: 11px !important;
+}
+.billing-period-form .billing-period-info-fields input,
+.billing-period-form .billing-period-info-fields select,
+.billing-period-form .billing-period-fee-fields input,
+.billing-period-form .billing-period-fee-fields select {
+  padding-inline: 11px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+.billing-period-form .billing-period-info-heading svg,
+.billing-period-form .billing-period-field-label svg,
+.billing-period-form .family-field-control > svg,
+.billing-period-form .billing-period-month-trigger > svg,
+.billing-period-form .billing-period-range-hint svg,
+.billing-period-form .billing-period-fee-heading svg,
+.billing-period-form .billing-period-add-fee svg,
+.billing-period-form .billing-period-form-actions > button svg {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+}
+
+/* Match the Payment form action height and corner radius. */
+.billing-period-form .billing-period-form-actions > button {
+  min-height: 48px !important;
+  height: 48px !important;
+  border-radius: 11px !important;
+}
