@@ -775,3 +775,26 @@ form.billing-period-form.portal-form-system .family-field-control > select {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
+
+
+/* PR #125 — final mobile geometry and label-gap standard.
+   Keep typography, colors, section rhythm, and form behavior unchanged. */
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-info-fields > label,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields > label,
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap {
+    gap: 4px !important;
+  }
+
+  .payment-entry-panel .payment-form .payment-field {
+    gap: 4px !important;
+  }
+
+  .payment-entry-panel .payment-form .payment-family-picker-trigger,
+  .payment-entry-panel .payment-form .payment-method-options > button {
+    box-sizing: border-box !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    max-height: 44px !important;
+  }
+}
