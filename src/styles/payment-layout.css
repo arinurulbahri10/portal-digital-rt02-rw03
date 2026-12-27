@@ -2092,3 +2092,114 @@
     line-height: 1.3 !important;
   }
 }
+
+/* Stage 2 — refine only the Informasi Keluarga area in Form Pembayaran. */
+.payment-entry-panel .payment-form .payment-information-section .payment-form-section-heading {
+  gap: 10px;
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-form-section-heading > svg {
+  flex: 0 0 var(--portal-icon-heading, 22px);
+  width: var(--portal-icon-heading, 22px);
+  height: var(--portal-icon-heading, 22px);
+  stroke-width: var(--portal-icon-stroke, 1.9);
+  color: var(--portal-icon-heading-color, #0875df);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-form-section-heading h4 {
+  font-size: var(--portal-font-section-title, 16px);
+  font-weight: var(--portal-weight-heading, 750);
+  line-height: var(--portal-line-height-heading, 1.25);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-field {
+  gap: 6px;
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-field > span {
+  color: #193b76;
+  font-size: var(--portal-font-body, 13px);
+  font-weight: var(--portal-weight-bold, 700);
+  line-height: var(--portal-line-height-body, 1.5);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-family-picker-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--portal-control-height-compact, 42px);
+  height: auto;
+  padding: 9px 12px;
+  border: 1px solid var(--portal-border-control, #cbd5e1);
+  border-radius: var(--portal-radius-control, 10px);
+  background: #fbfdff;
+  color: #172b4d;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: var(--portal-font-body, 13px);
+  font-weight: var(--portal-weight-medium, 500);
+  line-height: var(--portal-line-height-body, 1.5);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-family-picker-trigger.has-selection {
+  background: #f1f7ff;
+  border-color: #8db9ef;
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-family-picker-trigger > span:first-child {
+  min-width: 0;
+  text-align: left;
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-family-picker-trigger > span:first-child b {
+  font-size: var(--portal-font-body, 13px);
+  font-weight: var(--portal-weight-bold, 700);
+  line-height: var(--portal-line-height-body, 1.5);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-family-picker-trigger > span:first-child small {
+  font-size: var(--portal-font-caption, 11px);
+  line-height: var(--portal-line-height-caption, 1.4);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-family-picker-action {
+  gap: 4px;
+  font-size: var(--portal-font-body, 13px);
+  font-weight: var(--portal-weight-bold, 700);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-family-picker-action svg {
+  width: var(--portal-icon-action, 16px);
+  height: var(--portal-icon-action, 16px);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-remaining-card {
+  min-height: 42px;
+  height: auto;
+  padding: 7px 10px;
+  gap: 2px;
+  border: 0;
+  border-radius: var(--portal-radius-control, 10px);
+  background: #edf5ff;
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-remaining-card small {
+  color: #345477;
+  font-size: var(--portal-font-caption, 11px);
+  font-weight: var(--portal-weight-bold, 700);
+  line-height: var(--portal-line-height-caption, 1.4);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-remaining-card b {
+  color: #174a99;
+  font-size: var(--portal-font-section-title, 16px);
+  font-weight: var(--portal-weight-heavy, 800);
+  line-height: var(--portal-line-height-heading, 1.25);
+}
+.payment-entry-panel .payment-form .payment-information-section .payment-amount-hint {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #eef5ff;
+  color: #526b8c;
+  font-size: var(--portal-font-caption, 11px);
+  font-weight: var(--portal-weight-medium, 500);
+  line-height: var(--portal-line-height-caption, 1.4);
+}
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-form .payment-information-section .payment-form-section-heading {
+    gap: 10px;
+  }
+  .payment-entry-panel .payment-form .payment-information-section .payment-form-section-heading h4 {
+    font-size: var(--portal-font-section-title, 16px);
+  }
+  .payment-entry-panel .payment-form .payment-information-section .payment-family-picker-trigger {
+    min-height: var(--portal-control-height-compact, 42px);
+    padding: 9px 12px;
+  }
+}
