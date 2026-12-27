@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: ["main"]
   push:
-    branches: ["work/portal-modules"]
+    branches: ["work/portal-modules", "uiux/rebuild-billing-period-form-v2"]
 
 permissions:
   contents: read
