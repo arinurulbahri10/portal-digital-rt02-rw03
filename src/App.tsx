@@ -53,7 +53,6 @@ import { useReviewPayment } from "./hooks/useReviewPayment";
 import { useRecordPayment } from "./hooks/useRecordPayment";
 import { usePaymentReceiptActions } from "./hooks/usePaymentReceiptActions";
 import { useSelectedPayment } from "./hooks/useSelectedPayment";
-import { usePaymentFamilySelection } from "./hooks/usePaymentFamilySelection";
 import { useBillingPageData } from "./hooks/useBillingPageData";
 import { useCashPageData } from "./hooks/useCashPageData";
 
@@ -438,16 +437,6 @@ function App() {
     today: jakartaToday,
     billSearch,
     billStatusFilter,
-  });
-  const onTogglePaymentBill = usePaymentFamilySelection({
-    availableBills: openPaymentBills,
-    selectedBillIds: selectedPaymentBillIds,
-    setSelectedBillIds: setSelectedPaymentBillIds,
-    setPaymentAmounts,
-    setPaymentForm,
-    setReceipt,
-    setReceiptOpen,
-    paidByBill,
   });
 
   const openPaymentFamilyPicker = () => {
