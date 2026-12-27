@@ -296,3 +296,48 @@
   height: 48px !important;
   border-radius: 11px !important;
 }
+
+/* Section headings: use the Payment form as the shared visual reference. */
+.billing-period-form .billing-period-info-group,
+.billing-period-form .billing-period-fee-list,
+.payment-form .payment-form-section {
+  padding-top: 12px !important;
+}
+.billing-period-form .billing-period-info-heading,
+.billing-period-form .billing-period-fee-heading strong,
+.payment-form .payment-form-section-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  font-family: var(--portal-font-family) !important;
+  font-size: 16px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  color: #172B4D !important;
+}
+.billing-period-form .billing-period-fee-heading strong {
+  margin-bottom: 0 !important;
+}
+.billing-period-form .billing-period-info-heading > svg,
+.billing-period-form .billing-period-fee-heading strong > svg,
+.payment-form .payment-form-section-heading > svg {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  flex: 0 0 18px !important;
+  color: #3478F6 !important;
+  stroke-width: 2 !important;
+}
+.billing-period-form .billing-period-fee-heading-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.payment-form .payment-form-section-heading h4 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  color: inherit !important;
+}
