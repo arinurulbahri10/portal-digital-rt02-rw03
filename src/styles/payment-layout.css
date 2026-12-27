@@ -458,7 +458,7 @@
     margin:0!important;
     color:#17365F!important;
     font-size:17px!important;
-    font-weight:850!important;
+    font-weight:800!important;
     line-height:1.2!important;
     letter-spacing:-.35px;
   }
@@ -573,7 +573,7 @@
     overflow:hidden;
     color:#17365F!important;
     font-size:13px!important;
-    font-weight:850!important;
+    font-weight:800!important;
     line-height:1.25;
     text-overflow:ellipsis;
     white-space:nowrap;
@@ -607,7 +607,7 @@
   .payment-history-panel .mobile-record-compact-meta>b{
     color:#172F55!important;
     font-size:15px!important;
-    font-weight:900!important;
+    font-weight:800!important;
     white-space:nowrap;
   }
   .payment-history-panel .payment-receipt-actions{
@@ -796,7 +796,7 @@
     margin:2px 0 0!important;
     color:#17365f!important;
     font-size:19px!important;
-    font-weight:850!important;
+    font-weight:800!important;
     letter-spacing:-.4px!important;
     line-height:1.2!important;
   }
@@ -863,7 +863,7 @@
     background:#e8f1ff!important;
     color:#1768d5!important;
     font-size:11px!important;
-    font-weight:850!important;
+    font-weight:800!important;
   }
   .payment-family-picker-info{
     display:flex!important;
@@ -907,7 +907,7 @@
   .payment-family-picker-amount>b{
     color:#17365f!important;
     font-size:12px!important;
-    font-weight:850!important;
+    font-weight:800!important;
     line-height:1.2!important;
   }
   .payment-family-picker-amount>small{
