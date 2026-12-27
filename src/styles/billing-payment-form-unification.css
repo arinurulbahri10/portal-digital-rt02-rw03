@@ -798,3 +798,15 @@ form.billing-period-form.portal-form-system .family-field-control > select {
     max-height: 44px !important;
   }
 }
+
+/* PR #125 — tighten only the Detail Pembayaran heading-to-field spacing.
+   Keep the Informasi Pembayaran section and all field-to-field gaps unchanged. */
+@media (max-width: 600px) {
+  .payment-entry-panel .payment-details-section {
+    row-gap: 8px !important;
+  }
+
+  .payment-entry-panel .payment-details-section > .payment-form-section-heading {
+    margin-bottom: 0 !important;
+  }
+}
