@@ -12,6 +12,7 @@ export function usePaymentManagementState() {
   const [paymentTypeFilter, setPaymentTypeFilter] = useState("semua");
   const [paymentFamilyPickerOpen, setPaymentFamilyPickerOpen] = useState(false);
   const [paymentFamilySearch, setPaymentFamilySearch] = useState("");
+  const [temporaryPaymentBillIds, setTemporaryPaymentBillIds] = useState<number[]>([]);
   const [paymentForm, setPaymentForm] = useState({
     billId: "",
     amount: "",
@@ -33,6 +34,7 @@ export function usePaymentManagementState() {
     paymentTypeFilter, setPaymentTypeFilter,
     paymentFamilyPickerOpen, setPaymentFamilyPickerOpen,
     paymentFamilySearch, setPaymentFamilySearch,
+    temporaryPaymentBillIds, setTemporaryPaymentBillIds,
     paymentForm, setPaymentForm,
     selectedPaymentBillIds, setSelectedPaymentBillIds,
     paymentAmounts, setPaymentAmounts,
