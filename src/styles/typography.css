@@ -95,8 +95,8 @@ textarea {
 .family-page-heading .family-heading-copy h3,
 .report-page-heading .report-heading-title h3 {
   font-size: var(--portal-font-page-title) !important;
-  line-height: 1.25 !important;
-  font-weight: 750 !important;
+  line-height: var(--portal-line-height-heading) !important;
+  font-weight: var(--portal-weight-heading) !important;
   letter-spacing: -0.3px !important;
 }
 
@@ -115,9 +115,9 @@ textarea {
 .family-heading-copy > div:last-child > p,
 .report-heading-title > div:last-child > p {
   margin: 0 !important;
-  font-size: 12px !important;
-  line-height: 1.35 !important;
-  font-weight: 500 !important;
+  font-size: var(--portal-font-panel-subtitle) !important;
+  line-height: var(--portal-line-height-caption) !important;
+  font-weight: var(--portal-weight-medium) !important;
 }
 
 
@@ -130,16 +130,16 @@ textarea {
 .family-form-heading .family-form-title-copy h3,
 .category-list-heading h3 {
   font-size: var(--portal-font-panel-title) !important;
-  line-height: 1.3 !important;
-  font-weight: 700 !important;
+  line-height: var(--portal-line-height-title) !important;
+  font-weight: var(--portal-weight-bold) !important;
 }
 
 .cash-entry-heading .cash-entry-title-copy p,
 .family-form-heading .family-form-title-copy p,
 .category-list-heading p {
   font-size: var(--portal-font-panel-subtitle) !important;
-  line-height: 1.4 !important;
-  font-weight: 500 !important;
+  line-height: var(--portal-line-height-caption) !important;
+  font-weight: var(--portal-weight-medium) !important;
 }
 
 .cash-entry-heading .cash-entry-title-copy,
