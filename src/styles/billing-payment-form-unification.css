@@ -689,3 +689,83 @@ form.billing-period-form.portal-form-system .family-field-control > select {
   min-height: 42px !important;
   max-height: 42px !important;
 }
+
+
+/* PR #125 — width and column consistency only.
+   Preserve the approved field heights, typography, colors, borders, and spacing. */
+form.billing-period-form.portal-form-system .billing-period-info-fields,
+form.billing-period-form.portal-form-system .billing-period-fee-fields {
+  width: 100% !important;
+  min-width: 0 !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+form.billing-period-form.portal-form-system .billing-period-info-fields > *,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > * {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+form.billing-period-form.portal-form-system .billing-period-month-picker-wrap {
+  grid-column: 1 / -1 !important;
+}
+form.billing-period-form.portal-form-system .billing-period-month-trigger,
+form.billing-period-form.portal-form-system .family-field-control,
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-info-fields > label > select,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > input,
+form.billing-period-form.portal-form-system .billing-period-fee-fields > label > select {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+form.billing-period-form.portal-form-system .family-field-control > input,
+form.billing-period-form.portal-form-system .family-field-control > select {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.payment-entry-panel .payment-form,
+.payment-entry-panel .payment-form-section,
+.payment-entry-panel .payment-field,
+.payment-entry-panel .payment-method-options {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.payment-entry-panel .payment-field > input,
+.payment-entry-panel .payment-field > select,
+.payment-entry-panel .payment-family-picker-trigger,
+.payment-entry-panel .payment-batch-amount,
+.payment-entry-panel .payment-batch-amount > input {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.payment-entry-panel .payment-method-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.payment-entry-panel .payment-method-options > button {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 600px) {
+  form.billing-period-form.portal-form-system .billing-period-info-fields,
+  form.billing-period-form.portal-form-system .billing-period-fee-fields {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  form.billing-period-form.portal-form-system .billing-period-month-picker-wrap {
+    grid-column: auto !important;
+  }
+  .payment-entry-panel .payment-method-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
