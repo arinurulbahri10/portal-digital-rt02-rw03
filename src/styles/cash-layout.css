@@ -622,7 +622,7 @@
 }
 @media (max-width: 600px) {
   .cash-entry-panel .cash-entry-heading { gap: 12px; margin-bottom: 4px; }
-  .cash-entry-panel .cash-entry-title-copy h3 { font-size: 18px; }
+  .cash-entry-panel .cash-entry-title-copy h3 { font-size: var(--portal-font-form-title); }
   .cash-entry-panel .cash-entry-title-copy p { font-size: 13px; }
   .cash-entry-panel .cash-entry-form {
     display: grid;
