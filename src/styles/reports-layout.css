@@ -49,7 +49,7 @@
   .report-document .panel-heading h3 {
     color:#172554;
     font-size:20px;
-    font-weight:850;
+    font-weight:800;
     letter-spacing:-.5px;
   }
   .report-document .panel-heading p {
@@ -95,12 +95,12 @@
     border-radius:11px;
     color:#1E3A8A;
     font-size:15px;
-    font-weight:850;
+    font-weight:800;
   }
   .report-document .official-letterhead h2 {
     color:#172554;
     font-size:13px;
-    font-weight:850;
+    font-weight:800;
     line-height:1.45;
   }
   .report-document .official-letterhead h3 {
@@ -119,7 +119,7 @@
   .report-document .report-title h2 {
     color:#172554;
     font-size:17px;
-    font-weight:850;
+    font-weight:800;
     letter-spacing:.45px;
   }
   .report-document .report-title p {
@@ -152,7 +152,7 @@
   .report-document .report-summary-grid b {
     color:#172554;
     font-size:14px;
-    font-weight:900;
+    font-weight:800;
     overflow-wrap:anywhere;
   }
   .report-document .report-summary-grid .report-income-card {
@@ -175,7 +175,7 @@
     border-bottom:1px solid #DCE5F1;
     color:#172554;
     font-size:14px;
-    font-weight:850;
+    font-weight:800;
   }
   .report-document .table-wrap { border:1px solid #DCE5F1; border-radius:10px; overflow:hidden; }
   .report-document .table-wrap th {
@@ -204,7 +204,7 @@
     color:#64748B;
     font-size:10px;
   }
-  .report-document .report-mobile-row strong { font-size:12px; font-weight:850; }
+  .report-document .report-mobile-row strong { font-size:12px; font-weight:800; }
   .report-document .report-recap {
     border-color:#DCE5F1;
     border-radius:12px;
@@ -213,7 +213,7 @@
   .report-document .report-recap h3 {
     color:#172554;
     font-size:13px;
-    font-weight:850;
+    font-weight:800;
   }
   .report-document .report-recap>div {
     padding:8px 0;
