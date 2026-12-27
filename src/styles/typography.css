@@ -151,12 +151,12 @@ textarea {
 
 .login-card > h2 {
   font-size: var(--portal-font-form-title) !important;
-  line-height: 1.3 !important;
-  font-weight: 700 !important;
+  line-height: var(--portal-line-height-title) !important;
+  font-weight: var(--portal-weight-bold) !important;
 }
 
 .login-card > p.muted.small {
   font-size: var(--portal-font-panel-subtitle) !important;
-  line-height: 1.4 !important;
-  font-weight: 500 !important;
+  line-height: var(--portal-line-height-caption) !important;
+  font-weight: var(--portal-weight-medium) !important;
 }
