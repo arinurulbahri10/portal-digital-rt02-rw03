@@ -2203,3 +2203,591 @@
     padding: 9px 12px;
   }
 }
+
+
+/* Stage 3 — focused UI refinement for the family picker modal only. */
+.payment-family-picker-sheet {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: min(90dvh, 820px);
+  overflow: hidden;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+}
+.payment-family-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.payment-family-picker-header > div {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+.payment-family-picker-header > div > span {
+  color: #7185a1;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.payment-family-picker-header h3 {
+  margin: 0;
+  color: #17365f;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+  line-height: 1.2;
+}
+.payment-family-picker-header button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #d8e5f4;
+  border-radius: 11px;
+  background: #f5f9ff;
+  color: #31557f;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.payment-family-picker-header button svg {
+  display: block;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+.payment-family-picker-header button:focus-visible,
+.payment-family-picker-search input:focus-visible,
+.payment-family-picker-row:focus-visible,
+.payment-family-picker-footer button:focus-visible {
+  outline: 2px solid #2684e8;
+  outline-offset: 2px;
+}
+.payment-family-picker-search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  height: 44px;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #cbdcf0;
+  border-radius: 11px;
+  background: #f7faff;
+  color: #42658d;
+}
+.payment-family-picker-search > svg {
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+.payment-family-picker-search input {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #18365f;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  -webkit-text-size-adjust: 100%;
+}
+.payment-family-picker-search input::placeholder {
+  color: #91a2b8;
+  opacity: 1;
+}
+.payment-family-picker-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 2px 9px;
+}
+.payment-family-picker-meta b {
+  color: #23436c;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.payment-family-picker-meta small {
+  color: #7185a1;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+.payment-family-picker-list {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid #e2eaf4;
+}
+.payment-family-picker-row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  gap: 8px;
+  padding: 9px 3px;
+  border: 0;
+  border-bottom: 1px solid #e7eef7;
+  border-radius: 0;
+  background: #fff;
+  color: #17365f;
+  text-align: left;
+}
+.payment-family-picker-row.is-selected {
+  background: #f0f6ff;
+}
+.payment-family-picker-avatar {
+  box-sizing: border-box;
+  display: grid;
+  flex: 0 0 36px;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: #e8f1ff;
+  color: #1768d5;
+  font-size: 11px;
+  font-weight: 800;
+}
+.payment-family-picker-info {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.payment-family-picker-info > b {
+  overflow-wrap: anywhere;
+  color: #17365f;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.payment-family-picker-info > small {
+  overflow-wrap: anywhere;
+  color: #7185a1;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.payment-family-picker-info > em {
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: 1px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #fff4df;
+  color: #a56800;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.payment-family-picker-info > em.is-partial {
+  background: #fff4df;
+  color: #a56800;
+}
+.payment-family-picker-info > em.is-overdue {
+  background: #fff0f0;
+  color: #c43b45;
+}
+.payment-family-picker-amount {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  max-width: 34%;
+  gap: 2px;
+  white-space: nowrap;
+}
+.payment-family-picker-amount > b {
+  max-width: 100%;
+  color: #17365f;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.payment-family-picker-amount > small {
+  color: #7185a1;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.payment-family-picker-row > svg {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: #8ba2bf;
+}
+.payment-family-picker-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 14px;
+  color: #7185a1;
+  text-align: center;
+}
+.payment-family-picker-empty > svg {
+  color: #8ba2bf;
+}
+.payment-family-picker-empty > b {
+  color: #23436c;
+  font-size: 13px;
+  font-weight: 700;
+}
+.payment-family-picker-empty > span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.payment-family-picker-footer {
+  box-sizing: border-box;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(88px, .36fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 max(2px, env(safe-area-inset-bottom));
+  border-top: 1px solid #e7eef7;
+  background: #fff;
+}
+.payment-family-picker-footer > span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.payment-family-picker-footer button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #0e67cf;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #1684ed 0%, #0753b7 100%);
+  color: #fff;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.payment-family-picker-footer button:disabled {
+  border-color: #dce6f2;
+  background: #f6f9fd;
+  color: #91a4bd;
+  cursor: not-allowed;
+}
+.payment-family-picker-footer button:not(:disabled) {
+  box-shadow: 0 3px 8px rgba(17, 105, 210, .16);
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .payment-family-picker-sheet {
+    max-height: 90dvh;
+    padding: 8px 14px max(10px, env(safe-area-inset-bottom)) !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+  .payment-family-picker-header {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  .payment-family-picker-header h3 {
+    font-size: 20px !important;
+  }
+  .payment-family-picker-header button {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+  .payment-family-picker-search {
+    min-height: 44px !important;
+    height: 44px !important;
+    padding-inline: 12px !important;
+  }
+  .payment-family-picker-search input {
+    min-height: 42px !important;
+    height: 42px !important;
+    font-size: 14px !important;
+  }
+  .payment-family-picker-meta {
+    padding: 10px 2px 9px !important;
+  }
+  .payment-family-picker-meta b {
+    font-size: 12px !important;
+  }
+  .payment-family-picker-meta small {
+    font-size: 10px !important;
+    text-align: left !important;
+  }
+  .payment-family-picker-row {
+    min-height: 58px !important;
+    gap: 8px !important;
+    padding: 9px 3px !important;
+  }
+  .payment-family-picker-avatar {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+  .payment-family-picker-info > b {
+    font-size: 13px !important;
+  }
+  .payment-family-picker-info > small {
+    font-size: 10px !important;
+  }
+  .payment-family-picker-info > em {
+    font-size: 9px !important;
+  }
+  .payment-family-picker-amount {
+    max-width: 34% !important;
+  }
+  .payment-family-picker-amount > b {
+    font-size: 13px !important;
+  }
+  .payment-family-picker-amount > small {
+    font-size: 9px !important;
+  }
+  .payment-family-picker-footer {
+    grid-template-columns: minmax(88px, .36fr) minmax(0, 1fr) !important;
+    padding-top: 10px !important;
+  }
+  .payment-family-picker-footer button {
+    min-height: 42px !important;
+    height: 42px !important;
+    font-size: 12px !important;
+  }
+}
+@media (max-width: 360px) {
+  .payment-family-picker-sheet {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+  }
+  .payment-family-picker-row {
+    gap: 7px !important;
+  }
+  .payment-family-picker-avatar {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .payment-family-picker-amount {
+    max-width: 35% !important;
+  }
+  .payment-family-picker-amount > b {
+    font-size: 12px !important;
+  }
+}
+
+
+/* Stage 3 — approved color polishing for the family picker modal. */
+.payment-family-picker-header button {
+  background: #e8f1ff;
+  border-color: #bbd3f5;
+  color: #245a9a;
+}
+.payment-family-picker-row {
+  background: #ffffff;
+  border-bottom-color: #d7e3f1;
+  color: #193b68;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.payment-family-picker-row.is-selected {
+  background: #e5f0ff;
+  border-bottom-color: #3981e8;
+}
+.payment-family-picker-avatar {
+  background: #e8f1ff;
+}
+.payment-family-picker-row.is-selected .payment-family-picker-avatar {
+  background: #d5e7ff;
+  color: #1769d2;
+}
+.payment-family-picker-row.is-selected .payment-family-picker-avatar svg {
+  color: #1769d2;
+  stroke: #1769d2;
+}
+.payment-family-picker-info > b {
+  color: #193b68;
+}
+.payment-family-picker-info > small {
+  color: #607895;
+}
+.payment-family-picker-row.is-selected .payment-family-picker-info > small {
+  color: #42658e;
+}
+.payment-family-picker-footer button {
+  border-color: #1769d2;
+  background: #1769d2;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+.payment-family-picker-footer button:disabled {
+  border-color: #f0f4f9;
+  background: #f0f4f9;
+  color: #91a2b8;
+  box-shadow: none;
+}
+
+
+/* Stage 3 correction — force approved colors on the actual KK picker controls. */
+.payment-family-picker-sheet .payment-family-picker-header > button {
+  background-color: #e8f1ff !important;
+  background-image: none !important;
+  border-color: #bbd3f5 !important;
+  color: #245a9a !important;
+}
+.payment-family-picker-sheet .payment-family-picker-header > button > svg {
+  color: #245a9a !important;
+  stroke: #245a9a !important;
+}
+
+/* The clickable household row itself receives the normal/selected surfaces. */
+.payment-family-picker-sheet .payment-family-picker-list > .payment-family-picker-row {
+  background-color: #ffffff !important;
+  border-bottom-color: #d7e3f1 !important;
+  color: #193b68 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-list > .payment-family-picker-row.is-selected {
+  background-color: #e5f0ff !important;
+  border-bottom-color: #3981e8 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row > .payment-family-picker-info > b {
+  color: #193b68 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row > .payment-family-picker-info > small {
+  color: #607895 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row.is-selected > .payment-family-picker-info > small {
+  color: #42658e !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row > .payment-family-picker-avatar {
+  background-color: #ffffff !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row.is-selected > .payment-family-picker-avatar {
+  background-color: #d5e7ff !important;
+  color: #1769d2 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row.is-selected > .payment-family-picker-avatar > svg {
+  color: #1769d2 !important;
+  stroke: #1769d2 !important;
+}
+
+/* Footer action colors are defined on the nested cancel/confirm buttons below. */
+
+
+/* Stage 3 correction — paired cancel/confirm actions in the KK picker footer. */
+.payment-family-picker-sheet .payment-family-picker-footer {
+  grid-template-columns: minmax(88px, .36fr) minmax(0, 1fr);
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > button {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > .payment-family-picker-cancel {
+  border: 1px solid #f0f4f9 !important;
+  background: #f0f4f9 !important;
+  color: #536a86 !important;
+  box-shadow: none !important;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > .payment-family-picker-confirm:not(:disabled) {
+  border: 1px solid #1769d2 !important;
+  background: #1769d2 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.payment-family-picker-sheet .payment-family-picker-footer-actions > .payment-family-picker-confirm:disabled {
+  border: 1px solid #f0f4f9 !important;
+  background: #f0f4f9 !important;
+  color: #91a2b8 !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+@media (max-width: 760px) {
+  .payment-family-picker-sheet .payment-family-picker-footer {
+    grid-template-columns: minmax(76px, .34fr) minmax(0, 1fr) !important;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: 7px;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions > button {
+    min-height: 42px !important;
+    height: 42px !important;
+    padding-inline: 7px;
+    font-size: 11px !important;
+  }
+}
+@media (max-width: 360px) {
+  .payment-family-picker-sheet .payment-family-picker-footer {
+    grid-template-columns: minmax(68px, .32fr) minmax(0, 1fr) !important;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions {
+    gap: 6px;
+  }
+  .payment-family-picker-sheet .payment-family-picker-footer-actions > button {
+    padding-inline: 5px;
+    font-size: 10px !important;
+  }
+}
