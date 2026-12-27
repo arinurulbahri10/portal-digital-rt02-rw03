@@ -154,6 +154,7 @@ function App() {
     paymentTypeFilter, setPaymentTypeFilter,
     paymentFamilyPickerOpen, setPaymentFamilyPickerOpen,
     paymentFamilySearch, setPaymentFamilySearch,
+    temporaryPaymentBillIds, setTemporaryPaymentBillIds,
     paymentForm, setPaymentForm,
     selectedPaymentBillIds, setSelectedPaymentBillIds,
     paymentAmounts, setPaymentAmounts,
@@ -448,6 +449,54 @@ function App() {
     setReceiptOpen,
     paidByBill,
   });
+
+  const openPaymentFamilyPicker = () => {
+    setTemporaryPaymentBillIds([...selectedPaymentBillIds]);
+    setPaymentFamilySearch("");
+    setPaymentFamilyPickerOpen(true);
+  };
+
+  const closePaymentFamilyPicker = () => {
+    setTemporaryPaymentBillIds([...selectedPaymentBillIds]);
+    setPaymentFamilyPickerOpen(false);
+  };
+
+  const toggleTemporaryPaymentFamily = (bill: Bill) => {
+    const householdBills = openPaymentBills.filter(item =>
+      item.id_kk === bill.id_kk &&
+      Number(item.nominal_tagihan) > (paidByBill[item.id] || 0),
+    );
+    const householdIds = [...new Set(householdBills.map(item => item.id))];
+    if (!householdIds.length) return;
+    const isCurrentHousehold = temporaryPaymentBillIds.length === householdIds.length &&
+      householdIds.every(id => temporaryPaymentBillIds.includes(id));
+    setTemporaryPaymentBillIds(isCurrentHousehold ? [] : householdIds);
+  };
+
+  const confirmPaymentFamilyPicker = () => {
+    const nextBills = openPaymentBills.filter(bill =>
+      temporaryPaymentBillIds.includes(bill.id) &&
+      Number(bill.nominal_tagihan) > (paidByBill[bill.id] || 0),
+    );
+    const nextIds = [...new Set(nextBills.map(bill => bill.id))];
+    if (!nextIds.length) return;
+
+    setSelectedPaymentBillIds(nextIds);
+    setPaymentAmounts(current => {
+      const updated = { ...current };
+      selectedPaymentBillIds.forEach(id => { delete updated[id]; });
+      nextBills.forEach(bill => {
+        updated[bill.id] = String(Math.max(0, Number(bill.nominal_tagihan) - (paidByBill[bill.id] || 0)));
+      });
+      return updated;
+    });
+    setPaymentForm(current => ({ ...current, billId: String(nextIds[0]), amount: "" }));
+    setReceipt(null);
+    setReceiptOpen(false);
+    setPaymentConfirmOpen(false);
+    setTemporaryPaymentBillIds(nextIds);
+    setPaymentFamilyPickerOpen(false);
+  };
   const resetSelectedPaymentFamily = () => {
     setSelectedPaymentBillIds([]);
     setPaymentAmounts({});
@@ -762,7 +811,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           selectedPaymentAmount={selectedPaymentAmount}
           selectedPaymentRemaining={selectedPaymentRemaining}
           onPaymentFormChange={setPaymentForm}
-          onOpenFamilyPicker={() => { setPaymentFamilySearch(""); setPaymentFamilyPickerOpen(true); }}
+          onOpenFamilyPicker={openPaymentFamilyPicker}
           onResetSelectedFamily={resetSelectedPaymentFamily}
           onPaymentAmountChange={(billId, value) => setPaymentAmounts(current => ({ ...current, [billId]: value }))}
           onToggleSelectedBill={onToggleSelectedPaymentBill}
@@ -780,12 +829,12 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
           bills={openPaymentBills.filter(bill => [familyName(bill.id_kk), familyCode(bill.id_kk, ""), periodName(bill.periode_iuran_id)].join(" ").toLowerCase().includes(paymentFamilySearch.trim().toLowerCase()))}
           families={families}
           periods={periods}
-          selectedBillIds={selectedPaymentBillIds}
+          selectedBillIds={temporaryPaymentBillIds}
           search={paymentFamilySearch}
           onSearchChange={setPaymentFamilySearch}
-          onClose={() => setPaymentFamilyPickerOpen(false)}
-          onConfirm={() => setPaymentFamilyPickerOpen(false)}
-          onToggleBill={onTogglePaymentBill}
+          onClose={closePaymentFamilyPicker}
+          onConfirm={confirmPaymentFamilyPicker}
+          onToggleBill={toggleTemporaryPaymentFamily}
           remainingAmount={remainingForBill}
           paymentStatus={bill => getPaymentPickerStatus(bill, paidByBill[bill.id] || 0, jakartaToday)}
           isDisabled={bill => selectedPaymentBills.length > 0 && selectedPaymentBills[0].id_kk !== bill.id_kk && !selectedPaymentBillIds.includes(bill.id)}
