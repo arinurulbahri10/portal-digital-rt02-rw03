@@ -73,6 +73,7 @@ import { useCreatePeriod } from "./hooks/useCreatePeriod";
 import { SelectedCashDetailOverlay } from "./components/SelectedCashDetailOverlay";
 import { SelectedBillDetailOverlay } from "./components/SelectedBillDetailOverlay";
 import { BillingPeriodForm } from "./components/BillingPeriodForm";
+import { BillingPeriodFormV2 } from "./components/BillingPeriodFormV2";
 import { BillingPeriodWorkspace } from "./components/BillingPeriodWorkspace";
 import { BillingListPanel } from "./components/BillingListPanel";
 import { BillingFamilyPeriodCard } from "./components/BillingFamilyPeriodCard";
@@ -734,7 +735,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
       <div className="billing-period-page-heading">
         <PageHeading icon={CalendarDays} title="Buat Periode Tagihan" description="Atur periode dan jenis iuran." />
       </div>
-      <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={() => setShowPeriodForm(false)} />
+      {import.meta.env.VITE_UIUX_PREVIEW === "true" ? <BillingPeriodFormV2 open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={() => setShowPeriodForm(false)} /> : <BillingPeriodForm open={showPeriodForm} periodForm={periodForm} periodFeeRows={periodFeeRows} selectedRecipients={selectedRecipients} families={families} types={types} onPeriodFormChange={setPeriodForm} onPeriodFeeRowsChange={setPeriodFeeRows} onSelectedRecipientsChange={setSelectedRecipients} onSubmit={createPeriod} onClose={() => setShowPeriodForm(false)} />}
     </section>
   ) : (
     <>
