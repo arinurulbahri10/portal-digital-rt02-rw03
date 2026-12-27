@@ -2791,3 +2791,80 @@
     font-size: 10px !important;
   }
 }
+
+
+/* Tahap 4 — targeted mobile polish for bill list readability.
+   Preserve summary identity, automatic badge, total emphasis and payment behavior. */
+@media (max-width: 760px) {
+  .payment-entry-panel .payment-batch-list-heading {
+    margin-top: 12px;
+    margin-bottom: 8px;
+  }
+
+  .payment-entry-panel .payment-batch-item {
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .payment-entry-panel .payment-batch-item-detail {
+    gap: 4px;
+  }
+
+  .payment-entry-panel .payment-batch-item-detail > b {
+    color: #344a62;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .payment-entry-panel .payment-batch-item-detail > small {
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .payment-entry-panel .payment-batch-amount {
+    gap: 5px;
+    width: 40%;
+    min-width: 94px;
+  }
+
+  .payment-entry-panel .payment-batch-amount > span {
+    color: #71839b;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .payment-entry-panel .payment-batch-amount > input {
+    box-sizing: border-box;
+    height: var(--portal-control-height-compact, 42px);
+    min-height: var(--portal-control-height-compact, 42px);
+    padding-inline: 10px;
+    border-color: var(--portal-border-control, #cbd5e1);
+    border-radius: var(--portal-radius-control, 10px);
+    font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 390px) {
+  .payment-entry-panel .payment-batch-item {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .payment-entry-panel .payment-batch-amount {
+    width: 40%;
+    min-width: 90px;
+  }
+
+  .payment-entry-panel .payment-batch-amount > input {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
