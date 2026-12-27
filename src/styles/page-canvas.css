@@ -1,0 +1,10 @@
+/* PR #123 — single final authority for the signed-in page canvas. */
+:root,
+html,
+body,
+#root,
+.app-shell,
+.main-area {
+  background-color: #E3F1FD !important;
+  background-image: none !important;
+}
