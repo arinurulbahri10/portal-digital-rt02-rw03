@@ -2670,3 +2670,65 @@
   color: #91a2b8;
   box-shadow: none;
 }
+
+
+/* Stage 3 correction — force approved colors on the actual KK picker controls. */
+.payment-family-picker-sheet .payment-family-picker-header > button {
+  background-color: #e8f1ff !important;
+  background-image: none !important;
+  border-color: #bbd3f5 !important;
+  color: #245a9a !important;
+}
+.payment-family-picker-sheet .payment-family-picker-header > button > svg {
+  color: #245a9a !important;
+  stroke: #245a9a !important;
+}
+
+/* The clickable household row itself receives the normal/selected surfaces. */
+.payment-family-picker-sheet .payment-family-picker-list > .payment-family-picker-row {
+  background-color: #ffffff !important;
+  border-bottom-color: #d7e3f1 !important;
+  color: #193b68 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-list > .payment-family-picker-row.is-selected {
+  background-color: #e5f0ff !important;
+  border-bottom-color: #3981e8 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row > .payment-family-picker-info > b {
+  color: #193b68 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row > .payment-family-picker-info > small {
+  color: #607895 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row.is-selected > .payment-family-picker-info > small {
+  color: #42658e !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row > .payment-family-picker-avatar {
+  background-color: #ffffff !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row.is-selected > .payment-family-picker-avatar {
+  background-color: #d5e7ff !important;
+  color: #1769d2 !important;
+}
+.payment-family-picker-sheet .payment-family-picker-row.is-selected > .payment-family-picker-avatar > svg {
+  color: #1769d2 !important;
+  stroke: #1769d2 !important;
+}
+
+/* Footer button color follows its real disabled attribute, driven by selectedBillIds. */
+.payment-family-picker-sheet .payment-family-picker-footer > button:disabled {
+  background-color: #f0f4f9 !important;
+  background-image: none !important;
+  border-color: #f0f4f9 !important;
+  color: #91a2b8 !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+.payment-family-picker-sheet .payment-family-picker-footer > button:not(:disabled) {
+  background-color: #1769d2 !important;
+  background-image: none !important;
+  border-color: #1769d2 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
