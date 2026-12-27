@@ -378,3 +378,202 @@
 .payment-history-panel .payment-history-search .search-box input{
   font-size:11px!important;
 }
+
+
+/* Tahap 4 follow-up — late-cascade overrides for the payment entry bill list.
+   This file is imported after payment-layout.css; keep every selector scoped
+   to PaymentEntryPanel so payment history and other pages remain unchanged. */
+.payment-entry-panel .payment-auto-summary {
+  padding: 12px !important;
+}
+
+.payment-entry-panel .payment-summary-person {
+  margin: 9px 0 12px !important;
+}
+
+.payment-entry-panel .payment-batch-list-heading {
+  margin: 12px 0 9px !important;
+}
+
+.payment-entry-panel .payment-batch-item-list {
+  gap: 9px !important;
+}
+
+.payment-entry-panel .payment-batch-item {
+  box-sizing: border-box;
+  gap: 10px !important;
+  min-height: 82px;
+  padding: 12px !important;
+}
+
+.payment-entry-panel .payment-batch-item-detail {
+  gap: 4px !important;
+}
+
+.payment-entry-panel .payment-batch-item-detail b {
+  color: #263f5d !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.payment-entry-panel .payment-batch-item-detail small {
+  color: #64748b !important;
+  font-size: 10px !important;
+  line-height: 1.45 !important;
+}
+
+.payment-entry-panel .payment-batch-amount {
+  gap: 5px !important;
+  width: min(40%, 160px) !important;
+  min-width: 108px !important;
+}
+
+.payment-entry-panel .payment-batch-amount span {
+  color: #71839b !important;
+  font-size: 10px !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-batch-amount input {
+  box-sizing: border-box;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 10px !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-entry-panel .payment-batch-total {
+  margin-top: 12px !important;
+  padding: 13px !important;
+  min-height: 64px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+  .payment-entry-panel .payment-batch-item {
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+
+  .payment-entry-panel .payment-batch-amount {
+    width: 40% !important;
+    min-width: 100px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .payment-entry-panel .payment-batch-item {
+    gap: 7px !important;
+    padding: 9px !important;
+  }
+
+  .payment-entry-panel .payment-batch-amount {
+    width: 40% !important;
+    min-width: 92px !important;
+  }
+
+  .payment-entry-panel .payment-batch-amount input {
+    padding-inline: 8px !important;
+    font-size: 12px !important;
+  }
+}
+
+
+/* Tahap 4 typography refinement — approved locally for Ringkasan Tagihan only.
+   Keep these rules scoped to PaymentEntryPanel; do not alter global tokens or layout. */
+.payment-entry-panel .payment-summary-heading > span:first-child {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #1e4e8f !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-summary-live {
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  color: #167343 !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-summary-person b {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #203b60 !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-summary-person small {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #52677f !important;
+  line-height: 1.4 !important;
+}
+
+.payment-entry-panel .payment-batch-list-heading b {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #344a62 !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-batch-list-heading small {
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+  line-height: 1.4 !important;
+}
+
+.payment-entry-panel .payment-batch-item-detail b {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #263f5d !important;
+  line-height: 1.35 !important;
+}
+
+.payment-entry-panel .payment-batch-item-detail small {
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  color: #64748b !important;
+  line-height: 1.45 !important;
+}
+
+.payment-entry-panel .payment-batch-amount span {
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: #64748b !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-batch-amount input {
+  color: #344a62 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-batch-total > span {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #475569 !important;
+  line-height: 1.3 !important;
+}
+
+.payment-entry-panel .payment-batch-total > b {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 390px) {
+  .payment-entry-panel .payment-batch-amount input {
+    font-size: 12px !important;
+  }
+}
