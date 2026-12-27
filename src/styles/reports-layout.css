@@ -40,7 +40,7 @@
   .report-document {
     border:1px solid #CBD5E1;
     border-radius:16px;
-    background:#FFFFFF;
+    background:var(--portal-surface-card);
     box-shadow:0 4px 16px rgba(23,37,84,.045);
     color:#0F172A;
     font-family:var(--portal-font-family);
