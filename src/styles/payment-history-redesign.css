@@ -577,3 +577,68 @@
     font-size: 12px !important;
   }
 }
+
+
+/* MASTER FORM V1.0 — align the mobile payment-history header with the
+   approved PaymentEntry header. Keep the rules scoped to this header only. */
+@media (max-width: 760px) {
+  .payment-history-panel .payment-history-banner {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 66px !important;
+    padding: 13px 15px !important;
+    background: linear-gradient(110deg, #1684ed 0%, #0753b7 58%, #123b86 100%) !important;
+  }
+
+  .payment-history-panel .payment-history-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+  }
+
+  .payment-history-panel .payment-history-icon {
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    flex: 0 0 40px !important;
+    margin: 0 !important;
+    border-radius: 9px !important;
+    background: rgba(255, 255, 255, .16) !important;
+    color: #fff !important;
+  }
+
+  .payment-history-panel .payment-history-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+    color: #fff !important;
+    stroke: #fff !important;
+  }
+
+  .payment-history-panel .payment-history-title h3 {
+    margin: 0 !important;
+    color: #fff !important;
+    font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+  }
+
+  .payment-history-panel .payment-history-title p {
+    margin: 3px 0 0 !important;
+    color: #e6f2ff !important;
+    font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    line-height: 1.3 !important;
+  }
+}
