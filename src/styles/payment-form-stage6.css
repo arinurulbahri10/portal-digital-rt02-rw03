@@ -1,0 +1,95 @@
+/* Tahap 6 — local dimension alignment for the payment form.
+   Keep existing colors, typography, states, and payment behavior unchanged. */
+.payment-entry-panel {
+  --payment-entry-stage6-label-height: 18px;
+  --payment-entry-stage6-label-gap: 5px;
+  --payment-entry-stage6-control-height: 44px;
+  --payment-entry-stage6-method-height: 44px;
+  --payment-entry-stage6-action-height: 48px;
+}
+
+.payment-entry-panel .payment-form {
+  row-gap: 11px;
+}
+
+.payment-entry-panel .payment-form .payment-field {
+  min-width: 0;
+  gap: var(--payment-entry-stage6-label-gap);
+}
+
+.payment-entry-panel .payment-form .payment-field > span {
+  display: flex;
+  align-items: center;
+  min-height: var(--payment-entry-stage6-label-height);
+  line-height: 1.3;
+}
+
+.payment-entry-panel .payment-form .payment-field input,
+.payment-entry-panel .payment-form .payment-field select {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--payment-entry-stage6-control-height);
+  height: var(--payment-entry-stage6-control-height);
+  padding-block: 0;
+}
+
+.payment-entry-panel .payment-form .payment-method-options {
+  align-items: stretch;
+}
+
+.payment-entry-panel .payment-form .payment-method-options button {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--payment-entry-stage6-method-height);
+  height: var(--payment-entry-stage6-method-height);
+  line-height: 1.2;
+}
+
+.payment-entry-panel .payment-form .payment-method-options button > svg,
+.payment-entry-panel .payment-form .payment-method-options button > i {
+  flex: 0 0 auto;
+}
+
+.payment-entry-panel .payment-form .payment-form-actions .primary-small {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--payment-entry-stage6-action-height);
+  height: var(--payment-entry-stage6-action-height);
+  line-height: 1.2;
+}
+
+.payment-entry-panel .payment-form .payment-form-actions .primary-small > svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 760px) {
+  .payment-entry-panel .payment-form {
+    row-gap: 11px;
+  }
+
+  .payment-entry-panel .payment-form .payment-field {
+    gap: var(--payment-entry-stage6-label-gap);
+  }
+
+  .payment-entry-panel .payment-form .payment-field input,
+  .payment-entry-panel .payment-form .payment-field select {
+    min-height: var(--payment-entry-stage6-control-height);
+    height: var(--payment-entry-stage6-control-height);
+  }
+
+  .payment-entry-panel .payment-form .payment-method-options button {
+    min-height: var(--payment-entry-stage6-method-height);
+    height: var(--payment-entry-stage6-method-height);
+  }
+
+  .payment-entry-panel .payment-form .payment-form-actions .primary-small {
+    min-height: var(--payment-entry-stage6-action-height);
+    height: var(--payment-entry-stage6-action-height);
+  }
+}
