@@ -109,8 +109,9 @@ export function DashboardFinanceCharts({
   // Use a stable logical viewBox and let the SVG scale to its container at every breakpoint.
   const chartWidth = 360;
   const chartHeight = 196;
-  const plotLeft = 48;
-  const plotRight = chartWidth - 44;
+  // Reserve balanced safe space for Y-axis values and the final month label/point.
+  const plotLeft = 56;
+  const plotRight = chartWidth - 26;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
