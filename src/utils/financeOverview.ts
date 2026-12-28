@@ -37,8 +37,9 @@ export function calculateFinanceOverview(cash: Cash[], categories: Category[]): 
     .reduce((sum, item) => sum + Number(item.nominal), 0);
   const balance = opening + totalIncome - totalExpense;
 
-  // Trend periods always end in the current calendar month. Opening-balance
-  // entries are deliberately excluded from the trend's date range and series.
+  // Trend periods include recorded transaction months, including future-dated
+  // entries, and extend at least through the current month. Opening balances
+  // remain excluded from the trend's date range and series.
   const trendCash = recordedCash.filter(item =>
     (item.jenis_transaksi === "pemasukan" || item.jenis_transaksi === "pengeluaran") &&
     /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(item.tanggal_transaksi || "")
