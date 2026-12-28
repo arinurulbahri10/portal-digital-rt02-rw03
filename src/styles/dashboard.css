@@ -1260,8 +1260,7 @@
   .finance-mobile-dashboard .finance-chart-panel{padding:15px 14px 13px;}
   .finance-mobile-dashboard .finance-chart-panel .finance-section-head{margin-bottom:0;}
   .finance-mobile-dashboard .finance-chart-panel .finance-legend{margin:7px 0 0;gap:14px;}
-  .finance-mobile-dashboard .finance-chart-panel .finance-chart-scroll{max-height:132px;margin-top:0;}
-  .finance-mobile-dashboard .finance-chart-panel .finance-chart-scroll svg{max-height:132px;}
+  /* Chart viewport sizing is defined once in the consolidated rule below. */
   .finance-mobile-dashboard .finance-chart-panel .finance-chart-foot{margin-top:3px;padding-top:7px;gap:10px;border-top:1px solid #e5edf7;}
   .finance-mobile-dashboard .finance-chart-panel .finance-chart-foot span{font-size:9px;}
   .finance-mobile-dashboard .finance-chart-panel .finance-chart-foot b{font-size:11px;margin-top:3px;}
