@@ -110,9 +110,9 @@ export function DashboardFinanceCharts({
   const chartWidth = 360;
   const chartHeight = 196;
   // Reserve one fixed right-aligned Y-axis label column, then keep safe plot gutters.
-  const yAxisLabelX = 42;
-  const plotLeft = 50;
-  const plotRight = chartWidth - 16;
+  const yAxisLabelX = 50;
+  const plotLeft = 60;
+  const plotRight = chartWidth - 10;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
