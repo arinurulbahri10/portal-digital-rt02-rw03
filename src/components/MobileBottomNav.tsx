@@ -1,4 +1,5 @@
 import { FileText, Home, Layers, Users, Wallet } from "lucide-react";
+import { MobileNavSolidIcon } from "./icons/MobileNavSolidIcons";
 
 type MobileBottomNavProps = {
   active: string;
@@ -6,10 +7,10 @@ type MobileBottomNavProps = {
 };
 
 const primaryItems = [
-  ["Dashboard", Home, "Beranda"],
-  ["Data Keluarga", Users, "Keluarga"],
-  ["Iuran & Tagihan", FileText, "Iuran"],
-  ["Pembayaran", Wallet, "Bayar"]
+  ["Dashboard", Home, "Beranda", "home"],
+  ["Data Keluarga", Users, "Keluarga", "users"],
+  ["Iuran & Tagihan", FileText, "Iuran", "file-text"],
+  ["Pembayaran", Wallet, "Bayar", "wallet"]
 ] as const;
 
 export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
@@ -17,25 +18,29 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
 
   return (
     <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
-      {primaryItems.map(([target, Icon, label]) => (
-        <button
-          type="button"
-          key={target}
-          className={active === target ? "active" : ""}
-          aria-current={active === target ? "page" : undefined}
-          onClick={() => onNavigate(target)}
-        >
-          <Icon size={19}/>
-          <span>{label}</span>
-        </button>
-      ))}
+      {primaryItems.map(([target, Icon, label, solidName]) => {
+        const isActive = active === target;
+
+        return (
+          <button
+            type="button"
+            key={target}
+            className={isActive ? "active" : ""}
+            aria-current={isActive ? "page" : undefined}
+            onClick={() => onNavigate(target)}
+          >
+            {isActive ? <MobileNavSolidIcon name={solidName} /> : <Icon size={19} />}
+            <span>{label}</span>
+          </button>
+        );
+      })}
       <button
         type="button"
         className={moreActive ? "active" : ""}
         aria-current={moreActive ? "page" : undefined}
         onClick={() => onNavigate("Lainnya")}
       >
-        <Layers size={19}/>
+        {moreActive ? <MobileNavSolidIcon name="layers" /> : <Layers size={19} />}
         <span>Lainnya</span>
       </button>
     </nav>
