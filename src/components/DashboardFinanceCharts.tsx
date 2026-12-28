@@ -110,8 +110,8 @@ export function DashboardFinanceCharts({
   const chartWidth = 360;
   const chartHeight = 196;
   // Reserve balanced safe space for Y-axis values and the final month label/point.
-  const plotLeft = 44;
-  const plotRight = chartWidth - 20;
+  const plotLeft = 46;
+  const plotRight = chartWidth - 16;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
@@ -180,7 +180,7 @@ export function DashboardFinanceCharts({
                   const y = plotTop + index * (plotBottom - plotTop) / 3;
                   return <g key={index}>
                     <line x1={plotLeft} x2={plotRight} y1={y} y2={y} stroke="#dce6f2" strokeWidth="1" strokeDasharray="3 4"/>
-                    <text x={plotLeft - 7} y={y + 3} textAnchor="end" fontSize="10" fill="#63758d">{formatAxis(chartMax * (3 - index) / 3)}</text>
+                    <text x={plotLeft - 8} y={y + 3} textAnchor="end" fontSize="10" fill="#63758d">{formatAxis(chartMax * (3 - index) / 3)}</text>
                   </g>;
                 })}
                 {displayMonths.length > 1 && (
