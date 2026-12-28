@@ -109,9 +109,9 @@ export function DashboardFinanceCharts({
   // Use a stable logical viewBox and let the SVG scale to its container at every breakpoint.
   const chartWidth = 360;
   const chartHeight = 196;
-  // Reserve balanced safe space for Y-axis values and the final month label/point.
-  const plotLeft = 46;
-  const plotRight = chartWidth - 16;
+  // Keep equal safe gutters for the Y-axis labels and the first/last data points.
+  const plotLeft = 38;
+  const plotRight = chartWidth - 30;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
@@ -120,16 +120,17 @@ export function DashboardFinanceCharts({
   const pointY = (value: number) => plotBottom - (Math.max(0, value) / chartMax) * (plotBottom - plotTop);
   const incomePoints = displayMonths.map((month, index) => `${pointX(index)},${pointY(month.income)}`).join(" ");
   const expensePoints = displayMonths.map((month, index) => `${pointX(index)},${pointY(month.expense)}`).join(" ");
-  // Keep every data point, but thin only the month labels on dense ranges.
-  // Always retain the first and last labels, leaving at least one label slot between them.
+  // Keep every data point; show at most six evenly spaced labels on dense ranges.
+  // The first and last labels are always retained without clustering at the end.
   const visibleLabelIndices = useMemo(() => {
     const length = displayMonths.length;
     if (length <= 6) return new Set(displayMonths.map((_, index) => index));
-    const last = length - 1;
-    const step = Math.ceil(length / 6);
-    const indices = new Set<number>([0, last]);
-    for (let index = step; index < last - 1; index += step) indices.add(index);
-    return indices;
+    const labelCount = 6;
+    return new Set(
+      Array.from({ length: labelCount }, (_, slot) =>
+        Math.round(slot * (length - 1) / (labelCount - 1))
+      )
+    );
   }, [displayMonths]);
   const periodTitle = displayMonths.length
     ? displayMonths.length === 1 ? displayMonths[0].label : displayMonths[0].label + " – " + displayMonths[displayMonths.length - 1].label
