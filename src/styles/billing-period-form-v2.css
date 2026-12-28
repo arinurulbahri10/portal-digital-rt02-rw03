@@ -445,3 +445,21 @@
   font-weight:600;
   line-height:1.3;
 }
+
+
+/* Compact mobile action area — Billing Period Form V2 only.
+   Keep the actions in normal document flow and remove unused vertical spacing. */
+@media(max-width:600px){
+  .billing-period-v2-form{
+    justify-content:flex-start;
+    padding-bottom:14px;
+  }
+  .billing-period-v2-form>.billing-period-v2-actions{
+    margin-top:0;
+    gap:8px;
+    padding:0;
+  }
+  .billing-period-v2-actions button{
+    min-height:48px;
+  }
+}
