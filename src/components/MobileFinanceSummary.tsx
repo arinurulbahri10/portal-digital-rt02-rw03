@@ -1,4 +1,4 @@
-import { Wallet, WalletCards } from "lucide-react";
+import { Wallet } from "lucide-react";
 import { money } from "../utils/format";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
 
@@ -32,7 +32,6 @@ export function MobileFinanceSummary({
         </div>
         <strong>{money(balance)}</strong>
         <small>Saldo awal + pemasukan − pengeluaran</small>
-        <div className="finance-wallet-ornament" aria-hidden="true"><WalletCards /></div>
         <svg className="finance-balance-corner-ornament" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
           <path d="M100 0 C97 17 92 29 80 37 C68 45 56 49 51 60 C48 67 43 70 35 70 H100 Z" />
         </svg>
