@@ -106,10 +106,11 @@ export function DashboardFinanceCharts({
 
   const selectedMonth = displayMonths.find(month => month.key === selectedKey) ?? displayMonths[displayMonths.length - 1];
   const chartMax = Math.max(1, ...displayMonths.flatMap(month => [month.income, month.expense]));
-  const chartWidth = Math.max(360, 68 * displayMonths.length + 56);
+  // Use a stable logical viewBox and let the SVG scale to its container at every breakpoint.
+  const chartWidth = 360;
   const chartHeight = 196;
   const plotLeft = 48;
-  const plotRight = chartWidth - 16;
+  const plotRight = chartWidth - 44;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
@@ -154,9 +155,9 @@ export function DashboardFinanceCharts({
             <div className="finance-legend" aria-label="Legenda grafik">
               <span><i className="legend-income"/>Pemasukan</span><span><i className="legend-expense"/>Pengeluaran</span>
             </div>
-            <div className="finance-chart-scroll" role="region" aria-label="Grafik tren keuangan, geser mendatar untuk melihat seluruh bulan" tabIndex={0}>
-              <svg width={chartWidth} height={chartHeight} viewBox={`0 0 ${chartWidth} ${chartHeight}`} role="img"
-                aria-label={`Grafik tren pemasukan dan pengeluaran: ${periodTitle}`} preserveAspectRatio="xMinYMin meet">
+            <div className="finance-chart-scroll" role="region" aria-label="Grafik tren keuangan" tabIndex={0}>
+              <svg width="100%" height={chartHeight} viewBox={`0 0 ${chartWidth} ${chartHeight}`} role="img"
+                aria-label={`Grafik tren pemasukan dan pengeluaran: ${periodTitle}`} preserveAspectRatio="xMidYMid meet">
                 <defs>
                   <linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#3478e5" stopOpacity=".22"/>
@@ -185,7 +186,9 @@ export function DashboardFinanceCharts({
                     {selectedKey === month.key && <line x1={pointX(index)} x2={pointX(index)} y1={plotTop - 4} y2={plotBottom + 5} stroke="#8aa8ce" strokeWidth="1.5" strokeDasharray="3 4"/>}
                     <circle cx={pointX(index)} cy={pointY(month.income)} r={selectedKey === month.key ? 5.5 : 4} fill="#2168d5" stroke="#fff" strokeWidth="1.8"/>
                     <circle cx={pointX(index)} cy={pointY(month.expense)} r={selectedKey === month.key ? 5.5 : 4} fill="#d16a35" stroke="#fff" strokeWidth="1.8"/>
-                    <text x={pointX(index)} y="174" textAnchor="middle" fontSize="10" fontWeight={selectedKey === month.key ? "700" : "500"} fill="#53677f">{month.label}</text>
+                    {(displayMonths.length <= 6 || index === 0 || index === displayMonths.length - 1 || index % Math.ceil(displayMonths.length / 6) === 0 || selectedKey === month.key) && (
+                      <text x={pointX(index)} y="174" textAnchor="middle" fontSize="9" fontWeight={selectedKey === month.key ? "700" : "500"} fill="#53677f">{month.label}</text>
+                    )}
                   </g>
                 ))}
               </svg>
