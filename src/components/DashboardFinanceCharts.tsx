@@ -110,9 +110,9 @@ export function DashboardFinanceCharts({
   const chartWidth = 360;
   const chartHeight = 196;
   // Reserve one fixed right-aligned Y-axis label column, then keep safe plot gutters.
-  const yAxisLabelX = 50;
-  const plotLeft = 60;
-  const plotRight = chartWidth - 10;
+  const yAxisLabelX = 54;
+  const plotLeft = 64;
+  const plotRight = chartWidth - 16;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
@@ -201,7 +201,7 @@ export function DashboardFinanceCharts({
                     <circle cx={pointX(index)} cy={pointY(month.income)} r={selectedKey === month.key ? 5.5 : 4} fill="#2168d5" stroke="#fff" strokeWidth="1.8"/>
                     <circle cx={pointX(index)} cy={pointY(month.expense)} r={selectedKey === month.key ? 5.5 : 4} fill="#d16a35" stroke="#fff" strokeWidth="1.8"/>
                     {(visibleLabelIndices.has(index) || (selectedKey === month.key && [...visibleLabelIndices].every(visibleIndex => Math.abs(visibleIndex - index) > 1))) && (
-                      <text x={pointX(index)} y="174" textAnchor="middle" fontSize="9" fontWeight={selectedKey === month.key ? "700" : "500"} fill="#53677f">{month.label}</text>
+                      <text x={pointX(index)} y="174" textAnchor={index === 0 ? "start" : index === displayMonths.length - 1 ? "end" : "middle"} fontSize="9" fontWeight={selectedKey === month.key ? "700" : "500"} fill="#53677f">{month.label}</text>
                     )}
                   </g>
                 ))}
