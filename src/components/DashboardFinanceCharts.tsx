@@ -109,9 +109,10 @@ export function DashboardFinanceCharts({
   // Use a stable logical viewBox and let the SVG scale to its container at every breakpoint.
   const chartWidth = 360;
   const chartHeight = 196;
-  // Keep equal safe gutters for the Y-axis labels and the first/last data points.
-  const plotLeft = 38;
-  const plotRight = chartWidth - 30;
+  // Reserve one fixed right-aligned Y-axis label column, then keep safe plot gutters.
+  const yAxisLabelX = 42;
+  const plotLeft = 50;
+  const plotRight = chartWidth - 16;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
@@ -181,7 +182,7 @@ export function DashboardFinanceCharts({
                   const y = plotTop + index * (plotBottom - plotTop) / 3;
                   return <g key={index}>
                     <line x1={plotLeft} x2={plotRight} y1={y} y2={y} stroke="#dce6f2" strokeWidth="1" strokeDasharray="3 4"/>
-                    <text x={plotLeft - 8} y={y + 3} textAnchor="end" fontSize="10" fill="#63758d">{formatAxis(chartMax * (3 - index) / 3)}</text>
+                    <text x={yAxisLabelX} y={y + 3} textAnchor="end" fontSize="10" fill="#63758d">{formatAxis(chartMax * (3 - index) / 3)}</text>
                   </g>;
                 })}
                 {displayMonths.length > 1 && (
