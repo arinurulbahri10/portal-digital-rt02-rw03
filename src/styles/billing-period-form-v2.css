@@ -20,10 +20,10 @@
 .billing-period-v2-field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#334b6b;font:700 13px/1.4 var(--portal-font-family)}
 .billing-period-v2-field>label,.billing-period-v2-field>span:first-child{min-height:18px}
 .billing-period-v2-field i{font-style:normal;color:#dc2626}
-.billing-period-v2-control{box-sizing:border-box;display:flex;align-items:center;gap:9px;min-width:0;min-height:44px;padding:0 11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#64748b}
+.billing-period-v2-control{box-sizing:border-box;display:flex;align-items:center;gap:9px;min-width:0;min-height:42px;padding:0 11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#64748b}
 .billing-period-v2-control:focus-within{border-color:#78a8ed;box-shadow:0 0 0 3px rgba(59,130,246,.11)}
 .billing-period-v2-control>svg{width:16px;height:16px;flex:0 0 16px;color:#3478e5}
-.billing-period-v2-control input,.billing-period-v2-control select{width:100%;min-width:0;height:42px;padding:0;border:0;outline:0;background:transparent;color:#172b4d;font:500 13px/1.4 var(--portal-font-family)}
+.billing-period-v2-control input,.billing-period-v2-control select{width:100%;min-width:0;height:42px;padding:0;border:0;outline:0;background:transparent;color:#172b4d;font:500 14px/1.3 var(--portal-font-family)}
 .billing-period-v2-control input[readonly]{color:#64748b}
 .billing-period-v2-month{position:relative}
 .billing-period-v2-month>.billing-period-v2-control{width:100%;text-align:left;cursor:pointer}
@@ -141,8 +141,8 @@
   .billing-period-v2-section{padding-bottom:14px}
   .billing-period-v2-section-heading{margin-bottom:12px}
   .billing-period-v2-fields,.billing-period-v2-fee-fields{gap:11px}
-  .billing-period-v2-control{min-height:44px}
-  .billing-period-v2-control input,.billing-period-v2-control select{height:42px}
+  .billing-period-v2-control{min-height:42px}
+  .billing-period-v2-control input,.billing-period-v2-control select{height:42px;font-size:14px;line-height:1.3}
   .billing-period-v2-date-hint{margin-top:2px}
   .billing-period-v2-fee-head{min-height:56px}
   .billing-period-v2-fee-toggle{min-height:54px}
