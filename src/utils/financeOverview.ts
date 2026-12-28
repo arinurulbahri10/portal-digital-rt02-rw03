@@ -24,7 +24,7 @@ export type FinanceOverview = {
 };
 
 /** Derive dashboard finance totals and chart series from recorded cash transactions. */
-export function calculateFinanceOverview(cash: Cash[], categories: Category[]): FinanceOverview {
+export function calculateFinanceOverview(cash: Cash[], categories: Category[], currentMonth?: string): FinanceOverview {
   const recordedCash = cash.filter(item => item.status_transaksi === "tercatat");
   const totalIncome = recordedCash
     .filter(item => item.jenis_transaksi === "pemasukan")
@@ -47,7 +47,7 @@ export function calculateFinanceOverview(cash: Cash[], categories: Category[]): 
   if (trendCash.length) {
     const firstDate = trendCash.map(item => item.tanggal_transaksi).sort()[0];
     const [firstYear, firstMonth] = firstDate.slice(0, 7).split("-").map(Number);
-    const now = new Date();
+    const now = currentMonth ? new Date(`${currentMonth}-01T00:00:00`) : new Date();
     const end = new Date(now.getFullYear(), now.getMonth(), 1);
     const begin = new Date(firstYear, firstMonth - 1, 1);
     for (const date = new Date(begin); date <= end; date.setMonth(date.getMonth() + 1)) {
