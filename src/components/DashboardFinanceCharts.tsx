@@ -45,13 +45,56 @@ export function DashboardFinanceCharts({
   const [windowOffset, setWindowOffset] = useState(0);
   const [selectedKey, setSelectedKey] = useState("");
   const count = range === "3 Bulan" ? 3 : range === "6 Bulan" ? 6 : range === "12 Bulan" ? 12 : Math.max(1, financeMonths.length);
-  const maxWindowOffset = range === "Semua" ? 0 : Math.max(0, Math.ceil(financeMonths.length / count) - 1);
+
+  const monthSerial = (key: string) => {
+    const [year, month] = key.split("-").map(Number);
+    return year * 12 + month - 1;
+  };
+  const monthKeyFromSerial = (serial: number) => {
+    const year = Math.floor(serial / 12);
+    const month = serial % 12 + 1;
+    return String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0");
+  };
+  const monthLabelFromSerial = (serial: number) => {
+    const year = Math.floor(serial / 12);
+    const month = serial % 12;
+    return new Date(Date.UTC(year, month, 1)).toLocaleDateString("id-ID", {
+      month: "short",
+      year: "2-digit",
+      timeZone: "UTC",
+    });
+  };
+
+  const firstSourceMonth = financeMonths[0];
+  const lastSourceMonth = financeMonths[financeMonths.length - 1];
+  const firstSerial = firstSourceMonth ? monthSerial(firstSourceMonth.key) : 0;
+  const latestSerial = lastSourceMonth ? monthSerial(lastSourceMonth.key) : 0;
+  const sourceMonthSpan = financeMonths.length ? latestSerial - firstSerial + 1 : 0;
+  const maxWindowOffset = range === "Semua" || !financeMonths.length
+    ? 0
+    : Math.max(0, Math.ceil(sourceMonthSpan / count) - 1);
 
   const displayMonths = useMemo(() => {
-    if (range === "Semua") return financeMonths;
-    const endExclusive = Math.max(0, financeMonths.length + windowOffset * count);
-    const start = Math.max(0, endExclusive - count);
-    return financeMonths.slice(start, endExclusive);
+    if (!financeMonths.length) return [];
+    const sourceByKey = new Map(financeMonths.map(month => [month.key, month]));
+    const first = monthSerial(financeMonths[0].key);
+    const latest = monthSerial(financeMonths[financeMonths.length - 1].key);
+
+    if (range === "Semua") {
+      return Array.from({ length: latest - first + 1 }, (_, index) => {
+        const serial = first + index;
+        const key = monthKeyFromSerial(serial);
+        return sourceByKey.get(key) ?? { key, label: monthLabelFromSerial(serial), income: 0, expense: 0 };
+      });
+    }
+
+    const end = latest + windowOffset * count;
+    const start = end - count + 1;
+    return Array.from({ length: count }, (_, index) => {
+      const serial = start + index;
+      const key = monthKeyFromSerial(serial);
+      return sourceByKey.get(key) ?? { key, label: monthLabelFromSerial(serial), income: 0, expense: 0 };
+    });
   }, [financeMonths, range, windowOffset, count]);
 
   const lastVisibleKey = displayMonths[displayMonths.length - 1]?.key ?? "";
