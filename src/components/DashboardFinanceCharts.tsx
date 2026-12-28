@@ -119,6 +119,17 @@ export function DashboardFinanceCharts({
   const pointY = (value: number) => plotBottom - (Math.max(0, value) / chartMax) * (plotBottom - plotTop);
   const incomePoints = displayMonths.map((month, index) => `${pointX(index)},${pointY(month.income)}`).join(" ");
   const expensePoints = displayMonths.map((month, index) => `${pointX(index)},${pointY(month.expense)}`).join(" ");
+  // Keep every data point, but thin only the month labels on dense ranges.
+  // Always retain the first and last labels, leaving at least one label slot between them.
+  const visibleLabelIndices = useMemo(() => {
+    const length = displayMonths.length;
+    if (length <= 6) return new Set(displayMonths.map((_, index) => index));
+    const last = length - 1;
+    const step = Math.ceil(length / 6);
+    const indices = new Set<number>([0, last]);
+    for (let index = step; index < last - 1; index += step) indices.add(index);
+    return indices;
+  }, [displayMonths]);
   const periodTitle = displayMonths.length
     ? displayMonths.length === 1 ? displayMonths[0].label : displayMonths[0].label + " – " + displayMonths[displayMonths.length - 1].label
     : "Belum ada periode";
@@ -186,7 +197,7 @@ export function DashboardFinanceCharts({
                     {selectedKey === month.key && <line x1={pointX(index)} x2={pointX(index)} y1={plotTop - 4} y2={plotBottom + 5} stroke="#8aa8ce" strokeWidth="1.5" strokeDasharray="3 4"/>}
                     <circle cx={pointX(index)} cy={pointY(month.income)} r={selectedKey === month.key ? 5.5 : 4} fill="#2168d5" stroke="#fff" strokeWidth="1.8"/>
                     <circle cx={pointX(index)} cy={pointY(month.expense)} r={selectedKey === month.key ? 5.5 : 4} fill="#d16a35" stroke="#fff" strokeWidth="1.8"/>
-                    {(displayMonths.length <= 6 || index === 0 || index === displayMonths.length - 1 || index % Math.ceil(displayMonths.length / 6) === 0 || selectedKey === month.key) && (
+                    {(visibleLabelIndices.has(index) || (selectedKey === month.key && [...visibleLabelIndices].every(visibleIndex => Math.abs(visibleIndex - index) > 1))) && (
                       <text x={pointX(index)} y="174" textAnchor="middle" fontSize="9" fontWeight={selectedKey === month.key ? "700" : "500"} fill="#53677f">{month.label}</text>
                     )}
                   </g>
