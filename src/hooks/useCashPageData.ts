@@ -7,6 +7,7 @@ import { filterCashTransactions } from "../utils/recordFilters";
 interface UseCashPageDataParams {
   cash: Cash[];
   categories: Category[];
+  currentMonth: string;
   reportMonth: string;
   cashSearch: string;
   cashTypeFilter: string;
@@ -20,14 +21,15 @@ interface UseCashPageDataParams {
 export function useCashPageData({
   cash,
   categories,
+  currentMonth,
   reportMonth,
   cashSearch,
   cashTypeFilter,
   cashCategoryFilter,
 }: UseCashPageDataParams) {
   const financeOverview = useMemo(
-    () => calculateFinanceOverview(cash, categories),
-    [cash, categories],
+    () => calculateFinanceOverview(cash, categories, currentMonth),
+    [cash, categories, currentMonth],
   );
 
   const cashReport = useMemo(
