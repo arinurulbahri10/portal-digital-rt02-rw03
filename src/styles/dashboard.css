@@ -997,17 +997,6 @@
     line-height:1.45;
     color:#d8eaff;
   }
-  .finance-wallet-ornament{
-    position:absolute;z-index:1;
-    right:18px;bottom:13px;
-    width:100px;height:100px;
-    display:grid;place-items:center;
-    color:#b9e7ff;
-    opacity:.13;
-    transform:rotate(-10deg);
-    pointer-events:none;
-  }
-  .finance-wallet-ornament svg{width:100%;height:100%;stroke-width:1.15}
 }
 
 @media(max-width:600px){
@@ -1447,27 +1436,6 @@
     line-height: 1.4;
   }
 
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    position: absolute;
-    z-index: 1;
-    right: 23px;
-    bottom: 23px;
-    display: grid;
-    place-items: center;
-    width: 91px;
-    height: 91px;
-    color: #b9e7ff;
-    opacity: .62;
-    transform: rotate(-10deg);
-    pointer-events: none;
-  }
-
-  .finance-mobile-dashboard .finance-wallet-ornament svg {
-    width: 100%;
-    height: 100%;
-    stroke-width: 1.55;
-  }
-
   .finance-mobile-dashboard .finance-balance-card::after {
     content: "";
     position: absolute;
@@ -1514,13 +1482,6 @@
     font-size: clamp(27px, 7.8vw, 32px);
     letter-spacing: -1px;
   }
-
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    right: 15px;
-    bottom: 18px;
-    width: 78px;
-    height: 78px;
-  }
 }
 
 
@@ -1561,15 +1522,6 @@
     line-height: 1.45;
   }
 
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    right: 24px;
-    bottom: 22px;
-    width: 73px;
-    height: 73px;
-    opacity: .48;
-    transform: rotate(-10deg);
-  }
-
   .finance-mobile-dashboard .finance-balance-card::after {
     right: -12px;
     bottom: -19px;
@@ -1602,13 +1554,6 @@
   .finance-mobile-dashboard .finance-balance-card > strong {
     font-size: clamp(26px, 7.2vw, 30px);
     letter-spacing: -1px;
-  }
-
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    right: 17px;
-    bottom: 18px;
-    width: 64px;
-    height: 64px;
   }
 }
 
@@ -1643,14 +1588,6 @@
     max-width: 78%;
   }
 
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    right: 22px;
-    bottom: 20px;
-    width: 94px;
-    height: 94px;
-    opacity: .55;
-  }
-
   .finance-mobile-dashboard .finance-balance-card::after {
     right: -12px;
     bottom: -18px;
@@ -1663,13 +1600,6 @@
   .finance-mobile-dashboard .finance-balance-card > strong {
     font-size: clamp(31px, 8.4vw, 34px);
     letter-spacing: -1.1px;
-  }
-
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    right: 17px;
-    bottom: 17px;
-    width: 84px;
-    height: 84px;
   }
 }
 
@@ -1744,10 +1674,6 @@
     pointer-events: none;
   }
 
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    z-index: 2;
-  }
-
   .finance-mobile-dashboard .finance-balance-top,
   .finance-mobile-dashboard .finance-balance-card > strong,
   .finance-mobile-dashboard .finance-balance-card > small {
@@ -1791,10 +1717,6 @@
 
   .finance-mobile-dashboard .finance-balance-corner-ornament path {
     fill: #1688f5;
-  }
-
-  .finance-mobile-dashboard .finance-wallet-ornament {
-    z-index: 2;
   }
 
   .finance-mobile-dashboard .finance-balance-top,
@@ -1933,5 +1855,27 @@
   .finance-mobile-dashboard .finance-selected-month b {
     color: #405875;
     font-variant-numeric: tabular-nums;
+  }
+}
+
+
+/* Stage 1: approved Total Saldo card refinements. Scoped to the mobile balance card only. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-balance-card {
+    border: 0;
+    outline: 0;
+    box-shadow: 0 12px 25px rgba(30, 58, 138, .2);
+  }
+
+  .finance-mobile-dashboard .finance-balance-card > strong {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(28px, 8.7vw, 36px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.9px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums lining-nums;
   }
 }
