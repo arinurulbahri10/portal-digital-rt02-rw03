@@ -41,14 +41,19 @@ export function calculateFinanceOverview(cash: Cash[], categories: Category[]): 
   // entries are deliberately excluded from the trend's date range and series.
   const trendCash = recordedCash.filter(item =>
     (item.jenis_transaksi === "pemasukan" || item.jenis_transaksi === "pengeluaran") &&
-    /^\d{4}-\d{2}-\d{2}$/.test(item.tanggal_transaksi || "")
+    /^\d{4}-\d{2}-\d{2}(?:$|T)/.test(item.tanggal_transaksi || "")
   );
   const financeMonths: FinanceMonth[] = [];
   if (trendCash.length) {
-    const firstDate = trendCash.map(item => item.tanggal_transaksi).sort()[0];
-    const [firstYear, firstMonth] = firstDate.slice(0, 7).split("-").map(Number);
+    const monthKeys = trendCash.map(item => item.tanggal_transaksi.slice(0, 7));
+    const firstKey = monthKeys.sort()[0];
+    const latestKey = monthKeys.reduce((latest, key) => key > latest ? key : latest, firstKey);
+    const [firstYear, firstMonth] = firstKey.split("-").map(Number);
+    const [latestYear, latestMonth] = latestKey.split("-").map(Number);
     const now = new Date();
-    const end = new Date(now.getFullYear(), now.getMonth(), 1);
+    const currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    const latestTransactionMonth = new Date(latestYear, latestMonth - 1, 1);
+    const end = latestTransactionMonth > currentMonth ? latestTransactionMonth : currentMonth;
     const begin = new Date(firstYear, firstMonth - 1, 1);
     for (const date = new Date(begin); date <= end; date.setMonth(date.getMonth() + 1)) {
       const key = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
