@@ -44,57 +44,13 @@ export function DashboardFinanceCharts({
   // Zero is the newest window; negative values move backward in complete windows.
   const [windowOffset, setWindowOffset] = useState(0);
   const [selectedKey, setSelectedKey] = useState("");
-  const count = range === "3 Bulan" ? 3 : range === "6 Bulan" ? 6 : range === "12 Bulan" ? 12 : Math.max(1, financeMonths.length);
-
-  const monthSerial = (key: string) => {
-    const [year, month] = key.split("-").map(Number);
-    return year * 12 + month - 1;
-  };
-  const monthKeyFromSerial = (serial: number) => {
-    const year = Math.floor(serial / 12);
-    const month = serial % 12 + 1;
-    return String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0");
-  };
-  const monthLabelFromSerial = (serial: number) => {
-    const year = Math.floor(serial / 12);
-    const month = serial % 12;
-    return new Date(Date.UTC(year, month, 1)).toLocaleDateString("id-ID", {
-      month: "short",
-      year: "2-digit",
-      timeZone: "UTC",
-    });
-  };
-
-  const firstSourceMonth = financeMonths[0];
-  const lastSourceMonth = financeMonths[financeMonths.length - 1];
-  const firstSerial = firstSourceMonth ? monthSerial(firstSourceMonth.key) : 0;
-  const latestSerial = lastSourceMonth ? monthSerial(lastSourceMonth.key) : 0;
-  const sourceMonthSpan = financeMonths.length ? latestSerial - firstSerial + 1 : 0;
-  const maxWindowOffset = range === "Semua" || !financeMonths.length
-    ? 0
-    : Math.max(0, Math.ceil(sourceMonthSpan / count) - 1);
+  const count = range === "3 Bulan" ? 3 : range === "6 Bulan" ? 6 : range === "12 Bulan" ? 12 : financeMonths.length;
+  const maxWindowOffset = Math.max(0, Math.ceil(financeMonths.length / Math.max(1, count)) - 1);
 
   const displayMonths = useMemo(() => {
-    if (!financeMonths.length) return [];
-    const sourceByKey = new Map(financeMonths.map(month => [month.key, month]));
-    const first = monthSerial(financeMonths[0].key);
-    const latest = monthSerial(financeMonths[financeMonths.length - 1].key);
-
-    if (range === "Semua") {
-      return Array.from({ length: latest - first + 1 }, (_, index) => {
-        const serial = first + index;
-        const key = monthKeyFromSerial(serial);
-        return sourceByKey.get(key) ?? { key, label: monthLabelFromSerial(serial), income: 0, expense: 0 };
-      });
-    }
-
-    const end = latest + windowOffset * count;
-    const start = end - count + 1;
-    return Array.from({ length: count }, (_, index) => {
-      const serial = start + index;
-      const key = monthKeyFromSerial(serial);
-      return sourceByKey.get(key) ?? { key, label: monthLabelFromSerial(serial), income: 0, expense: 0 };
-    });
+    if (range === "Semua") return financeMonths;
+    const start = Math.max(0, financeMonths.length - count + windowOffset * count);
+    return financeMonths.slice(start, start + count);
   }, [financeMonths, range, windowOffset, count]);
 
   const lastVisibleKey = displayMonths[displayMonths.length - 1]?.key ?? "";
@@ -110,9 +66,9 @@ export function DashboardFinanceCharts({
   const chartWidth = 360;
   const chartHeight = 196;
   // Reserve one fixed right-aligned Y-axis label column, then keep safe plot gutters.
-  const yAxisLabelX = 54;
-  const plotLeft = 64;
-  const plotRight = chartWidth - 16;
+  const yAxisLabelX = 50;
+  const plotLeft = 60;
+  const plotRight = chartWidth - 10;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
@@ -137,10 +93,6 @@ export function DashboardFinanceCharts({
     ? displayMonths.length === 1 ? displayMonths[0].label : displayMonths[0].label + " – " + displayMonths[displayMonths.length - 1].label
     : "Belum ada periode";
 
-  const moveWindow = (direction: -1 | 1) => {
-    setWindowOffset(current => Math.max(-maxWindowOffset, Math.min(0, current + direction)));
-  };
-
   return (
     <>
       <section className="panel finance-chart-panel">
@@ -160,10 +112,10 @@ export function DashboardFinanceCharts({
         ) : (
           <>
             <div className="finance-period-navigation">
-              <button type="button" aria-label="Periode sebelumnya" onClick={() => moveWindow(-1)}
+              <button type="button" aria-label="Periode sebelumnya" onClick={() => setWindowOffset(value => value - 1)}
                 disabled={range === "Semua" || windowOffset <= -maxWindowOffset}><span aria-hidden="true">‹</span></button>
               <strong>{periodTitle}</strong>
-              <button type="button" aria-label="Periode berikutnya" onClick={() => moveWindow(1)}
+              <button type="button" aria-label="Periode berikutnya" onClick={() => setWindowOffset(value => value + 1)}
                 disabled={range === "Semua" || windowOffset >= 0}><span aria-hidden="true">›</span></button>
             </div>
             <div className="finance-legend" aria-label="Legenda grafik">
