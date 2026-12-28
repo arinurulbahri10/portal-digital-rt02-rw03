@@ -14,6 +14,7 @@ import "./styles/mobile-layout.css";
 import "./styles/icons.css";
 import "./styles/dashboard.css";
 import "./styles/billing-period-form.css";
+import "./styles/billing-period-form-v2.css";
 import "./styles/desktop-layout.css";
 import "./styles/billing-period-layout.css";
 import "./styles/mobile-page-layout.css";
