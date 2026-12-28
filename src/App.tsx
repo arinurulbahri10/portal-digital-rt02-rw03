@@ -1,5 +1,5 @@
 import {
-  lazy, Suspense, useEffect, useMemo } from "react";
+  lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
 WalletCards, CalendarDays, Plus
 } from "lucide-react";
@@ -129,6 +129,30 @@ function App() {
   function requestConfirmation(config: ConfirmationConfig) {
     setConfirmation({ ...config, tone: config.tone || "primary" });
   }
+
+  const [calendarMonth, setCalendarMonth] = useState(() => getJakartaToday().slice(0, 7));
+
+  useEffect(() => {
+    if (!signedIn) return;
+
+    const refreshCalendarMonth = () => {
+      const nextMonth = getJakartaToday().slice(0, 7);
+      setCalendarMonth(currentMonth => currentMonth === nextMonth ? currentMonth : nextMonth);
+    };
+
+    refreshCalendarMonth();
+    const intervalId = window.setInterval(refreshCalendarMonth, 30_000);
+    window.addEventListener("focus", refreshCalendarMonth);
+    window.addEventListener("pageshow", refreshCalendarMonth);
+    document.addEventListener("visibilitychange", refreshCalendarMonth);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", refreshCalendarMonth);
+      window.removeEventListener("pageshow", refreshCalendarMonth);
+      document.removeEventListener("visibilitychange", refreshCalendarMonth);
+    };
+  }, [signedIn]);
 
   const isOnline = useNetworkStatus();
   const {
@@ -401,6 +425,7 @@ function App() {
   } = useCashPageData({
     cash,
     categories,
+    currentMonth: calendarMonth,
     reportMonth,
     cashSearch,
     cashTypeFilter,
