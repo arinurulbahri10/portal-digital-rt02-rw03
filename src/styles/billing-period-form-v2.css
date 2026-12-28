@@ -1,3 +1,15 @@
+/* ==========================================================================
+   FINAL FORM — FORM PERIODE TAGIHAN V2 (DESIGN FREEZE)
+   Visual declarations in this file are frozen.
+   Do not change visual values, selector behavior, breakpoints, or layout
+   without explicit owner approval.
+   
+   Audit note: all V2 selectors are referenced by BillingPeriodFormV2.tsx.
+   Repeated selector blocks below represent staged cascade refinements.
+   Do not consolidate/remove them without computed-style and visual regression
+   evidence at supported breakpoints.
+   ========================================================================== */
+
 .billing-period-v2-panel{width:100%;min-width:0;overflow:visible;background:var(--portal-surface-card,#fff);border:1px solid var(--portal-border-content,#dbe3ef);border-radius:19px;padding:0;box-shadow:0 4px 16px rgba(28,64,112,.06)}
 .billing-period-v2-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:linear-gradient(105deg,#1684ed 0%,#0753b7 62%,#123b86 100%);border-radius:18px 18px 0 0}
 .billing-period-v2-identity{display:flex;align-items:center;gap:10px;min-width:0}
