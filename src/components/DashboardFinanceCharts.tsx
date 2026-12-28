@@ -110,8 +110,8 @@ export function DashboardFinanceCharts({
   const chartWidth = 360;
   const chartHeight = 196;
   // Reserve balanced safe space for Y-axis values and the final month label/point.
-  const plotLeft = 56;
-  const plotRight = chartWidth - 26;
+  const plotLeft = 44;
+  const plotRight = chartWidth - 20;
   const plotTop = 24;
   const plotBottom = 145;
   const pointX = (index: number) => displayMonths.length === 1
@@ -167,8 +167,8 @@ export function DashboardFinanceCharts({
             <div className="finance-legend" aria-label="Legenda grafik">
               <span><i className="legend-income"/>Pemasukan</span><span><i className="legend-expense"/>Pengeluaran</span>
             </div>
-            <div className="finance-chart-scroll" role="region" aria-label="Grafik tren keuangan" tabIndex={0} style={{ overflowX: "hidden" }}>
-              <svg width="100%" height={chartHeight} viewBox={`0 0 ${chartWidth} ${chartHeight}`} style={{ width: "100%", minWidth: 0, maxWidth: "100%", height: "auto", flex: "0 1 auto" }} role="img"
+            <div className="finance-chart-scroll" role="region" aria-label="Grafik tren keuangan" tabIndex={0}>
+              <svg width="100%" height={chartHeight} viewBox={`0 0 ${chartWidth} ${chartHeight}`} role="img"
                 aria-label={`Grafik tren pemasukan dan pengeluaran: ${periodTitle}`} preserveAspectRatio="xMidYMid meet">
                 <defs>
                   <linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1">
