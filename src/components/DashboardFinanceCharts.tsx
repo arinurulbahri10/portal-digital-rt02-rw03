@@ -155,8 +155,8 @@ export function DashboardFinanceCharts({
             <div className="finance-legend" aria-label="Legenda grafik">
               <span><i className="legend-income"/>Pemasukan</span><span><i className="legend-expense"/>Pengeluaran</span>
             </div>
-            <div className="finance-chart-scroll" role="region" aria-label="Grafik tren keuangan" tabIndex={0}>
-              <svg width="100%" height={chartHeight} viewBox={`0 0 ${chartWidth} ${chartHeight}`} role="img"
+            <div className="finance-chart-scroll" role="region" aria-label="Grafik tren keuangan" tabIndex={0} style={{ overflowX: "hidden" }}>
+              <svg width="100%" height={chartHeight} viewBox={`0 0 ${chartWidth} ${chartHeight}`} style={{ width: "100%", minWidth: 0, maxWidth: "100%", height: "auto", flex: "0 1 auto" }} role="img"
                 aria-label={`Grafik tren pemasukan dan pengeluaran: ${periodTitle}`} preserveAspectRatio="xMidYMid meet">
                 <defs>
                   <linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1">
