@@ -434,13 +434,14 @@
 }
 
 
-/* MASTER FORM V1.0 — payment label parity.
-   Applied only to Form Periode Tagihan V2; no shared tokens or other text styles changed. */
+/* Payment-form visual parity — final label treatment for Billing Period V2 only.
+   Keep the 13px size, soften the weight and use the muted slate-blue label tone
+   visible in the approved Form Pembayaran mobile reference. */
 .billing-period-v2-field,
 .billing-period-v2-month>label{
-  color:#193B76;
+  color:#43566F;
   font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);
   font-size:13px;
-  font-weight:700;
+  font-weight:600;
   line-height:1.3;
 }
