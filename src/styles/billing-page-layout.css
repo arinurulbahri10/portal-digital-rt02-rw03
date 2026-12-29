@@ -2421,3 +2421,43 @@
     font-size:14px !important;
   }
 }
+
+/* Tahap 8 — revised compact mobile typography; preserve headings and month controls. */
+@media(max-width:600px){
+  .billing-period-workspace .billing-selected-period-name>small{
+    font-size:13px;
+  }
+  .billing-period-workspace .billing-selected-period-name .billing-active-period-status.is-active{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-month-fee-option-copy>strong{
+    font-size:14px;
+  }
+  .billing-period-workspace .billing-month-fee-option-copy>small{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-month-fee-option-check{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-heading>strong{
+    font-size:15px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-nominal>small,
+  .billing-period-workspace .billing-selected-period-detail-dates small,
+  .billing-period-workspace .billing-selected-period-detail-recipient small{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-nominal>strong{
+    font-size:30px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-dates strong,
+  .billing-period-workspace .billing-selected-period-detail-recipient strong{
+    font-size:14px;
+  }
+  .billing-period-workspace .billing-selected-period-actions .billing-close-period{
+    font-size:13px;
+  }
+  .billing-period-workspace .billing-selected-period-card .billing-close-period{
+    font-size:13px !important;
+  }
+}
