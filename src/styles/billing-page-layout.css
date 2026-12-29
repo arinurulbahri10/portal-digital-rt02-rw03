@@ -2206,3 +2206,258 @@
 .billing-family-group-total b{font-size:13px;font-weight:800;color:var(--text-primary,#263c60);overflow-wrap:anywhere}
 @media(min-width:768px){.billing-family-group-card{display:none}}
 @media(max-width:767px){.billing-table-desktop{display:none!important}.billing-cards-mobile{display:flex!important;flex-direction:column;gap:12px}}
+
+
+/* Compact selected-period fee list and details. Scoped to the period workspace only. */
+.billing-period-workspace .billing-month-fee-group{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+}
+.billing-period-workspace .billing-month-fee-group-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 10px;
+  min-width:0;
+}
+.billing-period-workspace .billing-month-fee-group-heading>strong{
+  font-size:13px;
+  font-weight:750;
+}
+.billing-period-workspace .billing-month-fee-group-heading>span{
+  font-size:10px;
+  line-height:1.35;
+  color:var(--text-muted,#7889a5);
+}
+.billing-period-workspace .billing-month-fee-options{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+}
+.billing-period-workspace .billing-month-fee-option{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  padding:10px 11px;
+  border:1px solid var(--border-color,#dbe5f2);
+  border-radius:12px;
+  background:var(--surface,#fff);
+  color:inherit;
+  text-align:left;
+  cursor:pointer;
+}
+.billing-period-workspace .billing-month-fee-option.is-selected{
+  border-color:#a8dfba;
+  background:#effaf2;
+}
+.billing-period-workspace .billing-month-fee-option.is-selected .billing-month-fee-option-copy>strong{
+  color:#347D4B;
+}
+.billing-period-workspace .billing-month-fee-option.is-selected .billing-month-fee-option-copy>small{
+  color:#568765;
+}
+.billing-period-workspace .billing-month-fee-option-copy{
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+.billing-period-workspace .billing-month-fee-option-copy>strong{
+  min-width:0;
+  color:#243B63;
+  font-size:15px;
+  line-height:1.35;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+.billing-period-workspace .billing-month-fee-option-copy>small{
+  color:#788BA9;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.billing-period-workspace .billing-month-fee-option-check{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  color:#3276D5;
+  font-size:13px;
+  line-height:1.25;
+  font-weight:600;
+  white-space:nowrap;
+}
+.billing-period-workspace .billing-month-fee-option.is-selected .billing-month-fee-option-check{
+  color:#347D4B;
+}
+.billing-period-workspace .billing-selected-period-details{
+  align-items:start;
+}
+.billing-period-workspace .billing-selected-period-details>div{
+  min-width:0;
+}
+.billing-period-workspace .billing-selected-period-details strong{
+  overflow-wrap:anywhere;
+}
+.billing-period-workspace .billing-selected-period-recipient{
+  min-width:0;
+}
+.billing-period-workspace .billing-selected-period-recipient-copy{
+  min-width:0;
+}
+.billing-period-workspace .billing-selected-period-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  grid-column:1 / -1;
+  padding-top:2px;
+}
+.billing-period-workspace .billing-selected-period-actions .billing-close-period{
+  flex:0 0 auto;
+}
+@media(max-width:380px){
+  .billing-period-workspace .billing-month-fee-option{
+    gap:7px;
+    padding:9px;
+  }
+  .billing-period-workspace .billing-month-fee-option-copy>strong{
+    font-size:15px;
+  }
+}
+
+
+/* Period Overview — selected fee detail panel (scoped to billing workspace). */
+.billing-period-workspace .billing-selected-period-summary{
+  display:flex;flex-direction:column;gap:10px;min-width:0;
+}
+.billing-period-workspace .billing-selected-period-detail-panel{
+  display:flex;flex-direction:column;gap:14px;min-width:0;
+  padding:14px;border:1px solid #e5ebf3;border-radius:14px;background:#f7f9fc;
+}
+.billing-period-workspace .billing-selected-period-detail-heading{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.billing-period-workspace .billing-selected-period-detail-heading>span{
+  color:var(--text-muted,#7889a5);font-size:11px;line-height:1.35;font-weight:650;
+}
+.billing-period-workspace .billing-selected-period-detail-heading>strong{
+  color:#243B63;font-size:16px;line-height:1.4;font-weight:700;overflow-wrap:anywhere;
+}
+.billing-period-workspace .billing-selected-period-detail-nominal,
+.billing-period-workspace .billing-selected-period-detail-dates>div,
+.billing-period-workspace .billing-selected-period-detail-recipient{
+  display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;
+}
+.billing-period-workspace .billing-selected-period-detail-nominal{
+  padding-bottom:12px;border-bottom:1px solid #e6ebf2;
+}
+.billing-period-workspace .billing-selected-period-detail-nominal>small,
+.billing-period-workspace .billing-selected-period-detail-dates small,
+.billing-period-workspace .billing-selected-period-detail-recipient small{
+  display:flex;align-items:center;gap:5px;color:var(--text-muted,#7889a5);
+  font-size:13px;line-height:1.35;font-weight:500;
+}
+.billing-period-workspace .billing-selected-period-detail-nominal>strong{
+  color:#243B63;font-size:31px;line-height:1.2;font-weight:800;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+.billing-period-workspace .billing-selected-period-detail-dates{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.billing-period-workspace .billing-selected-period-detail-dates strong,
+.billing-period-workspace .billing-selected-period-detail-recipient strong{
+  color:#243B63;font-size:15px;line-height:1.4;font-weight:700;overflow-wrap:anywhere;
+}
+.billing-period-workspace .billing-selected-period-detail-recipient{
+  padding-top:11px;border-top:1px solid #e6ebf2;
+}
+@media(max-width:380px){
+  .billing-period-workspace .billing-selected-period-detail-panel{padding:12px;gap:12px}
+  .billing-period-workspace .billing-selected-period-detail-nominal>strong{font-size:30px}
+  .billing-period-workspace .billing-selected-period-detail-dates{gap:8px}
+  .billing-period-workspace .billing-selected-period-detail-dates strong,
+  .billing-period-workspace .billing-selected-period-detail-recipient strong{font-size:15px}
+}
+
+
+/* Period Overview typography — mobile targets; layout and month controls stay unchanged. */
+.billing-period-workspace .billing-selected-period-dates{
+  font-size:14px;
+  font-weight:500;
+  color:#526786;
+}
+.billing-period-workspace .billing-selected-period-name>small{
+  color:#526786;
+  font-size:14px;
+  font-weight:500;
+}
+.billing-period-workspace .billing-selected-period-name h2{
+  color:#1D3158;
+  font-weight:700;
+}
+.billing-period-workspace .billing-selected-period-name .billing-active-period-status.is-active{
+  color:#26834B;
+  font-size:13px;
+  font-weight:600;
+}
+.billing-period-workspace .billing-selected-period-actions .billing-close-period{
+  color:#B92E29;
+  font-size:14px;
+  font-weight:600;
+}
+
+@media(max-width:600px){
+  .billing-period-workspace .billing-selected-period-card .billing-close-period{
+    font-size:14px !important;
+  }
+}
+
+/* Tahap 8 — revised compact mobile typography; preserve headings and month controls. */
+@media(max-width:600px){
+  .billing-period-workspace .billing-selected-period-name>small{
+    font-size:13px;
+  }
+  .billing-period-workspace .billing-selected-period-name .billing-active-period-status.is-active{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-month-fee-option-copy>strong{
+    font-size:14px;
+  }
+  .billing-period-workspace .billing-month-fee-option-copy>small{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-month-fee-option-check{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-heading>strong{
+    font-size:15px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-nominal>small,
+  .billing-period-workspace .billing-selected-period-detail-dates small,
+  .billing-period-workspace .billing-selected-period-detail-recipient small{
+    font-size:12px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-nominal>strong{
+    font-size:30px;
+  }
+  .billing-period-workspace .billing-selected-period-detail-dates strong,
+  .billing-period-workspace .billing-selected-period-detail-recipient strong{
+    font-size:14px;
+  }
+  .billing-period-workspace .billing-selected-period-actions .billing-close-period{
+    font-size:13px;
+  }
+  .billing-period-workspace .billing-selected-period-card .billing-close-period{
+    font-size:13px !important;
+  }
+}
