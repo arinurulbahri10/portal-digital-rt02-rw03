@@ -1,4 +1,4 @@
-import { Activity, BookOpen, ReceiptText, Users } from "lucide-react";
+import { Activity, NotebookText, ReceiptText, Users } from "lucide-react";
 import type { Cash } from "../types";
 import type { CategoryTotal, FinanceMonth } from "../utils/financeOverview";
 import { DashboardWelcome } from "./DashboardWelcome";
@@ -56,7 +56,7 @@ export function DashboardPage({
         <section className="finance-shortcuts" aria-label="Akses cepat">
           <button type="button" onClick={() => onNavigate("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button>
           <button type="button" onClick={() => onNavigate("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button>
-          <button type="button" onClick={() => onNavigate("Buku Kas")}><BookOpen size={22}/><span>Buku kas</span></button>
+          <button type="button" onClick={() => onNavigate("Buku Kas")}><NotebookText size={22}/><span>Buku kas</span></button>
           <button type="button" onClick={() => onNavigate("Laporan")}><Activity size={22}/><span>Laporan</span></button>
         </section>
         <DashboardFinanceCharts financeMonths={financeMonths} maxTrend={maxTrend} incomeByCategory={incomeByCategory} expenseByCategory={expenseByCategory} totalIncome={totalIncome} totalExpense={totalExpense} />
