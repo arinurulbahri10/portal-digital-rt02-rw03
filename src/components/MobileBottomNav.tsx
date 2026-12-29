@@ -1,4 +1,11 @@
 import { FileText, Home, Layers, Users, Wallet } from "lucide-react";
+import {
+  BottomNavHomeSolid,
+  BottomNavUsersSolid,
+  BottomNavFileTextSolid,
+  BottomNavWalletSolid,
+  BottomNavLayersSolid,
+} from "./icons/BottomNavSolidIcons";
 
 type MobileBottomNavProps = {
   active: string;
@@ -6,10 +13,10 @@ type MobileBottomNavProps = {
 };
 
 const primaryItems = [
-  ["Dashboard", Home, "Beranda"],
-  ["Data Keluarga", Users, "Keluarga"],
-  ["Iuran & Tagihan", FileText, "Iuran"],
-  ["Pembayaran", Wallet, "Bayar"]
+  ["Dashboard", Home, BottomNavHomeSolid, "Beranda"],
+  ["Data Keluarga", Users, BottomNavUsersSolid, "Keluarga"],
+  ["Iuran & Tagihan", FileText, BottomNavFileTextSolid, "Iuran"],
+  ["Pembayaran", Wallet, BottomNavWalletSolid, "Bayar"]
 ] as const;
 
 export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
@@ -17,25 +24,32 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
 
   return (
     <nav className="mobile-bottom-nav" aria-label="Navigasi utama">
-      {primaryItems.map(([target, Icon, label]) => (
-        <button
-          type="button"
-          key={target}
-          className={active === target ? "active" : ""}
-          aria-current={active === target ? "page" : undefined}
-          onClick={() => onNavigate(target)}
-        >
-          <Icon size={19}/>
-          <span>{label}</span>
-        </button>
-      ))}
+      {primaryItems.map(([target, OutlineIcon, SolidIcon, label]) => {
+        const isActive = active === target;
+        const Icon = isActive ? SolidIcon : OutlineIcon;
+
+        return (
+          <button
+            type="button"
+            key={target}
+            className={isActive ? "active" : ""}
+            aria-current={isActive ? "page" : undefined}
+            onClick={() => onNavigate(target)}
+          >
+            <Icon aria-hidden="true" />
+            <span>{label}</span>
+          </button>
+        );
+      })}
       <button
         type="button"
         className={moreActive ? "active" : ""}
         aria-current={moreActive ? "page" : undefined}
         onClick={() => onNavigate("Lainnya")}
       >
-        <Layers size={19}/>
+        {moreActive
+          ? <BottomNavLayersSolid aria-hidden="true" />
+          : <Layers aria-hidden="true" />}
         <span>Lainnya</span>
       </button>
     </nav>
