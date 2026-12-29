@@ -5,8 +5,6 @@ type SolidIconProps = SVGProps<SVGSVGElement>;
 const baseProps: SolidIconProps = {
   className: "mobile-bottom-nav-solid-icon",
   viewBox: "0 0 24 24",
-  width: 20,
-  height: 20,
   fill: "currentColor",
   stroke: "none",
   "aria-hidden": true,
@@ -16,10 +14,7 @@ const baseProps: SolidIconProps = {
 export function BottomNavHomeSolid(props: SolidIconProps) {
   return (
     <svg {...baseProps} {...props}>
-      <path
-        fillRule="evenodd"
-        d="M12 2.4 1.4 11h3.1v10h5.3v-6.1h4.4V21h5.3V11h3.1L12 2.4Zm-1.1 17v-5.3h2.2v5.3h-2.2Z"
-      />
+      <path fillRule="evenodd" d="M2.2 10.7 10.8 3a1.8 1.8 0 0 1 2.4 0l8.6 7.7a1.7 1.7 0 0 1-1.1 3H20v6.1a2.2 2.2 0 0 1-2.2 2.2h-3.1v-6.2a2.7 2.7 0 0 0-5.4 0V22H6.2A2.2 2.2 0 0 1 4 19.8v-6.1h-.7a1.7 1.7 0 0 1-1.1-3Z" />
     </svg>
   );
 }
@@ -27,8 +22,8 @@ export function BottomNavHomeSolid(props: SolidIconProps) {
 export function BottomNavUsersSolid(props: SolidIconProps) {
   return (
     <svg {...baseProps} {...props}>
-      <path d="M8.1 11.2a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Zm8.1-.7a3.5 3.5 0 1 0-.1-7 3.5 3.5 0 0 0 .1 7Z" />
-      <path d="M1.5 20.8c.2-4.2 2.8-7.1 6.6-7.1s6.4 2.9 6.6 7.1H1.5Zm13.1-6.6c.6-.3 1.2-.5 1.9-.5 3.4 0 5.7 2.5 6 6.3h-6.1c-.1-2.3-.7-4.2-1.8-5.8Z" />
+      <path d="M8.2 11.4a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm8.1-.7a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Z" />
+      <path d="M1.2 20.2c.3-4.3 2.8-7.1 7-7.1s6.8 2.8 7 7.1c.1 1-.6 1.8-1.6 1.8H2.8c-1 0-1.7-.8-1.6-1.8Zm14.1-6.1c.4-.1.8-.2 1.3-.2 3.7 0 6.1 2.5 6.3 6.2 0 1-.7 1.7-1.7 1.7h-4.4c.5-.7.7-1.5.6-2.4-.2-2.1-.9-3.9-2.1-5.3Z" />
     </svg>
   );
 }
@@ -36,10 +31,7 @@ export function BottomNavUsersSolid(props: SolidIconProps) {
 export function BottomNavFileTextSolid(props: SolidIconProps) {
   return (
     <svg {...baseProps} {...props}>
-      <path
-        fillRule="evenodd"
-        d="M6 2h7.4L19 7.6V22H6V2Zm7 1.8v4.6h4.2L13 3.8ZM9 11.2h7v1.5H9v-1.5Zm0 4h7v1.5H9v-1.5Zm0 4h5v1.5H9v-1.5Z"
-      />
+      <path fillRule="evenodd" d="M6 1.8h7.1c.5 0 1 .2 1.4.6l5.9 5.9c.4.4.6.9.6 1.4v11.5a2.8 2.8 0 0 1-2.8 2.8H6a2.8 2.8 0 0 1-2.8-2.8V4.6A2.8 2.8 0 0 1 6 1.8Zm7.1 2.9v4.6h4.6L13.1 4.7ZM7.3 12.1a1.1 1.1 0 0 0 0 2.2h7.9a1.1 1.1 0 0 0 0-2.2H7.3Zm0 4.3a1.1 1.1 0 0 0 0 2.2h7.9a1.1 1.1 0 0 0 0-2.2H7.3Z" />
     </svg>
   );
 }
@@ -47,10 +39,7 @@ export function BottomNavFileTextSolid(props: SolidIconProps) {
 export function BottomNavWalletSolid(props: SolidIconProps) {
   return (
     <svg {...baseProps} {...props}>
-      <path
-        fillRule="evenodd"
-        d="M4.2 4.1h14.1c1.2 0 2.2 1 2.2 2.2v1.4H5.1c-1.7 0-3.1 1.4-3.1 3.1v7.1c0 1.7 1.4 3.1 3.1 3.1h14.1c1.2 0 2.2-1 2.2-2.2V9.2H5.1a1.2 1.2 0 0 1 0-2.4h13.2V6.3c0-.3-.2-.5-.5-.5H4.2c-.3 0-.5.2-.5.5v.9H2V6.3c0-1.2 1-2.2 2.2-2.2Zm17.2 7.2v6.8c0 .4-.3.7-.7.7h-3.4a3.1 3.1 0 1 1 0-6.2h3.4c.4 0 .7.3.7.7Zm-4.1 1.4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"
-      />
+      <path fillRule="evenodd" d="M4.1 3.1h14.2a2.7 2.7 0 0 1 2.7 2.7v1.1h.1a2 2 0 0 1 2 2v9.6a2.5 2.5 0 0 1-2.5 2.5H4.1a3.2 3.2 0 0 1-3.2-3.2V6.3a3.2 3.2 0 0 1 3.2-3.2Zm0 2.8a.4.4 0 0 0-.4.4v.6h14.5v-1a.8.8 0 0 0-.8-.8H4.1Zm13.4 5.1a3.3 3.3 0 1 0 0 6.6h3v-6.6h-3Zm.2 2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z" />
     </svg>
   );
 }
@@ -58,7 +47,9 @@ export function BottomNavWalletSolid(props: SolidIconProps) {
 export function BottomNavLayersSolid(props: SolidIconProps) {
   return (
     <svg {...baseProps} {...props}>
-      <path d="m12 2 10 5.2-10 5.2L2 7.2 12 2Zm-8.1 9.1L12 15.3l8.1-4.2L22 12.2l-10 5.2L2 12.2l1.9-1.1Zm0 5L12 20.3l8.1-4.2L22 17.2l-10 5.2L2 17.2l1.9-1.1Z" />
+      <path d="M10.8 2.2a2.6 2.6 0 0 1 2.4 0l8.1 4.2a1.6 1.6 0 0 1 0 2.8l-8.1 4.2a2.6 2.6 0 0 1-2.4 0L2.7 9.2a1.6 1.6 0 0 1 0-2.8l8.1-4.2Z" />
+      <path d="m3.2 11.2 7.6 4a2.6 2.6 0 0 0 2.4 0l7.6-4 1.8 1a1.5 1.5 0 0 1 0 2.6l-8.2 4.3a2.6 2.6 0 0 1-2.4 0l-8.2-4.3a1.5 1.5 0 0 1 0-2.6l1.8-1Z" />
+      <path d="m3.2 17.1 7.6 4a2.6 2.6 0 0 0 2.4 0l7.6-4 1.8 1a1.5 1.5 0 0 1 0 2.6l-8.2 4.3a2.6 2.6 0 0 1-2.4 0l-8.2-4.3a1.5 1.5 0 0 1 0-2.6l1.8-1Z" />
     </svg>
   );
 }
