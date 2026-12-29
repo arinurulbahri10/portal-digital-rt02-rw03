@@ -23,11 +23,6 @@
     border-radius: 0 !important;
   }
   .mobile-bottom-nav button svg {
-    color: currentColor !important;
-    stroke: currentColor !important;
-    opacity: 1 !important;
-  }
-  .mobile-bottom-nav button svg {
     color: #B8D5F5 !important;
     opacity: 1 !important;
     fill: none !important;
