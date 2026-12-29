@@ -23,8 +23,14 @@
     border-radius: 0 !important;
   }
   .mobile-bottom-nav button svg {
-    color: currentColor !important;
+    color: #B8D5F5 !important;
+    opacity: 1 !important;
+    fill: none !important;
     stroke: currentColor !important;
+    filter: none !important;
+  }
+  .mobile-bottom-nav button.active svg {
+    color: #FFFFFF !important;
   }
   .mobile-bottom-nav button:focus-visible {
     outline: 2px solid #3985ed;
