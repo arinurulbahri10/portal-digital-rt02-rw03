@@ -1,6 +1,9 @@
 # Main Bottom Navigation — Final CSS Audit
 
-Status: audit and selective cleanup in PR #148. This document does not declare Design Freeze; final freeze follows successful build, preview validation, and explicit user approval.
+Status: FINAL APPROVED — MERGED TO MAIN — DESIGN FREEZE.
+PR #148 was approved by the user and squash-merged into `main` on 2026-12-29.
+Merge commit: `7086de6972cc5f8a52c8222cd6b992bbc4f7d098`.
+The approved design, navigation behavior, icon treatment, and selective CSS cleanup are frozen. Any visual, component-structure, or CSS change requires explicit user approval. Bug fixes must first be assessed to ensure they do not alter the approved design; changes to global Design System tokens or shared components require an impact review.
 
 ## Scope inspected
 - `src/components/MobileBottomNav.tsx`
@@ -43,11 +46,17 @@ No other `.mobile-bottom-nav` declarations were removed in this pass because the
 The legacy `index.css` contains multiple historical declarations for `.mobile-bottom-nav` across media queries. Some are superseded, while others still participate in responsive layout. Further deletion requires computed-style comparison at the app's supported viewport widths and a full selector dependency check. Until that evidence exists, those rules are intentionally retained rather than risking visual regression.
 
 ## Validation checklist
-- [ ] Build passes on the latest PR commit.
-- [ ] No TypeScript or unused import errors.
-- [ ] GitHub Pages Preview deploys the latest PR commit.
-- [ ] iPhone preview confirms the five outline icons, approved icon colors, label typography, geometry, safe area, and navigation states.
-- [ ] Desktop and intermediate responsive layouts remain unaffected.
+- [x] Build passes on the latest PR commit; TypeScript check is included via `tsc -b` in the build script.
+- [x] TypeScript/build validation succeeded.
+- [x] GitHub Pages Preview deployed successfully for PR head `9000c4bf65be4f9346e5df9fd41e3dacef627a1`.
+- [x] User explicitly confirmed final visual and functional approval after reviewing the GitHub Pages Preview on iPhone.
+- [x] Final approval granted for the implemented scope.
 
 ## Freeze decision
-Pending build, preview verification, and explicit final approval. Do not treat this audit document as permission to merge or alter the approved visual design.
+FINAL APPROVED — MERGED TO MAIN — DESIGN FREEZE.
+- PR: #148 (closed, merged).
+- Merge commit: `7086de6972cc5f8a52c8222cd6b992bbc4f7d098`.
+- Build and TypeScript validation: successful.
+- PR GitHub Pages Preview deployment: successful.
+- Approval: explicit user approval received.
+- Future changes: require explicit user approval and the impact review described above.
