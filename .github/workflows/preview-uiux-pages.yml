@@ -85,6 +85,40 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
 
+      - name: Verify isolated preview build output
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, readdir } from "node:fs/promises";
+          import { join } from "node:path";
+
+          const root = "dist";
+          const html = await readFile(join(root, "index.html"), "utf8");
+          if (!html.includes("/portal-digital-rt02-rw03/preview/")) {
+            throw new Error("Preview index.html does not reference the /preview/ base path");
+          }
+
+          async function filesIn(dir) {
+            const entries = await readdir(dir, { withFileTypes: true });
+            const nested = await Promise.all(entries.map(entry => {
+              const path = join(dir, entry.name);
+              return entry.isDirectory() ? filesIn(path) : Promise.resolve([path]);
+            }));
+            return nested.flat();
+          }
+
+          const files = await filesIn(join(root, "assets"));
+          const js = (await Promise.all(files.filter(file => file.endsWith(".js")).map(file => readFile(file, "utf8")))).join("\\n");
+          const css = (await Promise.all(files.filter(file => file.endsWith(".css")).map(file => readFile(file, "utf8")))).join("\\n");
+
+          for (const text of ["Ringkasan Periode", "Informasi periode tagihan"]) {
+            if (!js.includes(text)) throw new Error(`Preview bundle is missing expected UI text: ${text}`);
+          }
+          if (!css.includes(".billing-period-workspace")) {
+            throw new Error("Preview CSS is missing the scoped billing-period workspace styles");
+          }
+          console.log("Preview output verified: /preview/ base path, expected UI text, and scoped CSS are present.");
+          NODE
+
       - name: Replace stale preview service worker
         run: |
           cat > dist/sw.js <<'EOF'
@@ -121,7 +155,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages-preview
-      url: ${{ steps.deployment_retry_3.outputs.page_url || steps.deployment_retry_2.outputs.page_url || steps.deployment_retry_1.outputs.page_url || steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment_retry_3.outputs.page_url || steps.deployment_retry_2.outputs.page_url || steps.deployment_retry_1.outputs.page_url || steps.deployment.outputs.page_url }}/preview/
     steps:
       - name: Deploy Pages
         id: deployment
