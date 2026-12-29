@@ -36,7 +36,7 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
             aria-current={isActive ? "page" : undefined}
             onClick={() => onNavigate(target)}
           >
-            <Icon aria-hidden="true" />
+            <Icon size={19} aria-hidden="true" />
             <span>{label}</span>
           </button>
         );
@@ -48,8 +48,8 @@ export function MobileBottomNav({ active, onNavigate }: MobileBottomNavProps) {
         onClick={() => onNavigate("Lainnya")}
       >
         {moreActive
-          ? <BottomNavLayersSolid aria-hidden="true" />
-          : <Layers aria-hidden="true" />}
+          ? <BottomNavLayersSolid width={19} height={19} aria-hidden="true" />
+          : <Layers size={19} aria-hidden="true" />}
         <span>Lainnya</span>
       </button>
     </nav>
