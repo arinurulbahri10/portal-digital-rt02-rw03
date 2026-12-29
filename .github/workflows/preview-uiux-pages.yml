@@ -155,7 +155,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages-preview
-      url: ${{ steps.deployment_retry_3.outputs.page_url || steps.deployment_retry_2.outputs.page_url || steps.deployment_retry_1.outputs.page_url || steps.deployment.outputs.page_url }}/preview/
+      url: ${{ format('{0}preview/', steps.deployment_retry_3.outputs.page_url || steps.deployment_retry_2.outputs.page_url || steps.deployment_retry_1.outputs.page_url || steps.deployment.outputs.page_url) }}
     steps:
       - name: Deploy Pages
         id: deployment
