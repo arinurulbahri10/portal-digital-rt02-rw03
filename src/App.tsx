@@ -778,7 +778,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
       {billingTab==="periode"&&<>
         <section className="billing-period-workspace" aria-label="Pengelolaan periode tagihan">
           <div className="billing-period-workspace-heading">
-            <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Periode Tagihan</h3><p>Kelola periode tagihan</p></div></div>
+            <div className="billing-section-title"><span className="billing-section-icon"><CalendarDays size={20}/></span><div><h3>Ringkasan Periode</h3><p>Informasi periode tagihan</p></div></div>
           </div>
           <BillingPeriodWorkspace
             role={role}
