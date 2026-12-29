@@ -34,6 +34,12 @@
     color: currentColor !important;
     opacity: 1 !important;
   }
+  .mobile-bottom-nav button:not(.active) svg {
+    color: #B8D5F5 !important;
+  }
+  .mobile-bottom-nav button.active svg {
+    color: #FFFFFF !important;
+  }
   .mobile-bottom-nav button svg:not(.mobile-bottom-nav-solid-icon) {
     fill: none !important;
     stroke: currentColor !important;
