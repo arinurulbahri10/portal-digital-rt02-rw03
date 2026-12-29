@@ -253,6 +253,7 @@ tbody tr:hover{background:#fafcff}
 .data-form label{color:#536984}
 .data-form input,.data-form select{border:1px solid #e3eaf4;border-radius:10px;min-height:41px}
 .report-grid>div{border:1px solid #eaf0f8;border-radius:12px;background:#f9fbff}
+.mobile-bottom-nav{background:rgba(255,255,255,.97);border-top:1px solid #e8eef7;box-shadow:0 -8px 28px rgba(30,64,115,.055);backdrop-filter:blur(14px)}
 .finance-balance-card{background:linear-gradient(135deg,#2e7cf0 0%,#174fb9 100%);box-shadow:0 14px 28px rgba(37,99,235,.2);border-radius:21px}
 .finance-chart-panel,.finance-donut-panel,.finance-activity{border-radius:17px}
 .finance-section-head h3{font-family:var(--portal-font-family);color:#233957}
@@ -280,6 +281,7 @@ tbody tr:hover{background:#fafcff}
  .panel-heading h3{font-size:13px}
  .stat-card{border-radius:14px;padding:14px}
  .stat-card strong{font-size:clamp(17px,5vw,21px)}
+ .mobile-bottom-nav{padding-bottom:env(safe-area-inset-bottom)}
  .login-card{padding:30px 23px;border-radius:21px}
  .table-wrap{border-radius:10px}
 }
@@ -305,6 +307,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .table-wrap::-webkit-scrollbar-track{background:#f7f9fc}
 .notice{border-radius:12px;box-shadow:0 3px 12px rgba(30,64,115,.025)}
 .empty-state{padding:22px 14px}
+.mobile-bottom-nav button{transition:background .16s,color .16s,transform .16s}
+.mobile-bottom-nav button:active{transform:scale(.96)}
 .finance-shortcuts button:hover{border-color:#c9dcfa;background:#f7faff}
 .finance-activity-row{border-bottom:1px solid #eef2f8}
 .finance-activity-row:last-child{border-bottom:0}
@@ -329,9 +333,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .mobile-record-card{padding:14px}
  .mobile-record-meta{row-gap:10px}
  .mobile-record-meta b{text-align:right}
+ .mobile-bottom-nav{min-height:66px;padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+ .mobile-bottom-nav button{min-height:49px;font-size:9px;letter-spacing:.05px}
  .content>footer{text-align:center;padding:12px 0 4px;font-size:9px}
 }
 @media(max-width:390px){
+ .mobile-bottom-nav button{font-size:8px;gap:3px}
+ .mobile-bottom-nav button svg{width:18px;height:18px}
  .toolbar .primary-small,.toolbar .secondary-button{font-size:10px;padding:9px 8px}
 }
 
@@ -381,6 +389,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
   .finance-activity-row>div small{font-size:10px}
   .finance-shortcuts{margin-top:0;gap:9px}
   .finance-shortcuts button{min-height:46px;padding:13px;font-size:11px}
+  .mobile-bottom-nav{z-index:30;padding:8px 10px calc(9px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
   .content{padding-left:12px;padding-right:12px}
@@ -528,6 +537,9 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 .finance-legend span{color:#526985}
 .finance-shortcuts button{border-color:#dce6f3;color:#36577f}
 .finance-shortcuts button span{color:#2563c7}
+.mobile-bottom-nav{border-top-color:#dce6f3}
+.mobile-bottom-nav button{color:#657b99}
+.mobile-bottom-nav button.active{color:#155fc9;background:#e5efff}
 .period-pill{border-color:#cbdcf3;color:#245fae;background:#f7faff}
 
 
@@ -889,6 +901,7 @@ td small.cell-sub{font-size:11px}
   font-size:13px;
 }
 .finance-activity-row>div small{font-size:12px}
+.mobile-bottom-nav button{font-size:10px}
 .receipt-meta span,.receipt-meta b,.receipt-paper>p{font-size:12px}
 .receipt-head small,.official-letterhead p,.official-letterhead small{font-size:11px}
 .report-document td,.report-document th{font-size:10px}
@@ -934,11 +947,13 @@ td small.cell-sub{font-size:11px}
   .finance-category-list>div span,.finance-category-list>div b{font-size:11px}
   .finance-activity-row>div b,.finance-activity-row>strong{font-size:12px}
   .finance-activity-row>div small{font-size:11px}
+  .mobile-bottom-nav button{font-size:10px}
   .receipt-meta span,.receipt-meta b,.receipt-paper>p{font-size:11px}
 }
 @media(max-width:380px){
   .topbar h1{font-size:19px}
   .welcome-row h2{font-size:20px}
+  .mobile-bottom-nav button{font-size:9px}
 }
 
 
@@ -4007,6 +4022,40 @@ button { -webkit-tap-highlight-color: transparent; }
     font-size: 17px;
     line-height: 1;
   }
+
+  /* Bottom tab bar with safe-area support, like a native finance app */
+  .mobile-bottom-nav {
+    left: 9px;
+    right: 9px;
+    bottom: calc(7px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 7px 7px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 19px;
+    background: rgba(18, 48, 91, .97);
+    box-shadow: 0 8px 26px rgba(14, 42, 82, .24);
+    backdrop-filter: blur(18px);
+  }
+  .mobile-bottom-nav button {
+    min-height: 52px;
+    gap: 4px;
+    border-radius: 13px;
+    color: #d5e4f7;
+    font-size: 9px;
+    font-weight: 650;
+    transition: background .18s ease, color .18s ease;
+  }
+  .mobile-bottom-nav button.active {
+    color: #fff;
+    background: #1767c4;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .mobile-bottom-nav button svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 2.2;
+  }
   .finance-shortcuts button:focus-visible {
     outline: 3px solid #80c3ff;
     outline-offset: 2px;
@@ -4061,6 +4110,10 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .finance-donut-grid .finance-category-list {
     grid-column: 1;
+  }
+  .mobile-bottom-nav {
+    left: 6px;
+    right: 6px;
   }
 }
 
@@ -4387,6 +4440,13 @@ button { -webkit-tap-highlight-color: transparent; }
     min-height: 47px; border-color: var(--ui-line); border-radius: 11px;
     color: #24466f; font-weight: 700;
   }
+  .mobile-bottom-nav {
+    border-top: 1px solid #dbe5f2;
+    box-shadow: 0 -6px 22px rgba(20,48,86,.08);
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(16px);
+  }
+  .mobile-bottom-nav button.active { color: var(--ui-blue); background: #eaf2ff; border-radius: 11px; }
   .login-shell { background: radial-gradient(circle at 15% 15%, #dceaff 0, transparent 38%), #eef4fc; }
   .login-card { border-color: var(--ui-line); border-radius: 22px; box-shadow: 0 18px 55px rgba(20,48,86,.09); }
   .brand-mark { background: #eaf2ff; color: var(--ui-blue-2); }
@@ -4415,6 +4475,7 @@ button { -webkit-tap-highlight-color: transparent; }
   .finance-mobile-dashboard .finance-chart-panel,
   .finance-mobile-dashboard .finance-donut-panel,
   .finance-mobile-dashboard .finance-activity { padding: 13px; }
+  .mobile-bottom-nav { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
   .stats-grid { gap: 9px; }
   .stat-card { padding: 13px; }
   .panel { padding: 14px; }
@@ -4674,10 +4735,64 @@ button { -webkit-tap-highlight-color: transparent; }
     color: #24466f;
     font-size: 10px;
   }
+
+  /* Floating tab bar: readable inactive states and safe-area clearance */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(9px + env(safe-area-inset-bottom));
+    z-index: 80;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 4px;
+    min-height: 68px;
+    padding: 6px;
+    border: 1px solid #dce6f3;
+    border-radius: 18px;
+    background: rgba(255,255,255,.98);
+    box-shadow: 0 7px 25px rgba(20, 48, 86, .14);
+    backdrop-filter: blur(18px);
+  }
+  .mobile-bottom-nav button {
+    min-width: 0;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 2px;
+    border: 0;
+    border-radius: 12px;
+    color: #647b9a;
+    background: transparent;
+    font-size: 9px;
+    line-height: 1.15;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+  .mobile-bottom-nav button svg {
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+    color: currentColor;
+    stroke: currentColor;
+    opacity: 1;
+    stroke-width: 2.15;
+  }
+  .mobile-bottom-nav button.active {
+    color: #216fe0;
+    background: #edf4ff;
+    box-shadow: inset 0 0 0 1px #e2edff;
+  }
   
 }
 @media screen and (max-width: 380px) {
   .content { padding-left: 11px; padding-right: 11px; }
+  .mobile-bottom-nav { left: 7px; right: 7px; gap: 2px; }
+  .mobile-bottom-nav button { font-size: 8px; }
 }
 
 
@@ -4897,6 +5012,27 @@ button { -webkit-tap-highlight-color: transparent; }
     border-radius: 9px;
     font-size: 10px;
   }
+  .mobile-bottom-nav {
+    left: 0; right: 0;
+    bottom: 0;
+    min-height: 83px;
+    padding: 7px 9px calc(7px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: linear-gradient(110deg,#073c91,#062b70);
+    box-shadow: 0 -5px 20px rgba(4,42,102,.2);
+  }
+  .mobile-bottom-nav button {
+    min-height: 60px;
+    color: #fff;
+    font-size: 10px;
+  }
+  .mobile-bottom-nav button svg { width: 22px; height: 22px; }
+  .mobile-bottom-nav button.active {
+    color: #fff;
+    background: linear-gradient(135deg,#18b5ff,#0874ec);
+    box-shadow: 0 3px 10px rgba(0,0,0,.12);
+  }
 }
 
 
@@ -5056,6 +5192,20 @@ button { -webkit-tap-highlight-color: transparent; }
     background:#fff;box-shadow:0 4px 13px rgba(30,83,145,.07);
   }
   .finance-mobile-dashboard .finance-chart-scroll { max-height:170px; }
+  .mobile-bottom-nav {
+    z-index:100;
+    bottom:0;left:0;right:0;
+    min-height:82px;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    border-radius:23px 23px 0 0;
+    background:linear-gradient(110deg,#073c91,#062b70);
+    box-shadow:0 -5px 20px rgba(4,42,102,.2);
+  }
+  .mobile-bottom-nav button { min-height:61px;color:#fff;font-size:10px; }
+  .mobile-bottom-nav button.active {
+    color:#fff;background:linear-gradient(135deg,#18b5ff,#0874ec);
+    border-radius:17px;
+  }
 }
 
 
@@ -6421,7 +6571,18 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 
+/* Bottom navigation — approved vertical blue gradient, brighter at top and darker at bottom. */
 @media(max-width:600px){
+  .mobile-bottom-nav{
+    background:linear-gradient(to top,#103d80 0%,#0758bf 54%,#0878e8 100%)!important;
+    box-shadow:0 -5px 20px rgba(4,42,102,.20)!important;
+  }
+  .mobile-bottom-nav button{color:rgba(255,255,255,.82)!important}
+  .mobile-bottom-nav button.active{
+    color:#fff!important;
+    background:rgba(255,255,255,.17)!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)!important;
+  }
 }
 
 
