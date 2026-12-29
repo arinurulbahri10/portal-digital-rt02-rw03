@@ -1,7 +1,7 @@
 /* Late application-shell overrides extracted from index.css. */
 /* Imported immediately after index.css to retain final cascade order. */
 
-/* Main bottom navigation — final state colors, typography and keyboard focus. */
+/* mobile bottom navigation states */
 @media (max-width: 600px) {
   .mobile-bottom-nav button,
   .mobile-bottom-nav button:hover,
@@ -9,14 +9,9 @@
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
-    color: #EAF3FF !important;
+    color: rgba(255,255,255,.72) !important;
     border-radius: 0 !important;
-    opacity: 1 !important;
-    font-family: var(--portal-font-family) !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    line-height: 1.25 !important;
-    transition: color .18s ease, transform .16s ease !important;
+    transition: color .18s ease, opacity .18s ease !important;
   }
   .mobile-bottom-nav button.active,
   .mobile-bottom-nav button.active:hover,
@@ -24,14 +19,12 @@
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
-    color: #FFFFFF !important;
+    color: #fff !important;
     border-radius: 0 !important;
-    font-weight: 700 !important;
   }
   .mobile-bottom-nav button svg {
-    width: 20px !important;
-    height: 20px !important;
     color: currentColor !important;
+    stroke: currentColor !important;
     opacity: 1 !important;
   }
   .mobile-bottom-nav button:not(.active) svg {
@@ -39,10 +32,6 @@
   }
   .mobile-bottom-nav button.active svg {
     color: #FFFFFF !important;
-  }
-  .mobile-bottom-nav button svg:not(.mobile-bottom-nav-solid-icon) {
-    fill: none !important;
-    stroke: currentColor !important;
   }
   .mobile-bottom-nav button svg.mobile-bottom-nav-solid-icon {
     fill: currentColor !important;
