@@ -56,15 +56,27 @@ export function BillingPeriodWorkspace({
             </button>;
           })}</div>
         </div>
-        <div className="billing-selected-period-details">
-          <div><small><Coins size={14}/> Nominal / KK</small><strong>{formatMoney(selectedPeriod.nominal)}</strong></div>
-          <div><small><CalendarDays size={14}/> Tanggal Mulai</small><strong>{formatDate(selectedPeriod.tanggal_mulai)}</strong></div>
-          <div><small><Clock3 size={14}/> Jatuh Tempo</small><strong>{formatDate(selectedPeriod.tanggal_jatuh_tempo)}</strong></div>
-          <div className="billing-selected-period-recipient">
-            <div className="billing-selected-period-recipient-copy"><small><UsersRound size={14}/> Penerima</small><strong>{selectedPeriod.target_penerima === "semua_kk" ? "Semua KK aktif" : (periodRecipients[selectedPeriod.id] || []).length + " KK dipilih"}</strong></div>
+        <section className="billing-selected-period-summary" aria-label="Detail Iuran Terpilih">
+          <div className="billing-selected-period-detail-panel">
+            <div className="billing-selected-period-detail-heading">
+              <span>Detail Iuran Terpilih</span>
+              <strong>{types.find(type => Number(type.id) === Number(selectedPeriod.jenis_iuran_id))?.nama_iuran || selectedPeriod.nama_periode}</strong>
+            </div>
+            <div className="billing-selected-period-detail-nominal">
+              <small><Coins size={14}/> Nominal per KK</small>
+              <strong>{formatMoney(selectedPeriod.nominal)}</strong>
+            </div>
+            <div className="billing-selected-period-detail-dates">
+              <div><small><CalendarDays size={14}/> Tanggal Mulai</small><strong>{formatDate(selectedPeriod.tanggal_mulai)}</strong></div>
+              <div><small><Clock3 size={14}/> Jatuh Tempo</small><strong>{formatDate(selectedPeriod.tanggal_jatuh_tempo)}</strong></div>
+            </div>
+            <div className="billing-selected-period-detail-recipient">
+              <small><UsersRound size={14}/> Penerima</small>
+              <strong>{selectedPeriod.target_penerima === "semua_kk" ? "Semua KK aktif" : (periodRecipients[selectedPeriod.id] || []).length + " KK dipilih"}</strong>
+            </div>
           </div>
           {(selectedPeriod.status_periode === "draft" || selectedPeriod.status_periode === "diterbitkan" || selectedPeriod.status_periode === "aktif") && <div className="billing-selected-period-actions">{selectedPeriod.status_periode === "draft" ? <button type="button" className="primary-small" onClick={() => onIssuePeriod(selectedPeriod.id)}><Send size={15}/> Terbitkan Tagihan</button> : <button type="button" className="secondary-button billing-close-period" onClick={() => onClosePeriod(selectedPeriod.id)}><LockKeyhole size={15}/> Tutup Periode</button>}</div>}
-        </div>
+        </section>
       </div> : <div className="billing-selected-period-empty"><CalendarDays size={25}/><strong>Belum ada periode tagihan</strong><span>Buat periode baru untuk mulai menerbitkan tagihan warga.</span>{role && <button type="button" className="primary-small" onClick={onCreatePeriod}><Plus size={15}/> Buat Periode</button>}</div>}
       {!activePeriodCount && totalPeriodCount > 0 && <div className="billing-no-active-period"><Info size={15}/><div><strong>Tidak ada periode aktif</strong><small>Belum ada periode iuran yang diterbitkan untuk saat ini.</small></div></div>}
     </>
