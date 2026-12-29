@@ -253,7 +253,7 @@ tbody tr:hover{background:#fafcff}
 .data-form label{color:#536984}
 .data-form input,.data-form select{border:1px solid #e3eaf4;border-radius:10px;min-height:41px}
 .report-grid>div{border:1px solid #eaf0f8;border-radius:12px;background:#f9fbff}
-.mobile-bottom-nav{background:rgba(255,255,255,.97);border-top:1px solid #e8eef7;box-shadow:0 -8px 28px rgba(30,64,115,.055);backdrop-filter:blur(14px)}
+.mobile-bottom-nav{backdrop-filter:blur(14px)}
 .finance-balance-card{background:linear-gradient(135deg,#2e7cf0 0%,#174fb9 100%);box-shadow:0 14px 28px rgba(37,99,235,.2);border-radius:21px}
 .finance-chart-panel,.finance-donut-panel,.finance-activity{border-radius:17px}
 .finance-section-head h3{font-family:var(--portal-font-family);color:#233957}
