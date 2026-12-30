@@ -28,6 +28,7 @@ import "./styles/account-layout.css";
 import "./styles/settings-layout.css";
 import "./styles/category-management-layout.css";
 import "./styles/cash-layout.css";
+import "./styles/cash-ledger-redesign.css";
 import "./styles/login-layout.css";
 import "./styles/isolated-component-layout.css";
 import "./styles/form-system.css";
