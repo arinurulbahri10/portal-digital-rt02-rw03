@@ -118,14 +118,17 @@
 .topbar-right .refresh-action.has-active-indicator::after{
   content:"";
   position:absolute;
-  top:5px;
-  right:5px;
-  width:7px;
-  height:7px;
+  top:50%;
+  left:50%;
+  z-index:2;
+  width:6px;
+  height:6px;
   border:1.5px solid currentColor;
   border-radius:50%;
   background:#22c55e;
   box-sizing:border-box;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
 }
 .topbar-right .refresh-action.is-loading svg{
   animation:topbar-refresh-spin .9s linear infinite;
