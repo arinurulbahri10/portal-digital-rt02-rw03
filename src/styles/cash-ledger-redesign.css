@@ -1,0 +1,30 @@
+/* Mutasi Buku Kas — page-local redesign. */
+.cash-ledger-panel{min-width:0}
+.cash-ledger-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin-bottom:16px}
+.cash-ledger-heading>.cash-section-heading{flex:1 1 auto}
+.cash-export-button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;min-height:var(--portal-control-height-compact,42px);padding:0 13px;border-radius:var(--portal-radius-action,10px);font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);font-size:12px;font-weight:700;white-space:nowrap}
+.cash-export-button svg{flex:0 0 16px;width:16px;height:16px}
+.cash-ledger-filter-toolbar{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.cash-ledger-search-row{display:flex;align-items:center;gap:8px;min-width:0}
+.cash-ledger-search-box{display:flex;flex:1 1 auto;align-items:center;gap:9px;min-width:0;height:var(--portal-control-height-compact,42px);padding:0 12px;border:1px solid var(--portal-border-control,#cbd5e1);border-radius:var(--portal-radius-control,10px);background:#fbfdff;color:#7185a3}
+.cash-ledger-search-box>svg{flex:0 0 16px;width:16px;height:16px}
+.cash-ledger-search-box input{flex:1 1 auto;width:100%;min-width:0;height:100%;padding:0;border:0;outline:0;background:transparent;color:#1b2f50;font:inherit;font-size:13px;box-shadow:none}
+.cash-ledger-search-box input:focus{outline:0;box-shadow:none}
+.cash-ledger-filter-toggle{display:grid;flex:0 0 var(--portal-control-height-compact,42px);width:var(--portal-control-height-compact,42px);height:var(--portal-control-height-compact,42px);place-items:center;border:1px solid var(--portal-border-control,#cbd5e1);border-radius:var(--portal-radius-control,10px);background:#fff;color:#315b8f;cursor:pointer}
+.cash-ledger-filter-toggle svg{width:17px;height:17px}
+.cash-ledger-filter-toggle.is-active{border-color:#8db9ec;background:#eef6ff;color:#1765bd}
+.cash-ledger-filter-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.cash-ledger-filter-fields select{width:100%;min-width:0;height:var(--portal-control-height-compact,42px);padding:0 11px;border:1px solid var(--portal-border-control,#cbd5e1);border-radius:var(--portal-radius-control,10px);background:#fff;color:#294668;font:inherit;font-size:12px}
+.cash-mobile-list{gap:8px}
+.cash-mobile-card{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,auto);align-items:center;gap:10px;min-width:0;padding:12px 30px 12px 12px;border:1px solid #e1e9f3;border-radius:13px;background:#fff;box-shadow:0 2px 7px rgba(31,61,105,.035)}
+.cash-mobile-card>.transaction-type-icon{width:36px;height:36px}
+.cash-record-content{min-width:0}
+.cash-record-content .mobile-record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.cash-record-content .mobile-record-head b{flex:1 1 auto;min-width:0;color:#1c3558;font-size:12px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+.cash-record-content .mobile-record-head .status-pill{flex:0 0 auto;max-width:100%}
+.cash-record-content>small{display:block;margin-top:4px;color:#74869e;font-size:10px;line-height:1.35}
+.cash-record-content .mobile-record-description{margin:4px 0 0;color:#526985;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.cash-record-amount{align-self:center;justify-self:end;min-width:0;max-width:100%;font-size:12px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.cash-card-open-hint{display:flex;position:absolute;right:8px;top:50%;transform:translateY(-50%);color:#91a3ba}
+@media(max-width:600px){.cash-ledger-heading{align-items:center;gap:8px;margin-bottom:14px}.cash-ledger-heading .cash-section-heading{gap:9px}.cash-export-button{min-height:38px;padding-inline:9px;font-size:10px}.cash-export-button svg{width:14px;height:14px;flex-basis:14px}.cash-ledger-filter-toolbar{gap:8px;margin-bottom:14px}.cash-ledger-search-row{gap:7px}.cash-ledger-search-box{height:40px;padding-inline:10px}.cash-ledger-search-box input{font-size:12px}.cash-ledger-filter-toggle{flex-basis:40px;width:40px;height:40px}.cash-ledger-filter-fields{gap:7px}.cash-ledger-filter-fields select{height:40px;padding-inline:8px;font-size:11px}.cash-mobile-list{gap:8px;margin-top:0}.cash-mobile-card{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px 27px 10px 10px}.cash-mobile-card>.transaction-type-icon{width:32px;height:32px}.cash-record-content .mobile-record-head{flex-wrap:wrap;align-items:center;gap:5px 7px}.cash-record-content .mobile-record-head b{font-size:11px}.cash-record-content .mobile-record-head .status-pill{font-size:8px;padding:3px 6px}.cash-record-content>small{font-size:9px}.cash-record-content .mobile-record-description{font-size:10px}.cash-record-amount{grid-column:2;justify-self:start;margin-top:1px;font-size:11px;text-align:left}.cash-card-open-hint{top:auto;bottom:10px;transform:none}}
+@media(max-width:370px){.cash-ledger-heading{align-items:flex-start}.cash-ledger-heading .cash-section-heading{gap:7px}.cash-ledger-heading .cash-section-heading-copy h3{font-size:15px}.cash-export-button{gap:4px;padding-inline:7px;font-size:9px}.cash-ledger-filter-fields{grid-template-columns:minmax(0,1fr)}.cash-mobile-card{grid-template-columns:29px minmax(0,1fr);padding:9px 25px 9px 9px}.cash-mobile-card>.transaction-type-icon{width:29px;height:29px}}
