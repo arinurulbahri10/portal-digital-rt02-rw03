@@ -352,7 +352,7 @@
   }
   .finance-desktop-dashboard .desktop-donut-layout {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-columns: 120px minmax(0, 1fr);
     align-items: center;
     gap: 12px;
     margin-top: 5px;
@@ -360,19 +360,20 @@
   .finance-desktop-dashboard .desktop-donut-chart,
   .finance-desktop-dashboard .desktop-donut-chart svg {
     display: block;
-    width: 112px;
-    height: 112px;
+    width: 120px;
+    height: 120px;
   }
   .finance-desktop-dashboard .desktop-donut-total-label {
     fill: #8797aa;
     font-size: 7px;
-    font-weight: 700;
-    letter-spacing: .8px;
+    font-weight: 600;
+    letter-spacing: 0;
   }
   .finance-desktop-dashboard .desktop-donut-total-value {
     fill: #243f60;
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 800;
+    letter-spacing: -.2px;
   }
   .finance-desktop-dashboard .desktop-donut-legend {
     display: grid;
@@ -413,13 +414,13 @@
 
 @media (min-width: 761px) and (max-width: 1100px) {
   .finance-desktop-dashboard .desktop-donut-layout {
-    grid-template-columns: 100px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
     gap: 9px;
   }
   .finance-desktop-dashboard .desktop-donut-chart,
   .finance-desktop-dashboard .desktop-donut-chart svg {
-    width: 100px;
-    height: 100px;
+    width: 104px;
+    height: 104px;
   }
 }
 
@@ -1001,15 +1002,15 @@
     height:142px;
     flex:none;
   }
-  .finance-mobile-dashboard .finance-donut:before{inset:18px}
-  .finance-mobile-dashboard .finance-donut>div{max-width:112px;gap:4px}
+  .finance-mobile-dashboard .finance-donut:before{inset:19px}
+  .finance-mobile-dashboard .finance-donut>div{max-width:118px;gap:4px}
   .finance-mobile-dashboard .finance-donut b{
     font-size:14px;
     line-height:1.2;
     white-space:nowrap;
     letter-spacing:-.35px;
   }
-  .finance-mobile-dashboard .finance-donut small{font-size:10px}
+  .finance-mobile-dashboard .finance-donut small{font-size:11px}
   .finance-mobile-dashboard .finance-category-list{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
