@@ -609,7 +609,7 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 /* Buku Kas — refreshed financial overview and ledger */
 .cash-page-layout{display:flex;flex-direction:column;gap:15px}
 .cash-overview{display:grid;grid-template-columns:minmax(260px,1.1fr) minmax(0,1.9fr);gap:13px}
-.cash-balance-feature{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:126px;padding:22px 24px;border:1px solid #1764d3;border-radius:17px;background:linear-gradient(125deg,#2477ed 0%,#1553bd 100%);box-shadow:0 10px 25px rgba(29,99,205,.16);color:#fff}
+.cash-balance-feature{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:126px;padding:22px 24px;border:0;border-radius:17px;background:linear-gradient(125deg,#2477ed 0%,#1553bd 100%);box-shadow:0 10px 25px rgba(29,99,205,.16);color:#fff}
 .cash-balance-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
 .cash-balance-copy>span{font-size:12px;font-weight:650;color:#e8f1ff}
 .cash-balance-copy strong{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-1px;line-height:1.2;color:#fff}
@@ -3335,7 +3335,6 @@ button { -webkit-tap-highlight-color: transparent; }
   font-family:var(--portal-font-family);
 }
 .cash-balance-feature {
-  border-color:#1D4ED8;
   background:linear-gradient(115deg,#2563EB 0%,#1E40AF 100%);
   box-shadow:0 7px 18px rgba(37,99,235,.14);
 }
@@ -6331,7 +6330,6 @@ button { -webkit-tap-highlight-color: transparent; }
 /* Buku Kas — align content colors with the portal-wide blue identity.
    Scoped to Buku Kas content; portal header and bottom navigation are untouched. */
 .cash-balance-feature{
-  border-color:#1766c4!important;
   background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%)!important;
   box-shadow:0 8px 20px rgba(7,88,191,.18)!important;
 }
