@@ -1889,3 +1889,27 @@
   outline:2px solid #fff;
   outline-offset:3px;
 }
+
+/* Mobile dashboard card headings: consistent title and subtitle typography. */
+@media (max-width: 600px) {
+  .finance-mobile-dashboard .finance-chart-panel .finance-section-head h3,
+  .finance-mobile-dashboard .finance-activity .finance-section-head h3,
+  .finance-mobile-dashboard .finance-donut-panel .finance-section-head h3 {
+    color: #1c3558;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 3px;
+  }
+
+  .finance-mobile-dashboard .finance-chart-panel .finance-section-head p,
+  .finance-mobile-dashboard .finance-activity .finance-section-head p,
+  .finance-mobile-dashboard .finance-donut-panel .finance-section-head p {
+    color: #71839a;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0;
+  }
+}
+
