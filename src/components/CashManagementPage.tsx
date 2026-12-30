@@ -71,13 +71,22 @@ export function CashManagementPage(props: Props) {
       <CashEntryForm open={cashFormOpen} value={cashForm} categories={categories} role={role} onChange={onCashFormChange} onSubmit={onCashSubmit}/>
       <CashCategoryBreakdown cash={cash} categories={categories}/>
       <section className="panel cash-ledger-panel">
-        <div className="panel-heading"><div><h3>Mutasi Buku Kas</h3><p>Menampilkan {groupedFilteredCash.length} dari {groupCashTransactions(cash).length} transaksi.</p></div><button className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={14}/> Ekspor CSV</button></div>
-        <div className="cash-filter-toolbar">
-          <div className="cash-search-row">
-            <div className="search-box"><Search size={16}/><input value={cashSearch} onChange={event => onCashSearchChange(event.target.value)} placeholder="Cari transaksi..."/></div>
-            <button type="button" className={`cash-filter-toggle ${cashFiltersOpen ? "is-active" : ""}`} aria-label="Tampilkan filter transaksi" aria-expanded={cashFiltersOpen} onClick={() => onCashFiltersOpenChange(!cashFiltersOpen)}><Filter size={17}/></button>
+        <div className="cash-ledger-heading">
+          <div className="cash-section-heading">
+            <span className="cash-section-heading-icon" aria-hidden="true"><ArrowLeftRight size={22} /></span>
+            <div className="cash-section-heading-copy">
+              <h3>Mutasi Buku Kas</h3>
+              <p>Menampilkan {groupedFilteredCash.length} dari {groupCashTransactions(cash).length} transaksi.</p>
+            </div>
           </div>
-          {cashFiltersOpen && <div className="cash-filter-fields">
+          <button type="button" className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={16} /> <span>Ekspor CSV</span></button>
+        </div>
+        <div className="cash-ledger-filter-toolbar">
+          <div className="cash-ledger-search-row">
+            <div className="cash-ledger-search-box"><Search size={16} /><input value={cashSearch} onChange={event => onCashSearchChange(event.target.value)} placeholder="Cari transaksi..." /></div>
+            <button type="button" className={`cash-ledger-filter-toggle ${cashFiltersOpen ? "is-active" : ""}`} aria-label="Tampilkan filter transaksi" aria-expanded={cashFiltersOpen} onClick={() => onCashFiltersOpenChange(!cashFiltersOpen)}><Filter size={17} /></button>
+          </div>
+          {cashFiltersOpen && <div className="cash-ledger-filter-fields">
             <select aria-label="Filter jenis transaksi" value={cashTypeFilter} onChange={event => { onCashTypeFilterChange(event.target.value); onCashCategoryFilterChange("semua"); }}>
               <option value="semua">Semua jenis</option><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option>
             </select>
