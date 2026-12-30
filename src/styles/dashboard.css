@@ -1846,24 +1846,32 @@
 }
 
 
-/* Mobile balance visibility control — contained within the approved balance card. */
-.finance-balance-visibility{
+/* Compact balance visibility control — scoped to the balance card only. */
+.finance-mobile-dashboard .finance-balance-visibility{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:4px;
   flex:0 0 auto;
-  min-height:36px;
-  padding:0 10px;
+  min-height:30px;
+  padding:0 8px;
   border:1px solid rgba(255,255,255,.24);
   border-radius:10px;
   background:rgba(255,255,255,.12);
   color:#fff;
-  font:700 11px/1.2 "Plus Jakarta Sans",sans-serif;
+  font:600 10px/1.2 "Plus Jakarta Sans",sans-serif;
   white-space:nowrap;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
-.finance-balance-visibility svg{display:block;flex:0 0 16px;width:16px;height:16px;stroke-width:2}
-.finance-balance-visibility:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:380px){.finance-balance-visibility{min-height:34px;padding:0 8px;gap:5px;font-size:10px}}
+.finance-mobile-dashboard .finance-balance-visibility svg{
+  display:block;
+  flex:0 0 13px;
+  width:13px;
+  height:13px;
+  stroke-width:2;
+}
+.finance-mobile-dashboard .finance-balance-visibility:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
