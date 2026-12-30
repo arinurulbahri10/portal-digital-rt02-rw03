@@ -1712,14 +1712,26 @@
 }
 
 
-/* Mobile dashboard income/expense cards: override the shared stat-card surface only. */
+/* Dashboard income/expense card surfaces — scoped to the two summary cards. */
+.finance-desktop-dashboard .stats-grid > .stat-card:nth-child(2) {
+  background-color: #edf8f1;
+  border-color: #c7e4d1;
+}
+
+.finance-desktop-dashboard .stats-grid > .stat-card:nth-child(3) {
+  background-color: #fdf1f0;
+  border-color: #ebcbc9;
+}
+
 @media (max-width: 600px) {
   .finance-mobile-dashboard .finance-mini-stats article.mobile-income-stat {
-    background-color: #e8f8ef !important;
+    background-color: #edf8f1;
+    border-color: #c7e4d1;
   }
 
   .finance-mobile-dashboard .finance-mini-stats article.mobile-expense-stat {
-    background-color: #fdecec !important;
+    background-color: #fdf1f0;
+    border-color: #ebcbc9;
   }
 }
 
