@@ -93,3 +93,31 @@
     z-index: 110;
   }
 }
+
+
+/* Header connection status — fixed footprint replaces the former refresh control. */
+.topbar-right .connection-indicator{
+  position:relative;
+  display:grid;
+  flex:0 0 36px;
+  width:36px;
+  min-width:36px;
+  height:36px;
+  place-items:center;
+  box-sizing:border-box;
+  pointer-events:none;
+}
+.topbar-right .connection-indicator i{
+  display:block;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 0 2px rgba(255,255,255,.16);
+}
+.topbar-right .connection-indicator.is-loading i{
+  background:#f59e0b;
+}
+.topbar-right .connection-indicator.is-disconnected i{
+  background:#ef4444;
+}

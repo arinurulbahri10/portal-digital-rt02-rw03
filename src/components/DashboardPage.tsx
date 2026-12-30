@@ -11,14 +11,10 @@ import { DashboardActivityAndShortcuts } from "./DashboardActivityAndShortcuts";
 
 type Props = {
   accountName: string;
-  isOnline: boolean;
-  loading: boolean;
-  onRefresh: () => void;
   balance: number;
   totalIncome: number;
   totalExpense: number;
   familyCount: number;
-  databaseConnected: boolean;
   financeMonths: FinanceMonth[];
   maxTrend: number;
   incomeByCategory: CategoryTotal[];
@@ -31,14 +27,10 @@ type Props = {
 
 export function DashboardPage({
   accountName,
-  isOnline,
-  loading,
-  onRefresh,
   balance,
   totalIncome,
   totalExpense,
   familyCount,
-  databaseConnected,
   financeMonths,
   maxTrend,
   incomeByCategory,
@@ -50,9 +42,9 @@ export function DashboardPage({
 }: Props) {
   return (
     <>
-      <DashboardWelcome accountName={accountName} isOnline={isOnline} loading={loading} onRefresh={onRefresh} />
+      <DashboardWelcome accountName={accountName} />
       <div className="finance-mobile-dashboard">
-        <MobileFinanceSummary balance={balance} loading={loading} databaseConnected={databaseConnected} totalIncome={totalIncome} totalExpense={totalExpense} />
+        <MobileFinanceSummary balance={balance} totalIncome={totalIncome} totalExpense={totalExpense} />
         <section className="finance-shortcuts" aria-label="Akses cepat">
           <button type="button" onClick={() => onNavigate("Data Keluarga")}><Users size={22}/><span>Data keluarga</span></button>
           <button type="button" onClick={() => onNavigate("Pembayaran")}><ReceiptText size={22}/><span>Pembayaran</span></button>

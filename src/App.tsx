@@ -34,7 +34,6 @@ import { PengumumanPage } from "./components/PengumumanPage";
 import { Topbar } from "./components/Topbar";
 
 import { money, dateID, getJakartaToday } from "./utils/format";
-import { useNetworkStatus } from "./hooks/useNetworkStatus";
 import { useFamilyManagementState } from "./hooks/useFamilyManagementState";
 import { usePaymentManagementState } from "./hooks/usePaymentManagementState";
 import { usePaymentCancellation } from "./hooks/usePaymentCancellation";
@@ -154,7 +153,6 @@ function App() {
     };
   }, [signedIn]);
 
-  const isOnline = useNetworkStatus();
   const {
     familyFilter, setFamilyFilter,
     familyAdvancedOpen, setFamilyAdvancedOpen,
@@ -681,14 +679,10 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         {active==="Kategori Kas"&&role==="super_admin"&&<CategoryManagementPage categories={categories} categoryForm={categoryForm} setCategoryForm={setCategoryForm} onAddCategory={addCategory} onToggleCategory={toggleCategory} onUpdateCategory={updateCategory} onDeleteCategory={deleteCategory} renderTable={renderTable} />}
         {active==="Dashboard"&&<DashboardPage
           accountName={accountName}
-          isOnline={isOnline}
-          loading={loading}
-          onRefresh={loadData}
           balance={balance}
           totalIncome={totalIncome}
           totalExpense={totalExpense}
           familyCount={families.length}
-          databaseConnected={databaseConnected}
           financeMonths={financeMonths}
           maxTrend={maxTrend}
           incomeByCategory={incomeByCategory}
