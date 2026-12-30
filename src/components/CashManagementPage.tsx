@@ -1,4 +1,4 @@
-import { ChevronRight, Download, Filter, Plus, Search, Wallet, X } from "lucide-react";
+import { ArrowLeftRight, ChevronRight, Download, Filter, Plus, Search, Wallet, X } from "lucide-react";
 import type { ReactNode, KeyboardEvent, FormEvent } from "react";
 import type { Cash, Category, Role } from "../types";
 import { dateID, money } from "../utils/format";
