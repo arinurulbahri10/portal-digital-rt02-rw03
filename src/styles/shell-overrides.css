@@ -93,3 +93,63 @@
     z-index: 110;
   }
 }
+
+
+/* Header refresh action — retain the existing refresh callback and loading state. */
+.topbar-right .refresh-action{
+  position:relative;
+  flex:0 0 36px;
+  width:36px;
+  height:36px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background-color .18s ease,border-color .18s ease,opacity .18s ease;
+}
+.topbar-right .refresh-action:disabled{
+  cursor:wait;
+  opacity:.65;
+}
+.topbar-right .refresh-action:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+.topbar-right .refresh-action.has-active-indicator::after{
+  content:"";
+  position:absolute;
+  top:5px;
+  right:5px;
+  width:7px;
+  height:7px;
+  border:1.5px solid currentColor;
+  border-radius:50%;
+  background:#22c55e;
+  box-sizing:border-box;
+}
+.topbar-right .refresh-action.is-loading svg{
+  animation:topbar-refresh-spin .9s linear infinite;
+}
+@keyframes topbar-refresh-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){
+  .topbar-right > .icon-button.refresh-action{
+    display:grid!important;
+    flex:0 0 36px;
+    width:36px;
+    min-width:36px;
+    height:36px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:11px;
+    background:rgba(255,255,255,.12);
+    color:#fff;
+  }
+  .topbar-right > .icon-button.refresh-action svg{
+    width:16px;
+    height:16px;
+    color:currentColor;
+    stroke:currentColor;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .topbar-right .refresh-action.is-loading svg{animation:none}
+}
