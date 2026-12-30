@@ -1723,7 +1723,7 @@
   border-color: #ebcbc9;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .finance-mobile-dashboard .finance-mini-stats article.mobile-income-stat {
     background-color: #edf8f1;
     border-color: #c7e4d1;
