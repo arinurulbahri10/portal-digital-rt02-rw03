@@ -771,14 +771,18 @@
     font-weight:800;
   }
   .finance-mobile-dashboard .finance-section-head h3 {
-    color: #0f172a;
-    font-size: 14px;
-    font-weight: 800;
+    margin: 0 0 3px;
+    color: #1c3558;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
   }
   .finance-mobile-dashboard .finance-section-head p {
-    color: #475569;
+    margin: 0;
+    color: #71839a;
     font-size: 11px;
     font-weight: 500;
+    line-height: 1.4;
   }
   .finance-mobile-dashboard .finance-activity-row {
     border-bottom-color: #e2e8f0;
@@ -873,13 +877,6 @@
   }
   .finance-mobile-dashboard .finance-section-head > div {
     min-width: 0;
-  }
-  .finance-mobile-dashboard .finance-section-head h3 {
-    margin-bottom: 3px;
-    line-height: 1.25;
-  }
-  .finance-mobile-dashboard .finance-section-head p {
-    line-height: 1.35;
   }
   .finance-mobile-dashboard .finance-legend {
     display: flex;
@@ -976,21 +973,6 @@
   .finance-mobile-dashboard .finance-donut-panel .finance-section-head{
     margin:0;
     gap:var(--portal-gap-heading-copy);
-  }
-  .finance-mobile-dashboard .finance-donut-panel .finance-section-head h3{
-    color:#1c3558;
-    font-size:var(--portal-font-form-section-title);
-    font-weight:var(--portal-weight-heading);
-    line-height:var(--portal-line-height-heading);
-    letter-spacing:0;
-    margin:0;
-  }
-  .finance-mobile-dashboard .finance-donut-panel .finance-section-head p{
-    color:#71839a;
-    margin:0;
-    font-size:var(--portal-font-panel-subtitle);
-    font-weight:var(--portal-weight-medium);
-    line-height:var(--portal-line-height-caption);
   }
   .finance-mobile-dashboard .finance-donut-wrap{
     display:flex;
@@ -1889,27 +1871,3 @@
   outline:2px solid #fff;
   outline-offset:3px;
 }
-
-/* Mobile dashboard card headings: consistent title and subtitle typography. */
-@media (max-width: 600px) {
-  .finance-mobile-dashboard .finance-chart-panel .finance-section-head h3,
-  .finance-mobile-dashboard .finance-activity .finance-section-head h3,
-  .finance-mobile-dashboard .finance-donut-panel .finance-section-head h3 {
-    color: #1c3558;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.35;
-    margin: 0 0 3px;
-  }
-
-  .finance-mobile-dashboard .finance-chart-panel .finance-section-head p,
-  .finance-mobile-dashboard .finance-activity .finance-section-head p,
-  .finance-mobile-dashboard .finance-donut-panel .finance-section-head p {
-    color: #71839a;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.4;
-    margin: 0;
-  }
-}
-
