@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { Cash, Category } from "../types";
 import { money } from "../utils/format";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
+import { CashSectionHeader } from "./CashSectionHeader";
 
 export function CashCategoryBreakdown({ cash, categories }: { cash: Cash[]; categories: Category[] }) {
   const [incomeOpen, setIncomeOpen] = useState(false);
@@ -38,13 +39,7 @@ export function CashCategoryBreakdown({ cash, categories }: { cash: Cash[]; cate
   );
   return (
     <section className="cash-category-breakdown">
-      <div className="cash-section-heading">
-        <span className="cash-section-heading-icon" aria-hidden="true"><ChartNoAxesColumnIncreasing size={22} /></span>
-        <div className="cash-section-heading-copy">
-          <h3>Rincian Kas per Kategori</h3>
-          <p>Akumulasi transaksi yang sudah tercatat.</p>
-        </div>
-      </div>
+      <CashSectionHeader icon={<ChartNoAxesColumnIncreasing size={22} strokeWidth={1.9} />} title="Rincian Kas per Kategori" subtitle="Akumulasi transaksi yang sudah tercatat." />
       {renderPanel("pemasukan", incomeOpen, setIncomeOpen, incomeRows, incomeTotal)}
       {renderPanel("pengeluaran", expenseOpen, setExpenseOpen, expenseRows, expenseTotal)}
     </section>
