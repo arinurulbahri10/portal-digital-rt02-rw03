@@ -17,11 +17,12 @@ type Props = {
   value: CashEntryFormValues;
   categories: Category[];
   role: Role | null;
+  openingBalanceRecorded: boolean;
   onChange: (value: CashEntryFormValues) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void | Promise<void>;
 };
 
-export function CashEntryForm({ open, value, categories, role, onChange, onSubmit }: Props) {
+export function CashEntryForm({ open, value, categories, role, openingBalanceRecorded, onChange, onSubmit }: Props) {
   if (!open) return null;
 
   const incomeMode = value.transactionType === "pemasukan" || value.transactionType === "saldo_awal";
@@ -32,7 +33,7 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
         (category.jenis_transaksi === "saldo_awal" && role === "super_admin"))) ||
       (!incomeMode && category.jenis_transaksi === "pengeluaran")
     ) &&
-    (category.jenis_transaksi !== "saldo_awal" || role === "super_admin")
+    (category.jenis_transaksi !== "saldo_awal" || (role === "super_admin" && !openingBalanceRecorded))
   );
 
   const handleCategoryChange = (categoryId: string) => {
@@ -64,6 +65,7 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
             <span className="cash-entry-type-copy"><strong>Pengeluaran</strong></span>{value.transactionType === "pengeluaran" && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
           </button>
         </div>
+        {openingBalanceRecorded && role === "super_admin" && <p className="muted small" role="status">Saldo Awal resmi sudah dicatat. Pencatatan hanya dapat dilakukan satu kali.</p>}
         <label className="cash-entry-field cash-entry-field--category"><span className="cash-entry-field-label">Kategori <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Tags size={18}/><select required value={value.categoryId} onChange={event => handleCategoryChange(event.target.value)}><option value="">Pilih kategori</option>{availableCategories.map(category => <option key={category.id} value={category.id}>{category.jenis_transaksi === "saldo_awal" ? "Saldo Awal" : category.nama_kategori}</option>)}</select></span></label>
         <label className="cash-entry-field cash-entry-field--amount"><span className="cash-entry-field-label">Nominal <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Banknote size={18}/><input required type="number" min="1" value={value.amount} onChange={event => onChange({ ...value, amount: event.target.value })}/></span></label>
         <label className="cash-entry-field cash-entry-field--date"><span className="cash-entry-field-label">Tanggal <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><CalendarDays size={18}/><input required type="date" value={value.date} onChange={event => onChange({ ...value, date: event.target.value })}/></span></label>
