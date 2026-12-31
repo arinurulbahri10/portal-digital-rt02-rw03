@@ -647,16 +647,10 @@
     font-weight: 700 !important;
     white-space: nowrap !important;
     box-shadow: 0 2px 5px rgba(15, 42, 80, .12) !important;
-    background-clip: padding-box !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:focus-visible {
     outline: 2px solid #174f9b !important;
     outline-offset: 3px !important;
-  }
-  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button::before,
-  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button::after {
-    border: 0 !important;
-    box-shadow: none !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button svg {
     color: #fff !important;
@@ -666,15 +660,12 @@
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(1) {
     background: linear-gradient(110deg, #29B6ED 0%, #087BC4 100%) !important;
-    border-color: transparent !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(2) {
     background: linear-gradient(110deg, #39CB7B 0%, #159653 100%) !important;
-    border-color: transparent !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(3) {
     background: linear-gradient(110deg, #9876EF 0%, #7042C8 100%) !important;
-    border-color: transparent !important;
   }
   .content > section.panel:has(.family-page-heading) .family-mobile-summary {
     border-color: #e6edf5 !important;
