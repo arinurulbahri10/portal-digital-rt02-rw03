@@ -5286,8 +5286,6 @@ button { -webkit-tap-highlight-color: transparent; }
     min-height:38px;padding:0 10px;border:1px solid #d6e3f2;border-radius:9px;
     background:#f9fbff;color:#18375f;font-size:12px;
   }
-  .family-admin-tools { display:flex;gap:7px;flex-wrap:wrap; }
-  .family-admin-tools .secondary-button { min-height:34px;padding:7px 9px;border-radius:9px;font-size:10px; }
   .family-toolbar .family-add-button {
     display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
     min-height:48px;border-radius:13px;background:linear-gradient(105deg,#087df2,#0649ad);
@@ -5560,12 +5558,6 @@ button { -webkit-tap-highlight-color: transparent; }
     height:39px !important;
     flex-basis:39px !important;
     border-radius:11px !important;
-  }
-  .family-toolbar .family-admin-tools .secondary-button {
-    min-height:39px !important;
-    padding:0 8px !important;
-    font-size:10px !important;
-    border-radius:10px !important;
   }
   .family-toolbar .family-add-button {
     min-height:48px !important;
@@ -8663,8 +8655,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     gap: 8px;
     width: 100%;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button,
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .upload-button {
+  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -8686,8 +8677,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     transition: filter .18s ease, box-shadow .18s ease;
   }
   /* Final mobile control sizing: lock all three admin actions to the same 42px box. */
-  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .secondary-button,
-  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .upload-button {
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .family-admin-action {
     box-sizing: border-box !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -8702,24 +8692,23 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     vertical-align: middle !important;
   }
 
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button:first-child {
+  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action-template {
     background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
     box-shadow: 0 3px 8px rgba(2, 132, 199, .20) !important;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .upload-button {
+  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action-import {
     background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
     box-shadow: 0 3px 8px rgba(22, 163, 74, .20) !important;
     cursor: pointer;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button:last-child {
+  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action-export {
     background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
     box-shadow: 0 3px 8px rgba(124, 58, 237, .20) !important;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button:active,
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .upload-button:active {
+  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action:active {
     filter: brightness(.96);
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools svg {
+  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action svg {
     width: 18px !important;
     height: 18px !important;
     flex: 0 0 18px;
