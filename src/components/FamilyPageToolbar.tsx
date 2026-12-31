@@ -33,12 +33,20 @@ export function FamilyPageToolbar({
           <div className="search-box"><Search size={17}/><input value={search} onChange={e => onSearchChange(e.target.value)} placeholder="Cari nama kepala keluarga..."/></div>
           <button type="button" className={`family-filter-toggle ${advancedOpen ? "active" : ""}`} aria-label="Filter lanjutan" aria-expanded={advancedOpen} onClick={onToggleAdvanced}><Filter size={18}/></button>
         </div>
-        <div className="family-filter-tabs">
-          <button type="button" className={familyFilter === "semua" ? "active" : ""} onClick={() => onFamilyFilterChange("semua")}><LayoutDashboard size={14}/> Semua</button>
-          <button type="button" className={familyFilter === "aktif" ? "active" : ""} onClick={() => onFamilyFilterChange("aktif")}><CheckCircle2 size={14}/> Aktif</button>
-          {role === "super_admin" && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}
-        </div>
-        {advancedOpen && <div className="family-advanced-filter"><label>Jenis hunian<select value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label></div>}
+        {advancedOpen && <div className="family-advanced-filter">
+          <div className="family-filter-group">
+            <span className="family-filter-group-title">Status Keluarga</span>
+            <div className="family-status-options" role="group" aria-label="Status Keluarga">
+              <button type="button" className={familyFilter === "semua" ? "active" : ""} aria-pressed={familyFilter === "semua"} onClick={() => onFamilyFilterChange("semua")}><LayoutDashboard size={15}/> Semua</button>
+              <button type="button" className={familyFilter === "aktif" ? "active" : ""} aria-pressed={familyFilter === "aktif"} onClick={() => onFamilyFilterChange("aktif")}><CheckCircle2 size={15}/> Aktif</button>
+              {role === "super_admin" && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} aria-pressed={familyFilter === "pengecualian"} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={15}/> Pengecualian</button>}
+            </div>
+          </div>
+          <div className="family-filter-group">
+            <label className="family-filter-group-title" htmlFor="family-housing-filter">Jenis hunian</label>
+            <select id="family-housing-filter" value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select>
+          </div>
+        </div>}
         {role === "super_admin" && <div className="family-admin-tools">
           <button className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/> Template</button>
           <label className="secondary-button upload-button"><ArrowUp size={16}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
