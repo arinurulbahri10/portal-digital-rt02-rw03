@@ -130,6 +130,7 @@ function App() {
   }
 
   const [calendarMonth, setCalendarMonth] = useState(() => getJakartaToday().slice(0, 7));
+  const [openingBalanceRecorded, setOpeningBalanceRecorded] = useState(false);
 
   useEffect(() => {
     if (!signedIn) return;
@@ -265,6 +266,7 @@ function App() {
     setInitialDataReady,
     setLoading,
     setNotice,
+    setOpeningBalanceRecorded,
     setExceptions,
     setFamilies,
     setPeriods,
@@ -851,7 +853,7 @@ const resetFamilyFilters = () => { setSearch(""); setFamilyFilter("semua"); setF
         /><PaymentConfirmationModal open={paymentConfirmOpen} selectedPaymentBill={selectedPaymentBill} selectedPaymentFamily={selectedPaymentFamily ?? null} selectedPaymentPeriod={selectedPaymentPeriod ?? null} items={selectedPaymentItems} remaining={selectedPaymentRemaining} amount={selectedPaymentAmount} after={selectedPaymentAfter} paymentForm={paymentForm} paymentSaving={paymentSaving} formatMoney={money} formatDate={dateID} onClose={()=>setPaymentConfirmOpen(false)} onSave={recordPayment} /><PaymentReceiptModal receipt={receipt} open={receiptOpen} onClose={()=>setReceiptOpen(false)} formatMoney={money} formatDate={dateID} onDownload={downloadReceiptPNG} onShare={shareReceiptWhatsApp} />
         </>}
 
-        {active==="Buku Kas"&&<CashManagementPage cash={cash} categories={categories} role={role} balance={balance} opening={opening} totalIncome={totalIncome} totalExpense={totalExpense} filteredCash={filteredCash} cashSearch={cashSearch} cashTypeFilter={cashTypeFilter} cashCategoryFilter={cashCategoryFilter} cashFiltersOpen={cashFiltersOpen} cashFormOpen={cashFormOpen} cashForm={cashForm} selectedCashId={selectedCashId} cashDisplayDescription={cashDisplayDescription} renderTable={renderTable} onCashSearchChange={setCashSearch} onCashTypeFilterChange={setCashTypeFilter} onCashCategoryFilterChange={setCashCategoryFilter} onCashFiltersOpenChange={setCashFiltersOpen} onCashFormOpenChange={setCashFormOpen} onCashFormChange={setCashForm} onCashSubmit={recordCash} onSelectedCashChange={setSelectedCashId} />}
+        {active==="Buku Kas"&&<CashManagementPage cash={cash} categories={categories} role={role} openingBalanceRecorded={openingBalanceRecorded} balance={balance} opening={opening} totalIncome={totalIncome} totalExpense={totalExpense} filteredCash={filteredCash} cashSearch={cashSearch} cashTypeFilter={cashTypeFilter} cashCategoryFilter={cashCategoryFilter} cashFiltersOpen={cashFiltersOpen} cashFormOpen={cashFormOpen} cashForm={cashForm} selectedCashId={selectedCashId} cashDisplayDescription={cashDisplayDescription} renderTable={renderTable} onCashSearchChange={setCashSearch} onCashTypeFilterChange={setCashTypeFilter} onCashCategoryFilterChange={setCashCategoryFilter} onCashFiltersOpenChange={setCashFiltersOpen} onCashFormOpenChange={setCashFormOpen} onCashFormChange={setCashForm} onCashSubmit={recordCash} onSelectedCashChange={setSelectedCashId} />}
         {active==="Pengecualian Iuran"&&<ExceptionManagementPage role={role} exceptionForm={exceptionForm} families={families} exceptionSearch={exceptionSearch} exceptionStatusFilter={exceptionStatusFilter} filteredExceptions={filteredExceptions} familyName={familyName} onFormChange={setExceptionForm} onSave={saveException} onSearchChange={setExceptionSearch} onStatusFilterChange={setExceptionStatusFilter} onToggle={toggleException} renderTable={renderTable} />}
 
         {active==="Laporan"&&<FinancialReportPage reportMonth={reportMonth} reportMonths={reportMonths} reportCash={reportCash} reportOpening={reportOpening} reportIncome={reportIncome} reportExpense={reportExpense} reportClosing={reportClosing} settings={settings} officers={officers} categories={categories} cashDisplayDescription={cashDisplayDescription} onMonthChange={setReportMonth} onExportPdf={exportReportPdf}/ >}
