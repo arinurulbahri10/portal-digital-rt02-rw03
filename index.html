@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./portal-loading.css" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -16,13 +17,24 @@
   </head>
   <body>
     <div id="root">
-      <main style="min-height:100vh;display:grid;place-items:center;padding:24px;background:#f4f6fa;font-family:Arial,sans-serif;color:#173454">
-        <section style="max-width:420px;width:100%;padding:28px;background:#fff;border-radius:18px;box-shadow:0 12px 40px #17345418;text-align:center">
-          <div style="font-size:12px;letter-spacing:2px;font-weight:700;color:#6a7f96">PORTAL DIGITAL</div>
-          <h1 style="font-size:24px;margin:12px 0 8px">RT 02 · RW 03</h1>
-          <p style="color:#66788c;line-height:1.6">Portal sedang dimuat. Mohon tunggu sebentar.</p>
-          <p style="font-size:12px;color:#8492a3">Jika pesan ini tidak berubah, muat ulang halaman atau buka melalui Safari.</p>
-        </section>
+      <main class="portal-loading-screen" aria-live="polite" aria-busy="true">
+        <div class="portal-loading-brand">
+          <div class="portal-loading-emblem">
+            <span class="portal-loading-orbit"></span>
+            <span class="portal-loading-house" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 10 9-7 9 7" />
+                <path d="M5 9.5V21h14V9.5" />
+                <path d="M9 21v-6h6v6" />
+              </svg>
+            </span>
+          </div>
+          <p class="portal-loading-eyebrow">PORTAL DIGITAL KEUANGAN</p>
+          <h1>RT 02 / RW 03</h1>
+          <p class="portal-loading-location">Pabuaran · Cibinong · Kabupaten Bogor</p>
+          <div class="portal-loading-progress" aria-hidden="true"><span></span></div>
+          <p class="portal-loading-message">Portal sedang dimuat. Mohon tunggu sebentar.</p>
+        </div>
       </main>
     </div>
     <script type="module" src="./src/main.tsx"></script>
