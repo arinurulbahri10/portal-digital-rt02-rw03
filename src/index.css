@@ -8510,3 +8510,11 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     padding-top: 34px;
   }
 }
+
+/* Follow-up: tighten receipt metadata rhythm inside the mobile modal only. */
+@media screen and (max-width: 640px) {
+  .receipt-modal-sheet .receipt-meta {
+    row-gap: 8px;
+    padding-bottom: 10px;
+  }
+}
