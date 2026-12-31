@@ -154,6 +154,7 @@
     min-height: 44px !important;
     height: 44px !important;
     margin: 0 !important;
+    border: 0 !important;
     outline: 0 !important;
     border-radius: 13px !important;
     background: linear-gradient(105deg, #0877e8, #0754bd) !important;
