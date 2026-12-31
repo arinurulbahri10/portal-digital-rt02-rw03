@@ -2465,14 +2465,20 @@
 /* Tahap 6.1 — Ringkasan Periode mobile: remove only the outer workspace border
    and normalize vertical rhythm between the existing children. Inner cards remain bordered. */
 @media (max-width: 600px) {
-  .billing-period-workspace {
+  /* Remove the frame from the outer Ringkasan Periode container only. */
+  section.billing-period-workspace {
     border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
     gap: 24px !important;
   }
 
-  /* The visible outer frame is the selected-period wrapper, not the workspace parent. */
-  .billing-period-workspace > .billing-selected-period-card {
+  /* The selected-period wrapper is also an outer shell; keep its surface and radius,
+     but remove its frame. Inner fee and detail cards are deliberately untouched. */
+  section.billing-period-workspace > div.billing-selected-period-card {
     border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
     gap: 16px !important;
   }
 
