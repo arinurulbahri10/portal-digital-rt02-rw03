@@ -74,7 +74,7 @@ export function CashManagementPage(props: Props) {
       <section className="panel cash-ledger-panel">
         <div className="cash-ledger-heading">
           <CashSectionHeader icon={<ArrowLeftRight size={22} strokeWidth={1.9} />} title="Mutasi Buku Kas" subtitle={`Menampilkan ${groupedFilteredCash.length} dari ${groupCashTransactions(cash).length} transaksi.`} />
-          <button type="button" className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={16} strokeWidth={1.9} /><span className="cash-export-label-desktop">Ekspor CSV</span><span className="cash-export-label-mobile">Ekspor</span></button>
+          <button type="button" className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={16} strokeWidth={1.9} /><span>Ekspor</span></button>
         </div>
         <div className="cash-ledger-filter-toolbar">
           <div className="cash-ledger-search-row">
