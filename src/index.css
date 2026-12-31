@@ -8558,7 +8558,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
    Scoped to the family directory; visual-only, no behavior changes.
    ========================================================== */
 @media (max-width: 600px) {
-  .content > section.panel:has(.family-page-heading) .family-toolbar {
+  .content .panel:has(.family-page-heading) .family-toolbar {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -8566,13 +8566,13 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     width: 100%;
   }
 
-  .content > section.panel:has(.family-page-heading) .family-search-row {
+  .content .panel:has(.family-page-heading) .family-search-row {
     display: flex;
     align-items: stretch;
     gap: 8px;
     width: 100%;
   }
-  .content > section.panel:has(.family-page-heading) .family-search-row .search-box {
+  .content .panel:has(.family-page-heading) .family-search-row .search-box {
     box-sizing: border-box;
     flex: 1 1 auto;
     width: auto;
@@ -8585,7 +8585,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     background: #fff;
     box-shadow: 0 2px 7px rgba(30, 83, 150, .045);
   }
-  .content > section.panel:has(.family-page-heading) .family-search-row .search-box input {
+  .content .panel:has(.family-page-heading) .family-search-row .search-box input {
     min-width: 0;
     min-height: 0;
     height: auto;
@@ -8595,17 +8595,17 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     line-height: 1.35;
     color: #64748b;
   }
-  .content > section.panel:has(.family-page-heading) .family-search-row .search-box input::placeholder {
+  .content .panel:has(.family-page-heading) .family-search-row .search-box input::placeholder {
     color: #94a3b8;
     opacity: 1;
   }
-  .content > section.panel:has(.family-page-heading) .family-search-row .search-box svg {
+  .content .panel:has(.family-page-heading) .family-search-row .search-box svg {
     width: 17px;
     height: 17px;
     flex: 0 0 auto;
     color: #2563eb;
   }
-  .content > section.panel:has(.family-page-heading) .family-search-row .family-filter-toggle {
+  .content .panel:has(.family-page-heading) .family-search-row .family-filter-toggle {
     box-sizing: border-box;
     width: 42px;
     height: 42px;
@@ -8614,7 +8614,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     border-radius: 10px;
   }
 
-  .content > section.panel:has(.family-page-heading) .family-advanced-filter {
+  .content .panel:has(.family-page-heading) .family-advanced-filter {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
@@ -8626,7 +8626,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     border-radius: 12px;
     background: #fff;
   }
-  .content > section.panel:has(.family-page-heading) .family-advanced-filter label {
+  .content .panel:has(.family-page-heading) .family-advanced-filter label {
     display: grid;
     gap: 6px;
     min-width: 0;
@@ -8635,7 +8635,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     font-size: 11px;
     font-weight: 700;
   }
-  .content > section.panel:has(.family-page-heading) .family-advanced-filter select {
+  .content .panel:has(.family-page-heading) .family-advanced-filter select {
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
@@ -8649,13 +8649,13 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     font-size: 12px;
   }
 
-  .content > section.panel:has(.family-page-heading) .family-admin-tools {
+  .content .panel:has(.family-page-heading) .family-admin-tools {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     width: 100%;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action {
+  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action {
     box-sizing: border-box;
     display: inline-flex;
     align-items: center;
@@ -8677,7 +8677,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     transition: filter .18s ease, box-shadow .18s ease;
   }
   /* Final mobile control sizing: lock all three admin actions to the same 42px box. */
-  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .family-admin-action {
+  .content .panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .family-admin-action {
     box-sizing: border-box !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -8692,23 +8692,26 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     vertical-align: middle !important;
   }
 
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action-template {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
-    box-shadow: 0 3px 8px rgba(2, 132, 199, .20) !important;
+  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action-template {
+    background: linear-gradient(115deg, #38bdf8 0%, #0284c7 52%, #075985 100%) !important;
+    background-color: #0284c7 !important;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, .25) !important;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action-import {
-    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
-    box-shadow: 0 3px 8px rgba(22, 163, 74, .20) !important;
+  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action-import {
+    background: linear-gradient(115deg, #4ade80 0%, #16a34a 52%, #166534 100%) !important;
+    background-color: #16a34a !important;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, .25) !important;
     cursor: pointer;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action-export {
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
-    box-shadow: 0 3px 8px rgba(124, 58, 237, .20) !important;
+  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action-export {
+    background: linear-gradient(115deg, #a78bfa 0%, #7c3aed 52%, #5b21b6 100%) !important;
+    background-color: #7c3aed !important;
+    box-shadow: 0 4px 10px rgba(124, 58, 237, .25) !important;
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action:active {
+  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action:active {
     filter: brightness(.96);
   }
-  .content > section.panel:has(.family-page-heading) .family-admin-tools .family-admin-action svg {
+  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action svg {
     width: 18px !important;
     height: 18px !important;
     flex: 0 0 18px;
@@ -8716,7 +8719,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     stroke: #fff !important;
     stroke-width: 2.25;
   }
-  .content > section.panel:has(.family-page-heading) .family-toolbar .family-add-button {
+  .content .panel:has(.family-page-heading) .family-toolbar .family-add-button {
     min-height: 48px;
     height: 48px;
     border-radius: 13px;
@@ -8725,7 +8728,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     font-weight: 800;
   }
 
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary {
+  .content .panel:has(.family-page-heading) .family-mobile-summary {
     box-sizing: border-box;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0;
@@ -8734,7 +8737,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     border: 1px solid #dce6f3;
     border-radius: 16px;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div {
     display: grid;
     grid-template-columns: 27px minmax(0, 1fr);
     grid-template-rows: auto auto;
@@ -8745,23 +8748,23 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     padding: 0 7px;
     text-align: left;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div + div {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div + div {
     border-left: 1px solid #dce6f3;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div svg {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div svg {
     grid-column: 1;
     grid-row: 1 / 3;
     width: 27px;
     height: 27px;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div span {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div span {
     grid-column: 2;
     grid-row: 1;
     font-size: 10px;
     line-height: 1.25;
     font-weight: 700;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div b {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div b {
     grid-column: 2;
     grid-row: 2;
     font-size: 17px;
@@ -8770,10 +8773,10 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     white-space: nowrap;
   }
 
-  .content > section.panel:has(.family-page-heading) .family-cards-mobile {
+  .content .panel:has(.family-page-heading) .family-cards-mobile {
     gap: 10px;
   }
-  .content > section.panel:has(.family-page-heading) .family-card {
+  .content .panel:has(.family-page-heading) .family-card {
     box-sizing: border-box;
     padding: 12px;
     border: 1px solid #d7e3f3;
@@ -8781,24 +8784,24 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     background: #fff;
     box-shadow: 0 3px 11px rgba(30, 64, 115, .045);
   }
-  .content > section.panel:has(.family-page-heading) .family-card-main {
+  .content .panel:has(.family-page-heading) .family-card-main {
     display: flex;
     align-items: center;
     gap: 9px;
     min-width: 0;
   }
-  .content > section.panel:has(.family-page-heading) .family-home-icon {
+  .content .panel:has(.family-page-heading) .family-home-icon {
     box-sizing: border-box;
     width: 44px;
     height: 44px;
     flex: 0 0 44px;
     border-radius: 12px;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-identity {
+  .content .panel:has(.family-page-heading) .family-card-identity {
     flex: 1 1 auto;
     min-width: 0;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-identity h4 {
+  .content .panel:has(.family-page-heading) .family-card-identity h4 {
     margin: 0;
     color: #172b49;
     font-size: 14px;
@@ -8806,14 +8809,14 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-main > .status-pill {
+  .content .panel:has(.family-page-heading) .family-card-main > .status-pill {
     flex: 0 0 auto;
     padding: 6px 9px;
     font-size: 10px;
     line-height: 1.2;
     white-space: nowrap;
   }
-  .content > section.panel:has(.family-page-heading) .family-actions-toggle {
+  .content .panel:has(.family-page-heading) .family-actions-toggle {
     box-sizing: border-box;
     display: grid;
     place-items: center;
@@ -8826,7 +8829,7 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     background: #f8fbff;
     color: #2563a6;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-details {
+  .content .panel:has(.family-page-heading) .family-card-details {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -8835,29 +8838,29 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     padding: 10px 0 0;
     border-top: 1px solid #edf2f8;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-details > div {
+  .content .panel:has(.family-page-heading) .family-card-details > div {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     min-width: 0;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-details > div svg {
+  .content .panel:has(.family-page-heading) .family-card-details > div svg {
     width: 15px;
     height: 15px;
     flex: 0 0 auto;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-details > div b {
+  .content .panel:has(.family-page-heading) .family-card-details > div b {
     color: #435b7a;
     font-size: 11px;
     font-weight: 700;
     line-height: 1.35;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-actions {
+  .content .panel:has(.family-page-heading) .family-card-actions {
     gap: 7px;
     margin: 9px 0 0 53px;
     padding-top: 9px;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-actions .text-button {
+  .content .panel:has(.family-page-heading) .family-card-actions .text-button {
     min-height: 40px;
     padding: 0 10px;
     border-radius: 10px;
@@ -8866,33 +8869,33 @@ form.data-form.billing-period-form > .billing-period-form-actions {
 }
 
 @media (max-width: 380px) {
-  .content > section.panel:has(.family-page-heading) .family-filter-tabs {
+  .content .panel:has(.family-page-heading) .family-filter-tabs {
     gap: 5px;
   }
-  .content > section.panel:has(.family-page-heading) .family-filter-tabs button {
+  .content .panel:has(.family-page-heading) .family-filter-tabs button {
     gap: 4px;
     padding: 0 4px;
     font-size: 10px;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div {
     grid-template-columns: 23px minmax(0, 1fr);
     column-gap: 5px;
     padding: 0 5px;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div svg {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div svg {
     width: 23px;
     height: 23px;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div span {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div span {
     font-size: 9px;
   }
-  .content > section.panel:has(.family-page-heading) .family-mobile-summary > div b {
+  .content .panel:has(.family-page-heading) .family-mobile-summary > div b {
     font-size: 15px;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-details {
+  .content .panel:has(.family-page-heading) .family-card-details {
     margin-left: 0;
   }
-  .content > section.panel:has(.family-page-heading) .family-card-actions {
+  .content .panel:has(.family-page-heading) .family-card-actions {
     margin-left: 0;
   }
 }
