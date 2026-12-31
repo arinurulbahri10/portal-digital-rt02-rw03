@@ -8585,11 +8585,11 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
-    min-height: 44px;
-    height: 44px;
-    padding: 0 12px;
+    min-height: 42px;
+    height: 42px;
+    padding: 0 10px;
     border: 1px solid #cbd8e8;
-    border-radius: 12px;
+    border-radius: 10px;
     background: #fff;
     box-shadow: 0 2px 7px rgba(30, 83, 150, .045);
   }
@@ -8603,8 +8603,8 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     line-height: 1.35;
   }
   .content > section.panel:has(.family-page-heading) .family-search-row .search-box svg {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     flex: 0 0 auto;
     color: #2563eb;
   }
