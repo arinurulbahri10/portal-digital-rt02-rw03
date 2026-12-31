@@ -23,3 +23,6 @@
   .portal-loading-orbit{border-top-color:#2563eb;border-right-color:#dbeafe}
   .portal-loading-progress span{width:65%;transform:none}
 }
+
+/* Keep the loading emblem independent from the global Lucide 18px icon scale. */
+.portal-loading-house > svg.lucide{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;flex:none!important}
