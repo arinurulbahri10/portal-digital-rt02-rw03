@@ -135,13 +135,8 @@
     min-height: 44px !important;
     height: 44px !important;
     padding: 0 5px !important;
-    border: 1.5px solid #1765d8 !important;
-    border-radius: 11px !important;
-    background: #fff !important;
-    color: #1454ad !important;
-    font-size: 11px !important;
+    border-radius: 10px !important;
     line-height: 1 !important;
-    font-weight: 750 !important;
     white-space: nowrap !important;
   }
   .family-toolbar .family-admin-tools .secondary-button svg {
@@ -332,7 +327,6 @@
   .family-filter-tabs button { padding: 0 9px !important; font-size: 10px !important; }
   .family-filter-tabs button svg { width: 13px !important; height: 13px !important; }
   .family-toolbar .family-admin-tools { gap: 5px !important; }
-  .family-toolbar .family-admin-tools .secondary-button { gap: 4px !important; font-size: 10px !important; }
   .family-mobile-summary > div { grid-template-columns: 26px minmax(0, 1fr) !important; column-gap: 4px !important; padding: 3px 4px !important; }
   .family-mobile-summary > div svg { width: 25px !important; height: 25px !important; padding: 5px !important; }
   .family-mobile-summary > div span { font-size: 8px !important; }
@@ -636,37 +630,42 @@
 }
 
 
-/* DATA KELUARGA — approved compact colored Excel actions and lighter summary dividers.
-   Keep existing toolbar order, grid position, and button dimensions unchanged. */
+/* DATA KELUARGA — approved soft-gradient Excel actions.
+   Scope limited to Template, Impor and Ekspor controls. */
 @media (max-width: 600px) {
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button {
-    min-height: 38px !important;
-    height: 38px !important;
-    padding: 0 4px !important;
-    gap: 4px !important;
-    border: 1px solid transparent !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 0 5px !important;
+    gap: 6px !important;
+    border: 0 !important;
+    outline: 0 !important;
     border-radius: 10px !important;
     color: #fff !important;
-    font-size: 10px !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
     font-weight: 700 !important;
-    box-shadow: 0 1px 3px rgba(15, 42, 80, .08) !important;
+    white-space: nowrap !important;
+    box-shadow: 0 2px 5px rgba(15, 42, 80, .12) !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:focus-visible {
+    outline: 2px solid #174f9b !important;
+    outline-offset: 3px !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button svg {
     color: #fff !important;
-    width: 15px !important;
-    height: 15px !important;
+    width: 16px !important;
+    height: 16px !important;
+    flex: 0 0 16px !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(1) {
-    background: #0284C7 !important;
-    border-color: #0284C7 !important;
+    background: linear-gradient(110deg, #29B6ED 0%, #087BC4 100%) !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(2) {
-    background: #16A34A !important;
-    border-color: #16A34A !important;
+    background: linear-gradient(110deg, #39CB7B 0%, #159653 100%) !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools .secondary-button:nth-child(3) {
-    background: #7C3AED !important;
-    border-color: #7C3AED !important;
+    background: linear-gradient(110deg, #9876EF 0%, #7042C8 100%) !important;
   }
   .content > section.panel:has(.family-page-heading) .family-mobile-summary {
     border-color: #e6edf5 !important;
