@@ -1,6 +1,6 @@
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, Wallet } from "lucide-react";
 
-type TransactionType = "pemasukan" | "pengeluaran";
+type TransactionType = "pemasukan" | "pengeluaran" | "saldo_awal";
 type TransactionIconSize = "xs" | "sm" | "md" | "lg";
 
 type TransactionTypeIconProps = {
@@ -14,8 +14,8 @@ export function TransactionTypeIcon({
   size = "md",
   className = "",
 }: TransactionTypeIconProps) {
-  const Icon = type === "pemasukan" ? ArrowDown : ArrowUp;
-  const label = type === "pemasukan" ? "Pemasukan" : "Pengeluaran";
+  const Icon = type === "saldo_awal" ? Wallet : type === "pemasukan" ? ArrowDown : ArrowUp;
+  const label = type === "saldo_awal" ? "Saldo Awal" : type === "pemasukan" ? "Pemasukan" : "Pengeluaran";
 
   return (
     <span

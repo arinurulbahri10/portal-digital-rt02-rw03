@@ -13,6 +13,7 @@ interface UsePortalDataLoaderOptions {
   setInitialDataReady: Dispatch<SetStateAction<boolean>>;
   setLoading: Dispatch<SetStateAction<boolean>>;
   setNotice: Dispatch<SetStateAction<Notice | null>>;
+  setOpeningBalanceRecorded: Dispatch<SetStateAction<boolean>>;
   setExceptions: Dispatch<SetStateAction<Exception[]>>;
   setFamilies: Dispatch<SetStateAction<Family[]>>;
   setPeriods: Dispatch<SetStateAction<Period[]>>;
@@ -34,7 +35,7 @@ interface UsePortalDataLoaderOptions {
 export function usePortalDataLoader(options: UsePortalDataLoaderOptions) {
   const {
     supabase, setRole, setDatabaseConnected, setInitialDataReady, setLoading,
-    setNotice, setExceptions, setFamilies, setPeriods, setBills, setCash,
+    setNotice, setOpeningBalanceRecorded, setExceptions, setFamilies, setPeriods, setBills, setCash,
     setCategories, setPayments, setTypes, setSettings, setSettingsForm,
     setOfficers, setOfficerForm, setPeriodRecipients, setSignedIn, setPassword,
     setAccountMenuOpen,
@@ -53,6 +54,10 @@ export function usePortalDataLoader(options: UsePortalDataLoaderOptions) {
       const { data: roleData, error: roleError } = await supabase.rpc("get_my_role");
       if (!roleError && roleData) {
         setRole(roleData as Role);
+        // The cash ledger is already loaded for Super Admin through fetchPortalData.
+        // Determine the one-time state from that existing read instead of calling a
+        // not-yet-deployed RPC, which would incorrectly hide the category in Preview.
+        setOpeningBalanceRecorded(roleData === "super_admin");
       } else {
         setDatabaseConnected(false);
         setNotice({ type: "error", text: "Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin." });
@@ -81,6 +86,17 @@ export function usePortalDataLoader(options: UsePortalDataLoaderOptions) {
       } = data;
 
       const firstError = data.firstError;
+      if (roleData === "super_admin") {
+        // Fail closed if the ledger query cannot be verified; otherwise include
+        // every saldo_awal row, including cancelled rows, in the one-time check.
+        setOpeningBalanceRecorded(
+          cashResult.error
+            ? true
+            : (cashResult.data || []).some((item: { jenis_transaksi: string }) => item.jenis_transaksi === "saldo_awal"),
+        );
+      } else {
+        setOpeningBalanceRecorded(false);
+      }
       setDatabaseConnected(!firstError);
       if (data.exceptions?.data) setExceptions(data.exceptions.data as Exception[]);
       else if (roleData !== "super_admin") setExceptions([]);

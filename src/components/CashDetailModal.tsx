@@ -13,7 +13,9 @@ type CashDetailModalProps = {
 
 export function CashDetailModal({ cash, categoryName, paymentInfo, onClose }: CashDetailModalProps) {
   if (!cash) return null;
+  const openingBalance = cash.jenis_transaksi === "saldo_awal";
   const expense = cash.jenis_transaksi === "pengeluaran";
+  const transactionLabel = openingBalance ? "Saldo Awal" : expense ? "Pengeluaran" : "Pemasukan";
   const displayAmount = paymentInfo
     ? paymentInfo.details.reduce((total, detail) => total + (Number(detail.amount) || 0), 0)
     : Number(cash.nominal) || 0;
@@ -27,16 +29,16 @@ export function CashDetailModal({ cash, categoryName, paymentInfo, onClose }: Ca
           <button type="button" className="cash-detail-close" aria-label="Tutup detail" onClick={onClose}><X size={19}/></button>
         </div>
         <div className="cash-detail-amount-block">
-          <TransactionTypeIcon type={expense ? "pengeluaran" : "pemasukan"} size="lg"/>
-          <strong className={expense ? "finance-expense" : "finance-income"}>{expense ? "− " : "+ "}{money(displayAmount)}</strong>
+          <TransactionTypeIcon type={openingBalance ? "saldo_awal" : expense ? "pengeluaran" : "pemasukan"} size="lg"/>
+          <strong className={openingBalance ? "" : expense ? "finance-expense" : "finance-income"}>{expense ? "− " : "+ "}{money(displayAmount)}</strong>
           <span className={`status-pill ${/belum|batal|gagal/i.test(cash.status_transaksi) ? "payment-unpaid" : "payment-paid"}`}>{cash.status_transaksi}</span>
-          <small>{expense ? "Pengeluaran" : "Pemasukan"}</small>
+          <small>{transactionLabel}</small>
         </div>
         <div className="cash-detail-rows">
           <div><span>Kategori dana</span><b>{categoryName}</b></div>
           <div><span>Tanggal transaksi</span><b>{dateID(cash.tanggal_transaksi)}</b></div>
           <div><span>Metode pembayaran</span><b>{cash.metode_pembayaran || "—"}</b></div>
-          <div><span>Jenis transaksi</span><b>{expense ? "Pengeluaran" : "Pemasukan"}</b></div>
+          <div><span>Jenis transaksi</span><b>{transactionLabel}</b></div>
           {paymentInfo && <>
             <div><span>Kepala keluarga</span><b>{paymentInfo.family.nama_kepala_keluarga}</b></div>
             <div><span>Kode KK</span><b>{paymentInfo.family.kode_kk}</b></div>
