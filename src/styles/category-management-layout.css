@@ -35,8 +35,6 @@
 .category-item-copy strong{overflow:hidden;color:#1c385f;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
 .category-item-copy small{overflow:hidden;color:#7a8da7;font-size:9px;text-overflow:ellipsis;white-space:nowrap}
 .category-item-main .status-pill{flex:0 0 auto;font-size:9px;padding:4px 8px}
-.category-item-actions{display:flex;justify-content:flex-end;margin-top:5px;padding-top:6px;border-top:1px solid #f0f3f8}
-.category-item-actions .text-button{font-size:10px}
 .category-empty-state{padding:20px 12px;border:1px dashed #dce6f2;border-radius:12px;color:#8293a9;text-align:center;font-size:11px}
 
 @media(max-width:600px){
@@ -58,16 +56,11 @@
 
 /* Category Kas: compact mobile rows and clear action controls */
 .category-compact-item{padding:9px 10px;border-radius:11px}
-.category-item-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-top:7px;padding-top:7px}
-.category-item-actions button{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;font:700 10px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
-.category-action-edit{color:#2563eb}
-.category-action-delete{color:#dc4545}
-.category-action-toggle{color:#64748b}
 .category-edit-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;padding-top:9px;border-top:1px solid #edf1f7}
 .category-edit-form input,.category-edit-form select{width:100%;min-width:0;min-height:34px;padding:6px 8px;border:1px solid #d8e4f2;border-radius:8px;background:#fff;color:#17365f;font:500 11px 'Plus Jakarta Sans',sans-serif}
 .category-edit-form button{min-height:32px;padding:0 10px;border:0;border-radius:8px;background:#edf4ff;color:#1d5fc1;font:700 10px 'Plus Jakarta Sans',sans-serif}
 .category-edit-form button[type=submit]{background:#2563eb;color:#fff}
-@media(max-width:600px){.category-compact-item{padding:8px 9px}.category-item-icon{width:30px;height:30px;flex-basis:30px}.category-item-copy strong{font-size:11px}.category-item-copy small{font-size:8px}.category-item-main .status-pill{font-size:8px;padding:3px 7px}.category-item-actions{margin-top:5px;padding-top:5px;gap:12px}.category-item-actions button{font-size:9px}}
+@media(max-width:600px){.category-compact-item{padding:8px 9px}.category-item-icon{width:30px;height:30px;flex-basis:30px}.category-item-copy strong{font-size:11px}.category-item-copy small{font-size:8px}.category-item-main .status-pill{font-size:8px;padding:3px 7px}}
 
 
 /* Kategori Kas: one joined workspace with the Master Form header as its top edge. */
@@ -99,18 +92,6 @@
   .category-list-heading{margin:0;border-radius:15px 15px 0 0}
   .category-workspace-content{gap:10px;padding:12px}
 }
-.category-item-actions .category-action-edit{color:#2563EB}
-.category-item-actions .category-action-delete{color:#DC2626}
-.category-item-actions .category-action-toggle{color:#D97706}
-.category-item-actions .category-action-edit,
-.category-item-actions .category-action-delete,
-.category-item-actions .category-action-toggle{
-  display:inline-flex;align-items:center;gap:4px;
-  font-weight:750;
-}
-.category-item-actions .category-action-edit svg,
-.category-item-actions .category-action-delete svg,
-.category-item-actions .category-action-toggle svg{flex:0 0 auto}
 .category-compact-list{gap:7px}
 .category-compact-item{background:#fff;border-color:#dce7f5}
 
@@ -232,4 +213,44 @@
 @media(max-width:600px){
   .category-search-toolbar{gap:8px}
   .category-search-box{height:44px;min-height:44px}
+}
+
+
+/* Tahap 3 — compact category card and contextual action menu. */
+.category-compact-list{gap:12px}
+.category-compact-item{position:relative;overflow:visible;box-sizing:border-box;padding:12px;border:1px solid #dce7f5;border-radius:13px;background:#fff}
+.category-item-main{display:flex;align-items:center;gap:9px;min-width:0}
+.category-item-icon{width:36px;height:36px;flex:0 0 36px;border-radius:10px}
+.category-item-icon svg{width:19px;height:19px}
+.category-item-copy{flex:1 1 auto;min-width:0}
+.category-item-copy strong{font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);font-size:14px;font-weight:700;line-height:1.25}
+.category-item-copy small{font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);font-size:11px;font-weight:400;line-height:1.3}
+.category-item-main .status-pill{flex:0 0 auto;font-size:11px;font-weight:600;white-space:nowrap}
+.category-action-menu{position:relative;z-index:3;flex:0 0 36px;width:36px;height:36px}
+.category-action-menu-toggle{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid #dbe7f5;border-radius:9px;background:#f7faff;color:#245b9e;cursor:pointer}
+.category-action-menu-toggle:focus-visible{outline:2px solid #2878e5;outline-offset:2px}
+.category-action-menu-toggle svg{width:20px;height:20px}
+.category-action-menu-popover{position:absolute;top:calc(100% + 6px);right:0;z-index:20;display:grid;gap:3px;width:min(210px,calc(100vw - 64px));padding:6px;border:1px solid #d6e3f2;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(24,55,95,.16)}
+.category-action-menu-popover button{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:8px;background:transparent;font-family:var(--portal-font-family,"Plus Jakarta Sans",sans-serif);font-size:12px;font-weight:600;text-align:left;cursor:pointer}
+.category-action-menu-popover button svg{flex:0 0 16px}
+.category-action-menu-popover button:hover,.category-action-menu-popover button:focus-visible{background:#f2f7ff;outline:0}
+.category-action-menu-popover .category-action-edit{color:#2563eb}
+.category-action-menu-popover .category-action-toggle{color:#b7791f}
+.category-action-menu-popover .category-action-delete{color:#dc2626}
+.category-edit-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:600px){
+  .category-compact-list{gap:12px}
+  .category-compact-item{padding:12px}
+  .category-item-main{gap:8px}
+  .category-item-copy strong{font-size:14px}
+  .category-item-copy small{font-size:11px}
+  .category-item-main .status-pill{font-size:11px;padding:4px 8px}
+  .category-action-menu{flex-basis:36px;width:36px;height:36px}
+  .category-action-menu-toggle{width:36px;height:36px}
+  .category-action-menu-popover{right:0}
+}
+@media(max-width:380px){
+  .category-item-main{gap:6px}
+  .category-item-copy{flex-basis:0}
+  .category-item-copy strong,.category-item-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
