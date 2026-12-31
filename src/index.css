@@ -8626,6 +8626,13 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     border-radius: 12px;
     background: #fff;
   }
+  .content .panel:has(.family-page-heading) .family-advanced-filter .family-filter-tabs {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .content .panel:has(.family-page-heading) .family-advanced-filter > label {
+    grid-column: 1 / -1;
+  }
   .content .panel:has(.family-page-heading) .family-advanced-filter label {
     display: grid;
     gap: 6px;
