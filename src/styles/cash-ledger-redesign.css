@@ -12,7 +12,7 @@
   /* Extend through the parent panel padding on every side so the blue
      header starts flush at the panel's inner top edge. */
   margin: -22px -22px 16px;
-  padding: 13px 22px;
+  padding: 13px 15px;
   border-top-left-radius: inherit;
   border-top-right-radius: inherit;
   border-bottom-left-radius: 0;
@@ -24,7 +24,7 @@
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  padding: 13px 0;
+  padding: 0;
   border-radius: 0;
   background: transparent;
 }
@@ -35,7 +35,9 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: var(--portal-control-height-compact, 42px);
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
   padding: 0 13px;
   border-radius: var(--portal-radius-action, 10px);
   font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
@@ -264,7 +266,9 @@
   }
 
   .cash-export-button {
-    min-height: 38px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
     padding-inline: 9px;
     font-size: 10px;
   }
@@ -368,7 +372,7 @@
     align-items: flex-start;
     gap: 6px;
     margin: -12px -12px 14px;
-    padding-inline: 12px;
+    padding: 13px 12px;
   }
 
   .cash-ledger-heading > .cash-section-header {
