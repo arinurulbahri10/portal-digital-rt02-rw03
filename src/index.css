@@ -8483,3 +8483,30 @@ form.data-form.billing-period-form > .billing-period-form-actions {
   }
 }
 
+/* Kwitansi Digital — mobile popup spacing only.
+   Keep these rules scoped to the modal so the shared receipt card and PNG export remain unchanged. */
+@media screen and (max-width: 640px) {
+  .receipt-modal-sheet .receipt-export-card .receipt-itemized-list {
+    padding-bottom: 16px;
+  }
+
+  .receipt-modal-sheet .receipt-export-card .receipt-itemized-title {
+    margin-bottom: 24px;
+  }
+
+  .receipt-modal-sheet .receipt-export-card .receipt-item-row {
+    margin-top: 0;
+  }
+
+  .receipt-modal-sheet .receipt-export-card .receipt-item-row + .receipt-item-row {
+    margin-top: 16px;
+  }
+
+  .receipt-modal-sheet .receipt-export-card .receipt-export-totals {
+    margin-top: 8px;
+  }
+
+  .receipt-modal-sheet .receipt-export-card .receipt-export-footer {
+    padding-top: 34px;
+  }
+}
