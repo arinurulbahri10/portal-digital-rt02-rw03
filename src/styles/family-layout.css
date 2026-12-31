@@ -149,19 +149,36 @@
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 9px !important;
+    gap: 8px !important;
     width: 100% !important;
-    min-height: 46px !important;
-    height: 46px !important;
+    min-height: 44px !important;
+    height: 44px !important;
     margin: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
     border-radius: 13px !important;
     background: linear-gradient(105deg, #0877e8, #0754bd) !important;
     color: #fff !important;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
     font-size: 14px !important;
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     box-shadow: 0 3px 9px rgba(5, 91, 190, .16) !important;
   }
-  .family-toolbar .family-add-button svg { color: #fff !important; }
+  .family-toolbar .family-add-button svg {
+    width: 18px !important;
+    height: 18px !important;
+    flex: 0 0 18px !important;
+    color: #fff !important;
+  }
+  .family-toolbar .family-add-button:focus-visible {
+    outline: 2px solid #174f9b !important;
+    outline-offset: 3px !important;
+  }
+  .family-toolbar .family-add-button::before,
+  .family-toolbar .family-add-button::after {
+    content: none !important;
+    display: none !important;
+  }
 
   .family-mobile-summary {
     display: grid !important;
