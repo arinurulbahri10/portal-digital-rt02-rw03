@@ -65,6 +65,13 @@
     color: #fff !important;
   }
 
+  .family-search-row .family-filter-toggle.active {
+    background: #eaf3ff !important;
+    border-color: #8db9ee !important;
+    color: #075fc2 !important;
+  }
+
+
   .family-filter-tabs {
     display: flex !important;
     align-items: center !important;
