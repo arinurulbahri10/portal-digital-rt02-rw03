@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Dispatch, FormEvent, ReactNode, SetStateAction } from "react";
-import { Coins, Plus, Search, Filter, Check, ChevronDown, TrendingUp, TrendingDown, Landmark, Pencil, Trash2 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Coins, Plus, Search, Filter, Check, ChevronDown, MoreVertical, TrendingUp, TrendingDown, Landmark, Pencil, Trash2, Ban, RotateCcw } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import type { Category } from "../types";
 
@@ -39,6 +40,25 @@ export function CategoryManagementPage({
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editForm, setEditForm] = useState<CategoryForm>({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
+  const [openActionMenuId, setOpenActionMenuId] = useState<number | null>(null);
+  const actionMenuRefs = useRef(new Map<number, HTMLDivElement>());
+
+  useEffect(() => {
+    if (openActionMenuId === null) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      const menu = actionMenuRefs.current.get(openActionMenuId);
+      if (menu && !menu.contains(event.target as Node)) setOpenActionMenuId(null);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenActionMenuId(null);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [openActionMenuId]);
 
   const counts = useMemo(() => ({
     pemasukan: categories.filter(c => c.jenis_transaksi === "pemasukan" && c.aktif).length,
@@ -138,11 +158,29 @@ export function CategoryManagementPage({
           {filteredCategories.length===0 ? <div className="category-empty-state">Tidak ada kategori yang cocok.</div> : filteredCategories.map(c=>(
             <article className="category-compact-item" key={c.id}>
               <div className="category-item-main">
-                <span className={`category-item-icon ${c.jenis_transaksi}`}>{c.jenis_transaksi==="pemasukan"?<TrendingUp size={17}/>:c.jenis_transaksi==="pengeluaran"?<TrendingDown size={17}/>:<Landmark size={17}/>}</span>
+                <span className={`category-item-icon ${c.jenis_transaksi}`}>{c.jenis_transaksi==="pemasukan"?<TrendingUp size={19}/>:c.jenis_transaksi==="pengeluaran"?<TrendingDown size={19}/>:<Landmark size={19}/>}</span>
                 <div className="category-item-copy"><strong>{c.nama_kategori}</strong><small>{c.kode_kategori} · {typeLabel(c.jenis_transaksi)}</small></div>
                 <span className={`status-pill settings-status-pill ${c.aktif?"settings-status-active status-active":"settings-status-inactive"}`}>{c.aktif?"Aktif":"Nonaktif"}</span>
+                <div className="category-action-menu" ref={node => { if (node) actionMenuRefs.current.set(c.id,node); else actionMenuRefs.current.delete(c.id); }}>
+                  <button type="button" className="category-action-menu-toggle" aria-label={`Aksi kategori ${c.nama_kategori}`} aria-haspopup="menu" aria-expanded={openActionMenuId===c.id} onClick={() => setOpenActionMenuId(current => current===c.id ? null : c.id)}>
+                    <MoreVertical size={20}/>
+                  </button>
+                  {openActionMenuId===c.id && (
+                    <div className="category-action-menu-popover" role="menu" aria-label={`Aksi ${c.nama_kategori}`}>
+                      <button type="button" role="menuitem" className="category-action-edit" onClick={() => { setOpenActionMenuId(null); setEditingId(c.id); setEditForm({kode_kategori:c.kode_kategori,nama_kategori:c.nama_kategori,jenis_transaksi:c.jenis_transaksi}); }}>
+                        <Pencil size={16}/> <span>Edit kategori</span>
+                      </button>
+                      <button type="button" role="menuitem" className="category-action-toggle" onClick={() => { setOpenActionMenuId(null); onToggleCategory(c.id,c.aktif); }}>
+                        {c.aktif ? <Ban size={16}/> : <RotateCcw size={16}/>} <span>{c.aktif?"Nonaktifkan kategori":"Aktifkan kategori"}</span>
+                      </button>
+                      <button type="button" role="menuitem" className="category-action-delete" onClick={() => { setOpenActionMenuId(null); onDeleteCategory(c.id,c.nama_kategori); }}>
+                        <Trash2 size={16}/> <span>Hapus kategori</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
-              {editingId===c.id ? <form className="category-edit-form" onSubmit={e=>{e.preventDefault();onUpdateCategory(c.id,editForm);setEditingId(null);}}><input aria-label="Kode kategori" required value={editForm.kode_kategori} onChange={e=>setEditForm({...editForm,kode_kategori:e.target.value.toUpperCase()})}/><input aria-label="Nama kategori" required value={editForm.nama_kategori} onChange={e=>setEditForm({...editForm,nama_kategori:e.target.value})}/><select value={editForm.jenis_transaksi} onChange={e=>setEditForm({...editForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select><button type="submit">Simpan</button><button type="button" onClick={()=>setEditingId(null)}>Batal</button></form> : <div className="category-item-actions"><button type="button" className="category-action-edit" onClick={()=>{setEditingId(c.id);setEditForm({kode_kategori:c.kode_kategori,nama_kategori:c.nama_kategori,jenis_transaksi:c.jenis_transaksi});}}><Pencil size={13}/> Edit</button><button type="button" className="category-action-delete" onClick={()=>onDeleteCategory(c.id,c.nama_kategori)}><Trash2 size={13}/> Hapus</button><button type="button" className="category-action-toggle" onClick={()=>onToggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></div>}
+              {editingId===c.id && <form className="category-edit-form" onSubmit={e=>{e.preventDefault();onUpdateCategory(c.id,editForm);setEditingId(null);}}><input aria-label="Kode kategori" required value={editForm.kode_kategori} onChange={e=>setEditForm({...editForm,kode_kategori:e.target.value.toUpperCase()})}/><input aria-label="Nama kategori" required value={editForm.nama_kategori} onChange={e=>setEditForm({...editForm,nama_kategori:e.target.value})}/><select value={editForm.jenis_transaksi} onChange={e=>setEditForm({...editForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select><button type="submit">Simpan</button><button type="button" onClick={()=>setEditingId(null)}>Batal</button></form>}
             </article>
           ))}
         </div>
