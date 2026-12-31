@@ -24,14 +24,7 @@
 .category-compact-form label{display:grid;gap:5px;color:#385575;font-size:12px;font-weight:700}
 .category-compact-form input,.category-compact-form select{min-height:42px;padding:9px 11px;border:1px solid #cad9ec;border-radius:10px;background:#fff;color:#17365f;font:500 13px 'Plus Jakarta Sans',sans-serif}
 .category-compact-form .form-actions{margin-top:2px}
-.category-search-box{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 11px;border:1px solid #d8e4f2;border-radius:11px;background:#f9fbfe;color:#7890ad}
-.category-search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#17365f;font:500 12px 'Plus Jakarta Sans',sans-serif}
-.category-search-box input::placeholder{color:#91a1b7}
 .category-search-box button{border:0;background:transparent;color:#71839d;font-size:20px}
-.category-filter-tabs{display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none}
-.category-filter-tabs::-webkit-scrollbar{display:none}
-.category-filter-tabs button{flex:0 0 auto;min-height:32px;padding:0 11px;border:1px solid #dce6f2;border-radius:99px;background:#fff;color:#60758f;font:650 10px 'Plus Jakarta Sans',sans-serif}
-.category-filter-tabs button.active{border-color:#2563eb;background:#eaf2ff;color:#1d5fc1}
 .category-compact-list{display:flex;flex-direction:column;gap:8px}
 .category-compact-item{padding:11px 12px;border:1px solid #e0e9f4;border-radius:13px;background:#fff}
 .category-item-main{display:flex;align-items:center;gap:9px;min-width:0}
@@ -60,8 +53,6 @@
  .category-add-trigger{min-height:35px;padding:0 10px;font-size:11px}
  .category-compact-form{padding:11px}
  .category-compact-form input,.category-compact-form select{min-height:40px;font-size:12px}
- .category-search-box{min-height:39px}
- .category-filter-tabs button{min-height:30px;font-size:9px}
 }
 
 
