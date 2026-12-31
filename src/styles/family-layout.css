@@ -52,7 +52,6 @@
     height: 44px !important;
     min-height: 44px !important;
     padding: 0 !important;
-    border: 0 !important;
     border-radius: 11px !important;
     background: #0866d5 !important;
     color: #fff !important;
@@ -173,11 +172,6 @@
   .family-toolbar .family-add-button:focus-visible {
     outline: 2px solid #174f9b !important;
     outline-offset: 3px !important;
-  }
-  .family-toolbar .family-add-button::before,
-  .family-toolbar .family-add-button::after {
-    content: none !important;
-    display: none !important;
   }
 
   .family-mobile-summary {
