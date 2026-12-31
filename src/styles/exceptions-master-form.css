@@ -1,0 +1,33 @@
+/* Exception Form — scoped alignment with MASTER FORM V1.0.
+   UI-only styles; business logic and global tokens remain unchanged. */
+.exception-master-panel{box-sizing:border-box;width:100%;min-width:0;padding:0 14px 14px;overflow:hidden;border:1px solid #DCE7F4;border-radius:19px;background:#FFF;box-shadow:0 7px 18px rgba(28,74,135,.08)}
+.exception-master-header{display:flex;align-items:center;gap:10px;min-width:0;margin:0 -14px 14px;padding:13px 15px;border-radius:18px 18px 0 0;background:linear-gradient(110deg,#1684ED 0%,#0753B7 58%,#123B86 100%);color:#FFF}
+.exception-master-header-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.16);color:#FFF}
+.exception-master-header-icon svg{width:22px;height:22px;stroke-width:1.9}
+.exception-master-header-copy{min-width:0}
+.exception-master-header-copy h2{margin:0;color:#FFF;font:800 16px/1.2 var(--portal-font-family,"Plus Jakarta Sans",sans-serif)}
+.exception-master-header-copy p{margin:3px 0 0;color:#E6F2FF;font:500 11px/1.3 var(--portal-font-family,"Plus Jakarta Sans",sans-serif)}
+.exception-master-form.data-form.portal-form-system{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;width:100%;min-width:0;margin:0;padding:0 0 14px;border:0;border-radius:0;background:#FFF;box-shadow:none}
+.exception-master-form>label{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;color:#193B76;font:700 13px/1.5 var(--portal-font-family,"Plus Jakarta Sans",sans-serif)}
+.exception-master-form>label>.exception-field-label{display:block;min-width:0;color:#193B76;font:700 13px/1.5 var(--portal-font-family,"Plus Jakarta Sans",sans-serif)}
+.exception-master-form>label>input,.exception-master-form>label>select{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:44px;height:44px;padding:0 11px;border:1px solid #CBD9E9;border-radius:10px;background:#FBFDFF;color:#172B4D;font:500 15px/1.25 var(--portal-font-family,"Plus Jakarta Sans",sans-serif)}
+.exception-master-form>label>input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+.exception-master-form>label>input::placeholder{color:#91A2B8}
+.exception-master-form>label>input:focus,.exception-master-form>label>select:focus{border-color:#78A8ED;outline:0;background:#FFF;box-shadow:0 0 0 3px rgba(59,130,246,.11)}
+.exception-master-form .required-indicator{color:#DC2626;font-style:normal}
+.exception-master-form .form-actions{display:flex;justify-content:stretch;width:100%;min-width:0;margin:2px 0 0;padding:0;border:0;background:transparent;box-shadow:none}
+.exception-master-form .form-actions .primary-small{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:48px;height:48px;padding:10px 12px;border:0;border-radius:12px;background:linear-gradient(110deg,#1684ED 0%,#0753B7 60%,#123B86 100%);color:#FFF;font:800 14px/1.2 var(--portal-font-family,"Plus Jakarta Sans",sans-serif);box-shadow:0 5px 12px rgba(20,89,183,.18)}
+.exception-master-list{margin-top:18px;padding-top:16px;border-top:1px solid #E2EAF5}
+.exception-master-list .cash-filter-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;min-width:0;margin:0 0 14px}
+.exception-master-list .cash-filter-toolbar .search-box{display:flex;align-items:center;width:100%;min-width:0;min-height:42px;height:42px;padding:0 11px;border:1px solid #CBD8E8;border-radius:10px;background:#FFF}
+.exception-master-list .cash-filter-toolbar .search-box input{width:100%;min-width:0;height:40px;padding:0;border:0;outline:0;background:transparent;color:#172B4D;font:500 14px/1.3 var(--portal-font-family,"Plus Jakarta Sans",sans-serif)}
+.exception-master-list .cash-filter-toolbar .search-box input::placeholder{color:#91A2B8}
+.exception-master-list .cash-filter-toolbar>select{box-sizing:border-box;width:100%;min-width:0;min-height:42px;height:42px;padding:0 11px;border:1px solid #CBD8E8;border-radius:10px;background:#FFF;color:#263B59;font:500 14px/1.3 var(--portal-font-family,"Plus Jakarta Sans",sans-serif)}
+.exception-master-list .mobile-record-list{display:grid;gap:8px;margin-top:0}
+.exception-master-list .mobile-record-card{min-width:0;padding:12px;border:1px solid #D6E1EE;border-radius:12px;background:#FFF}
+.exception-master-list .muted.small{margin:0;padding:4px 0}
+.exception-status-pill{display:inline-flex;align-items:center;justify-content:center;min-height:26px;padding:4px 11px;border-radius:999px;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.01em}
+.exception-status-active{color:#16834a;background:#e8f7ee;border:1px solid #ccebd8}
+.exception-status-inactive{color:#c83d3d;background:#fff0f0;border:1px solid #f4d0d0}
+@media(min-width:768px){.exception-master-panel{padding:0 16px 16px}.exception-master-header{margin-inline:-16px;padding:13px 16px}.exception-master-form.data-form.portal-form-system{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:16px}.exception-master-form>label.exception-field-wide,.exception-master-form>.form-actions{grid-column:1/-1}.exception-master-form .form-actions .primary-small{width:auto;min-width:220px}.exception-master-list .cash-filter-toolbar{grid-template-columns:minmax(0,1fr) minmax(170px,220px)}}
+@media(max-width:600px){.exception-master-panel{padding-inline:12px}.exception-master-header{margin-inline:-12px;padding:13px 15px}.exception-master-form.data-form.portal-form-system{gap:11px}.exception-master-form>label>input,.exception-master-form>label>select{min-height:44px;height:44px;font-size:16px}.exception-master-list .cash-filter-toolbar{grid-template-columns:minmax(0,1fr)}}
