@@ -11,7 +11,7 @@ export function PortalLoadingScreen({ message }: PortalLoadingScreenProps) {
         <div className="portal-loading-emblem">
           <span className="portal-loading-orbit" />
           <span className="portal-loading-house">
-            <Home size={42} strokeWidth={1.8} />
+            <Home size={52} strokeWidth={1.8} />
           </span>
         </div>
         <p className="portal-loading-eyebrow">PORTAL DIGITAL KEUANGAN</p>
