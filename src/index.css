@@ -8656,7 +8656,9 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     width: 100%;
   }
   /* Single source of truth for the three admin actions (button, label, button). */
-  .content .panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .family-admin-action {
+  /* Explicitly target both native control types to prevent inherited button/label sizing. */
+  .content section.panel:has(.family-page-heading) .family-admin-tools > button.family-admin-action,
+  .content section.panel:has(.family-page-heading) .family-admin-tools > label.family-admin-action {
     box-sizing: border-box !important;
     display: inline-flex !important;
     align-items: center !important;
