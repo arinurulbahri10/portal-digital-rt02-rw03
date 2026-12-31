@@ -254,3 +254,58 @@
   .category-item-copy{flex-basis:0}
   .category-item-copy strong,.category-item-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+
+/* Tahap 3.2 — local circular arrow icons for Category Kas only. */
+.category-summary-icon{
+  border-radius:50%;
+  color:#fff;
+}
+.category-summary-card.income .category-summary-icon{
+  background:#30B56A;
+}
+.category-summary-card.expense .category-summary-icon{
+  background:#FF453A;
+}
+.category-summary-icon svg{
+  display:block;
+  width:58%;
+  height:58%;
+  stroke:currentColor;
+  stroke-width:2.8;
+}
+.category-item-icon.pemasukan,
+.category-item-icon.pengeluaran{
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  border-radius:50%;
+  color:#fff;
+}
+.category-item-icon.pemasukan{
+  background:#30B56A;
+}
+.category-item-icon.pengeluaran{
+  background:#FF453A;
+}
+.category-item-icon.pemasukan svg,
+.category-item-icon.pengeluaran svg{
+  display:block;
+  width:58%;
+  height:58%;
+  stroke:currentColor;
+  stroke-width:2.8;
+}
+@media(max-width:600px){
+  .category-summary-icon{
+    width:32px;
+    height:32px;
+    flex-basis:32px;
+  }
+  .category-item-icon.pemasukan,
+  .category-item-icon.pengeluaran{
+    width:32px;
+    height:32px;
+    flex-basis:32px;
+  }
+}
