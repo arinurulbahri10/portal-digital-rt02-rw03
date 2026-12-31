@@ -83,6 +83,7 @@ export function CategoryManagementPage({
           </button>
         </div>
 
+        <div className="category-workspace-content">
         {formOpen && (
           <form className="data-form category-compact-form portal-form-system" onSubmit={event => { onAddCategory(event); }}>
             <label><span>Kode Kategori <i className="required-indicator">*</i></span><input required value={categoryForm.kode_kategori} onChange={e=>setCategoryForm({...categoryForm,kode_kategori:e.target.value.toUpperCase().replace(/\\s+/g,"-")})} placeholder="PEMASUKAN-DONASI"/></label>
@@ -121,6 +122,7 @@ export function CategoryManagementPage({
               {editingId===c.id ? <form className="category-edit-form" onSubmit={e=>{e.preventDefault();onUpdateCategory(c.id,editForm);setEditingId(null);}}><input aria-label="Kode kategori" required value={editForm.kode_kategori} onChange={e=>setEditForm({...editForm,kode_kategori:e.target.value.toUpperCase()})}/><input aria-label="Nama kategori" required value={editForm.nama_kategori} onChange={e=>setEditForm({...editForm,nama_kategori:e.target.value})}/><select value={editForm.jenis_transaksi} onChange={e=>setEditForm({...editForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select><button type="submit">Simpan</button><button type="button" onClick={()=>setEditingId(null)}>Batal</button></form> : <div className="category-item-actions"><button type="button" className="category-action-edit" onClick={()=>{setEditingId(c.id);setEditForm({kode_kategori:c.kode_kategori,nama_kategori:c.nama_kategori,jenis_transaksi:c.jenis_transaksi});}}><Pencil size={13}/> Edit</button><button type="button" className="category-action-delete" onClick={()=>onDeleteCategory(c.id,c.nama_kategori)}><Trash2 size={13}/> Hapus</button><button type="button" className="category-action-toggle" onClick={()=>onToggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></div>}
             </article>
           ))}
+        </div>
         </div>
       </section>
     </section>
