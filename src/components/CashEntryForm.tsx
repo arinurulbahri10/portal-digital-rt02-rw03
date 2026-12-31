@@ -1,4 +1,4 @@
-import { Banknote, CalendarDays, Check, CheckCircle2, FileText, Tags, Wallet } from "lucide-react";
+import { Banknote, CalendarDays, Check, CheckCircle2, FileText, Tags, Wallet, WalletCards } from "lucide-react";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
 import type { FormEvent } from "react";
 import type { Category, Role } from "../types";
@@ -26,7 +26,7 @@ export function CashEntryForm({ open, value, categories, role, onChange, onSubmi
 
   return (
     <section className="panel cash-entry-panel">
-      <div className="cash-entry-heading"><span className="cash-entry-title-icon"><Wallet size={22}/></span><div className="cash-entry-title-copy"><h3>Catat Transaksi Kas</h3><p>Masukkan transaksi kas RT.</p></div></div>
+      <div className="cash-entry-heading"><span className="cash-entry-title-icon"><WalletCards size={22}/></span><div className="cash-entry-title-copy"><h3>Catat Transaksi Kas</h3><p>Masukkan transaksi kas RT.</p></div></div>
       <form className="data-form cash-entry-form portal-form-system" onSubmit={onSubmit}>
         <div className="cash-entry-type-picker" role="group" aria-label="Jenis transaksi">
           <button type="button" className={`cash-entry-type-card is-income ${value.transactionType === "pemasukan" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "pemasukan"} onClick={() => onChange({ ...value, transactionType: "pemasukan", categoryId: "" })}>
