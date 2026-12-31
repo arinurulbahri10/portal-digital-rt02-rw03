@@ -2470,7 +2470,9 @@
     gap: 24px !important;
   }
 
+  /* The visible outer frame is the selected-period wrapper, not the workspace parent. */
   .billing-period-workspace > .billing-selected-period-card {
+    border: 0 !important;
     gap: 16px !important;
   }
 
