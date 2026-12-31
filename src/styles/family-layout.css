@@ -288,11 +288,23 @@
   }
 
   .family-card-details {
+    position: relative !important;
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
     gap: 6px 12px !important;
     margin: 7px 0 0 51px !important;
+  }
+  .family-card-details::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -11px !important;
+    left: 0 !important;
+    right: 41px !important;
+    height: 1px !important;
+    background: #DCE5EF !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
   }
   .family-card-details > div { display: inline-flex !important; align-items: center !important; gap: 5px !important; min-width: 0 !important; }
   .family-card-details > div svg { width: 14px !important; height: 14px !important; }
