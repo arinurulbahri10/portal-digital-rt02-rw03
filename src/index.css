@@ -8671,41 +8671,43 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     justify-content: center;
     gap: 6px;
     min-width: 0;
-    min-height: 42px;
-    height: 42px;
-    padding: 0 6px;
-    border: 0;
-    border-radius: 12px;
-    color: #fff;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1;
+    min-height: 42px !important;
+    height: 42px !important;
+    padding: 0 6px !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
     white-space: nowrap;
-    box-shadow: 0 3px 8px rgba(30, 64, 115, .12);
+    box-shadow: 0 3px 8px rgba(30, 64, 115, .12) !important;
     transition: filter .18s ease, box-shadow .18s ease;
   }
   .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button:first-child {
-    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-    box-shadow: 0 3px 8px rgba(2, 132, 199, .20);
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, .20) !important;
   }
   .content > section.panel:has(.family-page-heading) .family-admin-tools .upload-button {
-    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
-    box-shadow: 0 3px 8px rgba(22, 163, 74, .20);
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+    box-shadow: 0 3px 8px rgba(22, 163, 74, .20) !important;
     cursor: pointer;
   }
   .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button:last-child {
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-    box-shadow: 0 3px 8px rgba(124, 58, 237, .20);
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%) !important;
+    box-shadow: 0 3px 8px rgba(124, 58, 237, .20) !important;
   }
   .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button:active,
   .content > section.panel:has(.family-page-heading) .family-admin-tools .upload-button:active {
     filter: brightness(.96);
   }
   .content > section.panel:has(.family-page-heading) .family-admin-tools svg {
-    width: 18px;
-    height: 18px;
+    width: 18px !important;
+    height: 18px !important;
     flex: 0 0 18px;
+    color: #fff !important;
+    stroke: #fff !important;
     stroke-width: 2.25;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-add-button {
