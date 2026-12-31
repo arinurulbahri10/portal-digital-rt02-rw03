@@ -2461,3 +2461,28 @@
     font-size:13px !important;
   }
 }
+
+/* Tahap 6.1 — Ringkasan Periode mobile: remove only the outer workspace border
+   and normalize vertical rhythm between the existing children. Inner cards remain bordered. */
+@media (max-width: 600px) {
+  .billing-period-workspace {
+    border: 0 !important;
+    gap: 24px !important;
+  }
+
+  .billing-period-workspace > .billing-selected-period-card {
+    gap: 16px !important;
+  }
+
+  .billing-period-workspace .billing-month-fee-group {
+    margin-top: 8px;
+  }
+
+  .billing-period-workspace .billing-selected-period-summary {
+    gap: 16px !important;
+  }
+
+  .billing-period-workspace .billing-selected-period-actions {
+    padding-top: 0 !important;
+  }
+}
