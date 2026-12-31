@@ -8,6 +8,7 @@ import { PageHeading } from "./PageHeading";
 import { CashEntryForm, type CashEntryFormValues } from "./CashEntryForm";
 import { CashCategoryBreakdown } from "./CashCategoryBreakdown";
 import { TransactionTypeIcon } from "./TransactionTypeIcon";
+import { CashSectionHeader } from "./CashSectionHeader";
 import { groupCashTransactions } from "../utils/groupCashTransactions";
 
 type Props = {
@@ -72,13 +73,7 @@ export function CashManagementPage(props: Props) {
       <CashCategoryBreakdown cash={cash} categories={categories}/>
       <section className="panel cash-ledger-panel">
         <div className="cash-ledger-heading">
-          <div className="cash-section-heading">
-            <span className="cash-section-heading-icon" aria-hidden="true"><ArrowLeftRight size={22} /></span>
-            <div className="cash-section-heading-copy">
-              <h3>Mutasi Buku Kas</h3>
-              <p>Menampilkan {groupedFilteredCash.length} dari {groupCashTransactions(cash).length} transaksi.</p>
-            </div>
-          </div>
+          <CashSectionHeader icon={<ArrowLeftRight size={22} strokeWidth={1.9} />} title="Mutasi Buku Kas" subtitle={`Menampilkan ${groupedFilteredCash.length} dari ${groupCashTransactions(cash).length} transaksi.`} />
           <button type="button" className="secondary-button cash-export-button" onClick={exportCashCSV}><Download size={16} /> <span>Ekspor CSV</span></button>
         </div>
         <div className="cash-ledger-filter-toolbar">
