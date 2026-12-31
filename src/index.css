@@ -8685,6 +8685,23 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     box-shadow: 0 3px 8px rgba(30, 64, 115, .12) !important;
     transition: filter .18s ease, box-shadow .18s ease;
   }
+  /* Final mobile control sizing: lock all three admin actions to the same 42px box. */
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .secondary-button,
+  .content > section.panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .upload-button {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    max-height: 42px !important;
+    padding: 0 6px !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+  }
+
   .content > section.panel:has(.family-page-heading) .family-admin-tools .secondary-button:first-child {
     background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
     box-shadow: 0 3px 8px rgba(2, 132, 199, .20) !important;
