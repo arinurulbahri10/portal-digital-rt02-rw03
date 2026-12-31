@@ -79,12 +79,34 @@
 @media(max-width:600px){.category-compact-item{padding:8px 9px}.category-item-icon{width:30px;height:30px;flex-basis:30px}.category-item-copy strong{font-size:11px}.category-item-copy small{font-size:8px}.category-item-main .status-pill{font-size:8px;padding:3px 7px}.category-item-actions{margin-top:5px;padding-top:5px;gap:12px}.category-item-actions button{font-size:9px}}
 
 
-/* Kategori Kas: remove outer white panel while retaining compact category cards */
+/* Kategori Kas: one joined workspace with the Master Form header as its top edge. */
 .category-compact-panel{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  padding:0!important;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  min-width:0;
+  overflow:hidden;
+  padding:0;
+  border:1px solid #D8E4F2;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 5px 16px rgba(24,75,140,.04);
+}
+.category-list-heading{
+  margin:0;
+  border-radius:17px 17px 0 0;
+}
+.category-workspace-content{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+  padding:15px;
+}
+@media(max-width:600px){
+  .category-compact-panel{border-radius:16px}
+  .category-list-heading{margin:0;border-radius:15px 15px 0 0}
+  .category-workspace-content{gap:10px;padding:12px}
 }
 .category-item-actions .category-action-edit{color:#2563EB}
 .category-item-actions .category-action-delete{color:#DC2626}
