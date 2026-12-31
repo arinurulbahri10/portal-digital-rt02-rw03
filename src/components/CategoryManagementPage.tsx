@@ -101,6 +101,13 @@ export function CategoryManagementPage({
     };
   }, [openActionMenuId]);
 
+  useEffect(() => {
+    if (openActionMenuId !== null && !categories.some(category => category.id === openActionMenuId)) {
+      setOpenActionMenuId(null);
+      setActionMenuPosition(null);
+    }
+  }, [categories, openActionMenuId]);
+
   const counts = useMemo(() => ({
     pemasukan: categories.filter(c => c.jenis_transaksi === "pemasukan" && c.aktif).length,
     pengeluaran: categories.filter(c => c.jenis_transaksi === "pengeluaran" && c.aktif).length,
