@@ -126,7 +126,6 @@ textarea {
  * Scope is intentionally explicit: do not override Iuran/Pembayaran,
  * and keep each page's colors, layout, spacing, and interactions local.
  */
-.cash-entry-heading .cash-entry-title-copy h3,
 .family-form-heading .family-form-title-copy h3,
 .category-list-heading h3 {
   font-size: var(--portal-font-panel-title) !important;
@@ -134,7 +133,6 @@ textarea {
   font-weight: var(--portal-weight-bold) !important;
 }
 
-.cash-entry-heading .cash-entry-title-copy p,
 .family-form-heading .family-form-title-copy p,
 .category-list-heading p {
   font-size: var(--portal-font-panel-subtitle) !important;
@@ -142,11 +140,30 @@ textarea {
   font-weight: var(--portal-weight-medium) !important;
 }
 
-.cash-entry-heading .cash-entry-title-copy,
 .family-form-heading .family-form-title-copy,
 .category-list-heading > div {
   gap: var(--portal-gap-heading-copy) !important;
   min-width: 0;
+}
+
+/* Cash Entry owns its mobile header typography in cash-layout.css.
+   Preserve the existing desktop typography without a global !important
+   rule overriding the approved MASTER FORM V1.0 mobile metrics. */
+@media (min-width: 601px) {
+  .cash-entry-heading .cash-entry-title-copy h3 {
+    font-size: var(--portal-font-panel-title) !important;
+    line-height: var(--portal-line-height-title) !important;
+    font-weight: var(--portal-weight-bold) !important;
+  }
+  .cash-entry-heading .cash-entry-title-copy p {
+    font-size: var(--portal-font-panel-subtitle) !important;
+    line-height: var(--portal-line-height-caption) !important;
+    font-weight: var(--portal-weight-medium) !important;
+  }
+  .cash-entry-heading .cash-entry-title-copy {
+    gap: var(--portal-gap-heading-copy) !important;
+    min-width: 0;
+  }
 }
 
 .login-card > h2 {

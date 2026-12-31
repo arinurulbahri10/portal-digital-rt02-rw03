@@ -383,7 +383,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  width: 100%;
   min-width: 0;
   margin: 0 0 8px;
 }
@@ -525,9 +524,6 @@
   display: none !important;
 }
 @media (max-width: 600px) {
-  .cash-entry-panel .cash-entry-heading { gap: 12px; margin-bottom: 4px; }
-  .cash-entry-panel .cash-entry-title-copy h3 { font-size: var(--portal-font-form-title); }
-  .cash-entry-panel .cash-entry-title-copy p { font-size: 13px; }
   .cash-entry-panel .cash-entry-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -614,11 +610,235 @@
   line-height: 1.35;
   font-weight: 500;
 }
+/* Cash Entry — align the mobile form header and primary controls with
+   MASTER FORM V1.0 (approved Payment Entry header). Keep transaction
+   selection, field types, handlers, validation, and data flow unchanged. */
 @media (max-width: 600px) {
-  .cash-entry-panel .cash-entry-title-copy h3 {
-    font-size: var(--portal-font-page-title);
+  .cash-entry-panel {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px 13px;
+    overflow: hidden;
+    border: 1px solid #dce7f4;
+    border-radius: 19px;
   }
+
+  .cash-entry-panel .cash-entry-heading {
+    display: flex;
+    box-sizing: border-box;
+    width: auto;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-width: 0;
+    margin: 0 -12px 12px;
+    padding: 13px 15px;
+    background: linear-gradient(110deg, #1684ed 0%, #0753b7 58%, #123b86 100%);
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .cash-entry-panel .cash-entry-title-icon {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    flex: 0 0 40px;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+  }
+
+  .cash-entry-panel .cash-entry-title-icon > svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    stroke-width: 1.9;
+  }
+
+  .cash-entry-panel .cash-entry-title-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .cash-entry-panel .cash-entry-title-copy h3 {
+    margin: 0;
+    color: #fff;
+    font-family: var(--portal-font-family);
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.25px;
+  }
+
   .cash-entry-panel .cash-entry-title-copy p {
-    font-size: 12px;
+    margin: 0;
+    color: #e6f2ff;
+    font-family: var(--portal-font-family);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .cash-entry-panel .cash-entry-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .cash-entry-panel .cash-entry-form > .cash-entry-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: #40516b;
+    font-family: var(--portal-font-family);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .cash-entry-panel .cash-entry-form .cash-entry-field-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 18px;
+    color: #40516b;
+    font: inherit;
+    line-height: 1.3;
+  }
+
+  .cash-entry-panel .cash-entry-form .cash-entry-field-control {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd9e9;
+    border-radius: 10px;
+    background: #fbfdff;
+    color: #1766d5;
+  }
+
+  .cash-entry-panel .cash-entry-form .cash-entry-field-control > svg {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    color: #1766d5;
+    stroke-width: 1.9;
+  }
+
+  .cash-entry-panel .cash-entry-form .cash-entry-field-control > input,
+  .cash-entry-panel .cash-entry-form .cash-entry-field-control > select {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    border: 0 !important;
+    border-radius: 0;
+    outline: 0;
+    background: transparent !important;
+    color: #1b2f50;
+    font-family: var(--portal-font-family);
+    font-size: 14px !important;
+    font-weight: 500;
+    line-height: 1.25;
+    box-shadow: none !important;
+  }
+
+  .cash-entry-panel .cash-entry-form .cash-entry-field-control:focus-within {
+    border-color: #78a8ed;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(59,130,246,.11);
+  }
+
+  .cash-entry-panel .cash-entry-form > .form-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    margin: 2px 0 0;
+  }
+
+  .cash-entry-panel .cash-entry-form > .form-actions > .primary-small {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    height: 48px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #1684ed 0%, #0753b7 60%, #123b86 100%);
+    color: #fff;
+    font-family: var(--portal-font-family);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    box-shadow: 0 5px 12px rgba(20,89,183,.18);
+  }
+
+  .cash-entry-panel .cash-entry-form > .form-actions > .primary-small > svg {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.9;
+  }
+
+  /* Keep the existing two-button income/expense selector and its states. */
+  .cash-entry-panel .cash-entry-type-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cash-entry-panel .cash-entry-type-card {
+    box-sizing: border-box;
+    min-width: 0;
+    height: 52px;
+    min-height: 52px;
+    border-radius: 11px;
+    font-family: var(--portal-font-family);
+  }
+
+  .cash-entry-panel .cash-entry-type-copy strong {
+    font-family: var(--portal-font-family);
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.2;
+  }
+
+  .cash-entry-panel .cash-entry-type-check {
+    width: 17px;
+    height: 17px;
+    stroke-width: 3;
   }
 }
