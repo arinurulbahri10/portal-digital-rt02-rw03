@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Dispatch, FormEvent, ReactNode, SetStateAction } from "react";
-import { Coins, Plus, Search, ChevronDown, TrendingUp, TrendingDown, Landmark, Pencil, Trash2 } from "lucide-react";
+import { Coins, Plus, Search, Filter, Check, ChevronDown, TrendingUp, TrendingDown, Landmark, Pencil, Trash2 } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import type { Category } from "../types";
 
@@ -35,6 +35,7 @@ export function CategoryManagementPage({
 }: CategoryManagementPageProps) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<CategoryFilter>("semua");
+  const [filterOpen, setFilterOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editForm, setEditForm] = useState<CategoryForm>({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
@@ -93,19 +94,41 @@ export function CategoryManagementPage({
           </form>
         )}
 
-        <div className="category-search-box">
-          <Search size={17}/>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari nama atau kode kategori..." aria-label="Cari kategori kas"/>
-          {search && <button type="button" onClick={()=>setSearch("")} aria-label="Hapus pencarian">×</button>}
+        <div className="category-search-toolbar">
+          <div className="category-search-box">
+            <Search size={17}/>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Cari nama atau kode kategori..." aria-label="Cari kategori kas"/>
+            {search && <button type="button" onClick={()=>setSearch("")} aria-label="Hapus pencarian">×</button>}
+          </div>
+          <button
+            type="button"
+            className={`category-filter-toggle ${filterOpen ? "is-open" : ""} ${filter !== "semua" ? "has-active-filter" : ""}`}
+            aria-label="Filter kategori"
+            aria-expanded={filterOpen}
+            aria-controls="category-filter-options"
+            onClick={() => setFilterOpen(value => !value)}
+          >
+            <Filter size={19}/>
+            {filter !== "semua" && <span className="category-filter-indicator" aria-hidden="true"/>}
+          </button>
         </div>
 
-        <div className="category-filter-tabs" role="group" aria-label="Filter jenis kategori">
-          {(["semua","pemasukan","pengeluaran","saldo_awal"] as CategoryFilter[]).map(value => (
-            <button type="button" key={value} className={filter===value?"active":""} onClick={()=>setFilter(value)}>
-              {value==="semua"?"Semua":typeLabel(value)}
-            </button>
-          ))}
-        </div>
+        {filterOpen && (
+          <div className="category-filter-options" id="category-filter-options" role="group" aria-label="Pilih jenis kategori">
+            {(["semua","pemasukan","pengeluaran","saldo_awal"] as CategoryFilter[]).map(value => (
+              <button
+                type="button"
+                key={value}
+                className={filter === value ? "selected" : ""}
+                aria-pressed={filter === value}
+                onClick={() => { setFilter(value); setFilterOpen(false); }}
+              >
+                <span>{value === "semua" ? "Semua" : typeLabel(value)}</span>
+                {filter === value && <Check size={16} aria-hidden="true"/>}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="desktop-record-table category-compact-table">
           {renderTable(["Kode","Nama Kategori","Jenis","Status","Aksi"],filteredCategories.map(c=><tr key={c.id}><td>{c.kode_kategori}</td><td>{c.nama_kategori}</td><td>{typeLabel(c.jenis_transaksi)}</td><td><span className={`status-pill settings-status-pill ${c.aktif?"settings-status-active status-active":"settings-status-inactive"}`}>{c.aktif?"Aktif":"Nonaktif"}</span></td><td><button type="button" className="text-button" onClick={()=>onToggleCategory(c.id,c.aktif)}>{c.aktif?"Nonaktifkan":"Aktifkan"}</button></td></tr>))}

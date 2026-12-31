@@ -24,14 +24,7 @@
 .category-compact-form label{display:grid;gap:5px;color:#385575;font-size:12px;font-weight:700}
 .category-compact-form input,.category-compact-form select{min-height:42px;padding:9px 11px;border:1px solid #cad9ec;border-radius:10px;background:#fff;color:#17365f;font:500 13px 'Plus Jakarta Sans',sans-serif}
 .category-compact-form .form-actions{margin-top:2px}
-.category-search-box{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 11px;border:1px solid #d8e4f2;border-radius:11px;background:#f9fbfe;color:#7890ad}
-.category-search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#17365f;font:500 12px 'Plus Jakarta Sans',sans-serif}
-.category-search-box input::placeholder{color:#91a1b7}
 .category-search-box button{border:0;background:transparent;color:#71839d;font-size:20px}
-.category-filter-tabs{display:flex;gap:6px;overflow-x:auto;padding:1px 0 3px;scrollbar-width:none}
-.category-filter-tabs::-webkit-scrollbar{display:none}
-.category-filter-tabs button{flex:0 0 auto;min-height:32px;padding:0 11px;border:1px solid #dce6f2;border-radius:99px;background:#fff;color:#60758f;font:650 10px 'Plus Jakarta Sans',sans-serif}
-.category-filter-tabs button.active{border-color:#2563eb;background:#eaf2ff;color:#1d5fc1}
 .category-compact-list{display:flex;flex-direction:column;gap:8px}
 .category-compact-item{padding:11px 12px;border:1px solid #e0e9f4;border-radius:13px;background:#fff}
 .category-item-main{display:flex;align-items:center;gap:9px;min-width:0}
@@ -60,8 +53,6 @@
  .category-add-trigger{min-height:35px;padding:0 10px;font-size:11px}
  .category-compact-form{padding:11px}
  .category-compact-form input,.category-compact-form select{min-height:40px;font-size:12px}
- .category-search-box{min-height:39px}
- .category-filter-tabs button{min-height:30px;font-size:9px}
 }
 
 
@@ -122,3 +113,123 @@
 .category-item-actions .category-action-toggle svg{flex:0 0 auto}
 .category-compact-list{gap:7px}
 .category-compact-item{background:#fff;border-color:#dce7f5}
+
+
+/* Tahap 2 — Search 44px dan filter kategori terintegrasi. */
+.category-search-toolbar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 44px;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+}
+.category-search-box{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-width:0;
+  height:44px;
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid #CBD8E8;
+  border-radius:11px;
+  background:#FFFFFF;
+  color:#8392A2;
+  box-shadow:0 2px 5px rgba(15,42,80,.05);
+}
+.category-search-box > svg{
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+}
+.category-search-box input{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  height:100%;
+  padding:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#647488 !important;
+  font-family:inherit !important;
+  font-size:14px !important;
+  font-weight:500 !important;
+  line-height:1.25 !important;
+}
+.category-search-box input::placeholder{color:inherit}
+.category-filter-toggle{
+  position:relative;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border:0;
+  border-radius:11px;
+  background:#0866D5;
+  color:#FFFFFF;
+  box-shadow:0 3px 8px rgba(8,102,213,.18);
+  cursor:pointer;
+}
+.category-filter-toggle > svg{width:19px;height:19px;color:inherit}
+.category-filter-toggle.is-open{
+  background:#EAF3FF;
+  color:#245B9E;
+  box-shadow:0 3px 8px rgba(8,102,213,.10);
+}
+.category-filter-indicator{
+  position:absolute;
+  top:6px;
+  right:6px;
+  width:7px;
+  height:7px;
+  border:1.5px solid #FFFFFF;
+  border-radius:50%;
+  background:#F59E0B;
+}
+.category-filter-options{
+  display:grid;
+  gap:4px;
+  width:100%;
+  padding:6px;
+  border:1px solid #D6E3F2;
+  border-radius:12px;
+  background:#FFFFFF;
+  box-shadow:0 5px 14px rgba(24,75,140,.07);
+}
+.category-filter-options button{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-height:40px;
+  padding:0 11px;
+  border:1px solid transparent;
+  border-radius:9px;
+  background:#FFFFFF;
+  color:#17365F;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.25;
+  text-align:left;
+  cursor:pointer;
+}
+.category-filter-options button.selected{
+  border-color:#D5E5FA;
+  background:#EAF3FF;
+  color:#075FC2;
+  font-weight:700;
+}
+.category-filter-options button svg{flex:0 0 16px}
+@media(max-width:600px){
+  .category-search-toolbar{gap:8px}
+  .category-search-box{height:44px;min-height:44px}
+}
