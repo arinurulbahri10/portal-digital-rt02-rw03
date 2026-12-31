@@ -609,7 +609,7 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 /* Buku Kas — refreshed financial overview and ledger */
 .cash-page-layout{display:flex;flex-direction:column;gap:15px}
 .cash-overview{display:grid;grid-template-columns:minmax(260px,1.1fr) minmax(0,1.9fr);gap:13px}
-.cash-balance-feature{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:126px;padding:22px 24px;border:1px solid #1764d3;border-radius:17px;background:linear-gradient(125deg,#2477ed 0%,#1553bd 100%);box-shadow:0 10px 25px rgba(29,99,205,.16);color:#fff}
+.cash-balance-feature{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:126px;padding:22px 24px;border:0;border-radius:17px;background:linear-gradient(125deg,#2477ed 0%,#1553bd 100%);box-shadow:0 10px 25px rgba(29,99,205,.16);color:#fff}
 .cash-balance-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
 .cash-balance-copy>span{font-size:12px;font-weight:650;color:#e8f1ff}
 .cash-balance-copy strong{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-1px;line-height:1.2;color:#fff}
@@ -625,7 +625,7 @@ td{color:#405774;border-bottom-color:#e3eaf4}
 .cash-income b{color:#16834f}
 .cash-expense svg{background:#fff0ee;color:#cf4c43}
 .cash-expense b{color:#c94b42}
-.cash-add-trigger{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:49px;padding:12px 18px;border:1px solid #1763cc;border-radius:12px;background:linear-gradient(100deg,#2477ed,#1553bd);box-shadow:0 6px 16px rgba(29,99,205,.15);color:#fff;font:750 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.cash-add-trigger{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:49px;padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(100deg,#2477ed,#1553bd);box-shadow:0 6px 16px rgba(29,99,205,.15);color:#fff;font:750 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
 .cash-add-trigger:hover{filter:brightness(1.04)}
 .cash-add-trigger.is-open{background:#eef4ff;border-color:#d4e3fb;color:#245eae;box-shadow:none}
 .cash-entry-panel{border-color:#dce6f3;box-shadow:0 4px 15px rgba(30,64,115,.045)}
@@ -3335,7 +3335,6 @@ button { -webkit-tap-highlight-color: transparent; }
   font-family:var(--portal-font-family);
 }
 .cash-balance-feature {
-  border-color:#1D4ED8;
   background:linear-gradient(115deg,#2563EB 0%,#1E40AF 100%);
   box-shadow:0 7px 18px rgba(37,99,235,.14);
 }
@@ -3353,7 +3352,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-income b { color:#16834F; }
 .cash-expense b { color:#DC423A; }
 .cash-add-trigger {
-  border-color:#1D4ED8;
   background:#2563EB;
   box-shadow:0 5px 13px rgba(37,99,235,.15);
   font-family:var(--portal-font-family);
@@ -3408,23 +3406,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-ledger-panel .panel-heading { margin-bottom:13px; }
 .cash-ledger-panel .panel-heading h3 { font-size:20px; }
 .cash-ledger-panel .panel-heading p { margin-top:4px; font-size:12px; }
-.cash-export-button {
-  min-height:38px;
-  padding:8px 13px;
-  border:1px solid #DDD6FE;
-  border-radius:10px;
-  background:#F5F3FF;
-  color:#6D28D9;
-  font-family:inherit;
-  font-size:12px;
-  font-weight:750;
-}
-.cash-export-button svg { color:#7C3AED; }
-.cash-export-button:hover {
-  border-color:#C4B5FD;
-  background:#EDE9FE;
-  color:#5B21B6;
-}
 .cash-filter-toolbar { gap:9px; margin:12px 0 14px; }
 .cash-filter-toolbar .search-box {
   min-height:42px;
@@ -6300,7 +6281,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .cash-ledger-panel .panel-heading{gap:10px;margin-bottom:13px}
 .cash-ledger-panel .panel-heading h3{font-size:18px;font-weight:800;letter-spacing:-.45px;color:#17365f}
 .cash-ledger-panel .panel-heading p{margin-top:4px;font-size:11px;color:#71839d}
-.cash-export-button{min-height:38px;padding:8px 11px;border:1px solid #d9d7fb;border-radius:var(--portal-radius-action);background:#f6f4ff;color:#6736d8;font-size:11px;font-weight:800}
 .cash-filter-toolbar{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
 .cash-search-row{gap:8px}
 .cash-search-row .search-box{min-height:42px;height:42px;padding:0 11px;border:1px solid #cbd8e8;border-radius:11px;background:#fff}
@@ -6331,12 +6311,10 @@ button { -webkit-tap-highlight-color: transparent; }
 /* Buku Kas — align content colors with the portal-wide blue identity.
    Scoped to Buku Kas content; portal header and bottom navigation are untouched. */
 .cash-balance-feature{
-  border-color:#1766c4!important;
   background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%)!important;
   box-shadow:0 8px 20px rgba(7,88,191,.18)!important;
 }
 .cash-add-trigger{
-  border-color:#1766c4!important;
   background:linear-gradient(112deg,#0878e8 0%,#0758bf 54%,#103d80 100%)!important;
   box-shadow:0 5px 13px rgba(7,88,191,.20)!important;
 }
@@ -6344,17 +6322,12 @@ button { -webkit-tap-highlight-color: transparent; }
   background:linear-gradient(112deg,#076bd0 0%,#064eaa 54%,#0d3470 100%)!important;
 }
 .cash-add-trigger.is-open{
-  border-color:#c9dcf5!important;
+  border:0!important;
   background:#eaf3ff!important;
   color:#1453a6!important;
 }
 .cash-balance-icon{background:rgba(255,255,255,.17)!important}
 .cash-opening svg{background:#eaf3ff!important;color:#1453a6!important}
-.cash-export-button{
-  border-color:#c9dcf5!important;
-  background:#eaf3ff!important;
-  color:#1453a6!important;
-}
 .cash-filter-toggle{
   border-color:#c9dcf5!important;
   background:#eaf3ff!important;
