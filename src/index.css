@@ -2276,23 +2276,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .content > .panel:has(.family-mobile-summary) .toolbar {
     gap: 8px;
   }
-  .content > .panel:has(.family-mobile-summary) .search-box {
-    border: 1.5px solid #94A3B8;
-    background: #FFFFFF;
-    border-radius: 11px;
-  }
-  .content > .panel:has(.family-mobile-summary) .search-box svg {
-    color: #1D4ED8;
-    stroke-width: 2.5;
-  }
-  .content > .panel:has(.family-mobile-summary) .search-box input {
-    color: #0F172A;
-    font-weight: 600;
-  }
-  .content > .panel:has(.family-mobile-summary) .search-box input::placeholder {
-    color: #475569;
-    opacity: 1;
-  }
   .content > .panel:has(.family-mobile-summary) .secondary-button {
     color: #1E40AF;
     background: #FFFFFF;
@@ -4145,20 +4128,6 @@ button { -webkit-tap-highlight-color: transparent; }
     gap: 8px;
     width: 100%;
   }
-  .content > .panel:has(.family-mobile-summary) .toolbar .search-box {
-    grid-column: 1 / -1;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 1px solid #cbdcf1;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(30, 83, 150, .04);
-  }
-  .content > .panel:has(.family-mobile-summary) .toolbar .search-box input {
-    min-width: 0;
-    font-size: 13px;
-    font-weight: 600;
-  }
   .content > .panel:has(.family-mobile-summary) .toolbar > .primary-small {
     grid-column: 1 / -1;
     min-height: 45px;
@@ -4916,19 +4885,6 @@ button { -webkit-tap-highlight-color: transparent; }
     gap: 9px;
     width: 100%;
   }
-  .content > .panel:has(.family-cards-mobile) .search-box {
-    min-height: 48px;
-    width: 100%;
-    padding: 0 14px;
-    border: 1px solid #cfe0f2;
-    border-radius: 25px;
-    background: #fff;
-    box-shadow: 0 3px 9px rgba(30,83,150,.07);
-  }
-  .content > .panel:has(.family-cards-mobile) .search-box input {
-    font-size: 13px;
-    color: #18375f;
-  }
   .content > .panel:has(.family-cards-mobile) .toolbar .primary-small {
     min-height: 48px;
     justify-content: center;
@@ -5252,12 +5208,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .family-heading-copy h3 { margin:0;color:#102d60;font-size:21px;font-weight:800;letter-spacing:-.45px; }
   .family-heading-copy p { margin:3px 0 0;color:#466486;font-size:12px; }
   .family-toolbar { display:flex;flex-direction:column;align-items:stretch;gap:10px;width:100%; }
-  .family-toolbar .search-box {
-    min-height:47px;width:100%;padding:0 15px;border:1px solid #cbdff5;
-    border-radius:25px;background:#fff;box-shadow:0 3px 10px rgba(30,83,150,.06);
-  }
-  .family-toolbar .search-box svg { color:#647b99;width:18px;height:18px; }
-  .family-toolbar .search-box input { font-size:13px;color:#18375f; }
   .family-filter-row { display:flex;align-items:center;gap:8px; }
   .family-filter-tabs { display:flex;align-items:center;gap:7px;min-width:0;flex:1;overflow-x:auto;scrollbar-width:none; }
   .family-filter-tabs::-webkit-scrollbar { display:none; }
@@ -5272,12 +5222,6 @@ button { -webkit-tap-highlight-color: transparent; }
     color:#fff;box-shadow:0 4px 10px rgba(8,105,218,.2);
   }
   .family-filter-tabs button:nth-child(3):not(.active) svg { color:#d69b00; }
-  .family-filter-toggle {
-    display:grid;place-items:center;width:41px;height:41px;flex:0 0 41px;
-    border:1px solid #d3e2f3;border-radius:12px;background:#fff;color:#193d70;
-    box-shadow:0 2px 7px rgba(30,83,150,.06);
-  }
-  .family-filter-toggle.active { background:#eaf3ff;border-color:#8db9ee;color:#075fc2; }
   .family-advanced-filter {
     padding:10px 12px;border:1px solid #dce8f7;border-radius:12px;background:#fff;
   }
@@ -5554,12 +5498,6 @@ button { -webkit-tap-highlight-color: transparent; }
   .family-toolbar .family-filter-tabs button svg {
     width:14px !important;
     height:14px !important;
-  }
-  .family-toolbar .family-filter-toggle {
-    width:39px !important;
-    height:39px !important;
-    flex-basis:39px !important;
-    border-radius:11px !important;
   }
   .family-toolbar .family-admin-tools .secondary-button {
     min-height:39px !important;
@@ -6653,12 +6591,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .content > section.panel:has(.family-page-heading) .family-toolbar {
   gap:12px;
 }
-.content > section.panel:has(.family-page-heading) .family-toolbar .search-box {
-  min-height:44px;
-  border-radius:12px;
-}
-.content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs button,
-.content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-toggle {
+.content > section.panel:has(.family-page-heading) .family-toolbar .family-filter-tabs button {
   min-height:42px;
   border-radius:11px;
 }
