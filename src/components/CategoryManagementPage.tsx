@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Dispatch, FormEvent, ReactNode, SetStateAction } from "react";
 import { useEffect, useRef } from "react";
-import { Coins, Plus, Search, Filter, Check, ChevronDown, MoreVertical, TrendingUp, TrendingDown, Landmark, Pencil, Trash2, Ban, RotateCcw } from "lucide-react";
+import { Coins, Plus, Search, Filter, Check, ChevronDown, MoreVertical, ArrowUp, ArrowDown, Landmark, Pencil, Trash2, Ban, RotateCcw } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import type { Category } from "../types";
 
@@ -84,11 +84,11 @@ export function CategoryManagementPage({
 
       <div className="category-compact-summary">
         <article className="category-summary-card income">
-          <span className="category-summary-icon"><TrendingUp size={17}/></span>
+          <span className="category-summary-icon"><ArrowUp size={20} strokeWidth={2.8}/></span>
           <span><small>Pemasukan aktif</small><strong>{counts.pemasukan}</strong></span>
         </article>
         <article className="category-summary-card expense">
-          <span className="category-summary-icon"><TrendingDown size={17}/></span>
+          <span className="category-summary-icon"><ArrowDown size={20} strokeWidth={2.8}/></span>
           <span><small>Pengeluaran aktif</small><strong>{counts.pengeluaran}</strong></span>
         </article>
       </div>
@@ -158,7 +158,7 @@ export function CategoryManagementPage({
           {filteredCategories.length===0 ? <div className="category-empty-state">Tidak ada kategori yang cocok.</div> : filteredCategories.map(c=>(
             <article className="category-compact-item" key={c.id}>
               <div className="category-item-main">
-                <span className={`category-item-icon ${c.jenis_transaksi}`}>{c.jenis_transaksi==="pemasukan"?<TrendingUp size={19}/>:c.jenis_transaksi==="pengeluaran"?<TrendingDown size={19}/>:<Landmark size={19}/>}</span>
+                <span className={`category-item-icon ${c.jenis_transaksi}`}>{c.jenis_transaksi==="pemasukan"?<ArrowUp size={20} strokeWidth={2.8}/>:c.jenis_transaksi==="pengeluaran"?<ArrowDown size={20} strokeWidth={2.8}/>:<Landmark size={19}/>}</span>
                 <div className="category-item-copy"><strong>{c.nama_kategori}</strong><small>{c.kode_kategori} · {typeLabel(c.jenis_transaksi)}</small></div>
                 <span className={`status-pill settings-status-pill ${c.aktif?"settings-status-active status-active":"settings-status-inactive"}`}>{c.aktif?"Aktif":"Nonaktif"}</span>
                 <div className="category-action-menu" ref={node => { if (node) actionMenuRefs.current.set(c.id,node); else actionMenuRefs.current.delete(c.id); }}>
