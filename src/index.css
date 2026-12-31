@@ -5232,11 +5232,6 @@ button { -webkit-tap-highlight-color: transparent; }
   }
   .family-admin-tools { display:flex;gap:7px;flex-wrap:wrap; }
   .family-admin-tools .secondary-button { min-height:34px;padding:7px 9px;border-radius:9px;font-size:10px; }
-  .family-toolbar .family-add-button {
-    display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
-    min-height:48px;border-radius:13px;background:linear-gradient(105deg,#087df2,#0649ad);
-    font-size:14px;font-weight:800;box-shadow:0 5px 13px rgba(5,91,190,.18);
-  }
   .family-mobile-summary {
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;
     margin:0;padding:10px 8px;border:1px solid #d8e7f7;border-radius:15px;
@@ -5504,10 +5499,6 @@ button { -webkit-tap-highlight-color: transparent; }
     padding:0 8px !important;
     font-size:10px !important;
     border-radius:10px !important;
-  }
-  .family-toolbar .family-add-button {
-    min-height:48px !important;
-    font-size:14px !important;
   }
 }
 
