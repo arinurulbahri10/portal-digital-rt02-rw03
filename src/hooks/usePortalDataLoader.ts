@@ -13,6 +13,7 @@ interface UsePortalDataLoaderOptions {
   setInitialDataReady: Dispatch<SetStateAction<boolean>>;
   setLoading: Dispatch<SetStateAction<boolean>>;
   setNotice: Dispatch<SetStateAction<Notice | null>>;
+  setOpeningBalanceRecorded: Dispatch<SetStateAction<boolean>>;
   setExceptions: Dispatch<SetStateAction<Exception[]>>;
   setFamilies: Dispatch<SetStateAction<Family[]>>;
   setPeriods: Dispatch<SetStateAction<Period[]>>;
@@ -34,7 +35,7 @@ interface UsePortalDataLoaderOptions {
 export function usePortalDataLoader(options: UsePortalDataLoaderOptions) {
   const {
     supabase, setRole, setDatabaseConnected, setInitialDataReady, setLoading,
-    setNotice, setExceptions, setFamilies, setPeriods, setBills, setCash,
+    setNotice, setOpeningBalanceRecorded, setExceptions, setFamilies, setPeriods, setBills, setCash,
     setCategories, setPayments, setTypes, setSettings, setSettingsForm,
     setOfficers, setOfficerForm, setPeriodRecipients, setSignedIn, setPassword,
     setAccountMenuOpen,
@@ -53,6 +54,17 @@ export function usePortalDataLoader(options: UsePortalDataLoaderOptions) {
       const { data: roleData, error: roleError } = await supabase.rpc("get_my_role");
       if (!roleError && roleData) {
         setRole(roleData as Role);
+        if (roleData === "super_admin") {
+          const { data: openingBalanceRecorded, error: openingBalanceError } = await supabase.rpc("saldo_awal_sudah_dicatat");
+          if (openingBalanceError) {
+            setOpeningBalanceRecorded(true);
+            setNotice({ type: "error", text: "Status Saldo Awal belum dapat diverifikasi. Pilihan Saldo Awal dinonaktifkan sementara." });
+          } else {
+            setOpeningBalanceRecorded(Boolean(openingBalanceRecorded));
+          }
+        } else {
+          setOpeningBalanceRecorded(false);
+        }
       } else {
         setDatabaseConnected(false);
         setNotice({ type: "error", text: "Akun ini belum memiliki peran pengurus yang aktif. Silakan hubungi Super Admin." });
