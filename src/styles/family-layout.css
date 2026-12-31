@@ -27,8 +27,8 @@
     gap: 8px !important;
     min-width: 0 !important;
     width: 100% !important;
-    height: 42px !important;
-    min-height: 42px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     padding: 0 12px !important;
     border: 1px solid #cbd8e8 !important;
     border-radius: 11px !important;
@@ -42,14 +42,15 @@
     font-size: 14px !important;
     font-weight: 500 !important;
     line-height: 1.25 !important;
+    color: #647488 !important;
   }
 
   .family-search-row .family-filter-toggle {
     display: grid !important;
     place-items: center !important;
     width: 42px !important;
-    height: 42px !important;
-    min-height: 42px !important;
+    height: 44px !important;
+    min-height: 44px !important;
     padding: 0 !important;
     border: 0 !important;
     border-radius: 11px !important;
