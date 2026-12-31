@@ -249,9 +249,9 @@
     box-sizing: border-box !important;
   }
   .content > section.panel:has(.family-page-heading) .family-toolbar .family-search-row > .family-filter-toggle {
-    flex: 0 0 42px !important;
-    width: 42px !important;
-    min-width: 42px !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
     box-sizing: border-box !important;
   }
 }
