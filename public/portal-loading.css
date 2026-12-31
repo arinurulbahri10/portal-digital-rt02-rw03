@@ -24,5 +24,5 @@
   .portal-loading-progress span{width:65%;transform:none}
 }
 
-/* Keep the loading emblem independent from the global Lucide 18px icon scale. */
-.portal-loading-house > svg.lucide{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;flex:none!important}
+/* Lock both HTML and React loading glyphs against the global SVG icon scale. */
+.portal-loading-house > svg{display:block!important;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:none!important;max-height:none!important;flex:0 0 52px!important}
