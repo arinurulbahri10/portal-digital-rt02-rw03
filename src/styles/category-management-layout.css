@@ -146,7 +146,8 @@
   border:1px solid #CBD8E8;
   border-radius:11px;
   background:#FFFFFF;
-  color:#647488;
+  color:#8392A2;
+  box-shadow:0 2px 5px rgba(15,42,80,.05);
 }
 .category-search-box > svg{
   width:17px;
@@ -162,11 +163,11 @@
   border:0;
   outline:0;
   background:transparent;
-  color:#647488;
-  font-family:inherit;
-  font-size:14px;
-  font-weight:500;
-  line-height:1.25;
+  color:#647488 !important;
+  font-family:inherit !important;
+  font-size:14px !important;
+  font-weight:500 !important;
+  line-height:1.25 !important;
 }
 .category-search-box input::placeholder{color:inherit}
 .category-filter-toggle{
