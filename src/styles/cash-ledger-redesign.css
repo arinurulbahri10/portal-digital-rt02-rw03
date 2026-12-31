@@ -71,10 +71,6 @@
   stroke-width: 1.9;
 }
 
-.cash-export-label-mobile {
-  display: none;
-}
-
 .cash-ledger-filter-toolbar {
   display: flex;
   flex-direction: column;
@@ -300,14 +296,6 @@
     flex-basis: 16px;
     width: 16px;
     height: 16px;
-  }
-
-  .cash-export-label-desktop {
-    display: none;
-  }
-
-  .cash-export-label-mobile {
-    display: inline;
   }
 
   .cash-ledger-filter-toolbar {
