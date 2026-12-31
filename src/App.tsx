@@ -130,7 +130,7 @@ function App() {
   }
 
   const [calendarMonth, setCalendarMonth] = useState(() => getJakartaToday().slice(0, 7));
-  const [openingBalanceRecorded, setOpeningBalanceRecorded] = useState(false);
+  const [openingBalanceRecorded, setOpeningBalanceRecorded] = useState(true);
 
   useEffect(() => {
     if (!signedIn) return;
