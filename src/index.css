@@ -8684,20 +8684,26 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     transition: filter .18s ease, box-shadow .18s ease;
   }
 
-  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action-template {
-    background: linear-gradient(115deg, #38BDF8 0%, #075985 100%) !important;
-    background-color: #0284c7 !important;
+  .content .panel:has(.family-page-heading) .family-admin-tools > button.family-admin-action-template {
+    background-color: #075985 !important;
+    background-image: linear-gradient(115deg, #38BDF8 0%, #075985 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
     box-shadow: 0 4px 10px rgba(2, 132, 199, .25) !important;
   }
-  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action-import {
-    background: linear-gradient(115deg, #4ADE80 0%, #166534 100%) !important;
-    background-color: #16a34a !important;
+  .content .panel:has(.family-page-heading) .family-admin-tools > label.family-admin-action-import {
+    background-color: #166534 !important;
+    background-image: linear-gradient(115deg, #4ADE80 0%, #166534 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
     box-shadow: 0 4px 10px rgba(22, 163, 74, .25) !important;
     cursor: pointer;
   }
-  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action-export {
-    background: linear-gradient(115deg, #C4B5FD 0%, #5B21B6 100%) !important;
-    background-color: #7c3aed !important;
+  .content .panel:has(.family-page-heading) .family-admin-tools > button.family-admin-action-export {
+    background-color: #5B21B6 !important;
+    background-image: linear-gradient(115deg, #C4B5FD 0%, #5B21B6 100%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
     box-shadow: 0 4px 10px rgba(124, 58, 237, .25) !important;
   }
   .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action:active {
