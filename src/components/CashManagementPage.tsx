@@ -15,6 +15,7 @@ type Props = {
   cash: Cash[];
   categories: Category[];
   role: Role | null;
+  openingBalanceRecorded: boolean;
   balance: number;
   opening: number;
   totalIncome: number;
@@ -41,7 +42,7 @@ type Props = {
 
 export function CashManagementPage(props: Props) {
   const {
-    cash, categories, role, balance, opening, totalIncome, totalExpense,
+    cash, categories, role, openingBalanceRecorded, balance, opening, totalIncome, totalExpense,
     filteredCash, cashSearch, cashTypeFilter, cashCategoryFilter, cashFiltersOpen,
     cashFormOpen, cashForm, cashDisplayDescription, renderTable,
     onCashSearchChange, onCashTypeFilterChange, onCashCategoryFilterChange,
@@ -69,7 +70,7 @@ export function CashManagementPage(props: Props) {
       <button type="button" className={`cash-add-trigger ${cashFormOpen ? "is-open" : ""}`} onClick={() => onCashFormOpenChange(!cashFormOpen)}>
         {cashFormOpen ? <X size={19}/> : <Plus size={20}/>} {cashFormOpen ? "Tutup Form" : "Catat Transaksi"}
       </button>
-      <CashEntryForm open={cashFormOpen} value={cashForm} categories={categories} role={role} onChange={onCashFormChange} onSubmit={onCashSubmit}/>
+      <CashEntryForm open={cashFormOpen} value={cashForm} categories={categories} role={role} openingBalanceRecorded={openingBalanceRecorded} onChange={onCashFormChange} onSubmit={onCashSubmit}/>
       <CashCategoryBreakdown cash={cash} categories={categories}/>
       <section className="panel cash-ledger-panel">
         <div className="cash-ledger-heading">
