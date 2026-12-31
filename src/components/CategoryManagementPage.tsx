@@ -74,7 +74,10 @@ export function CategoryManagementPage({
 
       <section className="category-compact-panel">
         <div className="category-list-heading">
-          <div><h3>Daftar Kategori</h3><p>{counts.total} kategori terdaftar</p></div>
+          <div className="category-list-heading-copy">
+            <span className="category-list-heading-icon" aria-hidden="true"><Coins size={22} strokeWidth={1.9}/></span>
+            <span className="category-list-heading-text"><h3>Daftar Kategori</h3><p>{counts.total} kategori terdaftar</p></span>
+          </div>
           <button type="button" className="primary-small category-add-trigger" onClick={() => setFormOpen(value => !value)} aria-expanded={formOpen}>
             {formOpen ? <ChevronDown size={16}/> : <Plus size={16}/>} {formOpen ? "Tutup" : "Tambah"}
           </button>
