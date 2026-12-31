@@ -33,16 +33,18 @@ export function FamilyPageToolbar({
           <div className="search-box"><Search size={17}/><input value={search} onChange={e => onSearchChange(e.target.value)} placeholder="Cari nama kepala keluarga..."/></div>
           <button type="button" className={`family-filter-toggle ${advancedOpen || familyFilter !== "semua" || housingFilter !== "semua" ? "active" : ""}`} aria-label="Filter lanjutan" aria-expanded={advancedOpen} onClick={onToggleAdvanced}><Filter size={18}/></button>
         </div>
-        <div className="family-filter-tabs">
-          <button type="button" className={familyFilter === "semua" ? "active" : ""} onClick={() => onFamilyFilterChange("semua")}><LayoutDashboard size={14}/> Semua</button>
-          <button type="button" className={familyFilter === "aktif" ? "active" : ""} onClick={() => onFamilyFilterChange("aktif")}><CheckCircle2 size={14}/> Aktif</button>
-          {role === "super_admin" && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}
-        </div>
-        {advancedOpen && <div className="family-advanced-filter"><label>Jenis hunian<select value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label></div>}
         {role === "super_admin" && <div className="family-admin-tools">
           <button className="secondary-button family-admin-action family-admin-action-template" onClick={onDownloadTemplate}><FileText size={18}/> Template</button>
           <label className="secondary-button upload-button family-admin-action family-admin-action-import"><ArrowUp size={18}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
           <button className="secondary-button family-admin-action family-admin-action-export" onClick={onExport}><Download size={18}/> Ekspor</button>
+        </div>}
+        {advancedOpen && <div className="family-advanced-filter">
+          <div className="family-filter-tabs">
+            <button type="button" className={familyFilter === "semua" ? "active" : ""} onClick={() => onFamilyFilterChange("semua")}><LayoutDashboard size={14}/> Semua</button>
+            <button type="button" className={familyFilter === "aktif" ? "active" : ""} onClick={() => onFamilyFilterChange("aktif")}><CheckCircle2 size={14}/> Aktif</button>
+            {role === "super_admin" && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={14}/> Pengecualian</button>}
+          </div>
+          <label>Jenis hunian<select value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select></label>
         </div>}
         {role === "super_admin" && <button className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>}
       </div>
