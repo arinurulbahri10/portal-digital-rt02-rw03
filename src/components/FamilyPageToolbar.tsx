@@ -50,9 +50,9 @@ export function FamilyPageToolbar({
           </label>
         </div>}
         {role === "super_admin" && <div className="family-admin-tools">
-          <button className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/> Template</button>
-          <label className="secondary-button upload-button"><ArrowUp size={16}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
-          <button className="secondary-button" onClick={onExport}><Download size={16}/> Ekspor</button>
+          <button className="secondary-button" onClick={onDownloadTemplate}><FileText size={18}/> Template</button>
+          <label className="secondary-button upload-button"><ArrowUp size={18}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
+          <button className="secondary-button" onClick={onExport}><Download size={18}/> Ekspor</button>
         </div>}
         {role === "super_admin" && <button className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>}
       </div>
