@@ -24,13 +24,13 @@ type Props = {
 export function CashEntryForm({ open, value, categories, role, onChange, onSubmit }: Props) {
   if (!open) return null;
 
+  const incomeMode = value.transactionType === "pemasukan" || value.transactionType === "saldo_awal";
   const availableCategories = categories.filter(category =>
     category.aktif &&
     (
-      category.jenis_transaksi === value.transactionType ||
-      (value.transactionType === "pemasukan" &&
-        category.jenis_transaksi === "saldo_awal" &&
-        role === "super_admin")
+      (incomeMode && (category.jenis_transaksi === "pemasukan" ||
+        (category.jenis_transaksi === "saldo_awal" && role === "super_admin"))) ||
+      (!incomeMode && category.jenis_transaksi === "pengeluaran")
     ) &&
     (category.jenis_transaksi !== "saldo_awal" || role === "super_admin")
   );
