@@ -809,3 +809,37 @@
     font-size:9px !important;
   }
 }
+
+ 
+/* DATA KELUARGA — consistent dropdowns and explicit Filter panel state. */
+.content > section.panel:has(.family-page-heading) .family-filter-group select.family-filter-select {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #d6e3f2;
+  border-radius: 9px;
+  background: #f9fbff;
+  color: #18375f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: none;
+}
+.content > section.panel:has(.family-page-heading) .family-filter-group select.family-filter-select:focus {
+  outline: none;
+  border-color: #8db9ee;
+  box-shadow: 0 0 0 2px rgba(8, 102, 213, .10);
+}
+@media (max-width: 600px) {
+  .family-search-row .family-filter-toggle.active {
+    background: #eaf3ff !important;
+    color: #245b9e !important;
+    box-shadow: 0 3px 8px rgba(8, 102, 213, .10) !important;
+  }
+  .family-search-row .family-filter-toggle.active svg {
+    color: #245b9e !important;
+  }
+}
