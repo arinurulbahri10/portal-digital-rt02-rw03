@@ -1,4 +1,4 @@
-import { ArrowUp, CheckCircle2, Download, FileText, Filter, LayoutDashboard, Plus, Search, UsersRound } from "lucide-react";
+import { ArrowUp, Download, FileText, Filter, Plus, Search, UsersRound } from "lucide-react";
 import type { Role } from "../types";
 
 type FamilyPageToolbarProps = {
@@ -35,16 +35,16 @@ export function FamilyPageToolbar({
         </div>
         {advancedOpen && <div className="family-advanced-filter">
           <div className="family-filter-group">
-            <span className="family-filter-group-title">Status Keluarga</span>
-            <div className="family-status-options" role="group" aria-label="Status Keluarga">
-              <button type="button" className={familyFilter === "semua" ? "active" : ""} aria-pressed={familyFilter === "semua"} onClick={() => onFamilyFilterChange("semua")}><LayoutDashboard size={15}/> Semua</button>
-              <button type="button" className={familyFilter === "aktif" ? "active" : ""} aria-pressed={familyFilter === "aktif"} onClick={() => onFamilyFilterChange("aktif")}><CheckCircle2 size={15}/> Aktif</button>
-              {role === "super_admin" && <button type="button" className={familyFilter === "pengecualian" ? "active" : ""} aria-pressed={familyFilter === "pengecualian"} onClick={() => onFamilyFilterChange("pengecualian")}><UsersRound size={15}/> Pengecualian</button>}
-            </div>
+            <label className="family-filter-group-title" htmlFor="family-status-filter">Status Keluarga</label>
+            <select id="family-status-filter" className="family-filter-select" value={familyFilter} onChange={e => onFamilyFilterChange(e.target.value as "semua" | "aktif" | "pengecualian")}>
+              <option value="semua">Semua</option>
+              <option value="aktif">Aktif</option>
+              {role === "super_admin" && <option value="pengecualian">Pengecualian</option>}
+            </select>
           </div>
           <div className="family-filter-group">
             <label className="family-filter-group-title" htmlFor="family-housing-filter">Jenis hunian</label>
-            <select id="family-housing-filter" value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select>
+            <select id="family-housing-filter" className="family-filter-select" value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select>
           </div>
         </div>}
         {role === "super_admin" && <div className="family-admin-tools">
