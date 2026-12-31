@@ -292,12 +292,6 @@
     font-size: 11px;
   }
 
-  .cash-export-button svg {
-    flex-basis: 16px;
-    width: 16px;
-    height: 16px;
-  }
-
   .cash-ledger-filter-toolbar {
     gap: 8px;
     margin-bottom: 14px;
@@ -333,7 +327,6 @@
   }
 
   .cash-mobile-list {
-    gap: 8px;
     margin-top: 0;
   }
 
