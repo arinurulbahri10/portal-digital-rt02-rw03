@@ -8655,15 +8655,19 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     gap: 8px;
     width: 100%;
   }
-  .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-width: 0;
+  /* Single source of truth for the three admin actions (button, label, button). */
+  .content .panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .family-admin-action {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
     min-height: 42px !important;
     height: 42px !important;
+    max-height: 42px !important;
+    margin: 0 !important;
     padding: 0 6px !important;
     border: 0 !important;
     border-radius: 12px !important;
@@ -8672,24 +8676,10 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     font-size: 12px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
-    white-space: nowrap;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
     box-shadow: 0 3px 8px rgba(30, 64, 115, .12) !important;
     transition: filter .18s ease, box-shadow .18s ease;
-  }
-  /* Final mobile control sizing: lock all three admin actions to the same 42px box. */
-  .content .panel:has(.family-page-heading) .family-toolbar .family-admin-tools > .family-admin-action {
-    box-sizing: border-box !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 42px !important;
-    height: 42px !important;
-    max-height: 42px !important;
-    padding: 0 6px !important;
-    line-height: 1 !important;
-    vertical-align: middle !important;
   }
 
   .content .panel:has(.family-page-heading) .family-admin-tools .family-admin-action-template {
