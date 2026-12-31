@@ -8601,6 +8601,11 @@ form.data-form.billing-period-form > .billing-period-form-actions {
     font-size: 16px !important;
     font-weight: 500;
     line-height: 1.35;
+    color: #64748b;
+  }
+  .content > section.panel:has(.family-page-heading) .family-search-row .search-box input::placeholder {
+    color: #94a3b8;
+    opacity: 1;
   }
   .content > section.panel:has(.family-page-heading) .family-search-row .search-box svg {
     width: 17px;
@@ -8610,11 +8615,11 @@ form.data-form.billing-period-form > .billing-period-form-actions {
   }
   .content > section.panel:has(.family-page-heading) .family-search-row .family-filter-toggle {
     box-sizing: border-box;
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-    flex: 0 0 44px;
-    border-radius: 12px;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    flex: 0 0 42px;
+    border-radius: 10px;
   }
 
   .content > section.panel:has(.family-page-heading) .family-filter-tabs {
