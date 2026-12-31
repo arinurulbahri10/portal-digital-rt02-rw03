@@ -38,6 +38,9 @@ BEGIN
     IF NEW.jenis_transaksi <> 'saldo_awal' THEN
       RAISE EXCEPTION 'Jenis transaksi Saldo Awal tidak dapat diubah.';
     END IF;
+    IF NEW.tanggal_transaksi < date '2027-01-01' THEN
+      RAISE EXCEPTION 'Saldo Awal resmi hanya berlaku mulai Januari 2027.';
+    END IF;
     RETURN NEW;
   END IF;
 
