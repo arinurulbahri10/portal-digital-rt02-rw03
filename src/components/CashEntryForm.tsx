@@ -24,21 +24,47 @@ type Props = {
 export function CashEntryForm({ open, value, categories, role, onChange, onSubmit }: Props) {
   if (!open) return null;
 
+  const availableCategories = categories.filter(category =>
+    category.aktif &&
+    (
+      category.jenis_transaksi === value.transactionType ||
+      (value.transactionType === "pemasukan" &&
+        category.jenis_transaksi === "saldo_awal" &&
+        role === "super_admin")
+    ) &&
+    (category.jenis_transaksi !== "saldo_awal" || role === "super_admin")
+  );
+
+  const handleCategoryChange = (categoryId: string) => {
+    const selectedCategory = categories.find(category => String(category.id) === categoryId);
+    onChange({
+      ...value,
+      categoryId,
+      transactionType: selectedCategory?.jenis_transaksi === "saldo_awal"
+        ? "saldo_awal"
+        : value.transactionType === "saldo_awal"
+          ? "pemasukan"
+          : value.transactionType,
+    });
+  };
+
+  const incomeSelected = value.transactionType === "pemasukan" || value.transactionType === "saldo_awal";
+
   return (
     <section className="panel cash-entry-panel">
       <div className="cash-entry-heading"><span className="cash-entry-title-icon"><Wallet size={22}/></span><div className="cash-entry-title-copy"><h3>Catat Transaksi Kas</h3><p>Masukkan transaksi kas RT.</p></div></div>
       <form className="data-form cash-entry-form portal-form-system" onSubmit={onSubmit}>
         <div className="cash-entry-type-picker" role="group" aria-label="Jenis transaksi">
-          <button type="button" className={`cash-entry-type-card is-income ${value.transactionType === "pemasukan" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "pemasukan"} onClick={() => onChange({ ...value, transactionType: "pemasukan", categoryId: "" })}>
+          <button type="button" className={`cash-entry-type-card is-income ${incomeSelected ? "is-selected" : ""}`} aria-pressed={incomeSelected} onClick={() => onChange({ ...value, transactionType: "pemasukan", categoryId: "" })}>
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pemasukan" size="sm"/></span>
-            <span className="cash-entry-type-copy"><strong>Pemasukan</strong></span>{value.transactionType === "pemasukan" && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
+            <span className="cash-entry-type-copy"><strong>Pemasukan</strong></span>{incomeSelected && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
           </button>
           <button type="button" className={`cash-entry-type-card is-expense ${value.transactionType === "pengeluaran" ? "is-selected" : ""}`} aria-pressed={value.transactionType === "pengeluaran"} onClick={() => onChange({ ...value, transactionType: "pengeluaran", categoryId: "" })}>
             <span className="cash-entry-type-icon"><TransactionTypeIcon type="pengeluaran" size="sm"/></span>
             <span className="cash-entry-type-copy"><strong>Pengeluaran</strong></span>{value.transactionType === "pengeluaran" && <Check className="cash-entry-type-check" size={17} aria-hidden="true"/>}
           </button>
         </div>
-        <label className="cash-entry-field cash-entry-field--category"><span className="cash-entry-field-label">Kategori <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Tags size={18}/><select required value={value.categoryId} onChange={event => onChange({ ...value, categoryId: event.target.value })}><option value="">Pilih kategori</option>{categories.filter(category => category.aktif && category.jenis_transaksi === value.transactionType && (category.jenis_transaksi !== "saldo_awal" || role === "super_admin")).map(category => <option key={category.id} value={category.id}>{category.nama_kategori}</option>)}</select></span></label>
+        <label className="cash-entry-field cash-entry-field--category"><span className="cash-entry-field-label">Kategori <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Tags size={18}/><select required value={value.categoryId} onChange={event => handleCategoryChange(event.target.value)}><option value="">Pilih kategori</option>{availableCategories.map(category => <option key={category.id} value={category.id}>{category.jenis_transaksi === "saldo_awal" ? "Saldo Awal" : category.nama_kategori}</option>)}</select></span></label>
         <label className="cash-entry-field cash-entry-field--amount"><span className="cash-entry-field-label">Nominal <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><Banknote size={18}/><input required type="number" min="1" value={value.amount} onChange={event => onChange({ ...value, amount: event.target.value })}/></span></label>
         <label className="cash-entry-field cash-entry-field--date"><span className="cash-entry-field-label">Tanggal <i className="required-indicator">*</i></span><span className="cash-entry-field-control"><CalendarDays size={18}/><input required type="date" value={value.date} onChange={event => onChange({ ...value, date: event.target.value })}/></span></label>
         <label className="cash-entry-field cash-entry-field--method"><span className="cash-entry-field-label">Metode</span><span className="cash-entry-field-control"><Wallet size={18}/><select value={value.method} onChange={event => onChange({ ...value, method: event.target.value })}><option value="tunai">Tunai</option><option value="qris">QRIS</option><option value="transfer">Transfer</option></select></span></label>
