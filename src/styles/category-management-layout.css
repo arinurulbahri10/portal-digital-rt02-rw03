@@ -168,7 +168,7 @@
   font-weight:500;
   line-height:1.25;
 }
-.category-search-box input::placeholder{color:inherit;opacity:1}
+.category-search-box input::placeholder{color:inherit}
 .category-filter-toggle{
   position:relative;
   display:grid;
@@ -223,7 +223,10 @@
   border-radius:9px;
   background:#FFFFFF;
   color:#17365F;
-  font:500 13px/1.25 inherit;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:500;
+  line-height:1.25;
   text-align:left;
   cursor:pointer;
 }
