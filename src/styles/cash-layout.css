@@ -524,9 +524,6 @@
   display: none !important;
 }
 @media (max-width: 600px) {
-  .cash-entry-panel .cash-entry-heading { gap: 12px; margin-bottom: 4px; }
-  .cash-entry-panel .cash-entry-title-copy h3 { font-size: var(--portal-font-form-title); }
-  .cash-entry-panel .cash-entry-title-copy p { font-size: 13px; }
   .cash-entry-panel .cash-entry-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -613,15 +610,6 @@
   line-height: 1.35;
   font-weight: 500;
 }
-@media (max-width: 600px) {
-  .cash-entry-panel .cash-entry-title-copy h3 {
-    font-size: var(--portal-font-page-title);
-  }
-  .cash-entry-panel .cash-entry-title-copy p {
-    font-size: 12px;
-  }
-}
-
 /* Cash Entry — align the mobile form header and primary controls with
    MASTER FORM V1.0 (approved Payment Entry header). Keep transaction
    selection, field types, handlers, validation, and data flow unchanged. */
