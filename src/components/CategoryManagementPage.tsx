@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Dispatch, FormEvent, ReactNode, SetStateAction } from "react";
-import { useEffect, useRef } from "react";
 import { Coins, Plus, Search, Filter, Check, ChevronDown, MoreVertical, TrendingUp, TrendingDown, Landmark, Pencil, Trash2, Ban, RotateCcw } from "lucide-react";
 import { PageHeading } from "./PageHeading";
 import type { Category } from "../types";
@@ -41,22 +41,63 @@ export function CategoryManagementPage({
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editForm, setEditForm] = useState<CategoryForm>({kode_kategori:"",nama_kategori:"",jenis_transaksi:"pemasukan"});
   const [openActionMenuId, setOpenActionMenuId] = useState<number | null>(null);
-  const actionMenuRefs = useRef(new Map<number, HTMLDivElement>());
+  const [actionMenuPosition, setActionMenuPosition] = useState<{top:number;left:number;maxHeight:number} | null>(null);
+  const actionMenuTriggerRefs = useRef(new Map<number, HTMLButtonElement>());
+  const actionMenuPopoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (openActionMenuId === null) return;
     const handlePointerDown = (event: PointerEvent) => {
-      const menu = actionMenuRefs.current.get(openActionMenuId);
-      if (menu && !menu.contains(event.target as Node)) setOpenActionMenuId(null);
+      const target = event.target as Node;
+      const trigger = actionMenuTriggerRefs.current.get(openActionMenuId);
+      if (actionMenuPopoverRef.current?.contains(target) || trigger?.contains(target)) return;
+      setOpenActionMenuId(null);
+      setActionMenuPosition(null);
     };
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpenActionMenuId(null);
+      if (event.key === "Escape") {
+        setOpenActionMenuId(null);
+        setActionMenuPosition(null);
+      }
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [openActionMenuId]);
+
+  useLayoutEffect(() => {
+    if (openActionMenuId === null) return;
+    const updatePosition = () => {
+      const trigger = actionMenuTriggerRefs.current.get(openActionMenuId);
+      const menu = actionMenuPopoverRef.current;
+      if (!trigger || !menu) return;
+      const rect = trigger.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      const viewportPadding = 16;
+      const bottomSafeArea = 104;
+      const menuHeight = menuRect.height || 150;
+      const menuWidth = Math.min(220, window.innerWidth - viewportPadding * 2);
+      const safeBottom = window.innerHeight - bottomSafeArea;
+      const spaceBelow = safeBottom - rect.bottom - 6;
+      const spaceAbove = rect.top - viewportPadding - 6;
+      const openAbove = spaceBelow < menuHeight && spaceAbove > spaceBelow;
+      const availableHeight = openAbove ? spaceAbove : spaceBelow;
+      const maxHeight = Math.max(96, Math.min(menuHeight, availableHeight));
+      const top = openAbove
+        ? Math.max(viewportPadding, rect.top - Math.min(menuHeight, availableHeight) - 6)
+        : Math.min(rect.bottom + 6, safeBottom - maxHeight);
+      const left = Math.max(viewportPadding, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - viewportPadding));
+      setActionMenuPosition({top,left,maxHeight});
+    };
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
     };
   }, [openActionMenuId]);
 
@@ -161,30 +202,58 @@ export function CategoryManagementPage({
                 <span className={`category-item-icon ${c.jenis_transaksi}`}>{c.jenis_transaksi==="pemasukan"?<TrendingUp size={19}/>:c.jenis_transaksi==="pengeluaran"?<TrendingDown size={19}/>:<Landmark size={19}/>}</span>
                 <div className="category-item-copy"><strong>{c.nama_kategori}</strong><small>{c.kode_kategori} · {typeLabel(c.jenis_transaksi)}</small></div>
                 <span className={`status-pill settings-status-pill ${c.aktif?"settings-status-active status-active":"settings-status-inactive"}`}>{c.aktif?"Aktif":"Nonaktif"}</span>
-                <div className="category-action-menu" ref={node => { if (node) actionMenuRefs.current.set(c.id,node); else actionMenuRefs.current.delete(c.id); }}>
-                  <button type="button" className="category-action-menu-toggle" aria-label={`Aksi kategori ${c.nama_kategori}`} aria-haspopup="menu" aria-expanded={openActionMenuId===c.id} onClick={() => setOpenActionMenuId(current => current===c.id ? null : c.id)}>
-                    <MoreVertical size={20}/>
-                  </button>
-                  {openActionMenuId===c.id && (
-                    <div className="category-action-menu-popover" role="menu" aria-label={`Aksi ${c.nama_kategori}`}>
-                      <button type="button" role="menuitem" className="category-action-edit" onClick={() => { setOpenActionMenuId(null); setEditingId(c.id); setEditForm({kode_kategori:c.kode_kategori,nama_kategori:c.nama_kategori,jenis_transaksi:c.jenis_transaksi}); }}>
-                        <Pencil size={16}/> <span>Edit kategori</span>
-                      </button>
-                      <button type="button" role="menuitem" className="category-action-toggle" onClick={() => { setOpenActionMenuId(null); onToggleCategory(c.id,c.aktif); }}>
-                        {c.aktif ? <Ban size={16}/> : <RotateCcw size={16}/>} <span>{c.aktif?"Nonaktifkan kategori":"Aktifkan kategori"}</span>
-                      </button>
-                      <button type="button" role="menuitem" className="category-action-delete" onClick={() => { setOpenActionMenuId(null); onDeleteCategory(c.id,c.nama_kategori); }}>
-                        <Trash2 size={16}/> <span>Hapus kategori</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
+                <button
+                  type="button"
+                  className="category-action-menu-toggle"
+                  ref={node => { if (node) actionMenuTriggerRefs.current.set(c.id,node); else actionMenuTriggerRefs.current.delete(c.id); }}
+                  aria-label={`Aksi kategori ${c.nama_kategori}`}
+                  aria-haspopup="menu"
+                  aria-expanded={openActionMenuId===c.id}
+                  onClick={() => {
+                    setActionMenuPosition(null);
+                    setOpenActionMenuId(current => current===c.id ? null : c.id);
+                  }}
+                >
+                  <MoreVertical size={20}/>
+                </button>
               </div>
               {editingId===c.id && <form className="category-edit-form" onSubmit={e=>{e.preventDefault();onUpdateCategory(c.id,editForm);setEditingId(null);}}><input aria-label="Kode kategori" required value={editForm.kode_kategori} onChange={e=>setEditForm({...editForm,kode_kategori:e.target.value.toUpperCase()})}/><input aria-label="Nama kategori" required value={editForm.nama_kategori} onChange={e=>setEditForm({...editForm,nama_kategori:e.target.value})}/><select value={editForm.jenis_transaksi} onChange={e=>setEditForm({...editForm,jenis_transaksi:e.target.value})}><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option><option value="saldo_awal">Saldo Awal</option></select><button type="submit">Simpan</button><button type="button" onClick={()=>setEditingId(null)}>Batal</button></form>}
             </article>
           ))}
         </div>
         </div>
+        {openActionMenuId !== null && (() => {
+          const activeCategory = categories.find(category => category.id === openActionMenuId);
+          if (!activeCategory) return null;
+          return createPortal(
+            <div
+              ref={actionMenuPopoverRef}
+              className="category-action-menu-popover"
+              role="menu"
+              aria-label={`Aksi ${activeCategory.nama_kategori}`}
+              style={{
+                position:"fixed",
+                top:actionMenuPosition?.top ?? 0,
+                left:actionMenuPosition?.left ?? 0,
+                width:"min(220px, calc(100vw - 32px))",
+                maxHeight:actionMenuPosition?.maxHeight ?? "calc(100vh - 120px)",
+                overflowY:"auto",
+                visibility:actionMenuPosition ? "visible" : "hidden"
+              }}
+            >
+              <button type="button" role="menuitem" className="category-action-edit" onClick={() => { setOpenActionMenuId(null); setActionMenuPosition(null); setEditingId(activeCategory.id); setEditForm({kode_kategori:activeCategory.kode_kategori,nama_kategori:activeCategory.nama_kategori,jenis_transaksi:activeCategory.jenis_transaksi}); }}>
+                <Pencil size={18}/> <span>Edit kategori</span>
+              </button>
+              <button type="button" role="menuitem" className="category-action-toggle" onClick={() => { setOpenActionMenuId(null); setActionMenuPosition(null); onToggleCategory(activeCategory.id,activeCategory.aktif); }}>
+                {activeCategory.aktif ? <Ban size={18}/> : <RotateCcw size={18}/>} <span>{activeCategory.aktif?"Nonaktifkan kategori":"Aktifkan kategori"}</span>
+              </button>
+              <button type="button" role="menuitem" className="category-action-delete" onClick={() => { setOpenActionMenuId(null); setActionMenuPosition(null); onDeleteCategory(activeCategory.id,activeCategory.nama_kategori); }}>
+                <Trash2 size={18}/> <span>Hapus kategori</span>
+              </button>
+            </div>,
+            document.body
+          );
+        })()}
       </section>
     </section>
   );
