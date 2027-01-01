@@ -945,3 +945,46 @@
     min-height: 66px;
   }
 }
+
+
+/* MASTER FORM V1.0 — close control for Tambah/Edit Data Keluarga header.
+   Match Form Pembayaran control dimensions, translucent white surface and spacing. */
+.content > section.panel:has(.family-page-heading) .family-form .family-form-heading {
+  justify-content: space-between !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy {
+  flex: 1 1 auto !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-close {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex: 0 0 40px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.2) !important;
+  color: #fff !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-close svg {
+  display: block !important;
+  flex: 0 0 22px !important;
+  width: 22px !important;
+  height: 22px !important;
+  color: #fff !important;
+  stroke: #fff !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-close:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+}
