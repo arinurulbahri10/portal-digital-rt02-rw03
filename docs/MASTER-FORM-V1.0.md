@@ -1,6 +1,10 @@
 # MASTER FORM V1.0 — PORTAL DIGITAL RT 02 RW 03
 
-- **Status:** Dokumentasi standar berdasarkan implementasi Form Pembayaran yang telah disetujui.
+> **STATUS: NONAKTIF SEMENTARA — ARSIP / REFERENSI HISTORIS SAJA**
+>
+> Mulai 1 Januari 2027, dokumen ini **tidak berlaku sebagai acuan desain maupun implementasi** untuk pekerjaan baru atau audit halaman. Jangan menerapkan, menyalin, atau menjadikan ketentuan di bawah sebagai standar aktif sampai pengguna menyatakan Master Form V1.0 diaktifkan kembali. Isi dokumen dipertahankan utuh sebagai arsip riwayat; penonaktifan ini tidak mengubah kode, komponen, maupun tampilan aplikasi.
+
+- **Status:** Nonaktif sementara; disimpan sebagai dokumentasi historis berdasarkan implementasi Form Pembayaran yang telah disetujui.
 - **Versi:** 1.0
 - **Tanggal dokumentasi:** 27 Desember 2026
 - **Referensi implementasi:** branch `main` pada saat audit dokumentasi.
@@ -12,7 +16,7 @@
 
 ### A.1 Nama dan tujuan
 
-**MASTER FORM V1.0 — PORTAL DIGITAL RT 02 RW 03** adalah acuan desain dan implementasi untuk membangun, mengaudit, serta menyelaraskan halaman formulir di Portal Digital RT 02 RW 03.
+**MASTER FORM V1.0 — PORTAL DIGITAL RT 02 RW 03** sebelumnya digunakan sebagai acuan desain dan implementasi untuk membangun, mengaudit, serta menyelaraskan halaman formulir di Portal Digital RT 02 RW 03. Saat ini dokumen berstatus nonaktif sementara dan hanya disimpan sebagai arsip historis.
 
 Tujuan:
 - Menjaga konsistensi tipografi, warna, dimensi, spacing, dan perilaku visual komponen form.
@@ -324,7 +328,7 @@ Komponen pemilih metode berada di `src/components/PaymentMethodSelector.tsx`. Ko
 
 ## I. Aturan Penerapan Master Form
 
-1. Seluruh form baru mengikuti Master Form V1.0 sebagai baseline visual.
+1. Ketentuan ini merupakan aturan historis saat Master Form V1.0 masih aktif; tidak berlaku selama status dokumen nonaktif sementara.
 2. Form lama diselaraskan secara bertahap melalui audit per halaman.
 3. Layout dapat menyesuaikan kebutuhan dan alur masing-masing halaman.
 4. Komponen khusus diperbolehkan selama tetap mengikuti Design System Terpusat.
@@ -369,4 +373,4 @@ Audit ini adalah pembacaan source CSS/TSX dan pemeriksaan screenshot. Tidak ada 
 
 ---
 
-**Status Master Form V1.0:** dokumentasi awal berdasarkan implementasi Form Pembayaran yang telah disetujui. Setiap perubahan standar berikutnya harus melalui evaluasi dan pembaruan versi.
+**Status Master Form V1.0:** NONAKTIF SEMENTARA. Dokumen dipertahankan sebagai arsip historis dan tidak boleh digunakan sebagai acuan aktif sampai diaktifkan kembali secara eksplisit.
