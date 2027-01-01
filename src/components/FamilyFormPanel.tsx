@@ -36,6 +36,15 @@ export function FamilyFormPanel({
           <h3>{editing ? "Edit Data Keluarga" : "Tambah Data Keluarga"}</h3>
           <p>{editing ? "Perbarui informasi keluarga." : "Masukkan informasi keluarga."}</p>
         </div>
+        <button
+          type="button"
+          className="family-form-close"
+          onClick={onCancel}
+          aria-label="Tutup form"
+          title="Tutup form"
+        >
+          <X size={22} />
+        </button>
       </div>
       <label className="wide">
         <span className="family-field-label">Nama Kepala Keluarga <i className="required-indicator">*</i></span>
