@@ -1,4 +1,4 @@
-import { Building2, Home, Phone, Users, Wallet, X } from "lucide-react";
+import { Building2, Home, Phone, Wallet, X } from "lucide-react";
 import type { Family, Bill, Payment } from "../types";
 import { money, dateID } from "../utils/format";
 
