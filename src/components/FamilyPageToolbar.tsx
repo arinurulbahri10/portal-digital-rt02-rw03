@@ -1,4 +1,5 @@
-import { ArrowUp, Download, FileText, Filter, Plus, Search, UsersRound } from "lucide-react";
+import { useState } from "react";
+import { ArrowUp, ChevronDown, Download, FileText, Filter, Plus, Search, UsersRound } from "lucide-react";
 import type { Role } from "../types";
 
 type FamilyPageToolbarProps = {
@@ -22,6 +23,8 @@ export function FamilyPageToolbar({
   familyFilter, onFamilyFilterChange, housingFilter, onHousingFilterChange,
   onDownloadTemplate, onPreviewImport, onExport, onAdd,
 }: FamilyPageToolbarProps) {
+  const [dataToolsOpen, setDataToolsOpen] = useState(false);
+
   return (
     <div className="panel-heading family-page-heading">
       <div className="family-heading-copy">
@@ -47,12 +50,19 @@ export function FamilyPageToolbar({
             <select id="family-housing-filter" className="family-filter-select" value={housingFilter} onChange={e => onHousingFilterChange(e.target.value)}><option value="semua">Semua jenis hunian</option><option value="tetap">Tetap</option><option value="kontrak">Kontrak</option></select>
           </div>
         </div>}
-        {role === "super_admin" && <div className="family-admin-tools">
-          <button className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/> Template</button>
-          <label className="secondary-button upload-button"><ArrowUp size={16}/> Impor<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
-          <button className="secondary-button" onClick={onExport}><Download size={16}/> Ekspor</button>
-        </div>}
-        {role === "super_admin" && <button className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>}
+        {role === "super_admin" && <>
+          <button type="button" className="primary-small family-add-button" onClick={onAdd}><Plus size={18}/> Tambah Keluarga</button>
+          <div className={`family-data-tools ${dataToolsOpen ? "is-open" : ""}`}>
+            <button type="button" className="family-data-tools-toggle" aria-expanded={dataToolsOpen} onClick={() => setDataToolsOpen(open => !open)}>
+              <span><FileText size={17}/> Kelola Data</span><ChevronDown size={17}/>
+            </button>
+            {dataToolsOpen && <div className="family-admin-tools">
+              <button type="button" className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/> Download Template</button>
+              <label className="secondary-button upload-button"><ArrowUp size={16}/> Import Data<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
+              <button type="button" className="secondary-button" onClick={onExport}><Download size={16}/> Export Data</button>
+            </div>}
+          </div>
+        </>}
       </div>
     </div>
   );
