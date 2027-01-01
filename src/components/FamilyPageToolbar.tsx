@@ -57,11 +57,11 @@ export function FamilyPageToolbar({
             <button type="button" className="family-data-tools-toggle" aria-expanded={dataToolsOpen} onClick={() => setDataToolsOpen(open => !open)}>
               <span><FileText size={17}/> Kelola Data</span><ChevronDown size={17}/>
             </button>
-            {dataToolsOpen && <div className="family-admin-tools">
-              <button type="button" className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/> Download Template</button>
-              <label className="secondary-button upload-button"><ArrowUp size={16}/> Import Data<input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
-              <button type="button" className="secondary-button" onClick={onExport}><Download size={16}/> Export Data</button>
-            </div>}
+            <div className="family-admin-tools">
+              <button type="button" className="secondary-button" onClick={onDownloadTemplate}><FileText size={16}/><span className="family-tool-label-desktop">Template</span><span className="family-tool-label-mobile">Download Template</span></button>
+              <label className="secondary-button upload-button"><ArrowUp size={16}/><span className="family-tool-label-desktop">Impor</span><span className="family-tool-label-mobile">Import Data</span><input type="file" accept=".xlsx" hidden onChange={e => { const file = e.target.files?.[0]; if (file) onPreviewImport(file); e.currentTarget.value = ""; }}/></label>
+              <button type="button" className="secondary-button" onClick={onExport}><Download size={16}/><span className="family-tool-label-desktop">Ekspor</span><span className="family-tool-label-mobile">Export Data</span></button>
+            </div>
           </div>
         </>}
       </div>
