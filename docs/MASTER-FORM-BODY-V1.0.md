@@ -3,7 +3,8 @@
 
 - **Status:** FINAL APPROVED
 - **Versi:** 1.0
-- **Tanggal persetujuan:** 1 Januari 2027
+- **Tanggal persetujuan awal:** 1 Januari 2027
+- **Riwayat revisi:** 1 Januari 2027 — tinggi Input Standar, Dropdown, Date Input, tombol Upload File, dan Search Input diubah dari 44px menjadi 42px. Tinggi tombol aksi tetap 44px.
 - **Lokasi:** `docs/MASTER-FORM-BODY-V1.0.md`
 - **Acuan header:** `docs/MASTER-HEADER-FORM-V1.0.md`
 - **Acuan Design System:** token global yang sudah berlaku pada proyek.
@@ -80,7 +81,7 @@ Padding horizontal isi form mengikuti ukuran pada Bagian 2. Padding tersebut ber
 
 | Properti | Spesifikasi |
 |---|---|
-| Tinggi | 44px |
+| Tinggi | 42px |
 | Radius | 8px |
 | Border | 1px solid `#D7E3F1` |
 | Background | `#FFFFFF` |
@@ -92,12 +93,12 @@ Padding horizontal isi form mengikuti ukuran pada Bagian 2. Padding tersebut ber
 | Weight placeholder | 400 |
 | Warna placeholder | `#94A3B8` |
 
-Teks berada di tengah secara vertikal. Jangan menambahkan padding vertikal yang membuat tinggi total kontrol melebihi standar 44px.
+Teks berada di tengah secara vertikal. Jangan menambahkan padding vertikal yang membuat tinggi total kontrol melebihi standar 42px.
 
 ## 6. Dropdown
 
 Dropdown mengikuti standar input utama:
-- Tinggi 44px.
+- Tinggi 42px.
 - Radius 8px.
 - Border 1px solid `#D7E3F1`.
 - Background `#FFFFFF`.
@@ -109,7 +110,7 @@ Dropdown mengikuti standar input utama:
 ## 7. Date Input
 
 Date Input mengikuti standar input utama:
-- Tinggi 44px.
+- Tinggi 42px.
 - Radius 8px.
 - Border 1px solid `#D7E3F1`.
 - Background `#FFFFFF`.
@@ -176,7 +177,7 @@ Radio Button digunakan untuk pilihan tunggal. Susunan pilihan dapat menyesuaikan
 
 | Properti | Spesifikasi |
 |---|---|
-| Tinggi | 44px |
+| Tinggi | 42px |
 | Radius | 8px |
 | Border | 1px dashed `#D7E3F1` |
 | Background | `#FFFFFF` |
@@ -207,7 +208,7 @@ Nama file yang terlalu panjang dipotong secara proporsional agar tidak merusak l
 ## 13. Search Input
 
 Search Input mengikuti dimensi dasar input standar:
-- Tinggi 44px.
+- Tinggi 42px.
 - Radius 8px.
 - Border 1px solid `#D7E3F1`.
 - Background `#FFFFFF`.
