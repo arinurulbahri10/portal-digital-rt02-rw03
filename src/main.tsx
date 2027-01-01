@@ -37,6 +37,7 @@ import "./styles/payment-history-redesign.css";
 import "./styles/payment-details-stage5.css";
 import "./styles/payment-form-stage6.css";
 import "./styles/page-canvas.css";
+import "./styles/family-form-master.css";
 
 // The isolated UI/UX preview must always load fresh assets.
 // Remove only registrations scoped to /preview/, leaving the production PWA intact.
