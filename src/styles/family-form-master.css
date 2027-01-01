@@ -1,0 +1,285 @@
+/* Family Add/Edit form — scoped implementation of MASTER HEADER/BODY FORM V1.0.
+   The compact mobile layout uses two paired field columns without shrinking master controls. */
+.content > section.panel:has(.family-page-heading) .family-form {
+  display: block !important;
+  width: 100% !important;
+  margin: 16px 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 66px !important;
+  padding: 13px 15px !important;
+  border-radius: 12px 12px 0 0 !important;
+  background: linear-gradient(105deg, #1684ED 0%, #0753B7 58%, #123B86 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-header .family-form-title-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  flex: 0 0 40px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  color: #FFFFFF !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-header .family-form-title-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-header .family-form-title-copy {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  gap: 3px !important;
+  text-align: left !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-header .family-form-title-copy h3 {
+  width: 100% !important;
+  margin: 0 !important;
+  color: #FFFFFF !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-header .family-form-title-copy p {
+  width: 100% !important;
+  margin: 0 !important;
+  color: #E6F2FF !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-content: start !important;
+  gap: 14px 12px !important;
+  width: 100% !important;
+  padding: 16px 24px 24px !important;
+  border: 1px solid #D7E3F1 !important;
+  border-top: 0 !important;
+  border-radius: 0 0 12px 12px !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-form-section-title {
+  grid-column: 1 / -1 !important;
+  margin: 0 0 2px !important;
+  color: #263445 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body > label {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #263445 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-name,
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-members,
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-notes,
+.content > section.panel:has(.family-page-heading) .family-form-body .family-form-actions {
+  grid-column: 1 / -1 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-label {
+  display: block !important;
+  color: #263445 !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .required-indicator {
+  color: #DC2626 !important;
+  font-style: normal !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 12px !important;
+  border: 1px solid #D7E3F1 !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  color: #263445 !important;
+  box-shadow: none !important;
+  transition: border-color .16s ease !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control:focus-within {
+  border: 1px solid #3981E8 !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control input,
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control select {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: #263445 !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  box-shadow: none !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control input::placeholder,
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control textarea::placeholder {
+  color: #94A3B8 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  opacity: 1 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control select {
+  cursor: pointer !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control-textarea {
+  display: block !important;
+  height: auto !important;
+  min-height: 88px !important;
+  padding: 12px !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-field-control textarea {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 64px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  resize: vertical !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: #263445 !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-house-number-help {
+  margin: 0 !important;
+  color: #64748B !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-form-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-form-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-form-actions .secondary-button {
+  background: #F0F4F9 !important;
+  color: #536A86 !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-form-actions .primary-small {
+  background: #1769D2 !important;
+  color: #FFFFFF !important;
+}
+
+.content > section.panel:has(.family-page-heading) .family-form-body .family-form-actions .primary-small:active {
+  background: #0753B7 !important;
+}
+
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-form {
+    margin: 14px 0 !important;
+  }
+
+  .content > section.panel:has(.family-page-heading) .family-form-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 10px !important;
+    padding: 16px 16px 16px !important;
+  }
+}
+
+@media (max-width: 340px) {
+  .content > section.panel:has(.family-page-heading) .family-form-body {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .content > section.panel:has(.family-page-heading) .family-form-body .family-field-name,
+  .content > section.panel:has(.family-page-heading) .family-form-body .family-field-members,
+  .content > section.panel:has(.family-page-heading) .family-form-body .family-field-notes,
+  .content > section.panel:has(.family-page-heading) .family-form-body .family-form-actions {
+    grid-column: 1 !important;
+  }
+}
