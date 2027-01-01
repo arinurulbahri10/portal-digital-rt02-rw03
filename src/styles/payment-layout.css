@@ -1742,6 +1742,19 @@
     height: 36px !important;
     min-height: 36px !important;
   }
+  /* Mobile-only alignment: match the close button to the 40px header icon box. */
+  .payment-entry-panel .payment-entry-reset {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+  .payment-entry-panel .payment-entry-reset svg {
+    width: 22px !important;
+    height: 22px !important;
+    flex-basis: 22px !important;
+  }
 }
 
 /* PR #118 — emphasize the amount being recorded in the current payment. */
