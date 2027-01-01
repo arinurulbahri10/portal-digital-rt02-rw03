@@ -16,9 +16,9 @@ export function FamilyMobileSummary({
 }: FamilyMobileSummaryProps) {
   return (
     <div className="family-mobile-summary">
-      <div><Users size={19}/><span>Total Keluarga</span><b>{totalFamilies} KK</b></div>
-      <div><CheckCircle2 size={19}/><span>KK Aktif</span><b>{activeFamilies} KK</b></div>
-      {role === "super_admin" && <div><UsersRound size={19}/><span>Pengecualian</span><b>{exceptionFamilies} KK</b></div>}
+      <div><Users size={19}/><span>Total KK</span><b>{totalFamilies}</b></div>
+      <div><CheckCircle2 size={19}/><span>KK Aktif</span><b>{activeFamilies}</b></div>
+      {role === "super_admin" && <div><UsersRound size={19}/><span>Pengecualian</span><b>{exceptionFamilies}</b></div>}
     </div>
   );
 }
