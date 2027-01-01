@@ -451,40 +451,6 @@
   gap: 12px;
   padding: 16px;
 }
-.content > section.panel:has(.family-page-heading) .family-form .family-form-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 4px;
-}
-.content > section.panel:has(.family-page-heading) .family-form-title-icon {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: #e6f2ff;
-  color: #0875df;
-}
-.content > section.panel:has(.family-page-heading) .family-form-title-copy {
-  min-width: 0;
-  display: grid;
-  gap: 6px;
-}
-.content > section.panel:has(.family-page-heading) .family-form-title-copy h3 {
-  margin: 0;
-  color: #172f59;
-  font-size: var(--portal-font-page-title);
-  line-height: var(--portal-line-height-heading);
-  font-weight: var(--portal-weight-heading);
-}
-.content > section.panel:has(.family-page-heading) .family-form-title-copy p {
-  margin: 0;
-  color: #7185a3;
-  font-size: 13px;
-  line-height: 1.4;
-}
 .content > section.panel:has(.family-page-heading) .family-form > label {
   display: flex;
   min-width: 0;
@@ -575,9 +541,6 @@
   .content > section.panel:has(.family-page-heading) .family-form > .wide {
     grid-column: 1 / -1;
   }
-  .content > section.panel:has(.family-page-heading) .family-form .family-form-heading {
-    margin-bottom: 3px;
-  }
   .content > section.panel:has(.family-page-heading) .family-field-control {
     height: 42px;
   }
@@ -598,60 +561,6 @@
 }
 
 
-/* MASTER FAMILY FORM — horizontal heading alignment refinement.
-   Strictly scoped to Add/Edit Data Keluarga forms only. */
-.content > section.panel:has(.family-page-heading) .family-form .family-form-heading {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  text-align: left !important;
-  gap: 12px !important;
-  width: 100%;
-  margin: 0 0 8px !important;
-}
-.content > section.panel:has(.family-page-heading) .family-form .family-form-title-icon {
-  width: 44px !important;
-  height: 44px !important;
-  flex: 0 0 44px !important;
-  align-self: center !important;
-}
-.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  justify-content: center !important;
-  min-width: 0;
-  gap: 4px !important;
-  text-align: left !important;
-}
-.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy h3,
-.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy p {
-  width: 100%;
-  text-align: left !important;
-}
-@media (max-width: 600px) {
-  .content > section.panel:has(.family-page-heading) .family-form .family-form-heading {
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    text-align: left !important;
-    margin-bottom: 8px !important;
-  }
-  .content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy {
-    gap: 4px !important;
-    text-align: left !important;
-  }
-}
-
-/* MASTER FAMILY FORM — match Data Keluarga page heading typography.
-   Scoped only to Add/Edit Data Keluarga form headings. */
-.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy {
-  gap: 3px !important;
-}
-.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy p {
-  font-size: 12px !important;
-}
 
 
 /* DATA KELUARGA — approved soft-gradient Excel actions.
