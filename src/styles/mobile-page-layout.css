@@ -1,13 +1,6 @@
 /* Isolated mobile page compositions migrated from the legacy stylesheet. */
 
-/* .exception-page-panel .panel-heading */
-@media (max-width: 767px) {
-  .exception-page-panel .panel-heading { margin-bottom: 14px; }
-  .exception-page-panel .data-form { gap: 12px; }
-  .exception-page-panel .data-form input,
-  .exception-page-panel .data-form select { min-height: 44px; }
-  .exception-page-panel .form-actions button { min-height: 48px; }
-}
+/* Exception form styles are isolated in exceptions-master-form.css. */
 
 /* .settings-accordion form.data-form > label */
 @media (max-width: 600px) {
