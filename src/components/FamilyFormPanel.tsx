@@ -28,13 +28,13 @@ export function FamilyFormPanel({
 }: FamilyFormPanelProps) {
   return (
     <form className="data-form family-form portal-form-system" onSubmit={onSubmit} aria-label={editing ? "Edit data keluarga" : "Tambah data keluarga"}>
-      <div className="family-form-heading wide" style={{display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"flex-start",textAlign:"left",gap:12,width:"100%",margin:"0 0 8px"}}>
-        <span className="family-form-title-icon" style={{width:44,height:44,minWidth:44,flex:"0 0 44px",alignSelf:"center",display:"grid",placeItems:"center"}}>
+      <div className="family-form-heading wide">
+        <span className="family-form-title-icon">
           <UsersRound size={22}/>
         </span>
-        <div className="family-form-title-copy" style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"center",minWidth:0,gap:4,textAlign:"left"}}>
-          <h3 style={{margin:0,width:"100%",textAlign:"left"}}>{editing ? "Edit Data Keluarga" : "Tambah Data Keluarga"}</h3>
-          <p style={{margin:0,width:"100%",textAlign:"left"}}>{editing ? "Perbarui informasi keluarga." : "Masukkan informasi keluarga."}</p>
+        <div className="family-form-title-copy">
+          <h3>{editing ? "Edit Data Keluarga" : "Tambah Data Keluarga"}</h3>
+          <p>{editing ? "Perbarui informasi keluarga." : "Masukkan informasi keluarga."}</p>
         </div>
       </div>
       <label className="wide">
