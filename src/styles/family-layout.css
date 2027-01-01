@@ -1447,3 +1447,18 @@
     background: #f2a900 !important;
   }
 }
+
+.family-list-heading { display: none; }
+.family-tool-label-mobile { display: none; }
+@media (min-width: 601px) {
+  .content > section.panel:has(.family-page-heading) .family-data-tools-toggle { display: none !important; }
+  .content > section.panel:has(.family-page-heading) .family-data-tools .family-admin-tools { display: flex !important; }
+  .content > section.panel:has(.family-page-heading) .family-tool-label-mobile { display: none !important; }
+}
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-list-heading { display: flex !important; }
+  .content > section.panel:has(.family-page-heading) .family-tool-label-desktop { display: none !important; }
+  .content > section.panel:has(.family-page-heading) .family-tool-label-mobile { display: inline !important; }
+  .content > section.panel:has(.family-page-heading) .family-data-tools .family-admin-tools { display: none !important; }
+  .content > section.panel:has(.family-page-heading) .family-data-tools.is-open .family-admin-tools { display: grid !important; }
+}
