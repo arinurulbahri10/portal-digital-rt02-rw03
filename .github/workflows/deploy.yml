@@ -11,9 +11,11 @@ permissions:
   pages: write
   id-token: write
 
+# Production and preview are assembled into one artifact, so production deploys
+# cannot erase the isolated /preview/ route.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,7 +25,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout
+      - name: Checkout production source
         uses: actions/checkout@v4
 
       - name: Setup Node
@@ -31,14 +33,101 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Exclude preview route from production service worker
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          config = Path("vite.config.ts")
+          source = config.read_text()
+          marker = "navigateFallbackDenylist: [" + chr(10)
+          slash = chr(92)
+          rule = "            /^" + slash + "/portal-digital-rt02-rw03" + slash + "/preview(?:" + slash + "/|$)/," + chr(10)
+          if marker not in source:
+              raise SystemExit("navigateFallbackDenylist marker not found")
+          if "/preview(?:" not in source:
+              source = source.replace(marker, marker + rule, 1)
+              config.write_text(source)
+          print("Production service worker will bypass /preview/")
+          PY
+
+      - name: Install production dependencies
         run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
 
-      - name: Build
+      - name: Build production site
         run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Checkout active UI preview source
+        uses: actions/checkout@v4
+        with:
+          ref: ui/family-form-master-v1
+          path: preview-source
+
+      - name: Install preview dependencies
+        working-directory: preview-source
+        run: npm install --registry=https://registry.npmjs.org --no-audit --no-fund
+
+      - name: Build UI preview
+        working-directory: preview-source
+        run: npm run build
+        env:
+          VITE_UIUX_PREVIEW: "true"
+          VITE_BASE_PATH: /portal-digital-rt02-rw03/preview/
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Verify preview output
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile, readdir } from "node:fs/promises";
+          import { join } from "node:path";
+
+          const root = "preview-source/dist";
+          const html = await readFile(join(root, "index.html"), "utf8");
+          if (!html.includes("/portal-digital-rt02-rw03/preview/")) {
+            throw new Error("Preview index.html does not use the /preview/ base path");
+          }
+          async function filesIn(dir) {
+            const entries = await readdir(dir, { withFileTypes: true });
+            const nested = await Promise.all(entries.map(entry => {
+              const path = join(dir, entry.name);
+              return entry.isDirectory() ? filesIn(path) : Promise.resolve([path]);
+            }));
+            return nested.flat();
+          }
+          const files = await filesIn(join(root, "assets"));
+          const js = (await Promise.all(files.filter(file => file.endsWith(".js")).map(file => readFile(file, "utf8")))).join("\\n");
+          if (!js.includes("family-form-card")) {
+            throw new Error("Preview bundle does not contain the Form Tambah/Edit Keluarga layout");
+          }
+          console.log("Preview output verified: correct base path and family form layout found.");
+          NODE
+
+      - name: Remove stale preview service worker
+        run: |
+          cat > preview-source/dist/sw.js <<'EOF'
+          self.addEventListener("install", event => self.skipWaiting());
+          self.addEventListener("activate", event => event.waitUntil((async () => {
+            for (const key of await caches.keys()) await caches.delete(key);
+            await self.registration.unregister();
+            const clients = await self.clients.matchAll({ type: "window" });
+            for (const client of clients) client.navigate(client.url);
+          })()));
+          EOF
+
+      - name: Assemble production and preview site
+        run: |
+          mkdir -p publish/preview
+          cp -a dist/. publish/
+          cp -a preview-source/dist/. publish/preview/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -46,11 +135,11 @@ jobs:
           token: ${{ github.token }}
           enablement: true
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ./dist
+          path: ./publish
 
       - name: Deploy
         id: deployment
