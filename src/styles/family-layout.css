@@ -866,3 +866,82 @@
     color: #245b9e !important;
   }
 }
+
+
+/* MASTER FORM V1.0 — header internal Tambah/Edit Data Keluarga.
+   Menyamakan ukuran dan gradient dengan header Form Pembayaran.
+   Perubahan dibatasi pada header form keluarga; isi dan alur form tetap. */
+.content > section.panel:has(.family-page-heading) .family-form .family-form-heading {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: auto !important;
+  min-height: 66px;
+  padding: 13px 15px !important;
+  margin: -16px -16px -2px !important;
+  border-radius: 17px 17px 0 0;
+  background: linear-gradient(110deg, #1684ed 0%, #0753b7 58%, #123b86 100%);
+  text-align: left !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-icon {
+  box-sizing: border-box;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.16) !important;
+  color: #fff !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  min-width: 0;
+  gap: 3px !important;
+  text-align: left !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy h3 {
+  width: 100%;
+  margin: 0 !important;
+  color: #fff !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.25px !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form .family-form-title-copy p {
+  width: 100%;
+  margin: 0 !important;
+  color: #e6f2ff !important;
+  font-family: var(--portal-font-family, "Plus Jakarta Sans", sans-serif);
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-form .family-form-heading {
+    margin: -14px -14px -2px !important;
+    padding: 13px 15px !important;
+    min-height: 66px;
+  }
+}
