@@ -24,6 +24,7 @@ export function FamilyPageToolbar({
   onDownloadTemplate, onPreviewImport, onExport, onAdd,
 }: FamilyPageToolbarProps) {
   const [dataToolsOpen, setDataToolsOpen] = useState(false);
+  const hasActiveFilters = familyFilter !== "semua" || housingFilter !== "semua";
 
   return (
     <div className="panel-heading family-page-heading">
@@ -34,7 +35,7 @@ export function FamilyPageToolbar({
       <div className="toolbar family-toolbar">
         <div className="family-search-row">
           <div className="search-box"><Search size={17}/><input value={search} onChange={e => onSearchChange(e.target.value)} placeholder="Cari nama kepala keluarga..."/></div>
-          <button type="button" className={`family-filter-toggle ${advancedOpen ? "active" : ""}`} aria-label="Filter lanjutan" aria-expanded={advancedOpen} onClick={onToggleAdvanced}><Filter size={18}/></button>
+          <button type="button" className={`family-filter-toggle ${advancedOpen ? "active" : ""} ${hasActiveFilters ? "has-active-filters" : ""}`} aria-label="Filter lanjutan" aria-expanded={advancedOpen} onClick={onToggleAdvanced}><Filter size={18}/></button>
         </div>
         {advancedOpen && <div className="family-advanced-filter">
           <div className="family-filter-group">
