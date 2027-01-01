@@ -1430,3 +1430,20 @@
     font-size: 9px !important;
   }
 }
+
+@media (max-width: 600px) {
+  .content > section.panel:has(.family-page-heading) .family-search-row .family-filter-toggle.has-active-filters {
+    position: relative !important;
+  }
+  .content > section.panel:has(.family-page-heading) .family-search-row .family-filter-toggle.has-active-filters::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 7px !important;
+    right: 7px !important;
+    width: 7px !important;
+    height: 7px !important;
+    border: 1.5px solid #fff !important;
+    border-radius: 50% !important;
+    background: #f2a900 !important;
+  }
+}
