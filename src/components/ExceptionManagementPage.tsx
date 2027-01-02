@@ -1,10 +1,10 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 import { ExceptionForm } from "./ExceptionForm";
 import type { Exception, Family, Role } from "../types";
 import { dateID, money } from "../utils/format";
 
 type Props = {
-  role: Role | null;
+  role: Role | null;\n  onClose: () => void;
   exceptionForm: any;
   families: Family[];
   exceptionSearch: string;
