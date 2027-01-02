@@ -527,7 +527,6 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
   padding: 0 12px;
   font-size: 14px;
   font-weight: 700;
@@ -554,7 +553,6 @@
   }
   .content > section.panel:has(.family-page-heading) .family-form .form-actions button {
     width: 100%;
-    min-height: 46px;
     padding: 0 8px;
     font-size: 13px;
   }
@@ -896,4 +894,23 @@
 .content > section.panel:has(.family-page-heading) .family-form .family-form-close:focus-visible {
   outline: 2px solid #fff !important;
   outline-offset: 2px !important;
+}
+
+
+/* DATA KELUARGA — approved action button styling */
+.content > section.panel:has(.family-page-heading) .family-form > .form-actions {
+  position: static !important;
+  inset: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form > .form-actions > button {
+  position: static !important;
+  inset: auto !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  border-radius: 11px !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form > .form-actions > button.secondary-button {
+  background: #EAF3FF !important;
 }

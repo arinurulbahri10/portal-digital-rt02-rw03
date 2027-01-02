@@ -76,8 +76,8 @@ export function FamilyFormPanel({
         <span className="family-field-control"><FileText size={18}/><input value={values.catatan} onChange={e=>onFieldChange("catatan",e.target.value)}/></span>
       </label>
       <div className="form-actions wide">
-        <button type="submit" className="primary-small"><Save size={16}/>{editing ? "Simpan Perubahan" : "Simpan Keluarga"}</button>
-        <button type="button" className="secondary-button" onClick={onCancel}><X size={16}/>Batal</button>
+        <button type="submit" className="primary-small"><Save size={16} strokeWidth={1.5}/>{editing ? "Simpan Perubahan" : "Simpan Keluarga"}</button>
+        <button type="button" className="secondary-button" onClick={onCancel}><X size={16} strokeWidth={1.7}/>Batal</button>
       </div>
     </form>
   );
