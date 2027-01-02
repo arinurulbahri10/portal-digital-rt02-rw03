@@ -1,10 +1,11 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 import { ExceptionForm } from "./ExceptionForm";
 import type { Exception, Family, Role } from "../types";
 import { dateID, money } from "../utils/format";
 
 type Props = {
   role: Role | null;
+  onClose: () => void;
   exceptionForm: any;
   families: Family[];
   exceptionSearch: string;
@@ -20,7 +21,7 @@ type Props = {
 };
 
 export function ExceptionManagementPage({
-  role, exceptionForm, families, exceptionSearch, exceptionStatusFilter,
+  role, onClose, exceptionForm, families, exceptionSearch, exceptionStatusFilter,
   filteredExceptions, familyName, onFormChange, onSave, onSearchChange,
   onStatusFilterChange, onToggle, renderTable,
 }: Props) {
@@ -32,6 +33,7 @@ export function ExceptionManagementPage({
           <h2>Pengecualian Iuran</h2>
           <p>Kelola pengecualian tagihan iuran per KK</p>
         </div>
+        <button type="button" className="exception-master-header-close" aria-label="Tutup halaman Pengecualian Iuran" onClick={onClose}><X aria-hidden="true" /></button>
       </header>
       {role === "super_admin" && (
         <ExceptionForm value={exceptionForm} families={families} onChange={onFormChange} onSubmit={onSave} />
