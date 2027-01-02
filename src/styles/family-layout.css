@@ -527,7 +527,6 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
   padding: 0 12px;
   font-size: 14px;
   font-weight: 700;
@@ -554,7 +553,6 @@
   }
   .content > section.panel:has(.family-page-heading) .family-form .form-actions button {
     width: 100%;
-    min-height: 46px;
     padding: 0 8px;
     font-size: 13px;
   }
