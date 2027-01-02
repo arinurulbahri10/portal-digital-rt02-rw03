@@ -897,3 +897,22 @@
   outline: 2px solid #fff !important;
   outline-offset: 2px !important;
 }
+
+
+/* DATA KELUARGA — approved action button styling */
+.content > section.panel:has(.family-page-heading) .family-form > .form-actions {
+  position: static !important;
+  inset: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form > .form-actions > button {
+  position: static !important;
+  inset: auto !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  border-radius: 8px !important;
+}
+.content > section.panel:has(.family-page-heading) .family-form > .form-actions > button.secondary-button {
+  background: #EAF3FF !important;
+}
